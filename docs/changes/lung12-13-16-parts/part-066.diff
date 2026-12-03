@@ -1,0 +1,1172 @@
+lt="status")
++    parser.add_argument("--timeout", type=float, default=0)
++    parser.add_argument("--receipt")
++    parser.add_argument("--expected-instance")
++    parser.add_argument("--expected-run")
++    parser.add_argument("--requested-at-ns", type=int)
++    args = parser.parse_args(argv)
++    try:
++        if not 0 <= args.timeout <= 600:
++            raise ValueError("timeout은 0~600초 범위입니다.")
++        root, config, identity = context(args.root)
++        if args.expected_instance is not None and args.expected_instance != identity["experiment_instance_id"]:
++            raise ValueError("화면을 연 뒤 다른 설치로 바뀌어 제어하지 않았습니다.")
++        if args.expected_run is not None and args.expected_run != identity["run_id"]:
++            raise ValueError("화면을 연 뒤 다른 실행으로 바뀌어 제어하지 않았습니다.")
++        if args.action == "supervise":
++            supervisor_loop(root, identity)
++            return 0
++        result = request(root, identity, args.action, timeout=args.timeout, requested_at_ns=args.requested_at_ns)
++    except Exception as error:
++        result = {"status": "error", "message": type(error).__name__ + ": " + str(error)}
++    if args.receipt:
++        atomic_json(Path(args.receipt), result)
++    print(json.dumps(result, ensure_ascii=False), flush=True)
++    return 1 if result.get("status") == "error" else 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/dashboard.py" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/dashboard.py"
+new file mode 100644
+index 0000000..7f71f34
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/dashboard.py"	
+@@ -0,0 +1,479 @@
++"""1초 한국어 콘솔. 화면 종료는 학습·관리자 프로세스를 종료하지 않습니다."""
++from __future__ import annotations
++
++import argparse
++from collections import deque
++import csv
++from datetime import datetime
++import io
++import math
++import os
++from pathlib import Path
++import re
++import secrets
++import select
++import shutil
++import subprocess
++import sys
++import threading
++import time
++import unicodedata
++
++PROJECT = Path(__file__).resolve().parents[1]
++if str(PROJECT) not in sys.path:
++    sys.path.insert(0, str(PROJECT))
++from tools import control
++from src.state import KST, read_json, timestamp
++
++ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
++COLORS = {"cyan":"38;5;81", "violet":"38;5;183", "green":"38;5;120",
++          "yellow":"38;5;222", "red":"38;5;210", "dim":"38;5;245", "white":"38;5;255"}
++STATUS = {"pending":"대기", "ready":"준비", "running":"진행", "training":"학습",
++          "validation":"검증", "classification":"분류 평가", "completed":"완료",
++          "stopped":"중단", "failed":"오류", "error":"오류", "preparing":"준비",
++          "copying":"원본 복사", "materializing":"사진 생성", "initializing":"모델 준비",
++          "reconstruction":"원본 복원", "visualization":"사진 저장", "verifying":"파일 검증"}
++REGIMES = {"split_trainable":"Conv1 분할 학습", "full_finetune":"전체 연결 학습"}
++EXPOSURES = {"blurred_image":"블러 사진", "split_feature":"Conv1 피처맵"}
++ATTACKS = {"learned_decoder":"학습 복원기", "whitebox_inverse":"선형 역복원",
++           "attack_suite":"복수 공격 비교", "copy_blurred":"관측 사진 복사", "mean_prior":"평균 영상",
++           "decoder_preparing":"학습 복원기 준비", "learned_decoder_train":"복원기 학습",
++           "learned_decoder_validation":"복원기 검증", "whitebox_inverse_validation":"검증으로 역복원 강도 선택",
++           "attack_suite_validation":"검증 공격 비교", "attack_suite_test":"최종 시험 공격 평가"}
++SIGMAS = [0,1,2,4,6,8,10,12,16,20,24,32,40,48,64,80,96,128,192,256]
++
++
++def clean(value):
++    return "".join(" " if c in "\r\n\t" else c for c in str(value)
++                   if c in "\r\n\t" or unicodedata.category(c) not in {"Cc", "Cs"})
++
++
++def char_width(char):
++    if unicodedata.combining(char) or unicodedata.category(char) in {"Mn","Me","Cf"}:
++        return 0
++    return 2 if unicodedata.east_asian_width(char) in {"W","F"} else 1
++
++
++def display_width(value):
++    return sum(char_width(char) for char in ANSI.sub("", str(value)))
++
++
++def fit(value, width, right=False):
++    value, width = str(value), max(0, width)
++    if display_width(value) > width:
++        used, out, index = 0, [], 0
++        while index < len(value):
++            token = ANSI.match(value, index)
++            if token:
++                out.append(token.group()); index = token.end(); continue
++            char = value[index]
++            if used + char_width(char) > max(0, width-1):
++                break
++            out.append(char); used += char_width(char); index += 1
++        value = "".join(out) + ("…" if width else "") + ("\x1b[0m" if "\x1b[" in value else "")
++    padding = " " * max(0, width-display_width(value))
++    return padding + value if right else value + padding
++
++
++def shade(value, name, color):
++    return f"\x1b[{COLORS[name]}m{value}\x1b[0m" if color else str(value)
++
++
++def finite(value):
++    return isinstance(value, (int,float)) and not isinstance(value, bool) and math.isfinite(value)
++
++
++def number(value, digits=2, fraction=False):
++    if not finite(value) or (fraction and not 0 <= value <= 1):
++        return "--"
++    return f"{value*100 if fraction else value:.{digits}f}"
++
++
++def integer(value):
++    return f"{value:,}" if type(value) is int and value >= 0 else "--"
++
++
++def psnr_text(metrics):
++    if metrics.get("psnr_is_infinite") is True:
++        return "∞"
++    return number(metrics.get("psnr_db"),2)
++
++
++def progress(value, maximum, width, color):
++    ratio = value / maximum if finite(value) and finite(maximum) and maximum > 0 else 0
++    ratio = min(1, max(0, ratio)); width = max(2, width)
++    filled = int(width * ratio)
++    return shade("█"*filled, "cyan", color) + shade("░"*(width-filled), "dim", color) + f" {ratio*100:6.2f}%"
++
++
++def count_total(value):
++    if type(value) is int:
++        return value
++    if isinstance(value, dict):
++        if type(value.get("total")) is int:
++            return value["total"]
++        return sum(v for v in value.values() if type(v) is int)
++    return None
++
++
++def duration(seconds):
++    if not finite(seconds) or not 0 <= seconds < 315360000:
++        return "측정 대기"
++    minutes = math.ceil(seconds/60)
++    return f"{minutes//60}시간 {minutes%60}분" if minutes >= 60 else f"{minutes}분"
++
++
++def condition_row(row, state):
++    row = dict(row)
++    if row.get("sigma") == state.get("sigma") and row.get("regime") == state.get("regime") and row.get("status") != "completed":
++        for name in ("train_accuracy","val_accuracy","best_epoch"):
++            if name in state:
++                row[name] = state[name]
++        row["epochs_ran"] = state.get("completed_epoch",row.get("epochs_ran",0))
++    cols = [(str(row.get("sigma","--")),3),
++            (STATUS.get(row.get("status"),"대기"),4),
++            (str(row.get("epochs_ran",0)),4),
++            (number(row.get("val_accuracy"),1,True),6),
++            (number(row.get("test_accuracy"),1,True),6),
++            (number(row.get("canonical_accuracy"),1,True),6),
++            (number(row.get("ok_accuracy"),1,True),6),
++            (number(row.get("ng_accuracy"),1,True),6),
++            (number(row.get("auc"),3),5),
++            (number(row.get("privacy_feature"),1),5)]
++    return " ".join(fit(text,width,right=True) for text,width in cols)
++
++
++def render(view, config, *, width=124, height=46, color=True, page=None, regime=None, notice=""):
++    """Pure renderer: unknown scores stay --; no result file or control is modified."""
++    width = max(38,width); inner = width-4
++    state = view.get("state") or {}; intent = view.get("control") or {}
++    wide = inner >= 137; compact = height < 32
++    border = "violet" if view.get("status") not in {"oom_paused","pausing"} else "yellow"
++    lines = [shade("╭"+"─"*(width-2)+"╮",border,color)]
++    def line(text="", tone=None):
++        body = fit(text, inner)
++        if tone: body = shade(body,tone,color)
++        lines.append(shade("│",border,color)+" "+body+" "+shade("│",border,color))
++    def section(text):
++        label = "─ "+text+" "
++        label = fit(label,min(display_width(label),width-2))
++        lines.append(shade("├"+label+"─"*max(0,width-2-display_width(label))+"┤",border,color))
++    headline = {"completed":"green", "running":"green", "pausing":"yellow", "oom_paused":"red"}.get(view.get("status"),"cyan")
++    line("C X R 1 2  ·  고정 사진 10,000장 · 입력 블러 비교", "white")
++    line("● "+clean(view.get("message","진행 기록 확인 중")), headline)
++    updated = timestamp(state.get("updated_at")); age = max(0,time.time()-updated) if updated else None
++    age_text = f"{age:.0f}초 전" if age is not None else "기록 대기"
++    line(f"실행 {view.get('run_id','--')[:8]}  │  화면 {datetime.now(KST):%H:%M:%S} KST  │  진행 {age_text}","dim")
++    rows = state.get("conditions") or []
++    lookup = {(r.get("sigma"),r.get("regime")):r for r in rows if isinstance(r,dict)}
++    sigmas = config.get("sigmas",SIGMAS); regimes = config.get("regimes",list(REGIMES))
++    completed = sum(r.get("status") == "completed" for r in lookup.values())
++    max_epochs = config.get("epochs",100)
++    saved_epochs = sum(r.get("epochs_ran",0) for r in lookup.values() if type(r.get("epochs_ran",0)) is int)
++    current = lookup.get((state.get("sigma"),state.get("regime")),{})
++    if current.get("status") != "completed":
++        saved_epochs += max(0,(state.get("completed_epoch") or 0)-(current.get("epochs_ran") or 0))
++    section("01  준비 · 학습 · 평가")
++    line(f"완료 {completed}/{len(sigmas)*len(regimes)} 조건  ·  저장 {saved_epochs:,} epoch  ·  최대 {max_epochs}회 / 조기 종료 사용")
++    if not compact:
++        line("전체  "+progress(completed,len(sigmas)*len(regimes),inner-16,color))
++        line("복사 원본 → 강도별 10,000장 PNG 저장 → 정규화 → Conv1 → 분류 / 원본 복원", "dim")
++    phase = STATUS.get(state.get("phase"),clean(state.get("phase","준비")))
++    reconstructing = state.get("phase") == "reconstruction"
++    sigma = state.get("sigma"); sigmatext = "원본 σ=0" if sigma == 0 else f"σ={sigma}" if sigma is not None else "강도 준비"
++    if reconstructing:
++        epoch,epochs=state.get("reconstruction_epoch"),state.get("reconstruction_epochs")
++        counter=f"복원 epoch {integer(epoch)}/{integer(epochs)}" if epoch is not None or epochs is not None else "복원 평가"
++        regime_text=(REGIMES.get(state.get('regime'),'')+"  ·  ") if inner>=70 else ""
++        line(f"현재 {sigmatext}  ·  {regime_text}{counter}")
++    else:
++        line(f"현재 {sigmatext}  ·  {REGIMES.get(state.get('regime'),'사진 준비')}  ·  {phase}  ·  학습 epoch {integer(state.get('epoch')) if state.get('epoch') else 0}/{max_epochs} · 완료 {integer(state.get('completed_epoch')) if state.get('completed_epoch') else 0}")
++    if reconstructing:
++        done,total=state.get("reconstruction_batch"),state.get("reconstruction_batches")
++        label="복원 배치"
++    elif state.get("phase") in {"training","validation","classification"}:
++        done,total = state.get("batch"),state.get("batches")
++        label = "배치"
++    else:
++        done,total = state.get("done"),state.get("total")
++        label = "파일"
++    line(f"{label} {integer(done)}/{integer(total)}  "+progress(done,total,max(5,inner-35),color))
++    if reconstructing:
++        exposure=state.get("reconstruction_exposure"); attack=state.get("reconstruction_attack")
++        line(f"관측 {EXPOSURES.get(exposure,clean(exposure) if exposure else '준비 중')}  ·  공격 {ATTACKS.get(attack,clean(attack) if attack else '선택 대기')}","cyan")
++    if not compact:
++        if not reconstructing:
++            line(f"최근 {number(view.get('batches_per_second'),2)} 배치/초 · 현재 epoch 잔여 {duration(view.get('epoch_seconds_left'))} · 검증/저장 제외", "dim")
++        counts = state.get("dataset_split_counts") or {}
++        line(f"단계당 OK 5,000 + NG 5,000  │  학습 {integer(count_total(counts.get('train')))} / 검증 {integer(count_total(counts.get('validation')))} / 시험 {integer(count_total(counts.get('test')))}", "dim")
++    section("02  강도별 최종 결과")
++    available = max(1,min(len(sigmas),height-(24 if compact else 36)-(1 if inner<75 else 0)-(1 if compact and reconstructing else 0)))
++    pages = max(1,math.ceil(len(sigmas)/available))
++    current_index = sigmas.index(sigma) if sigma in sigmas else 0
++    index = min(pages-1,max(0,page)) if page is not None else current_index//available
++    selected = sigmas[index*available:(index+1)*available]
++    selected_regime = regime or state.get("regime") or regimes[0]
++    header = "  σ 상태 저장 검증% 시험% 대표%    OK%    NG%   AUC  P피처"
++    if wide:
++        half = (inner-3)//2
++        line(fit(REGIMES[regimes[0]],half)+" │ "+fit(REGIMES[regimes[1]],inner-half-3))
++        line(fit(header,half)+" │ "+fit(header,inner-half-3), "cyan")
++        for value in selected:
++            parts=[]
++            for current_regime in regimes:
++                row=lookup.get((value,current_regime),{"sigma":value,"status":"pending"})
++                parts.append(condition_row(row,state))
++            line(fit(parts[0],half)+" │ "+fit(parts[1],inner-half-3))
++    else:
++        line(f"{REGIMES.get(selected_regime,selected_regime)} · V 방식 변경 · {index+1}/{pages}쪽", "cyan")
++        line(header,"cyan")
++        for value in selected:
++            row=lookup.get((value,selected_regime),{"sigma":value,"status":"pending"})
++            line(condition_row(row,state))
++    if not compact:
++        line(f"시험=생성 시험 분할 · 대표=원본 대표 시험 · P=복원 상대오차 0~100 · {index+1}/{pages}쪽", "dim")
++        section("03  현재 조건 · 과적합 점검 · 복원")
++        # Coherent completed-epoch metrics; live partial training accuracy is displayed separately.
++        hist=state.get('history') or []
++        saved=hist[-1] if hist and isinstance(hist[-1],dict) else {}
++        train,valid=saved.get('train_accuracy'),saved.get('val_accuracy')
++        gap=(train-valid)*100 if finite(train) and finite(valid) else None
++        line(f"저장 epoch {saved.get('epoch',0)}/{max_epochs}  ·  학습 {number(train,2,True)}%  ·  검증 {number(valid,2,True)}%  ·  손실 {number(saved.get('val_loss'),5)}")
++        line(f"OK 정확도(검증) {number(saved.get('val_ok_accuracy'),2,True)}%  ·  NG 정확도(검증) {number(saved.get('val_ng_accuracy'),2,True)}%  ·  동일 완료 epoch",'cyan')
++        line(f"학습 OK {number(saved.get('train_ok_accuracy'),2,True)}% · NG {number(saved.get('train_ng_accuracy'),2,True)}% · 진행 배치 {number(state.get('train_accuracy'),2,True)}% · 완료 기준 격차 {number(gap,2)}%p",'dim')
++        line(f"OK 정확도(시험) {number(current.get('ok_accuracy',state.get('ok_accuracy')),2,True)}%  ·  NG 정확도(시험) {number(current.get('ng_accuracy',state.get('ng_accuracy')),2,True)}%",'green')
++        best=state.get("best_epoch",0); stale=state.get("stale_epochs",0)
++        line(f"최선 epoch {best}  ·  개선 대기 {stale}/{config.get('early_stopping_patience',15)}  ·  최소 {config.get('early_stopping_min_epochs',20)} / 최대 {max_epochs}회")
++        photo = state.get("reconstruction_photo") or {}; feature = state.get("reconstruction_feature") or {}
++        if not isinstance(photo,dict): photo={}
++        if not isinstance(feature,dict): feature={}
++        photo_metric=photo.get("test_metrics",photo); feature_metric=feature.get("test_metrics",feature)
++        line(f"복원 SSIM 사진 {number(photo_metric.get('ssim'),4)} / 피처 {number(feature_metric.get('ssim'),4)}  ·  PSNR {psnr_text(photo_metric)} / {psnr_text(feature_metric)} dB")
++        line(f"프라이버시 사진 {number(current.get('privacy_photo',state.get('privacy_photo')),2)} / 피처 {number(current.get('privacy_feature',state.get('privacy_feature')),2)}  ·  이 공격의 복원 난이도 지표", "dim")
++        new=state.get('new_privacy_scores') or current.get('new_privacy_scores') or {}
++        if isinstance(new,dict):
++            def metric(prefix):
++                return next((number(value,2) for name,value in new.items() if name.startswith(prefix+'_')), '--')
++            line(f"새 수식  M1 추가보호 {metric('M1')}  ·  M2 공동보호 {metric('M2')}  ·  M3 유용성결합 {metric('M3')}", 'cyan')
++            line(f"          M4 클래스균형 {metric('M4')}  ·  M5 구조보호 {metric('M5')}  ·  M6 최강공격 {metric('M6')}  ·  M7 정확도유지 {metric('M7')}", 'cyan')
++            line(f"          M8 낮은노출 {metric('M8')}  ·  M9 취약클래스 {metric('M9')}  ·  M10 조화결합 {metric('M10')}", 'cyan')
++    gpu=view.get("gpu") or {}; samples=gpu.get("gpus") or []
++    if samples:
++        g=samples[0]
++        line(f"GPU {g['index']} 전체 {number(g.get('utilization'),0)}%  ·  VRAM {number(g.get('used_gib'),1)}/{number(g.get('total_gib'),1)} GiB  ·  {number(g.get('temperature'),0)}℃  ·  {number(g.get('watts'),1)}W", "cyan")
++    else:
++        line("GPU 전체 사용량: "+clean(gpu.get("error") or "측정 대기"),"dim")
++    if not compact:
++        free=view.get("disk_free_gib")
++        line(f"배치 {config.get('batch_size',8)} · 워커 {config.get('num_workers',0)} · BF16 · 디스크 {number(free,1)} GiB 여유 · GPU 값은 다른 앱 포함", "dim")
++    queue=view.get('queue')
++    if isinstance(queue,dict) and queue.get('state'):
++        line("11차 완료 후 12차 예약: "+clean(queue.get('state'))+" · "+clean(queue.get('reason',''))[:70],"dim")
++    section("04  일시정지 · 복구")
++    worker=view.get("worker") or {}; manager=view.get("supervisor_probe") or {}
++    release="실제 학습 종료 확인" if view.get("gpu_release_confirmed") else "GPU 해제 미확인 / 학습 진행"
++    line(f"학습 PID {worker.get('pid') or '--'}  ·  관리자 {manager.get('pid') or '--'}  ·  {release}")
++    auto="켜짐" if intent.get("auto_recovery") else "꺼짐"
++    recovery=("기존 학습을 유지하며 종료를 감시하고 있습니다."
++              if view.get("status")=="running" and manager.get("verified")
++              else intent.get("message") or "실행 대기")
++    line(f"복구  자동 {auto} · "+clean(recovery),"yellow")
++    if inner < 75:
++        line("S 일시정지  ·  R 재개  ·  A 자동 복구", "white")
++        line("Q/Ctrl+C 화면만 종료", "white")
++    else:
++        line("S 일시정지  ·  R 재개  ·  A 자동 복구  ·  Q/Ctrl+C 화면만 종료", "white")
++    if not compact:
++        line("P 다음 페이지  ·  0 현재 조건 따라가기  ·  V 학습 방식 변경  ·  화면 1초 갱신", "dim")
++    if notice:
++        line(clean(notice),"yellow")
++    lines.append(shade("╰"+"─"*(width-2)+"╯",border,color))
++    return "\n".join(lines)
++
++
++class GPUSampler:
++    def __init__(self):
++        self.value={"gpus":[],"error":"측정 대기"}; self.stop=threading.Event()
++        self.thread=threading.Thread(target=self.run,daemon=True)
++        self.thread.start()
++
++    def run(self):
++        path=shutil.which("nvidia-smi")
++        fallback=Path(os.environ.get("SystemRoot","C:/Windows"))/"System32/nvidia-smi.exe"
++        if not path and fallback.is_file(): path=str(fallback)
++        if not path:
++            self.value={"gpus":[],"error":"nvidia-smi 없음"}; return
++        while not self.stop.is_set():
++            try:
++                result=subprocess.run([path,"--query-gpu=index,utilization.gpu,memory.used,memory.total,temperature.gpu,power.draw",
++                                       "--format=csv,noheader,nounits"],capture_output=True,text=True,timeout=1.5,
++                                      creationflags=subprocess.CREATE_NO_WINDOW if os.name=="nt" else 0)
++                if result.returncode: raise RuntimeError("GPU 조회 실패")
++                rows=[]
++                for row in csv.reader(io.StringIO(result.stdout)):
++                    if len(row)!=6: continue
++                    values=[float(v.strip()) for v in row]
++                    if not all(math.isfinite(v) for v in values): continue
++                    rows.append(dict(zip(["index","utilization","used_gib","total_gib","temperature","watts"],
++                                         [int(values[0]),values[1],values[2]/1024,values[3]/1024,values[4],values[5]])))
++                self.value={"gpus":rows,"error":None,"sampled_at":time.time()}
++            except Exception as error:
++                self.value={"gpus":[],"error":type(error).__name__+": "+str(error)}
++            self.stop.wait(1)
++
++
++class EpochRate:
++    def __init__(self):
++        self.key=None; self.samples=deque(maxlen=60)
++
++    def update(self,view):
++        state=view.get("state") or {}
++        key=(state.get("sigma"),state.get("regime"),state.get("phase"),state.get("epoch"),(view.get("worker") or {}).get("pid"))
++        batch,total,stamp=state.get("batch"),state.get("batches"),timestamp(state.get("updated_at"))
++        if key!=self.key:
++            self.samples.clear();self.key=key
++        view["batches_per_second"]=None;view["epoch_seconds_left"]=None
++        if (view.get("status")!="running" or state.get("phase")!="training" or not finite(batch)
++                or not finite(total) or not stamp or time.time()-stamp>10):return
++        if not self.samples or stamp>self.samples[-1][0]: self.samples.append((stamp,batch))
++        while len(self.samples)>2 and stamp-self.samples[0][0]>45:self.samples.popleft()
++        if len(self.samples)<2:return
++        elapsed=stamp-self.samples[0][0];delta=batch-self.samples[0][1]
++        if elapsed>0 and delta>0:
++            rate=delta/elapsed;view["batches_per_second"]=rate;view["epoch_seconds_left"]=max(0,total-batch)/rate
++
++
++class Commands:
++    """Independent command receipts remain available even when the screen closes."""
++    def __init__(self,root,identity):
++        self.root,self.identity=root,identity
++        self.notice=""; self.guard=threading.Lock(); self.running=[]
++
++    def submit(self,action):
++        token=secrets.token_hex(8); directory=self.root/"work/runtime/commands"
++        directory.mkdir(parents=True,exist_ok=True)
++        receipt=directory/(token+".json"); log=directory/(token+".log")
++        command=[sys.executable,"-B","-X","utf8",str(PROJECT/"tools/control.py"),"--root",str(self.root),
++                 "--action",action,"--receipt",str(receipt),"--expected-instance",self.identity["experiment_instance_id"],
++                 "--expected-run",self.identity["run_id"],"--requested-at-ns",str(time.time_ns())]
++        self.notice={"pause":"일시정지 요청 전달 중", "resume":"재개 요청 전달 중", "toggle-auto":"자동 복구 설정 변경 중"}[action]
++        with log.open("ab") as output:
++            process=subprocess.Popen(command,cwd=self.root,stdin=subprocess.DEVNULL,stdout=output,stderr=output,
++                                     close_fds=True,**control.detached_options())
++        with self.guard: self.running.append((process,receipt))
++
++    def poll(self):
++        with self.guard:
++            waiting=[]
++            for process,receipt in self.running:
++                if process.poll() is None: waiting.append((process,receipt)); continue
++                process.wait()
++                try:
++                    value=read_json(receipt,{})
++                    self.notice=value.get("message","명령 결과 없음 · work/runtime/commands 로그 확인")
++                except (OSError,ValueError):
++                    self.notice="명령 결과 읽기 실패 · work/runtime/commands 로그 확인"
++            self.running=waiting
++
++
++class Keyboard:
++    def __enter__(self):
++        self.old=None
++        if os.name != "nt" and sys.stdin.isatty():
++            import termios,tty
++            self.old=termios.tcgetattr(sys.stdin.fileno()); tty.setcbreak(sys.stdin.fileno())
++        return self
++
++    def read(self):
++        if os.name=="nt":
++            import msvcrt
++            return msvcrt.getwch() if msvcrt.kbhit() else None
++        ready,_,_=select.select([sys.stdin],[],[],0)
++        return sys.stdin.read(1) if ready else None
++
++    def __exit__(self,*_):
++        if self.old is not None:
++            import termios
++            termios.tcsetattr(sys.stdin.fileno(),termios.TCSADRAIN,self.old)
++
++
++def enable_console():
++    if hasattr(sys.stdout,"reconfigure"):
++        sys.stdout.reconfigure(encoding="utf-8",errors="replace")
++    if os.name=="nt":
++        try:
++            import ctypes
++            kernel=ctypes.WinDLL("kernel32",use_last_error=True)
++            kernel.GetStdHandle.restype=ctypes.c_void_p
++            handle=kernel.GetStdHandle(-11); mode=ctypes.c_ulong()
++            if kernel.GetConsoleMode(ctypes.c_void_p(handle),ctypes.byref(mode)):
++                kernel.SetConsoleMode(ctypes.c_void_p(handle),mode.value|4)
++        except OSError:
++            pass
++
++
++def main(argv=None):
++    parser=argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--root",default=str(PROJECT)); parser.add_argument("--once",action="store_true")
++    parser.add_argument("--no-color",action="store_true"); parser.add_argument("--width",type=int)
++    args=parser.parse_args(argv)
++    enable_console()
++    root,config,identity=control.context(args.root)
++    if args.once:
++        view=control.snapshot(root,identity)
++        view["disk_free_gib"]=shutil.disk_usage(root).free/1024**3
++        view["queue"]=read_json(root/"work/runtime/after11_queue.json")
++        print(render(view,config,width=args.width or 124,height=60,color=not args.no_color))
++        return 0
++    gpu=GPUSampler(); commands=Commands(root,identity); rate=EpochRate(); page=None; regime=None; last=None
++    tty=sys.stdout.isatty(); color=tty and not args.no_color
++    if tty: sys.stdout.write("\x1b[?1049h\x1b[?25l"); sys.stdout.flush()
++    next_draw=0
++    try:
++        with Keyboard() as keyboard:
++            while True:
++                key=keyboard.read()
++                if key and key.lower() in {"q","\x03"}: break
++                if key:
++                    if key.lower() in {"s","r","a"}:
++                        commands.submit({"s":"pause","r":"resume","a":"toggle-auto"}[key.lower()])
++                    elif key.lower()=="p": page=(page or 0)+1
++                    elif key=="0": page=None
++                    elif key.lower()=="v":
++                        current=regime or ((last or {}).get("state") or {}).get("regime") or "split_trainable"
++                        regime="full_finetune" if current=="split_trainable" else "split_trainable"
++                    next_draw=0
++                if time.monotonic()>=next_draw:
++                    commands.poll()
++                    try:
++                        # Read-only state checks preserve the initial run binding.
++                        if control.binding(root,config,identity["run_id"])["config_sha256"] != identity["config_sha256"]:
++                            raise ValueError("화면을 연 뒤 설정이 변경되었습니다. 기존 실행 제어를 중지하세요.")
++                        last=control.snapshot(root,identity)
++                        last["disk_free_gib"]=shutil.disk_usage(root).free/1024**3
++                        last["queue"]=read_json(root/"work/runtime/after11_queue.json")
++                    except (OSError,ValueError) as error:
++                        if last is None: last={**identity,"status":"error","state":{},"control":{}}
++                        last["message"]="기록 확인 오류 · "+str(error)
++                    last["gpu"]=gpu.value
++                    rate.update(last)
++                    size=shutil.get_terminal_size((124,48))
++                    width=args.width or max(38,min(150,size.columns-1))
++                    compact_reconstruction=(size.lines-1<32 and (last.get("state") or {}).get("phase")=="reconstruction")
++                    max_page=max(0,math.ceil(len(config.get("sigmas",SIGMAS))/max(1,size.lines-1-(24 if size.lines-1<32 else 36)-(1 if width-4<75 else 0)-(1 if compact_reconstruction else 0)))-1)
++                    if page is not None: page=page%(max_page+1)
++                    screen=render(last,config,width=width,height=size.lines-1,color=color,page=page,regime=regime,notice=commands.notice)
++                    sys.stdout.write(("\x1b[H\x1b[J" if tty else "")+screen+"\n"); sys.stdout.flush()
++                    next_draw=time.monotonic()+1
++                time.sleep(.05)
++    except KeyboardInterrupt:
++        pass
++    finally:
++        gpu.stop.set()
++        if tty: sys.stdout.write("\x1b[?25h\x1b[?1049l"); sys.stdout.flush()
++        print("모니터만 종료했습니다. 학습·복구 관리자는 기존 상태를 유지합니다.",flush=True)
++    return 0
++
++
++if __name__=="__main__":
++    raise SystemExit(main())
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/export_graphs.py" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/export_graphs.py"
+new file mode 100644
+index 0000000..fce05c6
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/export_graphs.py"	
+@@ -0,0 +1,36 @@
++"""현재 설치의 실제 완료 결과에서 논문 그래프를 저장합니다. 학습은 제어하지 않습니다."""
++import argparse
++import json
++from pathlib import Path
++import sys
++
++PROJECT=Path(__file__).resolve().parents[1]
++sys.path.insert(0,str(PROJECT))
++from src.identity import read_config,get_run_id
++from src.reporting import generate_condition_reports,generate_summary_reports
++
++
++def main(argv=None):
++    parser=argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--root',default=str(PROJECT))
++    args=parser.parse_args(argv)
++    root=Path(args.root).resolve()
++    config=read_config(root,verify=True); run_id=get_run_id(root,config)
++    completed=0
++    for sigma in config['sigmas']:
++        for regime in config['regimes']:
++            path=root/f'work/results/run_{run_id}/{regime}/sigma_{sigma}/classification.json'
++            if not path.is_file():continue
++            if not (path.parent.parent/f'sigma_{sigma}_reconstruction.json').is_file():
++                print(f'조건 그래프 대기: σ={sigma} · {regime} · 복원 평가 진행 중',flush=True)
++                continue
++            generate_condition_reports(root,run_id,sigma,regime)
++            completed+=1
++            print(f'그래프 확인/저장: σ={sigma} · {regime}',flush=True)
++    result=generate_summary_reports(root,run_id)
++    print(json.dumps({'run_id':run_id,'measured_conditions':completed,
++                      'summary_manifest':result['manifest'],'message':'완료 측정값만 표시 · 미완료 조건은 추정하지 않음'},ensure_ascii=False),flush=True)
++    return 0
++
++
++if __name__=='__main__':raise SystemExit(main())
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/export_stage12.py" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/export_stage12.py"
+new file mode 100644
+index 0000000..1d28b41
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/export_stage12.py"	
+@@ -0,0 +1,81 @@
++"""Non-destructive Korean links/copies. Input PNGs and code remain unchanged."""
++from __future__ import annotations
++import csv,html,json,os,shutil,sys
++from pathlib import Path
++PROJECT = Path(__file__).resolve().parents[1]
++if str(PROJECT) not in sys.path: sys.path.insert(0, str(PROJECT))
++from src.checkpoint_io import _unique_stage, replace_with_retry
++try:
++    from .compare_old import summary
++except ImportError:
++    from compare_old import summary
++
++NAMES=[('01_대표사진과_피처맵','대표 사진과 Conv1·BN·레이어 피처맵'),('02_원본복원_비교','사진/피처에서 원본 복원 결과'),('03_논문용_그래프','조건별 그래프'),('04_상세결과_표','정확도·새 수식·비교 표')]
++
++def copy_newer(src,dest):
++    if not src.is_file(): return
++    dest.parent.mkdir(parents=True,exist_ok=True)
++    if dest.exists() and dest.stat().st_size==src.stat().st_size and dest.stat().st_mtime_ns>=src.stat().st_mtime_ns: return
++    tmp=_unique_stage(dest)
++    try:
++        shutil.copy2(src,tmp)
++        replace_with_retry(tmp,dest,timeout=12.0)
++    finally:
++        try: tmp.unlink(missing_ok=True)
++        except OSError: pass
++
++def export(root):
++    root=Path(root).resolve();state_path=root/'work/runtime/status.json'
++    state=json.loads(state_path.read_text('utf-8')) if state_path.is_file() else {}
++    run_id=state.get('run_id')
++    for name,_ in NAMES:(root/name).mkdir(exist_ok=True)
++    if run_id:
++        for regime,ko in [('split_trainable','분할학습'),('full_finetune','전체연결')]:
++            for sigma in json.loads((root/'config.json').read_text('utf-8'))['sigmas']:
++                base=root/f'work/results/run_{run_id}/{regime}/sigma_{sigma}'
++                folder=root/'04_상세결과_표'/f'블러_{sigma:03d}'/ko
++                for filename, destination in [('classification.json','분류_결과.json'),('12차_보조평가_불확실성.json','OK_NG_신뢰구간_보조평가.json'),('12차_새로운_프라이버시_수식.json','새로운_프라이버시_수식.json'),('test_predictions.csv','시험사진별_예측.csv'),('validation_predictions.csv','검증사진별_예측.csv')]:
++                    copy_newer(base/filename,folder/destination)
++                for kind in ('blurred_image','split_feature'):
++                    source=root/f'work/reconstruction/run_{run_id}/{regime}/sigma_{sigma}/{kind}'
++                    label='블러사진' if kind=='blurred_image' else 'Conv1피처맵'
++                    for cls in ('OK','NG'):
++                        example=source/'examples'/cls
++                        if example.is_dir():
++                            for image in example.glob('*.png'):
++                                copy_newer(image,root/'02_원본복원_비교'/f'블러_{sigma:03d}'/ko/label/cls/(image.stem+'.png'))
++                rep=root/f'대표이미지/블러_{sigma:03d}/{regime}'
++                for stage,stageko in [('before_training','학습전'),('best_model','최적학습후')]:
++                    for cls in ('OK','NG'):
++                        source=rep/stage/cls
++                        if source.is_dir():
++                            for image in source.glob('*설명포함*.png'):
++                                copy_newer(image,root/'01_대표사진과_피처맵'/f'블러_{sigma:03d}'/ko/stageko/cls/image.name)
++        summary(root,run_id)
++        # Paired inference on identical held-out canonical image IDs, only after both protocols finish.
++        try:
++            from .paired_comparison import paired
++        except ImportError:
++            from paired_comparison import paired
++        for sigma in json.loads((root/'config.json').read_text('utf-8'))['sigmas']:
++            a=root/f'work/results/run_{run_id}/split_trainable/sigma_{sigma}/completion.json'
++            b=root/f'work/results/run_{run_id}/full_finetune/sigma_{sigma}/completion.json'
++            if a.is_file() and b.is_file():
++                paired(root,run_id,sigma,n_boot=1000)
++        try:
++            try:
++                from .metrics_graphs import graph
++            except ImportError:
++                from metrics_graphs import graph
++            graph(root,run_id)
++        except (OSError,ImportError,ValueError) as problem:
++            print('새 그래프 내보내기 보류:',problem,flush=True)
++    # Existing raw images are never duplicated here; link directly via file paths.
++    rows=[]
++    for name,desc in NAMES:
++        rows.append(f'<li><a href="{name}/">{html.escape(desc)}</a> — <code>{name}</code></li>')
++    content='''<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>12차 연구 결과 빠른 길찾기</title><style>body{font:16px system-ui;background:#f8fafc;color:#15243b;max-width:900px;margin:4em auto;padding:24px}a{color:#075985}li{margin:1em}code{color:#475569}</style></head><body><h1>12차 연구 · 사진과 결과 위치</h1><p>실제 학습 파일을 보존한 상태에서 보기 편한 사본만 제공합니다. 동작 중에는 갱신될 수 있습니다.</p><ul>'''+''.join(rows)+'''</ul><p>실시간 대시보드: <a href="http://127.0.0.1:18112/">PowerShell에서 실행한 HTML 모니터 열기</a></p><p>학습용 10,000장/강도 실파일은 <code>학습데이터/블러_000, 블러_001 ...</code>의 train, validation, test/OK·NG 폴더에 저장됩니다.</p></body></html>'''
++    (root/'00_사진과_결과_바로보기.html').write_text(content,encoding='utf-8')
++    return root/'00_사진과_결과_바로보기.html'
++if __name__=='__main__':
++    print(export(sys.argv[1]))
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/extra_evaluation.py" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/extra_evaluation.py"
+new file mode 100644
+index 0000000..13af947
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/extra_evaluation.py"	
+@@ -0,0 +1,123 @@
++"""Held-out and grouped uncertainty, validation-only threshold/calibration.
++
++Results are SECONDARY: original 0.5-threshold/validation-selected model is untouched.
++Canonical means one unaugmented image per original source, NOT one per patient.
++"""
++from __future__ import annotations
++import csv,json,math,os,sys
++from pathlib import Path
++import numpy as np
++PROJECT=Path(__file__).resolve().parents[1]
++if str(PROJECT) not in sys.path:sys.path.insert(0,str(PROJECT))
++from src.identity import file_sha256,safe_path
++from src.state import atomic_json,now_kst
++
++
++def load_predictions(path):
++    with Path(path).open('r',encoding='utf-8-sig',newline='') as f: rows=list(csv.DictReader(f))
++    if not rows:raise ValueError('예측 CSV가 비어 있습니다.')
++    if len({r['id'] for r in rows})!=len(rows):raise ValueError('예측 CSV에 중복 사진 ID가 있습니다.')
++    labels=np.array([int(r['label']) for r in rows]);scores=np.array([float(r['logit']) for r in rows])
++    if not set(labels).issubset({0,1}) or not np.isfinite(scores).all():raise ValueError('예측 레이블/로짓 불량')
++    return rows,labels,scores
++
++
++def sigmoid(x):
++    x=np.clip(np.asarray(x,dtype=np.float64),-50,50)
++    return 1/(1+np.exp(-x))
++
++
++def summary(y,score,threshold=.5,temperature=1.):
++    prob=sigmoid(np.asarray(score)/temperature); pred=prob>=threshold
++    y=np.asarray(y,dtype=np.int64)
++    ok=int((y==0).sum()); ng=int((y==1).sum());tn=int(((y==0)&(~pred)).sum());tp=int(((y==1)&pred).sum())
++    fp=ok-tn;fn=ng-tp
++    return {'n':int(len(y)),'accuracy':float((pred==y).mean()),
++            'ok_accuracy':tn/ok if ok else None,'ng_accuracy':tp/ng if ng else None,
++            'balanced_accuracy':(tn/ok+tp/ng)/2 if ok and ng else None,
++            'tn':tn,'fp':fp,'fn':fn,'tp':tp,'threshold':float(threshold),'temperature':float(temperature),
++            'brier':float(np.mean((prob-y)**2)),
++            'nll':float(np.mean(np.logaddexp(0,np.asarray(score)/temperature)-y*np.asarray(score)/temperature))}
++
++
++def wilson(successes,total,z=1.959963984540054):
++    if total<=0:return None
++    p=successes/total;denom=1+z*z/total
++    center=(p+z*z/(2*total))/denom
++    half=z*math.sqrt(p*(1-p)/total+z*z/(4*total*total))/denom
++    return [0.0 if successes==0 else float(max(0,center-half)),
++            1.0 if successes==total else float(min(1,center+half))]
++
++
++def optimize_temperature(y,logits):
++    temperatures=np.geomspace(.25,4.0,81)
++    loss=lambda t:float(np.mean(np.logaddexp(0,logits/t)-y*logits/t))
++    return float(min(temperatures,key=lambda t:(loss(t),abs(float(t)-1))))
++
++
++def optimize_threshold(y,logits):
++    candidates=np.linspace(.1,.9,81)
++    p=sigmoid(logits)
++    positives=y==1;negatives=~positives
++    if not positives.any() or not negatives.any():return .5
++    def ba(th):
++        predicted=p>=th
++        return .5*(np.mean(predicted[positives])+np.mean(~predicted[negatives]))
++    return float(min(candidates,key=lambda th:(-ba(th),abs(float(th)-.5))))
++
++
++def group_bootstrap(rows,y,score,n_boot=1000,seed=22026):
++    """Group-resampled CI; not patient-level (patient identifier missing)."""
++    groups={}
++    for i,row in enumerate(rows):groups.setdefault(row.get('source_group') or row['source_id'],[]).append(i)
++    names=list(sorted(groups));rng=np.random.default_rng(seed)
++    if len(names)<2:return None
++    accum={'accuracy':[],'ok_accuracy':[],'ng_accuracy':[],'balanced_accuracy':[]}
++    for _ in range(int(n_boot)):
++        choice=rng.integers(0,len(names),size=len(names));idx=[i for j in choice for i in groups[names[j]]]
++        s=summary(y[idx],score[idx]);
++        for key in accum:
++            if s[key] is not None:accum[key].append(s[key])
++    return {key:([float(x) for x in np.quantile(vals,[.025,.975])] if len(vals)>=.8*n_boot else None)
++            for key,vals in accum.items()}
++
++
++def evaluate(root,run_id,sigma,regime,n_boot=1000):
++    root=Path(root).resolve()
++    folder=safe_path(root,f'work/results/run_{run_id}/{regime}/sigma_{sigma}')
++    classification=json.loads((folder/'classification.json').read_text('utf-8-sig'))
++    if any(classification.get(k)!=v for k,v in {'run_id':run_id,'sigma':sigma,'regime':regime}.items()):
++        raise ValueError('현재 실험이 아닌 분류 결과는 분석하지 않습니다.')
++    files={Path(item['relative_path']).name:item for item in classification['prediction_files']}
++    for key in ('validation_predictions.csv','test_predictions.csv'):
++        item=files[key];path=safe_path(root,item['relative_path'])
++        if file_sha256(path)!=item['sha256']:raise ValueError('예측 CSV의 SHA가 맞지 않습니다: '+key)
++    val,v_y,v_z=load_predictions(safe_path(root,files['validation_predictions.csv']['relative_path']))
++    test,t_y,t_z=load_predictions(safe_path(root,files['test_predictions.csv']['relative_path']))
++    temp=optimize_temperature(v_y,v_z)
++    threshold=optimize_threshold(v_y,v_z)
++    canonical_idx=[i for i,r in enumerate(test) if str(r.get('canonical','')).strip().lower() in ('true','1','yes')]
++    if not canonical_idx:raise ValueError('원본당 대표 시험 사진이 없습니다.')
++    output={'run_id':run_id,'sigma':sigma,'regime':regime,'created_at':now_kst(),'n_boot':n_boot,
++            'validation_only':{'temperature':temp,'threshold':threshold,'n':len(val)},
++            'generated':{},'canonical_source':{},
++            'remarks':['모델 선택·가중치 변경 없음. 검증에서만 임계값/온도를 선택함.',
++                       '시험 데이터는 최종 보고서 평가에만 사용함.',
++                       'Bootstrap 군집은 원본/유사 영상 계보이며 환자 단위가 아님.',
++                       '임계값 조정은 보조 결과: 본 실험의 0.5 기준값을 대체하지 않음.']}
++    for name,indices in [('generated',list(range(len(test)))),('canonical_source',canonical_idx)]:
++        rr=[test[i] for i in indices];y=t_y[indices];z=t_z[indices]
++        baseline=summary(y,z); b=group_bootstrap(rr,y,z,n_boot=n_boot,seed=22026+int(sigma))
++        output[name]={'primary_threshold_0_5':baseline,
++                      'ok_wilson_95':wilson(baseline['tn'],baseline['tn']+baseline['fp']),
++                      'ng_wilson_95':wilson(baseline['tp'],baseline['tp']+baseline['fn']),
++                      'source_lineage_bootstrap_95':b,
++                      'validation_threshold_secondary':summary(y,z,threshold=threshold),
++                      'temperature_secondary':summary(y,z,temperature=temp)}
++    path=folder/'12차_보조평가_불확실성.json'
++    atomic_json(path,output)
++    return {'relative_path':path.relative_to(root).as_posix(),'sha256':file_sha256(path)}
++
++if __name__=='__main__':
++    if len(sys.argv)!=5:raise SystemExit('usage: extra_evaluation.py ROOT RUNID SIGMA REGIME')
++    print(evaluate(sys.argv[1],sys.argv[2],int(sys.argv[3]),sys.argv[4]))
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/live_html.py" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/live_html.py"
+new file mode 100644
+index 0000000..d908320
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/live_html.py"	
+@@ -0,0 +1,142 @@
++"""Stage12 local read-only live HTML viewer. No control, no training, no remote binding."""
++from __future__ import annotations
++import argparse,csv,io,json,os,subprocess,time,html,mimetypes
++from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
++from pathlib import Path
++from urllib.parse import urlparse, unquote, quote
++
++PAGE=r'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
++<title>12차 · 실시간 통합 대시보드</title><style>
++:root{font:15px/1.58 system-ui,-apple-system,'Malgun Gothic',sans-serif;color:#e8eefc;background:#0a1020}*{box-sizing:border-box}body{margin:0}main{max-width:1430px;margin:auto;padding:20px}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}h1{margin:0;font-size:23px}h2{font-size:16px;margin:0 0 10px}small,.muted{color:#a6b4d1} .tag{background:#243a60;padding:6px 12px;border-radius:99px;color:#bde2fb}section{border:1px solid #273852;background:#141e34;border-radius:14px;padding:16px;margin-top:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.metric{background:#1c2b45;padding:14px;border-radius:12px}.metric strong{display:block;font-size:26px;color:#f8fbff;font-variant-numeric:tabular-nums}.metric span{display:block;color:#a6b4d1;font-size:13px}.bar{height:12px;background:#253751;border-radius:10px;overflow:hidden;margin:10px 0}.bar i{display:block;background:linear-gradient(90deg,#1c90cb,#48daae);height:100%;width:0}.main{display:grid;grid-template-columns:2fr 1fr;gap:14px}table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #2b3850;padding:9px 7px;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}td.na{color:#8796b1}details{border-top:1px solid #293750;margin-top:10px;padding:10px 0}summary{cursor:pointer}select{padding:7px 10px;border-radius:8px;background:#24344e;border:1px solid #475e7e;color:white}a{color:#7bd0f9}code{font-size:12px;color:#99accc;word-break:break-all}#notice{color:#facc91;font-size:12px} @media(max-width:900px){.main{grid-template-columns:1fr}}
++</style></head><body><main><header><div><h1>12차 ResNet50 · 고정 10,000장</h1><small>사진 블러 → Conv1 분할/전체 비교 · 현재 연구 실행을 읽기만 합니다</small></div><div><span class="tag" id="status">기록 조회</span> <span class="muted" id="time">--</span></div></header>
++<div class="main"><div><section><h2>실행 중인 단계 · 전체 진행</h2><div id="stage">실험 기록 확인 중</div><div class="bar"><i id="allbar"></i></div><div class="muted" id="allprogress"></div><div class="grid" style="margin-top:10px"><div class="metric"><span>현재 분류 Epoch</span><strong id="epoch">0/200</strong></div><div class="metric"><span>현재 배치</span><strong id="batch">0/--</strong></div><div class="metric"><span>완료된 모델 조건</span><strong id="conditions">0/40</strong></div><div class="metric"><span>최적 에폭 · 검증 손실</span><strong id="best">--</strong></div></div><div class="bar"><i id="batchbar"></i></div></section>
++<section><h2>마지막으로 저장된 동일 Epoch 결과</h2><div class="grid"><div class="metric"><span>OK 정확도 · 학습</span><strong id="trainok">--</strong></div><div class="metric"><span>NG 정확도 · 학습</span><strong id="trainng">--</strong></div><div class="metric"><span>학습 정확도</span><strong id="train">--</strong></div><div class="metric"><span>검증 정확도</span><strong id="val">--</strong></div><div class="metric"><span>OK 정확도 · 검증</span><strong id="ok">--</strong></div><div class="metric"><span>NG 정확도 · 검증</span><strong id="ng">--</strong></div><div class="metric"><span>검증 AUC</span><strong id="auc">--</strong></div><div class="metric"><span>검증 손실</span><strong id="loss">--</strong></div></div><small id="epochupdated">완료 에폭 기록이 저장되면 갱신됩니다.</small></section>
++<section><h2>블러 강도별 실측 · 시험 결과</h2><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><small>OK=특이도 · NG=민감도. 아직 평가하지 않은 수치는 --로 유지.</small><select id="regime"><option value="split_trainable">Conv1 분할학습</option><option value="full_finetune">전체 연결학습</option></select></div><div style="overflow-x:auto"><table><thead><tr><th>σ</th><th>진행</th><th>Epoch</th><th>시험%</th><th>OK%</th><th>NG%</th><th>AUC</th><th>P사진</th><th>P피처</th></tr></thead><tbody id="rows"></tbody></table></div></section></div>
++<div><section><h2>GPU · 장치 전체 수치</h2><div class="grid"><div class="metric"><span>GPU 사용률</span><strong id="gpu">--</strong></div><div class="metric"><span>VRAM</span><strong id="vram">--</strong></div><div class="metric"><span>온도 · 전력</span><strong id="temp">--</strong></div><div class="metric"><span>GPU 명칭</span><strong id="gpuname" style="font-size:15px">--</strong></div></div><small>다른 프로세스가 사용하는 GPU 자원도 포함한 값</small></section>
++<section><h2>현재 조건의 새 프라이버시 수식</h2><div class="grid" id="newscore"><small>해당 조건의 복원 공격이 끝나면 표시됩니다.</small></div><details><summary>새 지표 계산 기준</summary><small>M1: 피처 복원 오차 - 블러 복원 오차 (부호 있음)<br>M2: 두 노출 경로의 기하평균 보호 지수<br>M3: 균형 정확도 반영한 결합 지수<br>M4: OK·NG 중 취약한 쪽 반영<br>M5: SSIM 기반 구조 비유사도<br>M6: 시험한 공격 중 가장 강한 결과 기준<br>M7: 정확도 하락 5%p 이하에서의 추가 피처 보호 효과<br>M8: 두 노출 중 낮은 보호점수<br>M9: 두 클래스 중 낮은 피처 보호점수<br>M10: 분류 균형정확도와 보수적 프라이버시 점수의 조화평균</small></details></section>
++<section><h2>보조 평가 · 정밀한 비교</h2><div id="extra">해당 조건 종료 후 OK/NG 신뢰구간 표시</div><small>원본 계보 부트스트랩은 환자 단위 신뢰구간이 아닙니다.</small><hr><div id="paired">분할/전체 연결 두 방식 완료 후 짝비교</div></section><section><h2>실제 데이터와 결과</h2><p>20강도 × 10,000장 (OK 5,000/NG 5,000) · 강도별 분할을 공유합니다.</p><p id="source">원본 복사와 저장 확인 기록 대기</p><small>새 지표는 탐색용 제안식이며 개인정보 보안 확률이 아닙니다.</small><p><a href="/results">📁 한글 결과·사진·그래프 열기</a> · <a href="/info">연구 경로·상태 정보</a></p><p id="queue">11차 완료 후 자동 시작: 대기 기록 확인</p><p id="audit">실제 PNG 검사: 기록 확인 전</p></section></div></div>
++<section><h2>현재 프로세스·데이터 읽기 상태</h2><div id="notice">1초 간격으로 원본 상태 파일을 읽습니다. 값이 기록되지 않았으면 임의로 채우지 않습니다.</div><small>모니터를 닫아도 학습은 중단되지 않습니다. 모니터에서는 학습 제어를 수행하지 않습니다.</small></section></main>
++<script>
++const $=id=>document.getElementById(id);const f=(n,d=2)=>Number.isFinite(n)?n.toFixed(d):'--';const pct=n=>Number.isFinite(n)?(100*n).toFixed(2)+'%':'--';
++const text=(id,v)=>$(id).textContent=v;
++function refresh(d){const s=d.status||{}, c=d.config||{}, g=d.gpu||{}, h=d.latest_epoch||{}, dims=d.conditions||[];
++ text('status',d.phase_label||'준비');text('time',new Date().toLocaleTimeString('ko-KR'));text('stage',(s.message||'학습 시작 전')+' · '+(s.sigma===null?'준비 중':'σ='+s.sigma)+' · '+(s.regime||''));
++ const ep=Number.isInteger(s.epoch)?s.epoch:0;const max=c.epochs||200;const completed=Number.isInteger(s.completed_epoch)?s.completed_epoch:0;
++ text('epoch',ep+'/'+max);text('batch',(s.batch??0)+'/'+(s.batches??'--'));
++ const n=dims.filter(x=>x.status==='completed').length;const total=(c.sigmas||[]).length*(c.regimes||[]).length||40;
++ text('conditions',n+'/'+total); $('allbar').style.width=(100*n/total)+'%'; text('allprogress','완료 '+n+'조건 / '+total+'조건 · '+(100*n/total).toFixed(2)+'%');
++ $('batchbar').style.width=(Number.isFinite(s.batch)&&Number.isFinite(s.batches)&&s.batches>0?100*s.batch/s.batches:0)+'%';text('best',(s.best_epoch??'--')+' · '+f(s.best_val_loss,5));
++ for (const [id,val] of Object.entries({train:pct(h.train_accuracy),val:pct(h.val_accuracy),ok:pct(h.val_ok_accuracy),ng:pct(h.val_ng_accuracy),auc:f(h.val_auc,4),loss:f(h.val_loss,6),trainok:pct(h.train_ok_accuracy),trainng:pct(h.train_ng_accuracy)}))text(id,val);
++ text('epochupdated',h.epoch?'저장 완료: '+h.epoch+'/'+max+' epoch · 학습률 '+f(h.learning_rate,8):'완료 에폭 기록 대기 · 현재 epoch '+ep+'/'+max);
++ text('gpu',Number.isFinite(g.utilization)?g.utilization+'%':'--');text('vram',Number.isFinite(g.used)?g.used+' / '+g.total+' MiB':'--');text('temp',(Number.isFinite(g.temp)?g.temp+'℃':'--')+' · '+(Number.isFinite(g.power)?g.power+'W':'--'));text('gpuname',g.name||'--');
++ const selected=$('regime').value;const map=new Map(dims.map(x=>[x.regime+':'+x.sigma,x]));$('rows').innerHTML='';for(const sigma of c.sigmas||[]){let r=map.get(selected+':'+sigma)||{};let tr=document.createElement('tr');let values=['σ'+sigma,r.status||'대기',r.epochs_ran??0,pct(r.test_accuracy),pct(r.ok_accuracy),pct(r.ng_accuracy),f(r.auc,3),f(r.privacy_photo,2),f(r.privacy_feature,2)];for(const v of values){let td=document.createElement('td');td.textContent=v; if(v==='--')td.className='na';tr.append(td)}$('rows').append(tr)}
++ const nsc=d.scores||{};$('newscore').innerHTML='';for(let i=1;i<=10;i++){const key=Object.keys(nsc).find(x=>x.startsWith('M'+i+'_'));if(!key)continue;let cell=document.createElement('div');cell.className='metric';let title=document.createElement('span');title.textContent=key.split('_').slice(1,-1).join(' ');let val=document.createElement('strong');val.textContent=f(nsc[key],2);cell.append(title,val);$('newscore').append(cell)}
++ const e=d.extra||{},cau=e.canonical_source||{},p=d.paired||{};
++ text('extra',cau.primary_threshold_0_5?'시험 원본 대표 기준: 정확도 '+pct(cau.primary_threshold_0_5.accuracy)+', OK '+pct(cau.primary_threshold_0_5.ok_accuracy)+' / NG '+pct(cau.primary_threshold_0_5.ng_accuracy)+' · OK 95%구간 '+JSON.stringify(cau.ok_wilson_95)+' · NG 95%구간 '+JSON.stringify(cau.ng_wilson_95)+' · 검증선택 임계값 '+f(e.validation_only?.threshold,3):'해당 조건 최종 시험 평가 후 표시');
++ text('paired',p.canonical_n?'동일 원본 '+p.canonical_n+'장 · 분할−전체 정확도 '+f(100*p.delta_split_minus_full?.all,2)+'%p · 원본계보 95% '+JSON.stringify(p.source_group_bootstrap_95?.all):'두 학습 방식이 모두 최종 완료되어야 비교');
++ text('queue',(d.queue||{}).state?'11차 완료 후 예약: '+d.queue.state+' · '+(d.queue.reason||''):'11차→12차 자동 시작 예약 없음');
++ text('audit',(d.audit||{}).state?'실제 사진 검사: '+d.audit.state:'실제 사진 검사를 아직 실행하지 않음');
++ text('source',JSON.stringify(s.dataset_split_counts||{})==='{}'?'원본 계획 기록 대기':JSON.stringify(s.dataset_split_counts));text('notice','기록 갱신: '+(s.updated_at||'대기')+' · '+(d.message||'읽기 전용')+' · 현재 Epoch '+ep+'/'+max+' · 완료 '+completed);
++}
++async function tick(){try{const r=await fetch('/api',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);refresh(await r.json())}catch(e){text('notice','상태 조회 실패: '+e.message)}}
++$('regime').addEventListener('change',tick);tick();setInterval(tick,1000);
++</script></body></html>'''
++
++def read(path,default=None):
++    try:return json.loads(Path(path).read_text(encoding='utf-8-sig'))
++    except (OSError,ValueError):return default
++
++def probe_gpu():
++    try:
++        command=['nvidia-smi','--query-gpu=name,utilization.gpu,memory.used,memory.total,temperature.gpu,power.draw','--format=csv,noheader,nounits']
++        kw={'creationflags':getattr(subprocess,'CREATE_NO_WINDOW',0)} if os.name=='nt' else {}
++        p=subprocess.run(command,capture_output=True,text=True,encoding='utf-8',timeout=2,**kw)
++        if p.returncode or not p.stdout.strip():return {}
++        cols=next(csv.reader(io.StringIO(p.stdout)))
++        if len(cols)<6:return {}
++        values=[float(x.strip()) for x in cols[1:6]]
++        return {'name':cols[0].strip(),'utilization':values[0],'used':values[1],'total':values[2],'temp':values[3],'power':values[4]}
++    except (OSError,ValueError,subprocess.TimeoutExpired,StopIteration):return {}
++
++def collect(root):
++    config=read(root/'config.json',{}) or {};state=read(root/'work/runtime/status.json',{}) or {}
++    rows=state.get('conditions') or [];run_id=state.get('run_id') or ''
++    sigma=state.get('sigma'); regime=state.get('regime')
++    hist=state.get('history') or []
++    # Saved history is authoritative if state is mid-commit: only show the same completely saved epoch.
++    if run_id and sigma is not None and regime in ('split_trainable','full_finetune'):
++        from_disk=read(root/f'work/checkpoints/run_{run_id}/{regime}/sigma_{sigma}/history.json',[])
++        if isinstance(from_disk,list) and len(from_disk)>len(hist):hist=from_disk
++    latest=hist[-1] if hist and isinstance(hist[-1],dict) else {}
++    scores=state.get('new_privacy_scores') or {}
++    if run_id and sigma is not None and regime:
++        saved=read(root/f'work/results/run_{run_id}/{regime}/sigma_{sigma}/12차_새로운_프라이버시_수식.json',{})
++        if saved.get('run_id')==run_id and saved.get('sigma')==sigma and saved.get('regime')==regime:
++            scores=saved.get('scores') or scores
++    extra={};paired={}
++    if run_id and sigma is not None and regime:
++        saved=read(root/f'work/results/run_{run_id}/{regime}/sigma_{sigma}/12차_보조평가_불확실성.json',{})
++        if saved.get('run_id')==run_id and saved.get('sigma')==sigma and saved.get('regime')==regime:
++            extra=saved
++        saved=read(root/f'04_상세결과_표/블러_{sigma:03d}/12차_분할대전체연결_짝비교.json',{})
++        if saved.get('run_id')==run_id and saved.get('sigma')==sigma:paired=saved
++    phase={'training':'분류 학습','validation':'에폭 검증','reconstruction':'원본 복원 공격','materializing':'블러 사진 생성','preparing':'준비','completed':'완료','classification':'시험 평가'}.get(state.get('phase'),'상태 확인')
++    return {'config':{'epochs':config.get('epochs',200),'sigmas':config.get('sigmas',[]),'regimes':config.get('regimes',[])},
++            'status':state,'conditions':rows,'latest_epoch':latest,'scores':scores,'extra':extra,'paired':paired,'queue':read(root/'work/runtime/after11_queue.json',{}),
++            'audit':read(root/'04_상세결과_표/12차_실제사진_블러검사.json',{}),
++            'phase_label':phase,'gpu':probe_gpu(),
++            'message':'GPU 수치는 장치 전체 사용량이며 시험 수치는 해당 평가 후에만 표시됩니다.'}
++
++class Handler(BaseHTTPRequestHandler):
++    root=None
++    def log_message(self, format, *args): return
++    def do_GET(self):
++        route=unquote(urlparse(self.path).path)
++        # Local read-only explorer, rooted exclusively in human-facing result folders.
++        if route=='/results':route='/00_사진과_결과_바로보기.html'
++        prefixes=('01_대표사진과_피처맵','02_원본복원_비교','03_논문용_그래프','04_상세결과_표')
++        matched=next((x for x in prefixes if route=='/'+x or route.startswith('/'+x+'/')),None)
++        if route=='/00_사진과_결과_바로보기.html' or matched:
++            target=(self.root/route.lstrip('/')).resolve()
++            allowed=(self.root/'00_사진과_결과_바로보기.html').resolve() if not matched else (self.root/matched).resolve()
++            if (not target.is_relative_to(self.root.resolve())
++                or (target != allowed if not matched else not target.is_relative_to(allowed))):
++                self.send_error(403);return
++            if target.is_dir():
++                items=[]
++                for child in sorted(target.iterdir(),key=lambda p:(not p.is_dir(),p.name)):
++                    if child.is_symlink() or child.name.startswith('.') or (child.is_file() and child.suffix.lower() not in ('.html','.png','.jpg','.jpeg','.svg','.pdf','.json','.csv','.txt')):continue
++                    link=quote('/'+child.relative_to(self.root).as_posix())
++                    items.append('<li><a href="'+link+'">'+html.escape(child.name)+('/' if child.is_dir() else '')+'</a></li>')
++                page='<html lang="ko"><meta charset="utf-8"><title>12차 결과 목록</title><body style="font:16px/1.8 sans-serif;max-width:940px;margin:3rem auto"><h1>12차 · '+html.escape(target.name)+'</h1><p><a href="/">실시간 대시보드</a> · <a href="/results">결과 모음 첫 화면</a></p><ul>'+''.join(items)+'</ul></body></html>'
++                data=page.encode('utf-8');typ='text/html; charset=utf-8'
++            elif target.is_file() and target.suffix.lower() in ('.html','.png','.jpg','.jpeg','.svg','.pdf','.json','.csv','.txt'):
++                if target.stat().st_size>48*1024*1024:self.send_error(413);return
++                data=target.read_bytes();typ=mimetypes.guess_type(str(target))[0] or 'application/octet-stream'
++                if target.suffix=='.html':typ='text/html; charset=utf-8'
++            else:self.send_error(404);return
++            self._write_payload(data,typ);return
++        if route=='/':
++            data=PAGE.encode('utf-8'); typ='text/html; charset=utf-8'
++        elif route=='/api':
++            try:data=json.dumps(collect(self.root),ensure_ascii=False,allow_nan=False).encode('utf-8')
++            except Exception as exc:data=json.dumps({'error':str(exc)},ensure_ascii=False).encode('utf-8')
++            typ='application/json; charset=utf-8'
++        elif route=='/info':
++            data=json.dumps({'root':str(self.root),'version':'12','viewer_revision':'12차_검증강화_20261122B','read_only':True},ensure_ascii=False).encode('utf-8');typ='application/json; charset=utf-8'
++        else:self.send_error(404);return
++        self._write_payload(data,typ)
++    def _write_payload(self,data,typ):
++        self.send_response(200);self.send_header('Content-Type',typ);self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff');self.send_header('Content-Length',str(len(data)));self.end_headers()
++        try:self.wfile.write(data)
++        except (BrokenPipeError,ConnectionResetError):pass
++
++def main():
++    ap=argparse.ArgumentParser();ap.add_argument('--root',required=True);ap.add_argument('--port',type=int,default=18112)
++    args=ap.parse_args(); root=Path(args.root).resolve()
++    if root.name!='12차' or not (root/'installation.json').is_file(): raise ValueError('설치한 12차 폴더가 아닙니다')
++    Handler.root=root
++    with ThreadingHTTPServer(('127.0.0.1',args.port),Handler) as server:
++        print('12차 HTML 읽기 전용 대시보드: http://127.0.0.1:'+str(args.port),flush=True)
++        server.serve_forever(poll_interval=.5)
++if __name__=='__main__':main()
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/metrics_graphs.py" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/metrics_graphs.py"
+new file mode 100644
+index 0000000..e9455ff
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/metrics_graphs.py"	
+@@ -0,0 +1,90 @@
++"""Stage12 additional figures: empirical results only, 300dpi. No fabricated data."""
++from __future__ import annotations
++import csv,json,sys
++from pathlib import Path
++
++def load(path):
++    try:return json.loads(Path(path).read_text(encoding='utf-8-sig'))
++    except (OSError,ValueError):return None
++
++def graph(root,run_id=None):
++    root=Path(root).resolve()
++    cfg=load(root/'config.json') or {}
++    state=load(root/'work/runtime/status.json') or {}
++    run_id=run_id or state.get('run_id')
++    if not run_id:return 0
++    import matplotlib
++    matplotlib.use('Agg')
++    import matplotlib.pyplot as plt
++    from matplotlib import font_manager
++    fonts={font.name for font in font_manager.fontManager.ttflist}
++    plt.rcParams['font.family'] = 'NanumGothic' if 'NanumGothic' in fonts else ('Malgun Gothic' if 'Malgun Gothic' in fonts else 'DejaVu Sans')
++    plt.rcParams['axes.unicode_minus']=False
++    plt.rcParams['figure.facecolor']='white'
++    destination=root/'03_논문용_그래프';destination.mkdir(parents=True,exist_ok=True)
++    rows=[];curves={}
++    for regime in cfg.get('regimes',[]):
++        for sigma in cfg.get('sigmas',[]):
++            base=root/f'work/results/run_{run_id}/{regime}/sigma_{sigma}'
++            classified=load(base/'classification.json')
++            scores=load(base/'12차_새로운_프라이버시_수식.json')
++            if classified:
++                m=classified['test']['canonical_source'] or classified['test']['generated']
++                row={'sigma':sigma,'regime':regime,'test_accuracy':m.get('accuracy'),'ok_accuracy':m.get('ok_accuracy'),
++                     'ng_accuracy':m.get('ng_accuracy'),'balanced_accuracy':m.get('balanced_accuracy'),'auc':m.get('auc')}
++                for name,value in (scores or {}).get('scores',{}).items():
++                    if name.startswith(('M','P0')) and isinstance(value,(float,int)) and not isinstance(value,bool):row[name]=value
++                rows.append(row)
++                trace=load(root/f'work/checkpoints/run_{run_id}/{regime}/sigma_{sigma}/history.json')
++                if isinstance(trace,list) and trace:curves[(regime,sigma)]=trace
++    if not rows:return 0
++    fields=list(dict.fromkeys(k for row in rows for k in row))
++    with (destination/'실제_분류와_새수식_종합.csv').open('w',encoding='utf-8-sig',newline='') as stream:
++        writer=csv.DictWriter(stream,fieldnames=fields);writer.writeheader();writer.writerows(rows)
++    schemes={'P0_baseline_blurred_0to100':'P0 사진 복원 저항',
++             'P0_baseline_feature_0to100':'P0 피처 복원 저항',
++             'test_accuracy':'시험 정확도','ok_accuracy':'시험 OK 정확도','ng_accuracy':'시험 NG 정확도',
++             'balanced_accuracy':'시험 균형 정확도','auc':'ROC AUC',
++             'M1_edge_increment_signed':'M1 피처 추가 보호 이득(부호 있음)',
++             'M2_joint_exposure_resistance_0to100':'M2 두 노출 보호',
++             'M3_utility_conditioned_joint_0to100':'M3 정확도 조건 결합',
++             'M4_class_fair_feature_0to100':'M4 클래스 균형 보호',
++             'M5_structural_nonreconstruction_0to100':'M5 구조 기반 보호',
++             'M6_worst_attack_observed_0to100':'M6 최강 공격 관측',
++             'M7_accuracy_preserved_edge_increment_signed':'M7 정확도 유지형 추가 보호',
++             'M8_worst_exposure_0to100':'M8 두 노출 중 취약한 쪽',
++             'M9_worst_class_feature_0to100':'M9 클래스 중 가장 취약한 피처 보호',
++             'M10_utility_privacy_harmonic_0to100':'M10 분류·보호 조화평균'}
++    count=0
++    for field,caption in schemes.items():
++        fig,ax=plt.subplots(figsize=(13,7))
++        presented=False
++        for regime in cfg['regimes']:
++            chosen=sorted((r for r in rows if r['regime']==regime and r.get(field) is not None),key=lambda r:r['sigma'])
++            if not chosen:continue
++            points=[float(r[field])*(100 if field in ('test_accuracy','ok_accuracy','ng_accuracy','balanced_accuracy') else 1) for r in chosen]
++            ax.plot([r['sigma'] for r in chosen],points,marker='o',linewidth=2,label='Conv1 분할' if regime=='split_trainable' else '전체 연결')
++            presented=True
++        if not presented:plt.close(fig);continue
++        ax.set_xlabel('블러 강도 σ',fontsize=22,fontweight='bold');ax.set_ylabel(caption,fontsize=22,fontweight='bold')
++        ax.grid(alpha=.25);ax.tick_params(labelsize=13);ax.legend(fontsize=15)
++        ax.set_xticks(cfg['sigmas']);ax.tick_params(axis='x',rotation=60)
++        fig.tight_layout()
++        for extension in ('png','pdf','svg'):
++            fig.savefig(destination/(field+'.'+extension),dpi=300,bbox_inches='tight',facecolor='white')
++        plt.close(fig);count+=1
++    # Per-epoch accuracy (train and validation, OK/NG): preserve every actual epoch.
++    for (regime,sigma),hist in curves.items():
++        fig,ax=plt.subplots(figsize=(13,7))
++        for key,label in [('train_accuracy','학습 전체'),('val_accuracy','검증 전체'),
++                          ('val_ok_accuracy','검증 OK'),('val_ng_accuracy','검증 NG')]:
++            pts=[(row['epoch'],row[key]*100) for row in hist if row.get(key) is not None]
++            if pts:ax.plot([a for a,b in pts],[b for a,b in pts],label=label)
++        ax.set_xlabel('에폭',fontsize=22,fontweight='bold');ax.set_ylabel('정확도 (%)',fontsize=22,fontweight='bold')
++        ax.grid(alpha=.25);ax.tick_params(labelsize=13);ax.legend(fontsize=15)
++        fig.tight_layout();folder=destination/f'블러_{sigma:03d}'/regime;folder.mkdir(parents=True,exist_ok=True)
++        for ext in ('png','pdf','svg'):fig.savefig(folder/('에폭별_OK_NG_정확도.'+ext),dpi=300,bbox_inches='tight',facecolor='white')
++        plt.close(fig)
++    return count
++if __name__=='__main__':
++    print('새 지표 그래프 생성:',graph(sys.argv[1],sys.argv[2] if len(sys.argv)>2 else None))
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/paired_comparison.py" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/paired_comparison.py"
+new file mode 100644
+index 0000000..5142088
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/paired_comparison.py"	
+@@ -0,0 +1,86 @@
++"""Same sigma, same canonical source IDs: paired split-vs-full difference.
++
++This is the ONLY legitimate split/full architectural contrast in this package.
++The older 3-class notebook is an unmatched historical reference, never included here.
++"""
++from __future__ import annotations
++import csv,json,math,sys
++from pathlib import Path
++import numpy as np
++PROJECT=Path(__file__).resolve().parents[1]
++if str(PROJECT) not in sys.path:sys.path.insert(0,str(PROJECT))
++from src.identity import file_sha256,safe_path
++from src.state import atomic_json,now_kst
++
++
++def load(root,run_id,sigma,regime):
++    folder=safe_path(root,f'work/results/run_{run_id}/{regime}/sigma_{sigma}')
++    klass=json.loads((folder/'classification.json').read_text('utf-8-sig'))
++    if (klass.get('run_id'),klass.get('sigma'),klass.get('regime'))!=(run_id,sigma,regime):
++        raise ValueError('다른 실험 조건의 예측은 비교하지 않습니다.')
++    entry=next((f for f in klass['prediction_files'] if Path(f['relative_path']).name=='test_predictions.csv'),None)
++    if entry is None:raise ValueError('시험 예측 CSV가 없습니다.')
++    filename=safe_path(root,entry['relative_path'])
++    if file_sha256(filename)!=entry['sha256']:raise ValueError('시험 예측 CSV 변경됨')
++    with filename.open('r',encoding='utf-8-sig',newline='') as f:rows=list(csv.DictReader(f))
++    result={}
++    for r in rows:
++        if str(r.get('canonical','')).lower() not in ('true','1','yes'):continue
++        if r['id'] in result:raise ValueError('중복 canonical ID')
++        result[r['id']]=r
++    if not result:raise ValueError('Canonical 시험 결과가 없습니다.')
++    return result
++
++
++def exact_mcnemar(b,c):
++    n=b+c
++    if n==0:return 1.0
++    # Two-sided exact binomial test, n typically a few dozen canonical images.
++    from scipy.stats import binomtest
++    return float(binomtest(min(b,c),n,p=.5,alternative='two-sided').pvalue)
++
++
++def paired(root,run_id,sigma,n_boot=1000,seed=12345):
++    root=Path(root).resolve()
++    a=load(root,run_id,sigma,'split_trainable')
++    b=load(root,run_id,sigma,'full_finetune')
++    if set(a)!=set(b):raise ValueError('두 방식의 canonical 시험 사진이 서로 다릅니다.')
++    ids=sorted(a)
++    for k in ids:
++        for field in ('label','source_id','source_group','source_class'):
++            if a[k][field]!=b[k][field]:raise ValueError('동일 표본/라벨 조건이 아닙니다: '+k+' / '+field)
++    labels=np.array([int(a[k]['label']) for k in ids])
++    ca=np.array([int(a[k]['predicted'])==int(a[k]['label']) for k in ids],dtype=bool)
++    cb=np.array([int(b[k]['predicted'])==int(b[k]['label']) for k in ids],dtype=bool)
++    groups={}
++    for i,k in enumerate(ids):groups.setdefault(a[k].get('source_group') or a[k]['source_id'],[]).append(i)
++    keys=sorted(groups);rng=np.random.default_rng(seed+sigma)
++    def scores(ind):
++        aa=ca[ind];bb=cb[ind];yy=labels[ind];result={}
++        for name,mask in [('all',np.ones(len(ind),dtype=bool)),('OK',yy==0),('NG',yy==1)]:
++            result[name]=float(aa[mask].mean()-bb[mask].mean()) if mask.any() else None
++        return result
++    indexes=np.arange(len(ids));delta=scores(indexes)
++    b_only=int((ca&~cb).sum());c_only=int((~ca&cb).sum())
++    samples={key:[] for key in ('all','OK','NG')}
++    if len(keys)>=2:
++        for _ in range(n_boot):
++            chosen=rng.integers(0,len(keys),len(keys))
++            idx=[i for j in chosen for i in groups[keys[j]]]
++            for name,value in scores(idx).items():
++                if value is not None:samples[name].append(value)
++    ci={name:([float(x) for x in np.quantile(values,[.025,.975])] if len(values)>=.8*n_boot else None) for name,values in samples.items()}
++    out={'run_id':run_id,'sigma':sigma,'created_at':now_kst(),'canonical_n':len(ids),
++         'delta_split_minus_full':delta,'source_group_bootstrap_95':ci,
++         'discordant_split_only_correct':b_only,'discordant_full_only_correct':c_only,
++         'mcnemar_exact_two_sided_p':exact_mcnemar(b_only,c_only),
++         'warnings':['2개 모델은 동일 canonical 시험 사진을 쓴 짝지은 비교입니다.',
++                     '20강도 반복 비교는 다중검정 보정 전이므로 단일 p값을 논문의 확증적 결론으로 사용하지 마세요.',
++                     '원본 그룹 bootstrap이며 환자 독립성을 보증하지 않습니다.']}
++    path=safe_path(root,f'04_상세결과_표/블러_{sigma:03d}/12차_분할대전체연결_짝비교.json')
++    atomic_json(path,out)
++    return {'relative_path':path.relative_to(root).as_posix(),'sha256':file_sha256(path)}
++
++if __name__=='__main__':
++    if len(sys.argv)!=4:raise SystemExit('usage: paired_comparison.py ROOT RUNID SIGMA')
++    print(paired(sys.argv[1],sys.argv[2],int(sys.argv[3])))
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/preflight_cuda.py" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/preflight_cuda.py"
+new file mode 100644
+index 0000000..60555e6
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/preflight_cuda.py"	
+@@ -0,0 +1,113 @@
++"""Fail-closed strict CUDA smoke test for the actual Stage12 image size.
++
++Two ResNet50 training backward graphs and two reconstruction decoder backward
++paths are checked *before* the supervisor is started. The test uses only
++synthetic tensors; no user CTs, checkpoints, or trial results are changed.
++"""
++from __future__ import annotations
++import gc
++import json
++from pathlib import Path
++import sys
++import torch
++
++ROOT = Path(__file__).resolve().parents[1]
++if str(ROOT) not in sys.path:
++    sys.path.insert(0, str(ROOT))
++from src.identity import read_config, safe_path
++from src.model import SplitResNet50
++from src.reconstruction import ReconstructionDecoder
++from src.training import seed_everything, training_forward, backward_loss, stable_binary_loss
++
++
++def _verify_decoder_backward(observed, images, exposure, *, image_size):
++    channels = int(observed.shape[1])
++    spatial_size = int(observed.shape[-1])
++    if image_size % spatial_size:
++        raise RuntimeError('복원 선행검사 영상 크기/전송 피처맵이 일치하지 않습니다.')
++    decoder = ReconstructionDecoder(exposure, channels, image_size // spatial_size).cuda()
++    try:
++        decoder.train()
++        predictions = decoder(observed.detach().float())
++        if predictions.shape != images[:, :1].shape:
++            raise RuntimeError('복원 선행검사 결과와 영상 형상이 일치하지 않습니다.')
++        loss = torch.nn.functional.mse_loss(predictions, images[:, :1])
++        loss.backward()
++        first = next(decoder.parameters())
++        if not torch.isfinite(loss).item() or first.grad is None or not torch.isfinite(first.grad).all().item():
++            raise RuntimeError('복원 선행검사 손실 또는 기울기가 유효하지 않습니다.')
++    finally:
++        del decoder
++
++
++def verify_cuda_backward(root: Path):
++    root = Path(root).resolve()
++    cfg = read_config(root, verify=True)
++    if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():
++        raise RuntimeError('CUDA/BF16 GPU를 확인할 수 없습니다. CPU로 대체하지 않습니다.')
++    seed_everything(cfg['seed'], cfg.get('cpu_threads', 4))
++    if not torch.are_deterministic_algorithms_enabled():
++        raise RuntimeError('엄격한 CUDA 결정적 연산 설정이 비활성화됐습니다.')
++    weights = safe_path(root, cfg['initial_weights_path'])
++    image_size = int(cfg['image_size'])
++    microbatch = int(cfg['batch_size'])
++    if image_size != 512 or microbatch != 2:
++        raise RuntimeError('12차 검증 이미지 512x512/실제 배치2 설정이 변경돼 선행검사를 중단합니다.')
++    entries = []
++    # Trainable ResNet graph for both regimes at the *real* image resolution.
++    # Reuse the first regime for the two decoder a

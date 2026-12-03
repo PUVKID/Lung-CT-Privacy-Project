@@ -1,0 +1,1725 @@
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/README.md" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/README.md"
+new file mode 100644
+index 0000000..0538fb6
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/README.md"	
+@@ -0,0 +1,13 @@
++# 12차 · 입력 블러·분할 학습·원본 복원 비교
++
++[English](../../en/docs/lung12.md)
++
++| 읽기 수준 | 내용 |
++|---|---|
++| [LEVEL 1 - Beginner](docs/차수설명.md#user-content-reading-level-1) | 문제와 결과 |
++| [LEVEL 2 - Explorer](docs/차수설명.md#user-content-reading-level-2) | 자료와 순서 |
++| [LEVEL 3 - Practitioner](docs/차수설명.md#user-content-reading-level-3) | 구현과 사용 |
++| [LEVEL 4 - Advanced](docs/차수설명.md#user-content-reading-level-4) | 계약과 오류 |
++| [LEVEL 5 - Expert](docs/차수설명.md#user-content-reading-level-5) | 평가와 한계 |
++
++[직전 비교](docs/차수비교.md) · [파일·함수 구조](docs/code-map.md)
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/docs/code-map.md" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/docs/code-map.md"
+new file mode 100644
+index 0000000..e6747c8
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/docs/code-map.md"	
+@@ -0,0 +1,43 @@
++# 12차 · 파일·함수 구조
++
++| 파일 | 함수:행 |
++|---|---|
++| run_training.py | main:18 |
++| src/__init__.py | 모듈 진입점 |
++| src/checkpoint_io.py | _transient:23, replace_with_retry:29, _unique_stage:50, atomic_torch_save:61, best_effort_alias:88, committed_snapshot_path:124, committed_snapshots:129, prune_committed_snapshots:135, classifier_snapshot_path:147, classifier_snapshots:151, prune_classifier_snapshots:157 |
++| src/fixed_data.py | _digest:41, file_sha256:46, _plain:54, _under:66, _read:74, _atomic_json:81, _sealed:96, _verify_seal:100, binary_label:122, _policy:131, _counts:164, _discover:169, _check_reference:238, _copy_one:264, _make_plan:282, _assign_splits:312, assert_lineage_disjoint:349, _source_summary:361, prepare_source:377, _validate_plan:437, _resized_source:463, sample_pixels:473, _transfer:487, gaussian_blur_pixels:493, _image_path:506, _save_png:510, _condition_path:535, _split_sha:539, _pixel_sha:544, _png_files:548, _input_audit:557, _binding:586, prepare_condition:595, load_condition:700, __init__:107, stop:110, emit:114, find:200, union:206 |
++| src/identity.py | file_sha256:33, json_digest:41, safe_path:46, read_json:60, validate_config:64, source_hashes:96, verify_installation:108, read_config:123, get_run_id:132, prepare_run:136, condition_binding:158, assert_binding:168, load_selection:173 |
++| src/input_pipeline.py | initialize_worker:55, make_loader:62, __init__:14, __len__:18, __getitem__:21, __init__:41, set_epoch:44, __iter__:47, __len__:51 |
++| src/model.py | block_weight_downloads:13, _dct:21, _idct:32, deterministic_spatial_summary:89, audit_forward_order:238, audit_materialized_forward:281, reject:15, __init__:43, forward:50, __init__:71, forward:79, __init__:104, forward:117, __init__:129, edge:156, encoder_state_dict:160, stage_module:163, sigma:170, tail:174, encode_from_blurred:177, transmitted_features_from_blurred:185, forward_from_blurred:188, split_forward_from_blurred:191, encode_differentiable:196, transmitted_features:205, split_forward:210, forward:217, monolithic_forward:221, blur_hook:243, conv_hook:246, front_hook:249, cloud_hook:252, forbidden_blur:286, conv_hook:288, front_hook:291, tail_hook:294 |
++| src/multimetric.py | _unit:17, _fraction:22, _mean:25, _by_class:28, _safe100:51, construct_metrics:53, write_condition_metrics:128 |
++| src/reconstruction.py | gaussian_transfer:37, dct_deblur:43, invert_conv1:62, _ssim_values:131, image_metric_rows:150, aggregate_metrics:182, tensor_digest:238, artifact:247, verify_artifact:252, atomic_torch:259, _resume_decoder:264, preserve_classifier:306, batches:368, observe:375, status:387, mean_prior:392, _decoder_loss:400, fit_decoder:415, _gray_for_whitebox:506, tune_alpha:519, candidate_images:541, evaluate_attacks:552, privacy_statistics:572, _write_metric_rows:605, _save_examples:622, run_reconstruction_suite:648, __init__:208, forward:230, __init__:333, __len__:346, gray:349, batch:362, operator:87, adjoint:89, normal:95 |
++| src/reporting.py | finite:24, _load:28, _artifact:32, _context:36, _style:45, _axes:72, _save:84, _bar:104, _classification:132, _reconstruction:143, _predictions:152, generate_condition_reports:169, generate_summary_reports:278 |
++| src/state.py | now_kst:18, read_json:22, atomic_json:29, timestamp:44, process_info:52, process_record:108, lock_free:151, binding:159, matches:169, check_stop_requested:177, worker_context:230, __init__:114, __enter__:121, __exit__:145, __init__:204, update:213, event:221 |
++| src/training.py | seed_everything:26, tensor_state_digest:41, cpu_state:50, capture_rng:54, restore_rng:62, stable_binary_loss:71, binary_metrics:89, training_only_augmentation:163, training_forward:172, backward_loss:181, _state:190, empty_condition_progress:195, completed_condition_progress:211, _stop:234, evaluate:239, _atomic_torch:270, _checkpoint_load:275, fit_classifier:281, remove_finished_classifier_snapshots:474, training_policy:485, _subset_metrics:494, _result_bundle:498, classify:517, _artifact_valid:579, _find_artifacts:585, run_training:600, smoke_check:790, __init__:128, observe:138, state_dict:153, load_state_dict:156, progress:628 |
++| src/tta.py | evaluate_hflip2:5 |
++| src/visualization.py | _array:29, _feature_grid:35, font_path:78, captioned_image:87, _representatives:126, _load_gray:136, _capture:147, _write_gallery:180, _save_bundle:190, save_initial_preview:294, save_final_featuremaps:298, wrap:97, blur_hook:149, conv_pre:151 |
++| tests/test_fixed_data.py | setUp:24, rows:51, assert_original_unchanged:54, read_pixels:59, test_real_fixed_files_counts_unaugmented_canonical_and_original_untouched:63, test_each_sigma_reads_actual_sigma0_png_not_source_or_previous_blur:98, test_stop_then_resume_preserves_completed_pngs_and_plan:129, test_corrupt_completed_stage_is_rejected_not_overwritten:152, test_unblurred_reconstruction_target_corruption_is_detected:162, test_corrupt_source_copy_rejected_and_originals_not_reloaded:169, test_exact_duplicates_share_group_and_never_cross_split:181, test_conflicting_duplicate_labels_fail_before_source_copy:194, test_orphan_png_from_interrupted_write_is_verified:201, test_corrupt_orphan_png_is_rejected:214, test_unlisted_extra_png_and_manifest_tamper_fail:224, test_report_pngs_under_stage_do_not_change_dataset_cardinality:238, test_reference_legacy_sha_alias_matches_actual_source_bytes:253, test_zero_identity_and_large_sigma_are_well_defined:266, stop_after_nine_files:132 |
++| tests/test_fixed_training.py | tiny_config:38, make_rows:44, __init__:22, encode:27, forward_from_blurred:30, split_forward_from_blurred:32, setUp:59, tearDown:69, loaders:71, fresh_model:74, fit:77, test_png_is_read_exactly_once_without_transform_and_hash_checked:82, test_epoch_sampler_all_once_and_same_condition_order:94, test_hard_metrics_and_stable_label_smoothing:102, test_full_and_split_gradients_match_and_front_trains:113, test_actual_three_epochs_and_final_prediction_counts:126, test_pause_mid_second_epoch_rolls_back_and_reproduces_full_training:145, test_early_stop_committed_then_resume_does_not_train_again:167, test_resume_refuses_other_data_or_policy:183, test_study_config_cannot_disable_early_stopping:193, test_recursive_artifacts_include_children_of_manifest_artifact:200, test_new_condition_clears_previous_training_and_privacy_values:206, test_conv1_uses_exact_saved_blur_and_split_gradient_matches_continuous:221, controlled:170, __init__:150, update:151 |
++| tests/test_pipeline_integration.py | test_one_real_condition_complete_and_cached_restart:24, record_update:73 |
++| tests/test_reconstruction_evidence.py | make_pairs:44, selection_for:64, forward:23, __init__:28, edge:39, transmitted_features_from_blurred:40, setUp:74, tearDown:81, execute:83, test_sigma0_photo_identity_and_cached_integrity:111, test_sigma2_uses_actual_blur_and_original_target_for_both_exposures:132, test_paired_input_or_selection_tamper_rejected:147, test_decoder_pause_mid_epoch_replays_from_complete_commit:159, test_real_resnet_all_levels_npz_and_normalized_conv1_proof:188, __init__:222, update:169 |
++| tests/test_reporting.py | setUp:18, tearDown:32, fixture:34, test_all_three_formats_use_actual_sources_without_changing_them:58, test_no_results_does_not_fabricate_graphs:86, test_changed_csv_and_foreign_run_are_refused:92 |
++| tests/test_runtime.py | wait_for:55, setUp:65, tearDown:81, action:94, view:97, starts:100, start_running:104, test_queued_pause_prevents_first_worker:108, test_older_queued_resume_cannot_override_newer_pause:116, test_pause_waits_for_actual_pid_exit_and_resume_does_not_race:124, test_oom_latches_and_auto_toggle_does_not_unpause:140, test_foreign_and_corrupt_records_fail_closed:153, test_unresolved_launch_gap_blocks_new_launch:162, test_detached_supervisor_survives_cli_and_q_is_screen_only:169, test_abrupt_worker_exit_is_not_retried_by_default:183, test_actual_training_lock_prevents_second_owner:192, test_user_pause_remains_while_toggling_auto:199, test_width_and_unknown_scores:208, test_true_earlystop_does_not_claim_max_epochs:219, test_reconstruction_uses_its_own_progress_and_attack:228, test_exact_reconstruction_psnr_is_infinite_not_missing:253 |
++| tests/test_stage12_additions.py | test_binary_class_metrics:9, test_prior_normalization_and_novel_scores:14, test_prior_zero_yields_undefined_not_fake_100:36, test_legacy_binary_relabel_109:43, test_web_before_training_epoch_visible:46 |
++| tests/test_stage12_deterministic_pool.py | test_decoder_backward_both_exposures_cpu_smoke:33, test_preflight_uses_actual_training_size_and_tests_both_reconstruction_paths:45, test_monolithic_and_split_streams_have_same_4096d_head_input:54, test_no_adaptive_pooling_called_in_head:11, test_source_excludes_adaptive_pool_autograd_and_preserves_strict_mode:23 |
++| tests/test_stage12_final.py | dump:13, test_after11_never_guesses_40_completed:18, test_wilson_boundary:45, test_validation_threshold_and_calibration:49, test_group_bootstrap_not_patient_proof:55, test_1000_randomized_metric_ranges_and_monotonicity:60, test_html_dashboard_panels:77, test_paired_rejects_different_source_group:84, test_reliability_output_created_from_real_csv:99 |
++| tests/test_stage12_safe_start.py | test_atomic_probe_includes_actual_reconstruction_directory:15, test_atomic_probe_fails_closed_when_windows_denies_publish:23, test_stage12_direct_start_cancels_queue_and_uses_single_lock:36, test_queue_watcher_must_respect_preexisting_cancel_marker:60, test_from_queue_path_does_not_cancel_itself:75, deny:26 |
++| tests/test_windows_checkpoint.py | test_unique_temp_and_bounded_retry:15, test_persistent_locked_alias_keeps_immutable_snapshot_and_original_alias:33, test_real_decoder_resume_after_locked_alias_for_every_epoch:54, test_unique_temp_prevents_stale_fixed_tmp_collision:102, test_classifier_recovers_after_permanently_locked_last_alias:113, test_classifier_locked_best_alias_has_unique_valid_recovery:151, briefly_locked:21, permanently_locked:41, lock_last:129, deny_alias_only:162, lock_alias:79 |
++| tests/verify_10000_randomized.py | close:22, test_all:30 |
++| tools/after11.py | read_json:21, proc_state:27, check_stage11:37, now:83, write_json:86, single_instance:92, watch:108, main:154 |
++| tools/audit_images12.py | verify_seal:20, read_pixels:25, choose_samples:33, inspect:44, main:113 |
++| tools/compare_old.py | source_relabel:6, summary:16 |
++| tools/control.py | context:26, read_bound:42, initial_control:49, read_control:55, save_control:63, record_probe:69, exit_observation:75, error_key:92, is_oom:99, snapshot:104, detached_options:131, ensure_supervisor:137, request:157, launch_worker:214, datetime_filename:250, consume_exit:254, supervisor_loop:283, main:344 |
++| tools/dashboard.py | clean:46, char_width:51, display_width:57, fit:61, shade:78, finite:82, number:86, integer:92, psnr_text:96, progress:102, count_total:109, duration:119, condition_row:126, render:146, enable_console:400, main:415, line:153, section:157, __init__:295, run:300, __init__:326, update:329, __init__:348, submit:352, poll:365, __enter__:380, read:387, __exit__:394, metric:255 |
++| tools/export_graphs.py | main:13 |
++| tools/export_stage12.py | copy_newer:15, export:27 |
++| tools/extra_evaluation.py | load_predictions:16, sigmoid:25, summary:30, wilson:43, optimize_temperature:52, optimize_threshold:58, group_bootstrap:69, evaluate:85, ba:63 |
++| tools/live_html.py | read:45, probe_gpu:49, collect:61, main:134, log_message:92, do_GET:93, _write_payload:129 |
++| tools/metrics_graphs.py | load:6, graph:10 |
++| tools/paired_comparison.py | load:16, exact_mcnemar:35, paired:43, scores:58 |
++| tools/preflight_cuda.py | _verify_decoder_backward:23, verify_cuda_backward:43, main:103 |
++| tools/start_now.py | _probe_directory:24, preflight:46, _control_start:63, start_now:73, main:107 |
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/docs/\352\262\260\352\263\274\355\221\234.md" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/docs/\352\262\260\352\263\274\355\221\234.md"
+new file mode 100644
+index 0000000..b9d3c0e
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/docs/\352\262\260\352\263\274\355\221\234.md"	
+@@ -0,0 +1,95 @@
++# 12차 · 저장된 집계 결과
++
++[CSV 원정밀도](../results/summary.csv)
++
++두 방식의20조건씩, 총40조건입니다. 같은 연구 자료를 공유하며 독립 환자집단40개를 뜻하지 않습니다. 원본 해시·64×64 유사도(RMSE≤5)의 계보 그룹을 사용했고 환자 식별자로 나눈 검증은 아닙니다.
++
++| 방식 | σ | 원본 대표 정확도 | 대표 AUC | 유사그룹 정확도 |
++|---|---|---|---|---|
++| split_trainable | 0 | 100.000000% | 1.00000000 | 100.000000% |
++| split_trainable | 1 | 100.000000% | 1.00000000 | 100.000000% |
++| split_trainable | 2 | 98.170732% | 0.99940476 | 98.387097% |
++| split_trainable | 4 | 100.000000% | 1.00000000 | 100.000000% |
++| split_trainable | 6 | 100.000000% | 1.00000000 | 100.000000% |
++| split_trainable | 8 | 98.170732% | 0.97857143 | 98.387097% |
++| split_trainable | 10 | 98.170732% | 0.98824405 | 98.387097% |
++| split_trainable | 12 | 98.170732% | 0.99776786 | 98.387097% |
++| split_trainable | 16 | 98.780488% | 0.99910714 | 98.387097% |
++| split_trainable | 20 | 100.000000% | 1.00000000 | 100.000000% |
++| split_trainable | 24 | 98.780488% | 0.98497024 | 98.387097% |
++| split_trainable | 32 | 95.121951% | 0.98497024 | 95.161290% |
++| split_trainable | 40 | 98.780488% | 0.99776786 | 98.387097% |
++| split_trainable | 48 | 96.341463% | 0.99642857 | 95.967742% |
++| split_trainable | 64 | 98.170732% | 0.99687500 | 97.580645% |
++| split_trainable | 80 | 98.170732% | 0.98660714 | 97.580645% |
++| split_trainable | 96 | 96.341463% | 0.98764881 | 95.967742% |
++| split_trainable | 128 | 95.731707% | 0.99092262 | 95.967742% |
++| split_trainable | 192 | 76.219512% | 0.84866071 | 75.806452% |
++| split_trainable | 256 | 66.463415% | 0.74434524 | 65.322581% |
++| full_finetune | 0 | 100.000000% | 1.00000000 | 100.000000% |
++| full_finetune | 1 | 100.000000% | 1.00000000 | 100.000000% |
++| full_finetune | 2 | 98.170732% | 0.99940476 | 98.387097% |
++| full_finetune | 4 | 100.000000% | 1.00000000 | 100.000000% |
++| full_finetune | 6 | 100.000000% | 1.00000000 | 100.000000% |
++| full_finetune | 8 | 98.170732% | 0.97857143 | 98.387097% |
++| full_finetune | 10 | 98.170732% | 0.98824405 | 98.387097% |
++| full_finetune | 12 | 98.170732% | 0.99776786 | 98.387097% |
++| full_finetune | 16 | 98.780488% | 0.99910714 | 98.387097% |
++| full_finetune | 20 | 100.000000% | 1.00000000 | 100.000000% |
++| full_finetune | 24 | 98.780488% | 0.98497024 | 98.387097% |
++| full_finetune | 32 | 95.121951% | 0.98497024 | 95.161290% |
++| full_finetune | 40 | 98.780488% | 0.99776786 | 98.387097% |
++| full_finetune | 48 | 96.341463% | 0.99642857 | 95.967742% |
++| full_finetune | 64 | 98.170732% | 0.99687500 | 97.580645% |
++| full_finetune | 80 | 98.170732% | 0.98660714 | 97.580645% |
++| full_finetune | 96 | 98.780488% | 0.99583333 | 98.387097% |
++| full_finetune | 128 | 95.731707% | 0.99092262 | 95.967742% |
++| full_finetune | 192 | 76.219512% | 0.84866071 | 75.806452% |
++| full_finetune | 256 | 66.463415% | 0.74434524 | 65.322581% |
++
++## 복원 기반 지표
++
++| 방식 | σ | 사진 P0 | 특징 P0 | M7 |
++|---|---|---|---|---|
++| split_trainable | 0 | 0 | 1.378907421 e-08 | 0 |
++| split_trainable | 1 | 0.892381845 | 0.520948622 | -0.371433 |
++| split_trainable | 2 | 1.644708467 | 1.607791101 | -0.036236 |
++| split_trainable | 4 | 2.445743084 | 2.328336668 | -0.117406 |
++| split_trainable | 6 | 3.243851609 | 3.059525911 | -0.184326 |
++| split_trainable | 8 | 4.219250851 | 3.930626468 | -0.283213 |
++| split_trainable | 10 | 5.404852824 | 4.885525428 | -0.50959 |
++| split_trainable | 12 | 6.699880154 | 5.7499898 | -0.932363 |
++| split_trainable | 16 | 10.63514701 | 8.416787456 | -2.191951 |
++| split_trainable | 20 | 16.99062663 | 13.06407711 | -3.92655 |
++| split_trainable | 24 | 20.73332 | 16.03774012 | -4.63968 |
++| split_trainable | 32 | 23.9319492 | 22.13110402 | -1.711875 |
++| split_trainable | 40 | 30.96675344 | 27.47631987 | -3.448881 |
++| split_trainable | 48 | 38.17523461 | 33.75456731 | -4.257524 |
++| split_trainable | 64 | 47.99046763 | 49.21605376 | 1.203336 |
++| split_trainable | 80 | 57.50269696 | 57.5028303 | 0.000131 |
++| split_trainable | 96 | 64.49351312 | 64.49348905 | -2.3 e-05 |
++| split_trainable | 128 | 72.90207883 | 73.94295454 | 0.996267 |
++| split_trainable | 192 | 82.7626524 | 82.76274064 | 미정의 |
++| split_trainable | 256 | 90.52581238 | 90.52576744 | 미정의 |
++| full_finetune | 0 | 0 | 1.378907421 e-08 | 0 |
++| full_finetune | 1 | 0.892381845 | 0.520948622 | -0.371433 |
++| full_finetune | 2 | 1.644708467 | 1.607791101 | -0.036236 |
++| full_finetune | 4 | 2.445743084 | 2.328336668 | -0.117406 |
++| full_finetune | 6 | 3.243851609 | 3.059525911 | -0.184326 |
++| full_finetune | 8 | 4.219250851 | 3.930626468 | -0.283213 |
++| full_finetune | 10 | 5.404852824 | 4.885525428 | -0.50959 |
++| full_finetune | 12 | 6.699880154 | 5.7499898 | -0.932363 |
++| full_finetune | 16 | 10.63514701 | 8.416787456 | -2.191951 |
++| full_finetune | 20 | 16.99062663 | 13.06407711 | -3.92655 |
++| full_finetune | 24 | 20.73332 | 16.03774012 | -4.63968 |
++| full_finetune | 32 | 23.9319492 | 22.13110402 | -1.711875 |
++| full_finetune | 40 | 30.96675344 | 27.47631987 | -3.448881 |
++| full_finetune | 48 | 38.17523461 | 33.75456731 | -4.257524 |
++| full_finetune | 64 | 47.99046763 | 49.21605376 | 1.203336 |
++| full_finetune | 80 | 57.50269696 | 57.5028303 | 0.000131 |
++| full_finetune | 96 | 64.49351312 | 64.49354448 | 3.1 e-05 |
++| full_finetune | 128 | 72.90207883 | 73.94295454 | 0.996267 |
++| full_finetune | 192 | 82.7626524 | 82.76274064 | 미정의 |
++| full_finetune | 256 | 90.52581238 | 90.52576744 | 미정의 |
++
++P0는 선택된 복원 MSE/평균 영상 기준 MSE 비율을0~1로 제한한 뒤100을 곱합니다. M7은 특징−사진 MSE 차이 비율에 원본 대표 balanced accuracy를 곱하며, 같은 방식σ0보다0.05를 초과해 하락하면 정의하지 않습니다. 정식 프라이버시 보장값이 아닙니다.
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/docs/\354\260\250\354\210\230\353\271\204\352\265\220.md" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/docs/\354\260\250\354\210\230\353\271\204\352\265\220.md"
+new file mode 100644
+index 0000000..8fe9d5d
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/docs/\354\260\250\354\210\230\353\271\204\352\265\220.md"	
+@@ -0,0 +1,11 @@
++# 12차 · 직전 비교
++
++| 구분 | 이번 차수 |
++|---|---|
++| 블러 | 입력 영상의20강도; Conv1특징맵 블러와 구분 |
++| 학습 | Conv1분할/전체 연결2방식, 최대200 epoch·검증 조기종료 |
++| 복원 | 사진/특징 노출과 검증 선택 공격 |
++| 집계 | 생성/원본 대표/유사 그룹의 다른 분모 |
++| 이전 기준 | 공개8차 이후9~11차 개발을 거친12차;9~11완료를 새로 주장하지 않음 |
++
++[이번 예약 묶음의 원문 전체 비교](../../../docs/changes/lung12-13-16-full.md)
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/docs/\354\260\250\354\210\230\354\204\244\353\252\205.md" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/docs/\354\260\250\354\210\230\354\204\244\353\252\205.md"
+new file mode 100644
+index 0000000..1224977
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/docs/\354\260\250\354\210\230\354\204\244\353\252\205.md"	
+@@ -0,0 +1,109 @@
++# 12차 · 입력 블러·분할 학습·원본 복원 비교
++
++[English](../../../en/docs/lung12.md)
++
++<a id="reading-level-1"></a>
++
++## LEVEL 1 - Beginner
++
++[LEVEL 1 · 프로젝트 안내](../../../docs/읽기안내/레벨1.md)
++
++사진을 흐리게 했을 때 분류와 원본 복원이 어떻게 달라지는지 비교합니다. **분류가 잘된다는 것과 원본을 알아보기 어렵다는 것은 다른 질문**입니다.
++
++| 입력 | 처리 | 관측 |
++|---|---|---|
++| 폐 CT 원본 | 20개 강도로 입력 영상을 블러 | 블러를 누적하지 않고 원본에서 각각 계산 |
++| ResNet50 | Conv1 경계 분할·전체 연결을 각각 학습 | 2방식×20강도=40조건 |
++| 전송된 사진·특징 | 원본을 복원하는 공격 비교 | 분류 정확도와 복원 오차를 함께 읽기 |
++
++**기록상40조건이 완료됐습니다.** 분류·선정·복원 보고서가 각각40개이며 이번 정리는 재학습이 아닙니다. 증강·반복 생성 이미지를 새 환자로 세지 않습니다.
++
++<a id="reading-level-2"></a>
++
++## LEVEL 2 - Explorer
++
++[LEVEL 2 · 프로젝트 안내](../../../docs/읽기안내/레벨2.md)
++
++| 분할 | 규모 | 의미 |
++|---|---|---|
++| 원본 | 1,097장 | OK 536(양성120+정상416), NG 561 |
++| 유사 계보 그룹 | 820그룹 | 동일 해시·64×64 RMSE≤5; 환자 ID 사용 안 함 |
++| 학습 | 생성7,006 / 원본769 / 그룹573 | 생성 OK 3,503·NG 3,503 |
++| 검증 | 생성1,497 / 원본164 / 그룹123 | 생성 OK 748·NG 749 |
++| 시험 | 생성1,497 / 원본164 / 그룹124 | 생성 OK 749·NG 748 |
++| 교집합 | source_id·source_group 0 | 이 자료의 계보 교집합; 환자 독립성 확정 아님 |
++
++| 비교 | 설정 |
++|---|---|
++| σ | 0, 1, 2, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128, 192, 256 |
++| split_trainable | Conv1 → 분리한 전송 텐서 → 서버; 기울기는 원래 Conv1 출력으로 반환 |
++| full_finetune | 연결된 계산 그래프; 초기화·분할·정밀도 경계 통일 |
++| 입력 | 512×512 회색조 → 3채널 → 강도별 DCT 가우시안 블러 → 정규화 |
++| 정답 정의 | OK는 양성·정상, NG는 악성 |
++
++**40조건은 같은 분할을 사용하는 비교 조건**입니다. 원본 대표164장과 유사 그룹124개를 각각 평가하며, 두 분모를 섞지 않습니다.
++
++<a id="reading-level-3"></a>
++
++## LEVEL 3 - Practitioner
++
++[LEVEL 3 · 프로젝트 안내](../../../docs/읽기안내/레벨3.md)
++
++| 파일 | 역할 | 사용 조건 |
++|---|---|---|
++| source/config.json | 실제 하이퍼파라미터 | 비공개 자료 경로 설정; 프로토콜·시드·분할 유지 |
++| source/run_training.py | 준비·검사·학습 명령 | 기본 명령은 학습; --help는 사용법 표시 |
++| source/src/fixed_data.py | 원본 계보 그룹화·실제 PNG 생성 계획 | 허가된 원본 필요; 원본은 포함하지 않음 |
++| source/src/training.py | 분류 모델 최적화 | 기존 가중치와 기록된 실행 환경 필요 |
++| source/src/reconstruction.py | 검증 자료로 선택한 복원 공격 | 개별 복원 기록은 로컬에 보존 |
++| results/summary.csv | 40조건 집계 비교 | 읽기 전용; 모델을 실행하지 않음 |
++
++```text
++python run_training.py --help
++```
++
++위 명령은 사용법 확인입니다. **학습을 다시 시작하지 않았습니다.** 학습에는 원본·가중치·고정 분할 자료와 원래 실행 환경이 별도로 필요합니다. 이 저장소의 집계 파일을 원본 학습 자료로 쓰지 않습니다.
++
++<a id="reading-level-4"></a>
++
++## LEVEL 4 - Advanced
++
++[LEVEL 4 · 프로젝트 안내](../../../docs/읽기안내/레벨4.md)
++
++| 계약 | 실제 설정 |
++|---|---|
++| 시드 | 42 |
++| 학습 종료 | 최대 200회; 최소 30회; 검증 손실 대기 25회; 최소 개선 0.0001 |
++| 배치 | 배치 2; 기울기 누적 4회; 명목 유효 배치 8 |
++| 최적화 | AdamW lr 0.0001, weight_decay 0.0001; label smoothing 0.02 |
++| 학습률 조절 | plateau patience 8, factor 0.5, minimum lr 0.000001 |
++| 정밀도 | 앞단·노출 특징 FP32; 학습 BF16; 평가 FP32·손실 FP64 |
++| BN | 실행 평균·분산 고정 |
++| 선택 | 검증 손실로만 선택; 시험 결과로 체크포인트를 고르지 않음 |
++| 복원기 | 최대 80회; 최소 20회; 대기 12회; 시드 20261122 |
++
++분할 모델과 전체 연결 모델의 초기화·데이터·정밀도 경계를 맞췄습니다. 결과가 같다는 사실만으로 독립 실행 실패나 파일 복사를 단정하지 않습니다. 전송 텐서 크기와 물리 네트워크 지연은 다른 측정입니다. 중간 실패·재개 기록과 최종40조건 완료를 구분합니다.
++
++<a id="reading-level-5"></a>
++
++## LEVEL 5 - Expert
++
++[LEVEL 5 · 프로젝트 안내](../../../docs/읽기안내/레벨5.md)
++
++| 지표 | 정의 | 해석 경계 |
++|---|---|---|
++| P0 | 100×clip(MSEselected/MSEprior,0,1) | 관측한 복원 오차 비율; 익명성 보장 아님 |
++| M1 | 100×(MSEfeature−MSEphoto)/MSEprior | 부호 있는 값; 음수도 유지 |
++| M2 / M3 | 100×sqrt(Pphoto×Pfeature); M3 multiplies canonical BA | P는 0~1 비율이며 이미 백분율로 변환한 값이 아님 |
++| M4 | 100×min(OKacc,NGacc)×sqrt(Pfeature,OK×Pfeature,NG) | 클래스별 성능을 반영한 관측 지표 |
++| M5 | 100×clip(1−SSIM,0,1) | 구조 유사도만 반영 |
++| M6 | 100×minimum observed attack/exposure MSE ratio | 사후 집계; 모델·공격 선택에 사용하지 않음 |
++| M7 | 100×((MSEfeature−MSEphoto)/MSEprior)×BAσ | BAσ≥BAσ0−0.05일 때만 정의; 나머지는 미정의 |
++| M8 / M9 | 100×min(Pphoto,Pfeature);100×min(Pfeature,OK,Pfeature,NG) | 단일 노출·클래스별 최솟값; 동시 관측 보장 아님 |
++| M10 | 100×harmonic_mean(BA,min(Pphoto,Pfeature)) | 분류 유용성·복원 저항성의 탐색적 절충 |
++
++동일·근접 원본의 계보 교집합0을 확인했지만 환자 ID를 사용하지 않았습니다. 원본 대표·유사 그룹·생성 이미지 평가를 따로 읽어야 합니다. 복원 공격의 종류·예산·검증 선택에 조건부인 결과이며 미지의 공격에 대한 보장이나 임상 진단 성능을 뜻하지 않습니다. 보고서 계보·집계 산술 검사는 모델 체크포인트 전체 재검증이나 외부 독립 재현과 구분합니다.
++
++## 전체40조건
++
++[집계 결과표](결과표.md)
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/results/full_finetune/sigma_0_classification.json" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/results/full_finetune/sigma_0_classification.json"
+new file mode 100644
+index 0000000..9073052
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/results/full_finetune/sigma_0_classification.json"	
+@@ -0,0 +1,731 @@
++{
++  "protocol": "input-blur-fixed10000-resnet50-multimetric-v12",
++  "run_id": "1bd1ba5a62d67ff7",
++  "sigma": 0,
++  "regime": "full_finetune",
++  "condition_id": "full_finetune:sigma_0",
++  "data_manifest_sha256": "02019cf5b0a8b80815de9b681a95313eac18c7d9a65273633a6eb5289db4c637",
++  "plan_sha256": "8991d66400977a6a6f89272094634493b28e03c869e0338a11e0fe8cf7d07bf4",
++  "source_copy_manifest_sha256": "ee6c65177e478730ae47409503192ffb285cf7c0597e29ce5d61c3713fe37ce6",
++  "classifier_input": "actual_saved_png8",
++  "double_blur": false,
++  "validation": {
++    "generated": {
++      "accuracy": 0.9939879759519038,
++      "n_images": 1497,
++      "n_correct": 1488,
++      "n_errors": 9,
++      "auc": 0.9937313923020356,
++      "pr_auc": 0.9912840540929501,
++      "balanced_accuracy": 0.9939839572192513,
++      "ok_accuracy": 0.9879679144385026,
++      "ng_accuracy": 1.0,
++      "ok_support": 748,
++      "ng_support": 749,
++      "sensitivity": 1.0,
++      "specificity": 0.9879679144385026,
++      "precision": 0.9881266490765171,
++      "negative_predictive_value": 1.0,
++      "f1": 0.9940278699402787,
++      "mcc": 0.9880472785698228,
++      "brier_score": 0.005998508434057132,
++      "ece_10_bins": 0.004051813818920724,
++      "confusion_matrix": [
++        [
++          739,
++          9
++        ],
++        [
++          0,
++          749
++        ]
++      ],
++      "threshold": 0.5,
++      "ranking_score": "raw_logits",
++      "evaluation_unit": "image",
++      "patient_grouping": false,
++      "loss": 0.03777541369007503,
++      "forward_precision": "fp32",
++      "loss_precision": "fp64_hard_labels"
++    },
++    "canonical_source": {
++      "accuracy": 0.9939024390243902,
++      "n_images": 164,
++      "n_correct": 163,
++      "n_errors": 1,
++      "auc": 0.9936011904761904,
++      "pr_auc": 0.9916878676676092,
++      "balanced_accuracy": 0.99375,
++      "ok_accuracy": 0.9875,
++      "ng_accuracy": 1.0,
++      "ok_support": 80,
++      "ng_support": 84,
++      "sensitivity": 1.0,
++      "specificity": 0.9875,
++      "precision": 0.9882352941176471,
++      "negative_predictive_value": 1.0,
++      "f1": 0.9940828402366864,
++      "mcc": 0.9878675786466405,
++      "brier_score": 0.0060793634790674705,
++      "ece_10_bins": 0.0039681200101554515,
++      "confusion_matrix": [
++        [
++          79,
++          1
++        ],
++        [
++          0,
++          84
++        ]
++      ],
++      "threshold": 0.5,
++      "ranking_score": "raw_logits",
++      "evaluation_unit": "image",
++      "patient_grouping": false
++    },
++    "canonical_group": {
++      "accuracy": 0.991869918699187,
++      "n_images": 123,
++      "n_correct": 122,
++      "n_errors": 1,
++      "auc": 0.992004264392324,
++      "pr_auc": 0.9914006525905401,
++      "balanced_accuracy": 0.9910714285714286,
++      "ok_accuracy": 0.9821428571428571,
++      "ng_accuracy": 1.0,
++      "ok_support": 56,
++      "ng_support": 67,
++      "sensitivity": 1.0,
++      "specificity": 0.9821428571428571,
++      "precision": 0.9852941176470589,
++      "negative_predictive_value": 1.0,
++      "f1": 0.9925925925925926,
++      "mcc": 0.9837172255439735,
++      "brier_score": 0.008070990046617505,
++      "ece_10_bins": 0.0019198602364832729,
++      "confusion_matrix": [
++        [
++          55,
++          1
++        ],
++        [
++          0,
++          67
++        ]
++      ],
++      "threshold": 0.5,
++      "ranking_score": "raw_logits",
++      "evaluation_unit": "image",
++      "patient_grouping": false
++    },
++    "per_source_class": {
++      "Bengin cases": {
++        "accuracy": 1.0,
++        "n_images": 170,
++        "n_correct": 170,
++        "n_errors": 0,
++        "auc": null,
++        "pr_auc": null,
++        "balanced_accuracy": 1.0,
++        "ok_accuracy": 1.0,
++        "ng_accuracy": null,
++        "ok_support": 170,
++        "ng_support": 0,
++        "sensitivity": null,
++        "specificity": 1.0,
++        "precision": null,
++        "negative_predictive_value": 1.0,
++        "f1": 0.0,
++        "mcc": 0.0,
++        "brier_score": 0.00013892971240370128,
++        "ece_10_bins": 0.010724043804770544,
++        "confusion_matrix": [
++          [
++            170,
++            0
++          ],
++          [
++            0,
++            0
++          ]
++        ],
++        "threshold": 0.5,
++        "ranking_score": "raw_logits",
++        "evaluation_unit": "image",
++        "patient_grouping": false
++      },
++      "Malignant cases": {
++        "accuracy": 1.0,
++        "n_images": 749,
++        "n_correct": 749,
++        "n_errors": 0,
++        "auc": null,
++        "pr_auc": null,
++        "balanced_accuracy": 1.0,
++        "ok_accuracy": null,
++        "ng_accuracy": 1.0,
++        "ok_support": 0,
++        "ng_support": 749,
++        "sensitivity": 1.0,
++        "specificity": null,
++        "precision": 1.0,
++        "negative_predictive_value": null,
++        "f1": 1.0,
++        "mcc": 0.0,
++        "brier_score": 0.00010696697841772431,
++        "ece_10_bins": 0.010147883133175717,
++        "confusion_matrix": [
++          [
++            0,
++            0
++          ],
++          [
++            0,
++            749
++          ]
++        ],
++        "threshold": 0.5,
++        "ranking_score": "raw_logits",
++        "evaluation_unit": "image",
++        "patient_grouping": false
++      },
++      "Normal cases": {
++        "accuracy": 0.9844290657439446,
++        "n_images": 578,
++        "n_correct": 569,
++        "n_errors": 9,
++        "auc": null,
++        "pr_auc": null,
++        "balanced_accuracy": 0.9844290657439446,
++        "ok_accuracy": 0.9844290657439446,
++        "ng_accuracy": null,
++        "ok_support": 578,
++        "ng_support": 0,
++        "sensitivity": null,
++        "specificity": 0.9844290657439446,
++        "precision": 0.0,
++        "negative_predictive_value": 1.0,
++        "f1": 0.0,
++        "mcc": 0.0,
++        "brier_score": 0.015356454684844333,
++        "ece_10_bins": 0.005810184475147806,
++        "confusion_matrix": [
++          [
++            569,
++            9
++          ],
++          [
++            0,
++            0
++          ]
++        ],
++        "threshold": 0.5,
++        "ranking_score": "raw_logits",
++        "evaluation_unit": "image",
++        "patient_grouping": false
++      }
++    },
++    "unique_source_images": 164,
++    "unique_source_groups": 123,
++    "note": "생성 사진 수는 독립 원본 수가 아닙니다. canonical_source는 원본별 첫 생성본, canonical_group은 유사 그룹당 한 원본입니다."
++  },
++  "test": {
++    "generated": {
++      "accuracy": 1.0,
++      "n_images": 1497,
++      "n_correct": 1497,
++      "n_errors": 0,
++      "auc": 1.0,
++      "pr_auc": 1.0,
++      "balanced_accuracy": 1.0,
++      "ok_accuracy": 1.0,
++      "ng_accuracy": 1.0,
++      "ok_support": 749,
++      "ng_support": 748,
++      "sensitivity": 1.0,
++      "specificity": 1.0,
++      "precision": 1.0,
++      "negative_predictive_value": 1.0,
++      "f1": 1.0,
++      "mcc": 1.0,
++      "brier_score": 0.0001581335677088199,
++      "ece_10_bins": 0.010194256677575954,
++      "confusion_matrix": [
++        [
++          749,
++          0
++        ],
++        [
++          0,
++          748
++        ]
++      ],
++      "threshold": 0.5,
++      "ranking_score": "raw_logits",
++      "evaluation_unit": "image",
++      "patient_grouping": false,
++      "loss": 0.010278498357145015,
++      "forward_precision": "fp32",
++      "loss_precision": "fp64_hard_labels"
++    },
++    "canonical_source": {
++      "accuracy": 1.0,
++      "n_images": 164,
++      "n_correct": 164,
++      "n_errors": 0,
++      "auc": 1.0,
++      "pr_auc": 0.9999999999999997,
++      "balanced_accuracy": 1.0,
++      "ok_accuracy": 1.0,
++      "ng_accuracy": 1.0,
++      "ok_support": 80,
++      "ng_support": 84,
++      "sensitivity": 1.0,
++      "specificity": 1.0,
++      "precision": 1.0,
++      "negative_predictive_value": 1.0,
++      "f1": 1.0,
++      "mcc": 1.0,
++      "brier_score": 9.825154864302923e-05,
++      "ece_10_bins": 0.009898723020004718,
++      "confusion_matrix": [
++        [
++          80,
++          0
++        ],
++        [
++          0,
++          84
++        ]
++      ],
++      "threshold": 0.5,
++      "ranking_score": "raw_logits",
++      "evaluation_unit": "image",
++      "patient_grouping": false
++    },
++    "canonical_group": {
++      "accuracy": 1.0,
++      "n_images": 124,
++      "n_correct": 124,
++      "n_errors": 0,
++      "auc": 1.0,
++      "pr_auc": 1.0000000000000002,
++      "balanced_accuracy": 1.0,
++      "ok_accuracy": 1.0,
++      "ng_accuracy": 1.0,
++      "ok_support": 57,
++      "ng_support": 67,
++      "sensitivity": 1.0,
++      "specificity": 1.0,
++      "precision": 1.0,
++      "negative_predictive_value": 1.0,
++      "f1": 1.0,
++      "mcc": 1.0,
++      "brier_score": 9.728378259652659e-05,
++      "ece_10_bins": 0.009862297661658248,
++      "confusion_matrix": [
++        [
++          57,
++          0
++        ],
++        [
++          0,
++          67
++        ]
++      ],
++      "threshold": 0.5,
++      "ranking_score": "raw_logits",
++      "evaluation_unit": "image",
++      "patient_grouping": false
++    },
++    "per_source_class": {
++      "Bengin cases": {
++        "accuracy": 1.0,
++        "n_images": 170,
++        "n_correct": 170,
++        "n_errors": 0,
++        "auc": null,
++        "pr_auc": null,
++        "balanced_accuracy": 1.0,
++        "ok_accuracy": 1.0,
++        "ng_accuracy": null,
++        "ok_support": 170,
++        "ng_support": 0,
++        "sensitivity": null,
++        "specificity": 1.0,
++        "precision": null,
++        "negative_predictive_value": 1.0,
++        "f1": 0.0,
++        "mcc": 0.0,
++        "brier_score": 9.427680729597709e-05,
++        "ece_10_bins": 0.009709548331662377,
++        "confusion_matrix": [
++          [
++            170,
++            0
++          ],
++          [
++            0,
++            0
++          ]
++        ],
++        "threshold": 0.5,
++        "ranking_score": "raw_logits",
++        "evaluation_unit": "image",
++        "patient_grouping": false
++      },
++      "Malignant cases": {
++        "accuracy": 1.0,
++        "n_images": 748,
++        "n_correct": 748,
++        "n_errors": 0,
++        "auc": null,
++        "pr_auc": null,
++        "balanced_accuracy": 1.0,
++        "ok_accuracy": null,
++        "ng_accuracy": 1.0,
++        "ok_support": 0,
++        "ng_support": 748,
++        "sensitivity": 1.0,
++        "specificity": null,
++        "precision": 1.0,
++        "negative_predictive_value": null,
++        "f1": 1.0,
++        "mcc": 0.0,
++        "brier_score": 0.00015884551920878278,
++        "ece_10_bins": 0.010239981000784534,
++        "confusion_matrix": [
++          [
++            0,
++            0
++          ],
++          [
++            0,
++            748
++          ]
++        ],
++        "threshold": 0.5,
++        "ranking_score": "raw_logits",
++        "evaluation_unit": "image",
++        "patient_grouping": false
++      },
++      "Normal cases": {
++        "accuracy": 1.0,
++        "n_images": 579,
++        "n_correct": 579,
++        "n_errors": 0,
++        "auc": null,
++        "pr_auc": null,
++        "balanced_accuracy": 1.0,
++        "ok_accuracy": 1.0,
++        "ng_accuracy": null,
++        "ok_support": 579,
++        "ng_support": 0,
++        "sensitivity": null,
++        "specificity": 1.0,
++        "precision": null,
++        "negative_predictive_value": 1.0,
++        "f1": 0.0,
++        "mcc": 0.0,
++        "brier_score": 0.0001759627724552984,
++        "ece_10_bins": 0.010277501280417333,
++        "confusion_matrix": [
++          [
++            579,
++            0
++          ],
++          [
++            0,
++            0
++          ]
++        ],
++        "threshold": 0.5,
++        "ranking_score": "raw_logits",
++        "evaluation_unit": "image",
++        "patient_grouping": false
++      }
++    },
++    "unique_source_images": 164,
++    "unique_source_groups": 124,
++    "note": "생성 사진 수는 독립 원본 수가 아닙니다. canonical_source는 원본별 첫 생성본, canonical_group은 유사 그룹당 한 원본입니다."
++  },
++  "test_tta_hflip2": {
++    "generated": {
++      "accuracy": 1.0,
++      "n_images": 1497,
++      "n_correct": 1497,
++      "n_errors": 0,
++      "auc": 0.9999999999999999,
++      "pr_auc": 1.0,
++      "balanced_accuracy": 1.0,
++      "ok_accuracy": 1.0,
++      "ng_accuracy": 1.0,
++      "ok_support": 749,
++      "ng_support": 748,
++      "sensitivity": 1.0,
++      "specificity": 1.0,
++      "precision": 1.0,
++      "negative_predictive_value": 1.0,
++      "f1": 1.0,
++      "mcc": 1.0,
++      "brier_score": 0.00011684184280208595,
++      "ece_10_bins": 0.010059283957258535,
++      "confusion_matrix": [
++        [
++          749,
++          0
++        ],
++        [
++          0,
++          748
++        ]
++      ],
++      "threshold": 0.5,
++      "ranking_score": "raw_logits",
++      "evaluation_unit": "image",
++      "patient_grouping": false,
++      "loss": 0.010118791861027345
++    },
++    "canonical_source": {
++      "accuracy": 1.0,
++      "n_images": 164,
++      "n_correct": 164,
++      "n_errors": 0,
++      "auc": 1.0,
++      "pr_auc": 0.9999999999999998,
++      "balanced_accuracy": 1.0,
++      "ok_accuracy": 1.0,
++      "ng_accuracy": 1.0,
++      "ok_support": 80,
++      "ng_support": 84,
++      "sensitivity": 1.0,
++      "specificity": 1.0,
++      "precision": 1.0,
++      "negative_predictive_value": 1.0,
++      "f1": 1.0,
++      "mcc": 1.0,
++      "brier_score": 9.876627770578068e-05,
++      "ece_10_bins": 0.009915411399339491,
++      "confusion_matrix": [
++        [
++          80,
++          0
++        ],
++        [
++          0,
++          84
++        ]
++      ],
++      "threshold": 0.5,
++      "ranking_score": "raw_logits",
++      "evaluation_unit": "image",
++      "patient_grouping": false
++    },
++    "canonical_group": {
++      "accuracy": 1.0,
++      "n_images": 124,
++      "n_correct": 124,
++      "n_errors": 0,
++      "auc": 1.0,
++      "pr_auc": 1.0000000000000002,
++      "balanced_accuracy": 1.0,
++      "ok_accuracy": 1.0,
++      "ng_accuracy": 1.0,
++      "ok_support": 57,
++      "ng_support": 67,
++      "sensitivity": 1.0,
++      "specificity": 1.0,
++      "precision": 1.0,
++      "negative_predictive_value": 1.0,
++      "f1": 1.0,
++      "mcc": 1.0,
++      "brier_score": 9.737249965694307e-05,
++      "ece_10_bins": 0.009866485691987448,
++      "confusion_matrix": [
++        [
++          57,
++          0
++        ],
++        [
++          0,
++          67
++        ]
++      ],
++      "threshold": 0.5,
++      "ranking_score": "raw_logits",
++      "evaluation_unit": "image",
++      "patient_grouping": false
++    },
++    "per_source_class": {
++      "Bengin cases": {
++        "accuracy": 1.0,
++        "n_images": 170,
++        "n_correct": 170,
++        "n_errors": 0,
++        "auc": null,
++        "pr_auc": null,
++        "balanced_accuracy": 1.0,
++        "ok_accuracy": 1.0,
++        "ng_accuracy": null,
++        "ok_support": 170,
++        "ng_support": 0,
++        "sensitivity": null,
++        "specificity": 1.0,
++        "precision": null,
++        "negative_predictive_value": 1.0,
++        "f1": 0.0,
++        "mcc": 0.0,
++        "brier_score": 9.426253759330127e-05,
++        "ece_10_bins": 0.009708832695937142,
++        "confusion_matrix": [
++          [
++            170,
++            0
++          ],
++          [
++            0,
++            0
++          ]
++        ],
++        "threshold": 0.5,
++        "ranking_score": "raw_logits",
++        "evaluation_unit": "image",
++        "patient_grouping": false
++      },
++      "Malignant cases": {
++        "accuracy": 1.0,
++        "n_images": 748,
++        "n_correct": 748,
++        "n_errors": 0,
++        "auc": null,
++        "pr_auc": null,
++        "balanced_accuracy": 1.0,
++        "ok_accuracy": null,
++        "ng_accuracy": 1.0,
++        "ok_support": 0,
++        "ng_support": 748,
++        "sensitivity": 1.0,
++        "specificity": null,
++        "precision": 1.0,
++        "negative_predictive_value": null,
++        "f1": 1.0,
++        "mcc": 0.0,
++        "brier_score": 0.00011647857068522564,
++        "ece_10_bins": 0.010110585678607578,
++        "confusion_matrix": [
++          [
++            0,
++            0
++          ],
++          [
++            0,
++            748
++          ]
++        ],
++        "threshold": 0.5,
++        "ranking_score": "raw_logits",
++        "evaluation_unit": "image",
++        "patient_grouping": false
++      },
++      "Normal cases": {
++        "accuracy": 1.0,
++        "n_images": 579,
++        "n_correct": 579,
++        "n_errors": 0,
++        "auc": null,
++        "pr_auc": null,
++        "balanced_accuracy": 1.0,
++        "ok_accuracy": 1.0,
++        "ng_accuracy": null,
++        "ok_support": 579,
++        "ng_support": 0,
++        "sensitivity": null,
++        "specificity": 1.0,
++        "precision": null,
++        "negative_predictive_value": 1.0,
++        "f1": 0.0,
++        "mcc": 0.0,
++        "brier_score": 0.00012394065010589407,
++        "ece_10_bins": 0.010095904038183447,
++        "confusion_matrix": [
++          [
++            579,
++            0
++          ],
++          [
++            0,
++            0
++          ]
++        ],
++        "threshold": 0.5,
++        "ranking_score": "raw_logits",
++        "evaluation_unit": "image",
++        "patient_grouping": false
++      }
++    },
++    "unique_source_images": 164,
++    "unique_source_groups": 124,
++    "note": "생성 사진 수는 독립 원본 수가 아닙니다. canonical_source는 원본별 첫 생성본, canonical_group은 유사 그룹당 한 원본입니다.",
++    "policy": "identity_plus_left_right_flip_soft_probability_average_2views",
++    "used_for_model_selection": false
++  },
++  "epochs_ran": 61,
++  "best_epoch": 36,
++  "stop_reason": "early_stopping_validation_loss",
++  "best_validation_loss": 0.03777541369007503,
++  "checkpoint_sha256": "0ee393b58c386144c7b9bdfdcb8c6d328163b7b25f67876ad9dae2a78e566f9a",
++  "model_state_sha256": "618363de152ae10f23372210361c83001b7c7a87d0a140ae5bd37868ea586dba",
++  "completed_at": "2026-11-22T18:55:55.068+09:00",
++  "test_selection_used": false,
++  "eval_optimizer_steps": 0,
++  "training_policy": {
++    "epochs": 200,
++    "batch_size": 2,
++    "gradient_accumulation_steps": 4,
++    "train_flip_probability": 0.25,
++    "seed": 42,
++    "precision": "bf16",
++    "early_stopping_enabled": true,
++    "early_stopping_min_epochs": 30,
++    "early_stopping_patience": 25,
++    "min_delta": 0.0001,
++    "dropout": 0.3,
++    "learning_rate": 0.0001,
++    "weight_decay": 0.0001,
++    "scheduler_patience": 8,
++    "scheduler_factor": 0.5,
++    "min_learning_rate": 1e-06,
++    "label_smoothing": 0.02,
++    "gradient_clip_norm": 1.0,
++    "input": "actual_saved_png8",
++    "online_image_augmentation": "horizontal_flip_train_only_0.25",
++    "oversample_after_split": false,
++    "validation_and_test_smoothing": 0.0,
++    "selection": "minimum_validation_raw_hard_label_loss",
++    "split_boundary": "conv1"
++  },
++  "early_stopping": {
++    "patience": 25,
++    "min_delta": 0.0001,
++    "min_epochs": 30,
++    "enabled": true,
++    "best_loss": 0.03777541369007503,
++    "best_epoch": 36,
++    "meaningful_best": 0.03777541369007503,
++    "stale_epochs": 25,
++    "stop_reason": "early_stopping_validation_loss"
++  },
++  "pipeline": {
++    "blur_domain": "input_image",
++    "sigma_unit": "resized_image_pixels",
++    "image_size": 512,
++    "transform_order": "copied_source_fixed_oversample_sigma0_png8_copy_blur_png8_load_normalize_conv1",
++    "exposed_feature_dtype": "float32",
++    "classifier_input": "materialized_png8",
++    "classifier_applies_blur_again": false,
++    "split_unit": "source_image_lineage_group",
++    "stage12_training": "microbatch2_accum4_bn_running_stats_frozen_trainonly_hflip25_validation_best200",
++    "batch_norm_running_stats_policy": "freeze_running_stats_train_gamma_beta"
++  },
++  "training_metrics_note": "학습 수치는 Dropout 활성 온라인 예측이며 학습 손실에는 label smoothing 0.02가 포함됩니다. 검증/시험은 eval 모드와 hard-label 손실입니다."
++}
+\ No newline at end of file
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/results/full_finetune/sigma_0_privacy.json" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/results/full_finetune/sigma_0_privacy.json"
+new file mode 100644
+index 0000000..aff5cd7
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/results/full_finetune/sigma_0_privacy.json"	
+@@ -0,0 +1,60 @@
++{
++  "run_id": "1bd1ba5a62d67ff7",
++  "sigma": 0,
++  "regime": "full_finetune",
++  "scores": {
++    "version": "stage12-multimetric-candidates-v1",
++    "P0_baseline_blurred_0to100": 0.0,
++    "P0_baseline_feature_0to100": 0.0,
++    "M1_edge_increment_signed": 0.0,
++    "M2_joint_exposure_resistance_0to100": 0.0,
++    "M3_utility_conditioned_joint_0to100": 0.0,
++    "M4_class_fair_feature_0to100": 0.0,
++    "M5_structural_nonreconstruction_0to100": 0.000474,
++    "M6_worst_attack_observed_0to100": 0.0,
++    "M7_accuracy_preserved_edge_increment_signed": 0.0,
++    "M8_worst_exposure_0to100": 0.0,
++    "M9_worst_class_feature_0to100": 0.0,
++    "M10_utility_privacy_harmonic_0to100": 0.0,
++    "class_privacy_relative": {
++      "OK": {
++        "n": 80,
++        "selected_mse": 8.163167114536313e-12,
++        "prior_mse": 0.04007591426039148,
++        "relative_resistance": 2.0369259853927462e-10
++      },
++      "NG": {
++        "n": 84,
++        "selected_mse": 5.749689959752791e-12,
++        "prior_mse": 0.05991109081966114,
++        "relative_resistance": 9.597037678816398e-11
++      }
++    },
++    "canonical_test_balanced_accuracy": 1.0,
++    "canonical_test_ok_accuracy": 1.0,
++    "canonical_test_ng_accuracy": 1.0,
++    "reference_sigma0_balanced_accuracy": 1.0,
++    "formulae": {
++      "P0": "100 clamp(mean(MSE_selected)/mean(MSE_training_mean_prior),0,1)",
++      "M1": "100 (mean(MSE_feature)-mean(MSE_blurred))/mean(MSE_prior) ; signed, NO clipping",
++      "M2": "100 sqrt(P_blurred_fraction * P_feature_fraction)",
++      "M3": "100 BA_canonical * sqrt(P_blurred_fraction * P_feature_fraction)",
++      "M4": "100 min(OK_acc,NG_acc)_canonical * sqrt(P_feature_OK * P_feature_NG)",
++      "M5": "100 clamp(1 - SSIM_selected_feature,0,1)",
++      "M6": "100 min_{photo,feature; declared attacks except prior} clamp(MSE_attack/MSE_prior,0,1)",
++      "M7": "if BA_sigma >= BA_sigma0-0.05 : 100 (MSE_feature-MSE_blur)/MSE_prior * BA_sigma ; else null",
++      "M8": "100 * min(privacy_photo_fraction, privacy_feature_fraction)",
++      "M9": "100 * min(privacy_feature_OK, privacy_feature_NG)",
++      "M10": "100 * harmonic_mean(BA_canonical, min(photo_privacy,feature_privacy))"
++    },
++    "notes": [
++      "탐색용 제안 지표; 수학적 신규성·임상 효용·안전성 미검증.",
++      "M6은 시험셋 공격 후보의 최솟값으로 정한 관찰적 위험 하한이며 모델 선택에는 사용하지 않음.",
++      "M3/M4는 분류 품질과 복원 난이도의 사전 지정 결합값일 뿐 확률적 개인정보 보호 보장이 아님.",
++      "M1은 음수 가능: 피처맵이 블러 사진보다 이 공격에서 더 쉽게 복원됨.",
++      "M8은 사진이나 피처맵 중 한 종류가 노출되는 두 시나리오의 보수적 요약이며 두 입력을 동시에 얻은 공격자의 보장은 아님.",
++      "가능하면 환자 독립 분리와 외부 자료로 별도 검증 필요."
++    ]
++  },
++  "created_at": "2026-11-22T19:48:59.740+09:00"
++}
+\ No newline at end of file
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/results/full_finetune/sigma_0_reconstruction.json" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/results/full_finetune/sigma_0_reconstruction.json"
+new file mode 100644
+index 0000000..6ec1c89
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/results/full_finetune/sigma_0_reconstruction.json"	
+@@ -0,0 +1,2692 @@
++{
++  "binding": {
++    "run_id": "1bd1ba5a62d67ff7",
++    "sigma": 0.0,
++    "regime": "full_finetune",
++    "selection": {
++      "protocol": "input-blur-fixed10000-resnet50-multimetric-v12",
++      "experiment_instance_id": "19750f36a1b1b7c8db876aee2c97bb29",
++      "run_id": "1bd1ba5a62d67ff7",
++      "sigma": 0,
++      "regime": "full_finetune",
++      "condition_id": "full_finetune:sigma_0",
++      "data_manifest_sha256": "02019cf5b0a8b80815de9b681a95313eac18c7d9a65273633a6eb5289db4c637",
++      "plan_sha256": "8991d66400977a6a6f89272094634493b28e03c869e0338a11e0fe8cf7d07bf4",
++      "source_copy_manifest_sha256": "ee6c65177e478730ae47409503192ffb285cf7c0597e29ce5d61c3713fe37ce6",
++      "classifier_input": "actual_saved_png8",
++      "double_blur": false,
++      "checkpoint_sha256": "0ee393b58c386144c7b9bdfdcb8c6d328163b7b25f67876ad9dae2a78e566f9a",
++      "model_state_sha256": "618363de152ae10f23372210361c83001b7c7a87d0a140ae5bd37868ea586dba",
++      "best_epoch": 36,
++      "epochs_ran": 61,
++      "split_boundary": "conv1",
++      "pipeline": {
++        "blur_domain": "input_image",
++        "sigma_unit": "resized_image_pixels",
++        "image_size": 512,
++        "transform_order": "copied_source_fixed_oversample_sigma0_png8_copy_blur_png8_load_normalize_conv1",
++        "exposed_feature_dtype": "float32",
++        "classifier_input": "materialized_png8",
++        "classifier_applies_blur_again": false,
++        "split_unit": "source_image_lineage_group",
++        "stage12_training": "microbatch2_accum4_bn_running_stats_frozen_trainonly_hflip25_validation_best200",
++        "batch_norm_running_stats_policy": "freeze_running_stats_train_gamma_beta"
++      }
++    },
++    "budget": {
++      "decoder_epochs": 80,
++      "decoder_min_epochs": 20,
++      "decoder_patience": 12,
++      "batch_size": 2,
++      "learning_rate": 0.001,
++      "weight_decay": 1e-05,
++      "seed": 20261122,
++      "conv_inverse_iterations": 96,
++      "conv_inverse_ridge": 1e-06,
++      "conv_inverse_tolerance": 1e-06,
++      "deblur_alphas": [
++        1e-12,
++        1e-09,
++        1e-06,
++        0.001,
++        0.1,
++        1.0
++      ]
++    },
++    "canonical_data_sha256": "48ed9c2b79b8cf863882ec53dcdf7acf64092210c03ddee9219eac8cf981b591",
++    "target": "unaugmented_sigma0_png8_per_source",
++    "observation": "actual_saved_sigma_png8_or_conv1_fp32"
++  },
++  "exposures": {
++    "blurred_image": {
++      "privacy_score": 0.0,
++      "relative_mse_unclipped": 0.0,
++      "selected_test_mse": 0.0,
++      "prior_test_mse": 0.05023539493709058,
++      "privacy_score_group_bootstrap_ci95": [
++        0.0,
++        0.0
++      ],
++      "n_source_images": 164,
++      "n_source_groups": 124,
++      "formula": "100 * clip(mean(selected_test_mse) / mean(train_mean_prior_test_mse), 0, 1)",
++      "meaning": "0: 원본 픽셀 복원이 쉬움, 100: 이 공격 예산에서 평균 영상 사전정보보다 개선되지 않음",
++      "limitation": "실험상 복원 난이도 지표. 보안 확률·차등 프라이버시·환자 신원 보호 보장이 아님.",
++      "undefined_reason": null,
++      "selected_attack": "copy_blurred",
++      "selected_alpha": 1e-12,
++      "alpha_validation_search": [
++        {
++          "alpha": 1e-12,
++          "validation_mse": 1.619797431744128e-14
++        },
++        {
++          "alpha": 1e-09,
++          "validation_mse": 1.619797431744128e-14
++        },
++        {
++          "alpha": 1e-06,
++          "validation_mse": 8.507831203124976e-14
++        },
++        {
++          "alpha": 0.001,
++          "validation_mse": 5.243164154296435e-08
++        },
++        {
++          "alpha": 0.1,
++          "validation_mse": 0.0004339647836994465
++        },
++        {
++          "alpha": 1.0,
++          "validation_mse": 0.013127379106335678
++        }
++      ],
++      "test_metrics": {
++        "n_images": 164,
++        "mse": 0.0,
++        "rmse": 0.0,
++        "mae": 0.0,
++        "psnr_db": null,
++        "psnr_is_infinite": true,
++        "ssim": 0.9999963543037089,
++        "pcc": 1.0,
++        "pcc_valid_images": 164,
++        "ssim_ge_080_rate": 1.0,
++        "ssim_ge_090_rate": 1.0,
++        "perfect_pixel_images": 164,
++        "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++        "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++        "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++        "center50": {
++          "n_images": 164,
++          "mse": 0.0,
++          "rmse": 0.0,
++          "mae": 0.0,
++          "psnr_db": null,
++          "psnr_is_infinite": true,
++          "ssim": 0.9999994679195124,
++          "pcc": 1.0,
++          "pcc_valid_images": 164,
++          "ssim_ge_080_rate": 1.0,
++          "ssim_ge_090_rate": 1.0,
++          "perfect_pixel_images": 164,
++          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++          "region": "fixed central 50% width and height; not a lung segmentation"
++        }
++      },
++      "validation_metrics": {
++        "mean_prior": {
++          "n_images": 164,
++          "mse": 0.052509495066893806,
++          "rmse": 0.2291495037456852,
++          "mae": 0.1650131041137048,
++          "psnr_db": 12.797621578835027,
++          "psnr_is_infinite": false,
++          "ssim": 0.5506073620352077,
++          "pcc": 0.6717933748139916,
++          "pcc_valid_images": 164,
++          "ssim_ge_080_rate": 0.0,
++          "ssim_ge_090_rate": 0.0,
++          "perfect_pixel_images": 0,
++          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++          "center50": {
++            "n_images": 164,
++            "mse": 0.061578232557892854,
++            "rmse": 0.24814961728338986,
++            "mae": 0.20856515588818,
++            "psnr_db": 12.105727805411341,
++            "psnr_is_infinite": false,
++            "ssim": 0.4023226632441326,
++            "pcc": 0.45057122951323325,
++            "pcc_valid_images": 164,
++            "ssim_ge_080_rate": 0.0,
++            "ssim_ge_090_rate": 0.0,
++            "perfect_pixel_images": 0,
++            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++            "region": "fixed central 50% width and height; not a lung segmentation"
++          }
++        },
++        "learned_decoder": {
++          "n_images": 164,
++          "mse": 3.152936627318877e-05,
++          "rmse": 0.0056151016262565336,
++          "mae": 0.002440157979573485,
++          "psnr_db": 45.012847582981806,
++          "psnr_is_infinite": false,
++          "ssim": 0.9979100423615154,
++          "pcc": 0.999842322963805,
++          "pcc_valid_images": 164,
++          "ssim_ge_080_rate": 1.0,
++          "ssim_ge_090_rate": 1.0,
++          "perfect_pixel_images": 0,
++          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++          "center50": {
++            "n_images": 164,
++            "mse": 5.4361874922958454e-05,
++            "rmse": 0.007373050584592408,
++            "mae": 0.003479537171249681,
++            "psnr_db": 42.64705573009213,
++            "psnr_is_infinite": false,
++            "ssim": 0.9968891609005812,
++            "pcc": 0.9996678608690568,
++            "pcc_valid_images": 164,
++            "ssim_ge_080_rate": 1.0,
++            "ssim_ge_090_rate": 1.0,
++            "perfect_pixel_images": 0,
++            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++            "region": "fixed central 50% width and height; not a lung segmentation"
++          }
++        },
++        "copy_blurred": {
++          "n_images": 164,
++          "mse": 0.0,
++          "rmse": 0.0,
++          "mae": 0.0,
++          "psnr_db": null,
++          "psnr_is_infinite": true,
++          "ssim": 0.9999956557663475,
++          "pcc": 1.0,
++          "pcc_valid_images": 164,
++          "ssim_ge_080_rate": 1.0,
++          "ssim_ge_090_rate": 1.0,
++          "perfect_pixel_images": 164,
++          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++          "center50": {
++            "n_images": 164,
++            "mse": 0.0,
++            "rmse": 0.0,
++            "mae": 0.0,
++            "psnr_db": null,
++            "psnr_is_infinite": true,
++            "ssim": 0.9999997815707835,
++            "pcc": 1.0,
++            "pcc_valid_images": 164,
++            "ssim_ge_080_rate": 1.0,
++            "ssim_ge_090_rate": 1.0,
++            "perfect_pixel_images": 164,
++            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++            "region": "fixed central 50% width and height; not a lung segmentation"
++          }
++        },
++        "whitebox_inverse": {
++          "n_images": 164,
++          "mse": 1.619797431744128e-14,
++          "rmse": 1.2727126273217094e-07,
++          "mae": 9.746534976110117e-08,
++          "psnr_db": 137.90539293961342,
++          "psnr_is_infinite": false,
++          "ssim": 0.9999967119315776,
++          "pcc": 0.9999999999999422,
++          "pcc_valid_images": 164,
++          "ssim_ge_080_rate": 1.0,
++          "ssim_ge_090_rate": 1.0,
++          "perfect_pixel_images": 0,
++          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++          "center50": {
++            "n_images": 164,
++            "mse": 2.297577495405297e-14,
++            "rmse": 1.515776202282282e-07,
++            "mae": 1.1915546160596977e-07,
++            "psnr_db": 136.3872983129798,
++            "psnr_is_infinite": false,
++            "ssim": 0.9999994726442709,
++            "pcc": 0.9999999999999067,
++            "pcc_valid_images": 164,
++            "ssim_ge_080_rate": 1.0,
++            "ssim_ge_090_rate": 1.0,
++            "perfect_pixel_images": 0,
++            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++            "region": "fixed central 50% width and height; not a lung segmentation"
++          }
++        }
++      },
++      "test_all_attacks": {
++        "mean_prior": {
++          "n_images": 164,
++          "mse": 0.05023539493709058,
++          "rmse": 0.22413253877358053,
++          "mae": 0.16134762283371437,
++          "psnr_db": 12.989901790852539,
++          "psnr_is_infinite": false,
++          "ssim": 0.5509541008803176,
++          "pcc": 0.6823082986647957,
++          "pcc_valid_images": 164,
++          "ssim_ge_080_rate": 0.0,
++          "ssim_ge_090_rate": 0.0,
++          "perfect_pixel_images": 0,
++          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++          "center50": {
++            "n_images": 164,
++            "mse": 0.058682581984840054,
++            "rmse": 0.24224488020356602,
++            "mae": 0.20438146613964825,
++            "psnr_db": 12.314907858120716,
++            "psnr_is_infinite": false,
++            "ssim": 0.4055782902713229,
++            "pcc": 0.48946158408300783,
++            "pcc_valid_images": 164,
++            "ssim_ge_080_rate": 0.0,
++            "ssim_ge_090_rate": 0.0,
++            "perfect_pixel_images": 0,
++            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++            "region": "fixed central 50% width and height; not a lung segmentation"
++          }
++        },
++        "learned_decoder": {
++          "n_images": 164,
++          "mse": 2.4697880447714265e-05,
++          "rmse": 0.004969696212819679,
++          "mae": 0.0022611016127090148,
++          "psnr_db": 46.07340315945167,
++          "psnr_is_infinite": false,
++          "ssim": 0.9979524848664679,
++          "pcc": 0.999863345997794,
++          "pcc_valid_images": 164,
++          "ssim_ge_080_rate": 1.0,
++          "ssim_ge_090_rate": 1.0,
++          "perfect_pixel_images": 0,
++          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++          "center50": {
++            "n_images": 164,
++            "mse": 4.301105311713709e-05,
++            "rmse": 0.0065582812624297455,
++            "mae": 0.0031950084918750507,
++            "psnr_db": 43.66419923701147,
++            "psnr_is_infinite": false,
++            "ssim": 0.9969303182712416,
++            "pcc": 0.9997167815884591,
++            "pcc_valid_images": 164,
++            "ssim_ge_080_rate": 1.0,
++            "ssim_ge_090_rate": 1.0,
++            "perfect_pixel_images": 0,
++            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++            "region": "fixed central 50% width and height; not a lung segmentation"
++          }
++        },
++        "copy_blurred": {
++          "n_images": 164,
++          "mse": 0.0,
++          "rmse": 0.0,
++          "mae": 0.0,
++          "psnr_db": null,
++          "psnr_is_infinite": true,
++          "ssim": 0.9999963543037089,
++          "pcc": 1.0,
++          "pcc_valid_images": 164,
++          "ssim_ge_080_rate": 1.0,
++          "ssim_ge_090_rate": 1.0,
++          "perfect_pixel_images": 164,
++          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++          "center50": {
++            "n_images": 164,
++            "mse": 0.0,
++            "rmse": 0.0,
++            "mae": 0.0,
++            "psnr_db": null,
++            "psnr_is_infinite": true,
++            "ssim": 0.9999994679195124,
++            "pcc": 1.0,
++            "pcc_valid_images": 164,
++            "ssim_ge_080_rate": 1.0,
++            "ssim_ge_090_rate": 1.0,
++            "perfect_pixel_images": 164,
++            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++            "region": "fixed central 50% width and height; not a lung segmentation"
++          }
++        },
++        "whitebox_inverse": {
++          "n_images": 164,
++          "mse": 1.5894592682684676e-14,
++          "rmse": 1.260737588980541e-07,
++          "mae": 9.645252687544903e-08,
++          "psnr_db": 137.98750596904856,
++          "psnr_is_infinite": false,
++          "ssim": 0.9999972614573269,
++          "pcc": 0.9999999999999418,
++          "pcc_valid_images": 164,
++          "ssim_ge_080_rate": 1.0,
++          "ssim_ge_090_rate": 1.0,
++          "perfect_pixel_images": 0,
++          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++          "center50": {
++            "n_images": 164,
++            "mse": 2.2789287099478988e-14,
++            "rmse": 1.5096121057900599e-07,
++            "mae": 1.1832233915689225e-07,
++            "psnr_db": 136.42269260322257,
++            "psnr_is_infinite": false,
++            "ssim": 0.9999993101852697,
++            "pcc": 0.9999999999999074,
++            "pcc_valid_images": 164,
++            "ssim_ge_080_rate": 1.0,
++            "ssim_ge_090_rate": 1.0,
++            "perfect_pixel_images": 0,
++            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++            "region": "fixed central 50% width and height; not a lung segmentation"
++          }
++        }
++      },
++      "test_by_class": {
++        "OK": {
++          "n_images": 80,
++          "mse": 0.0,
++          "rmse": 0.0,
++          "mae": 0.0,
++          "psnr_db": null,
++          "psnr_is_infinite": true,
++          "ssim": 0.9999956175684929,
++          "pcc": 1.0,
++          "pcc_valid_images": 80,
++          "ssim_ge_080_rate": 1.0,
++          "ssim_ge_090_rate": 1.0,
++          "perfect_pixel_images": 80,
++          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++          "center50": {
++            "n_images": 80,
++            "mse": 0.0,
++            "rmse": 0.0,
++            "mae": 0.0,
++            "psnr_db": null,
++            "psnr_is_infinite": true,
++            "ssim": 0.9999998845160007,
++            "pcc": 1.0,
++            "pcc_valid_images": 80,
++            "ssim_ge_080_rate": 1.0,
++            "ssim_ge_090_rate": 1.0,
++            "perfect_pixel_images": 80,
++            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++            "region": "fixed central 50% width and height; not a lung segmentation"
++          }
++        },
++        "NG": {
++          "n_images": 84,
++          "mse": 0.0,
++          "rmse": 0.0,
++          "mae": 0.0,
++          "psnr_db": null,
++          "psnr_is_infinite": true,
++          "ssim": 0.9999970559562955,
++          "pcc": 1.0,
++          "pcc_valid_images": 84,
++          "ssim_ge_080_rate": 1.0,
++          "ssim_ge_090_rate": 1.0,
++          "perfect_pixel_images": 84,
++          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++          "center50": {
++            "n_images": 84,
++            "mse": 0.0,
++            "rmse": 0.0,
++            "mae": 0.0,
++            "psnr_db": null,
++            "psnr_is_infinite": true,
++            "ssim": 0.9999990711609522,
++            "pcc": 1.0,
++            "pcc_valid_images": 84,
++            "ssim_ge_080_rate": 1.0,
++            "ssim_ge_090_rate": 1.0,
++            "perfect_pixel_images": 84,
++            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++            "region": "fixed central 50% width and height; not a lung segmentation"
++          }
++        }
++      },
++      "decoder": {
++        "best_epoch": 79,
++        "epochs_ran": 80,
++        "early_stopped": false,
++        "best_validation_mse": 3.152936614430762e-05
++      },
++      "whitebox_test_diagnostics": []
++    },
++    "split_feature": {
++      "privacy_score": 1.3789074212694278e-08,
++      "relative_mse_unclipped": 1.3789074212694278e-10,
++      "selected_test_mse": 6.926995888915484e-12,
++      "prior_test_mse": 0.05023539493709058,
++      "privacy_score_group_bootstrap_ci95": [
++        1.2337696774287993e-08,
++        1.5402666245788108e-08
++      ],
++      "n_source_images": 164,
++      "n_source_groups": 124,
++      "formula": "100 * clip(mean(selected_test_mse) / mean(train_mean_prior_test_mse), 0, 1)",
++      "meaning": "0: 원본 픽셀 복원이 쉬움, 100: 이 공격 예산에서 평균 영상 사전정보보다 개선되지 않음",
++      "limitation": "실험상 복원 난이도 지표. 보안 확률·차등 프라이버시·환자 신원 보호 보장이 아님.",
++      "undefined_reason": null,
++      "selected_attack": "whitebox_inverse",
++      "selected_alpha": 1e-12,
++      "alpha_validation_search": [
++        {
++          "alpha": 1e-12,
++          "validation_mse": 7.106088114453714e-12
++        },
++        {
++          "alpha": 1e-09,
++          "validation_mse": 7.106088114453714e-12
++        },
++        {
++          "alpha": 1e-06,
++          "validation_mse": 7.211755438592112e-12
++        },
++        {
++          "alpha": 0.001,
++          "validation_mse": 5.247699223940547e-08
++        },
++        {
++          "alpha": 0.1,
++          "validation_mse": 0.0004339679568230744
++        },
++        {
++          "alpha": 1.0,
++          "validation_mse": 0.013127388681210503
++        }
++      ],
++      "test_metrics": {
++        "n_images": 164,
++        "mse": 6.926995888915484e-12,
++        "rmse": 2.63191867064989e-06,
++        "mae": 1.8353681140341178e-06,
++        "psnr_db": 111.5945507011137,
++        "psnr_is_infinite": false,
++        "ssim": 0.9999952628845121,
++        "pcc": 0.9999999999601396,
++        "pcc_valid_images": 164,
++        "ssim_ge_080_rate": 1.0,
++        "ssim_ge_090_rate": 1.0,
++        "perfect_pixel_images": 0,
++        "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++        "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++        "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++        "center50": {
++          "n_images": 164,
++          "mse": 9.931110943516694e-12,
++          "rmse": 3.1513665200221784e-06,
++          "mae": 2.3721586944286794e-06,
++          "psnr_db": 110.03002166444006,
++          "psnr_is_infinite": false,
++          "ssim": 0.9999943357415315,
++          "pcc": 0.9999999999296769,
++          "pcc_valid_images": 164,
++          "ssim_ge_080_rate": 1.0,
++          "ssim_ge_090_rate": 1.0,
++          "perfect_pixel_images": 0,
++          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++          "region": "fixed central 50% width and height; not a lung segmentation"
++        }
++      },
++      "validation_metrics": {
++        "mean_prior": {
++          "n_images": 164,
++          "mse": 0.052509495066893806,
++          "rmse": 0.2291495037456852,
++          "mae": 0.1650131041137048,
++          "psnr_db": 12.797621578835027,
++          "psnr_is_infinite": false,
++          "ssim": 0.5506073620352077,
++          "pcc": 0.6717933748139916,
++          "pcc_valid_images": 164,
++          "ssim_ge_080_rate": 0.0,
++          "ssim_ge_090_rate": 0.0,
++          "perfect_pixel_images": 0,
++          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++          "center50": {
++            "n_images": 164,
++            "mse": 0.061578232557892854,
++            "rmse": 0.24814961728338986,
++            "mae": 0.20856515588818,
++            "psnr_db": 12.105727805411341,
++            "psnr_is_infinite": false,
++            "ssim": 0.4023226632441326,
++            "pcc": 0.45057122951323325,
++            "pcc_valid_images": 164,
++            "ssim_ge_080_rate": 0.0,
++            "ssim_ge_090_rate": 0.0,
++            "perfect_pixel_images": 0,
++            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++        

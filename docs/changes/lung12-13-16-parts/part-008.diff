@@ -1,0 +1,2653 @@
+989901790852539,
++          "psnr_is_infinite": false,
++          "ssim": 0.5509541008803176,
++          "pcc": 0.6823082986647957,
++          "pcc_valid_images": 164,
++          "ssim_ge_080_rate": 0.0,
++          "ssim_ge_090_rate": 0.0,
++          "perfect_pixel_images": 0,
++          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++          "center50": {
++            "n_images": 164,
++            "mse": 0.058682581984840054,
++            "rmse": 0.24224488020356602,
++            "mae": 0.20438146613964825,
++            "psnr_db": 12.314907858120716,
++            "psnr_is_infinite": false,
++            "ssim": 0.4055782902713229,
++            "pcc": 0.48946158408300783,
++            "pcc_valid_images": 164,
++            "ssim_ge_080_rate": 0.0,
++            "ssim_ge_090_rate": 0.0,
++            "perfect_pixel_images": 0,
++            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++            "region": "fixed central 50% width and height; not a lung segmentation"
++          }
++        },
++        "learned_decoder": {
++          "n_images": 164,
++          "mse": 0.00422820641940063,
++          "rmse": 0.065024660086775,
++          "mae": 0.035568394521818474,
++          "psnr_db": 23.738438187585672,
++          "psnr_is_infinite": false,
++          "ssim": 0.7114591586698846,
++          "pcc": 0.975202201995054,
++          "pcc_valid_images": 164,
++          "ssim_ge_080_rate": 0.24390243902439024,
++          "ssim_ge_090_rate": 0.0,
++          "perfect_pixel_images": 0,
++          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++          "center50": {
++            "n_images": 164,
++            "mse": 0.007732347700089399,
++            "rmse": 0.08793376882682442,
++            "mae": 0.05716461367055069,
++            "psnr_db": 21.116886253063104,
++            "psnr_is_infinite": false,
++            "ssim": 0.5233610520003046,
++            "pcc": 0.9431794362755791,
++            "pcc_valid_images": 164,
++            "ssim_ge_080_rate": 0.0,
++            "ssim_ge_090_rate": 0.0,
++            "perfect_pixel_images": 0,
++            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++            "region": "fixed central 50% width and height; not a lung segmentation"
++          }
++        },
++        "whitebox_inverse": {
++          "n_images": 164,
++          "mse": 0.010708318491275055,
++          "rmse": 0.10348100546126837,
++          "mae": 0.06099772629210646,
++          "psnr_db": 19.702787203253834,
++          "psnr_is_infinite": false,
++          "ssim": 0.5948493553370964,
++          "pcc": 0.936222382145133,
++          "pcc_valid_images": 164,
++          "ssim_ge_080_rate": 0.0,
++          "ssim_ge_090_rate": 0.0,
++          "perfect_pixel_images": 0,
++          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++          "center50": {
++            "n_images": 164,
++            "mse": 0.012103340651953766,
++            "rmse": 0.11001518373367272,
++            "mae": 0.07793552676093722,
++            "psnr_db": 19.170947431984935,
++            "psnr_is_infinite": false,
++            "ssim": 0.4563438578440649,
++            "pcc": 0.910295336437627,
++            "pcc_valid_images": 164,
++            "ssim_ge_080_rate": 0.0,
++            "ssim_ge_090_rate": 0.0,
++            "perfect_pixel_images": 0,
++            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++            "region": "fixed central 50% width and height; not a lung segmentation"
++          }
++        }
++      },
++      "test_by_class": {
++        "OK": {
++          "n_images": 80,
++          "mse": 0.005059878025895371,
++          "rmse": 0.07113281961159258,
++          "mae": 0.040298689965878154,
++          "psnr_db": 22.95859952195587,
++          "psnr_is_infinite": false,
++          "ssim": 0.6291561229154468,
++          "pcc": 0.9694979769220632,
++          "pcc_valid_images": 80,
++          "ssim_ge_080_rate": 0.0,
++          "ssim_ge_090_rate": 0.0,
++          "perfect_pixel_images": 0,
++          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++          "center50": {
++            "n_images": 80,
++            "mse": 0.009121061457336432,
++            "rmse": 0.09550424837323433,
++            "mae": 0.06422902576220224,
++            "psnr_db": 20.39954618004968,
++            "psnr_is_infinite": false,
++            "ssim": 0.41256461003795264,
++            "pcc": 0.9320771663266187,
++            "pcc_valid_images": 80,
++            "ssim_ge_080_rate": 0.0,
++            "ssim_ge_090_rate": 0.0,
++            "perfect_pixel_images": 0,
++            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++            "region": "fixed central 50% width and height; not a lung segmentation"
++          }
++        },
++        "NG": {
++          "n_images": 84,
++          "mse": 0.0034361382227389705,
++          "rmse": 0.05861858257190266,
++          "mae": 0.031063351241761628,
++          "psnr_db": 24.639293744783345,
++          "psnr_is_infinite": false,
++          "ssim": 0.7898430022455397,
++          "pcc": 0.9806347973026646,
++          "pcc_valid_images": 84,
++          "ssim_ge_080_rate": 0.47619047619047616,
++          "ssim_ge_090_rate": 0.0,
++          "perfect_pixel_images": 0,
++          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++          "center50": {
++            "n_images": 84,
++            "mse": 0.006409763169377939,
++            "rmse": 0.08006099655498887,
++            "mae": 0.05043660215469207,
++            "psnr_db": 21.9315801667969,
++            "psnr_is_infinite": false,
++            "ssim": 0.6288814729168302,
++            "pcc": 0.9537530267031608,
++            "pcc_valid_images": 84,
++            "ssim_ge_080_rate": 0.0,
++            "ssim_ge_090_rate": 0.0,
++            "perfect_pixel_images": 0,
++            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
++            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
++            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
++            "region": "fixed central 50% width and height; not a lung segmentation"
++          }
++        }
++      },
++      "decoder": {
++        "best_epoch": 71,
++        "epochs_ran": 80,
++        "early_stopped": false,
++        "best_validation_mse": 0.004608140469006285
++      },
++      "whitebox_test_diagnostics": [
++        {
++          "iterations": [
++            62,
++            62
++          ],
++          "normal_relative_residual": [
++            8.800449420224249e-07,
++            8.777922567665449e-07
++          ],
++          "observed_feature_mse": [
++            1.0268016326259807e-11,
++            1.0184616710773947e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            63,
++            61
++          ],
++          "normal_relative_residual": [
++            8.633629030078019e-07,
++            9.346796165162001e-07
++          ],
++          "observed_feature_mse": [
++            1.1838571427647398e-11,
++            2.9576670875835654e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            62,
++            62
++          ],
++          "normal_relative_residual": [
++            9.734573462319425e-07,
++            8.849998000325565e-07
++          ],
++          "observed_feature_mse": [
++            8.188243660076803e-12,
++            1.0159373366792366e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            63,
++            62
++          ],
++          "normal_relative_residual": [
++            9.811298995668405e-07,
++            9.449943287036179e-07
++          ],
++          "observed_feature_mse": [
++            1.1982455727309028e-11,
++            9.116325898417229e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            60,
++            59
++          ],
++          "normal_relative_residual": [
++            9.397510748312069e-07,
++            9.795442793354122e-07
++          ],
++          "observed_feature_mse": [
++            1.2597213435774318e-11,
++            1.5363082105069723e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            64,
++            64
++          ],
++          "normal_relative_residual": [
++            8.942130970939313e-07,
++            8.742501497675302e-07
++          ],
++          "observed_feature_mse": [
++            3.735831093152262e-11,
++            4.700191139953319e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            59,
++            60
++          ],
++          "normal_relative_residual": [
++            9.522031564766812e-07,
++            9.429628347546227e-07
++          ],
++          "observed_feature_mse": [
++            1.3385456398251204e-11,
++            1.1872874250318032e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            60,
++            61
++          ],
++          "normal_relative_residual": [
++            9.537292013175495e-07,
++            9.790516443910141e-07
++          ],
++          "observed_feature_mse": [
++            1.1069169204620294e-11,
++            2.2804775350112568e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            60,
++            62
++          ],
++          "normal_relative_residual": [
++            9.631610531463728e-07,
++            9.765374084044665e-07
++          ],
++          "observed_feature_mse": [
++            1.5250317558108286e-11,
++            7.783797778285688e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            62,
++            60
++          ],
++          "normal_relative_residual": [
++            8.921566532334179e-07,
++            9.421689826149694e-07
++          ],
++          "observed_feature_mse": [
++            1.0432236818693786e-11,
++            1.0713493264882048e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            64,
++            62
++          ],
++          "normal_relative_residual": [
++            8.468973000657573e-07,
++            8.957529210126947e-07
++          ],
++          "observed_feature_mse": [
++            4.720324670551589e-11,
++            1.045554700929214e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            60,
++            62
++          ],
++          "normal_relative_residual": [
++            8.608369193531178e-07,
++            9.014213572109466e-07
++          ],
++          "observed_feature_mse": [
++            1.4044377369522308e-11,
++            1.0449511907163988e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            60,
++            62
++          ],
++          "normal_relative_residual": [
++            9.241945044635325e-07,
++            9.77320132660668e-07
++          ],
++          "observed_feature_mse": [
++            1.2413172592001483e-11,
++            1.108503439832328e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            63,
++            60
++          ],
++          "normal_relative_residual": [
++            9.238496212738237e-07,
++            9.982260680056592e-07
++          ],
++          "observed_feature_mse": [
++            6.820847648639757e-12,
++            1.4385928810978993e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            59,
++            64
++          ],
++          "normal_relative_residual": [
++            9.435507660673002e-07,
++            8.994944976313376e-07
++          ],
++          "observed_feature_mse": [
++            1.565209652697985e-11,
++            1.691122972902523e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            59,
++            60
++          ],
++          "normal_relative_residual": [
++            9.447411285014944e-07,
++            9.503217653110189e-07
++          ],
++          "observed_feature_mse": [
++            1.508577710509229e-11,
++            1.1064773660707972e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            64,
++            60
++          ],
++          "normal_relative_residual": [
++            9.498947443483028e-07,
++            9.864478792763948e-07
++          ],
++          "observed_feature_mse": [
++            3.8553307958010976e-11,
++            1.4907229575941006e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            62,
++            61
++          ],
++          "normal_relative_residual": [
++            9.462436960735007e-07,
++            9.596834532923978e-07
++          ],
++          "observed_feature_mse": [
++            1.0716935654222238e-11,
++            2.1772254218560497e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            62,
++            62
++          ],
++          "normal_relative_residual": [
++            9.694348154916405e-07,
++            8.728337382003911e-07
++          ],
++          "observed_feature_mse": [
++            7.514747849554128e-12,
++            1.0066205436766539e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            64,
++            60
++          ],
++          "normal_relative_residual": [
++            9.521036385116633e-07,
++            9.495995597089328e-07
++          ],
++          "observed_feature_mse": [
++            1.7767205780403135e-11,
++            1.0958288823301123e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            63,
++            64
++          ],
++          "normal_relative_residual": [
++            8.829802119518563e-07,
++            9.087181018302147e-07
++          ],
++          "observed_feature_mse": [
++            9.487007912274135e-12,
++            3.854597025873599e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            64,
++            62
++          ],
++          "normal_relative_residual": [
++            8.946998436697838e-07,
++            8.945321361003661e-07
++          ],
++          "observed_feature_mse": [
++            3.942016133477261e-11,
++            1.0452509778808227e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            64,
++            61
++          ],
++          "normal_relative_residual": [
++            9.723523867752286e-07,
++            9.85866781405869e-07
++          ],
++          "observed_feature_mse": [
++            1.106243454001711e-11,
++            1.1598331982992547e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            61,
++            62
++          ],
++          "normal_relative_residual": [
++            9.478112772551317e-07,
++            8.835396710051368e-07
++          ],
++          "observed_feature_mse": [
++            1.2356058633877798e-11,
++            1.0188945454993666e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            61,
++            63
++          ],
++          "normal_relative_residual": [
++            9.540593959022985e-07,
++            9.464278609935672e-07
++          ],
++          "observed_feature_mse": [
++            1.2157486446757589e-11,
++            7.204194020545484e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            61,
++            62
++          ],
++          "normal_relative_residual": [
++            9.192337165471417e-07,
++            8.97816036120459e-07
++          ],
++          "observed_feature_mse": [
++            1.0706620200848233e-11,
++            1.0487276857534422e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            62,
++            60
++          ],
++          "normal_relative_residual": [
++            9.765471389437027e-07,
++            8.613027855397225e-07
++          ],
++          "observed_feature_mse": [
++            9.050919679380043e-12,
++            1.4298622976977158e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            64,
++            64
++          ],
++          "normal_relative_residual": [
++            9.444590972377178e-07,
++            9.34657064244624e-07
++          ],
++          "observed_feature_mse": [
++            1.0338164741871267e-11,
++            5.904691939459077e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            63,
++            62
++          ],
++          "normal_relative_residual": [
++            9.402716822190574e-07,
++            9.124403588148959e-07
++          ],
++          "observed_feature_mse": [
++            7.083177913107828e-12,
++            7.235917518758953e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            60,
++            66
++          ],
++          "normal_relative_residual": [
++            9.631610531463728e-07,
++            9.040960347197371e-07
++          ],
++          "observed_feature_mse": [
++            1.5250317558108286e-11,
++            1.2816037512563474e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            64,
++            60
++          ],
++          "normal_relative_residual": [
++            9.809636764711908e-07,
++            9.850540311870375e-07
++          ],
++          "observed_feature_mse": [
++            5.387393106938022e-11,
++            1.2557056583661606e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            61,
++            61
++          ],
++          "normal_relative_residual": [
++            9.143654900019114e-07,
++            9.997260825382449e-07
++          ],
++          "observed_feature_mse": [
++            1.0613350572830135e-11,
++            1.0336510505125019e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            62,
++            63
++          ],
++          "normal_relative_residual": [
++            8.963264407575401e-07,
++            9.680374464896109e-07
++          ],
++          "observed_feature_mse": [
++            1.0391489903257356e-11,
++            1.9380772223053713e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            62,
++            63
++          ],
++          "normal_relative_residual": [
++            9.83294874631039e-07,
++            8.577180725410164e-07
++          ],
++          "observed_feature_mse": [
++            8.749992526754253e-12,
++            7.076911184886525e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            61,
++            60
++          ],
++          "normal_relative_residual": [
++            9.901956878091015e-07,
++            9.892694022525992e-07
++          ],
++          "observed_feature_mse": [
++            1.043765774916882e-11,
++            1.26151332233019e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            60,
++            60
++          ],
++          "normal_relative_residual": [
++            8.82012159641682e-07,
++            9.209320650608702e-07
++          ],
++          "observed_feature_mse": [
++            1.4200245787215625e-11,
++            1.2443059723270607e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            60,
++            61
++          ],
++          "normal_relative_residual": [
++            9.51215130971947e-07,
++            9.546143971126253e-07
++          ],
++          "observed_feature_mse": [
++            1.1106767687039989e-11,
++            1.3633574466784001e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            65,
++            60
++          ],
++          "normal_relative_residual": [
++            9.252151807915641e-07,
++            9.861281527550905e-07
++          ],
++          "observed_feature_mse": [
++            4.979403220646752e-11,
++            1.5291515462150046e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            61,
++            64
++          ],
++          "normal_relative_residual": [
++            9.220403148736578e-07,
++            8.862788878228889e-07
++          ],
++          "observed_feature_mse": [
++            1.8570400407199094e-11,
++            1.734365541439709e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            61,
++            65
++          ],
++          "normal_relative_residual": [
++            9.190230574587442e-07,
++            9.3944310806287e-07
++          ],
++          "observed_feature_mse": [
++            2.911958217062172e-11,
++            1.9980089721094788e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            60,
++            64
++          ],
++          "normal_relative_residual": [
++            8.817203582551636e-07,
++            9.304643796033825e-07
++          ],
++          "observed_feature_mse": [
++            1.3314622287637215e-11,
++            5.821203153381727e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            61,
++            64
++          ],
++          "normal_relative_residual": [
++            9.084537900157066e-07,
++            8.932330995049286e-07
++          ],
++          "observed_feature_mse": [
++            2.961740812648235e-11,
++            3.895092808556211e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            60,
++            62
++          ],
++          "normal_relative_residual": [
++            9.492395338129344e-07,
++            9.277580253478035e-07
++          ],
++          "observed_feature_mse": [
++            1.348499279918751e-11,
++            8.530856953918617e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            63,
++            63
++          ],
++          "normal_relative_residual": [
++            8.963432511751103e-07,
++            9.321052756253302e-07
++          ],
++          "observed_feature_mse": [
++            7.557396811918012e-12,
++            7.94906432553289e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            62,
++            61
++          ],
++          "normal_relative_residual": [
++            9.437558848857097e-07,
++            8.843570903693388e-07
++          ],
++          "observed_feature_mse": [
++            8.332593277206668e-12,
++            1.0025147739995259e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            62,
++            62
++          ],
++          "normal_relative_residual": [
++            8.646528848231839e-07,
++            9.467805131291022e-07
++          ],
++          "observed_feature_mse": [
++            7.153656112519273e-12,
++            1.0299275423098787e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            64,
++            62
++          ],
++          "normal_relative_residual": [
++            9.495474140732025e-07,
++            9.356604680799324e-07
++          ],
++          "observed_feature_mse": [
++            6.222526416089805e-12,
++            8.10226050567394e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            61,
++            60
++          ],
++          "normal_relative_residual": [
++            9.775792304277923e-07,
++            9.45163150277546e-07
++          ],
++          "observed_feature_mse": [
++            9.91719320630517e-12,
++            1.339597085908303e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            62,
++            64
++          ],
++          "normal_relative_residual": [
++            9.66926900461973e-07,
++            9.108691208822125e-07
++          ],
++          "observed_feature_mse": [
++            9.300011953200438e-12,
++            1.6565255185854573e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            63,
++            60
++          ],
++          "normal_relative_residual": [
++            8.435784831267907e-07,
++            9.704316050911736e-07
++          ],
++          "observed_feature_mse": [
++            6.998810323230541e-12,
++            1.1496327060146456e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            62,
++            62
++          ],
++          "normal_relative_residual": [
++            9.561210790649676e-07,
++            9.345263090447423e-07
++          ],
++          "observed_feature_mse": [
++            7.671370794127501e-12,
++            8.50011076894488e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            63,
++            63
++          ],
++          "normal_relative_residual": [
++            8.592093891399248e-07,
++            8.435784831267907e-07
++          ],
++          "observed_feature_mse": [
++            6.994601769093192e-12,
++            6.998810323230541e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            61,
++            63
++          ],
++          "normal_relative_residual": [
++            9.525895576383372e-07,
++            8.752431665440321e-07
++          ],
++          "observed_feature_mse": [
++            1.0640258532046359e-11,
++            7.393299200688606e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            63,
++            63
++          ],
++          "normal_relative_residual": [
++            9.42281102789608e-07,
++            9.22227947216506e-07
++          ],
++          "observed_feature_mse": [
++            1.0098244968135884e-11,
++            7.109076381982924e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            63,
++            63
++          ],
++          "normal_relative_residual": [
++            8.771141226252934e-07,
++            9.81374339308131e-07
++          ],
++          "observed_feature_mse": [
++            7.385719581503989e-12,
++            6.816441311734899e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            64,
++            63
++          ],
++          "normal_relative_residual": [
++            9.721916424609847e-07,
++            9.466727724180831e-07
++          ],
++          "observed_feature_mse": [
++            7.131893309612133e-12,
++            1.0376647485501076e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            63,
++            60
++          ],
++          "normal_relative_residual": [
++            8.70751062351987e-07,
++            9.92544428553463e-07
++          ],
++          "observed_feature_mse": [
++            7.773772207148597e-12,
++            1.0431534687278454e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            63,
++            61
++          ],
++          "normal_relative_residual": [
++            9.86280856358169e-07,
++            8.770128053445106e-07
++          ],
++          "observed_feature_mse": [
++            8.816198635326982e-12,
++            9.886848417866751e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            63,
++            63
++          ],
++          "normal_relative_residual": [
++            8.688498220054233e-07,
++            8.746315439390304e-07
++          ],
++          "observed_feature_mse": [
++            7.292284367885472e-12,
++            7.247619540532467e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            63,
++            63
++          ],
++          "normal_relative_residual": [
++            9.038715907125476e-07,
++            8.592093891399248e-07
++          ],
++          "observed_feature_mse": [
++            7.422653955776033e-12,
++            6.994601769093192e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            61,
++            61
++          ],
++          "normal_relative_residual": [
++            9.986831114752436e-07,
++            8.843570903693388e-07
++          ],
++          "observed_feature_mse": [
++            8.66167193343076e-12,
++            1.0025147739995259e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            60,
++            62
++          ],
++          "normal_relative_residual": [
++            8.896202622686981e-07,
++            9.823387277189477e-07
++          ],
++          "observed_feature_mse": [
++            1.0599764494133151e-11,
++            9.554202169505419e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            61,
++            63
++          ],
++          "normal_relative_residual": [
++            9.844114081357249e-07,
++            9.651376859998897e-07
++          ],
++          "observed_feature_mse": [
++            9.99692121983999e-12,
++            8.85977141418785e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            64,
++            63
++          ],
++          "normal_relative_residual": [
++            9.807453502293119e-07,
++            8.894413548217681e-07
++          ],
++          "observed_feature_mse": [
++            6.132758212007519e-12,
++            7.466857103159175e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            63,
++            61
++          ],
++          "normal_relative_residual": [
++            8.845433476206138e-07,
++            9.68023827708729e-07
++          ],
++          "observed_feature_mse": [
++            7.456216920862025e-12,
++            8.89368112519585e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            61,
++            62
++          ],
++          "normal_relative_residual": [
++            9.966070018075633e-07,
++            9.848020055854525e-07
++          ],
++          "observed_feature_mse": [
++            1.2279824387504612e-11,
++            8.10335417060733e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            60,
++            62
++          ],
++          "normal_relative_residual": [
++            9.905096259911263e-07,
++            9.577154462090484e-07
++          ],
++          "observed_feature_mse": [
++            1.3875333769135157e-11,
++            7.00716548469017e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            63,
++            63
++          ],
++          "normal_relative_residual": [
++            9.758822328982424e-07,
++            8.872745233949549e-07
++          ],
++          "observed_feature_mse": [
++            7.2564390075655065e-12,
++            7.483034572055267e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            60,
++            63
++          ],
++          "normal_relative_residual": [
++            8.572575955668416e-07,
++            9.856228264801107e-07
++          ],
++          "observed_feature_mse": [
++            1.0805322650616801e-11,
++            6.749893501069305e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            62,
++            61
++          ],
++          "normal_relative_residual": [
++            9.81212626888655e-07,
++            8.906294834138025e-07
++          ],
++          "observed_feature_mse": [
++            7.84622266463583e-12,
++            1.0025510160687297e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            63,
++            62
++          ],
++          "normal_relative_residual": [
++            8.894236264532113e-07,
++            9.823387277189477e-07
++          ],
++          "observed_feature_mse": [
++            7.474800199944658e-12,
++            9.554202169505419e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            61,
++            63
++          ],
++          "normal_relative_residual": [
++            8.990320390050433e-07,
++            8.813111445410329e-07
++          ],
++          "observed_feature_mse": [
++            1.0005844483094501e-11,
++            7.412572654565986e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            63,
++            61
++          ],
++          "normal_relative_residual": [
++            8.875296265217432e-07,
++            9.929260657472343e-07
++          ],
++          "observed_feature_mse": [
++            7.49982680201348e-12,
++            1.2570164128164863e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            61,
++            63
++          ],
++          "normal_relative_residual": [
++            9.679549667664712e-07,
++            9.781257426027406e-07
++          ],
++          "observed_feature_mse": [
++            9.035307746077536e-12,
++            8.830651127859199e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            59,
++            61
++          ],
++          "normal_relative_residual": [
++            9.734478030639888e-07,
++            9.87414091850027e-07
++          ],
++          "observed_feature_mse": [
++            1.3010732682104702e-11,
++            9.556736652811043e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            60,
++            63
++          ],
++          "normal_relative_residual": [
++            8.552130626987278e-07,
++            8.489749399421114e-07
++          ],
++          "observed_feature_mse": [
++            1.1061469933110638e-11,
++            7.287498103804153e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            63,
++            61
++          ],
++          "normal_relative_residual": [
++            8.682866446902904e-07,
++            8.901788120871983e-07
++          ],
++          "observed_feature_mse": [
++            7.508258701584148e-12,
++            1.0018478010770919e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            62,
++            63
++          ],
++          "normal_relative_residual": [
++            9.467101367819347e-07,
++            9.362836179881031e-07
++          ],
++          "observed_feature_mse": [
++            8.676493606441922e-12,
++            7.128985052634302e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            61,
++            59
++          ],
++          "normal_relative_residual": [
++            9.975091307889625e-07,
++            9.737682992862408e-07
++          ],
++          "observed_feature_mse": [
++            1.016228745819757e-11,
++            1.4350118270411773e-11
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            62,
++            61
++          ],
++          "normal_relative_residual": [
++            9.262441570856109e-07,
++            9.448300600760253e-07
++          ],
++          "observed_feature_mse": [
++            8.669186996445914e-12,
++            9.945917555140053e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            61,
++            62
++          ],
++          "normal_relative_residual": [
++            9.355311459557513e-07,
++            9.284318113916792e-07
++          ],
++          "observed_feature_mse": [
++            1.1020721916357716e-11,
++            8.160485912476115e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        },
++        {
++          "iterations": [
++            64,
++            63
++          ],
++          "normal_relative_residual": [
++            9.647469228178107e-07,
++            9.996451962096476e-07
++          ],
++          "observed_feature_mse": [
++            5.714416107797047e-12,
++            6.754856407209775e-12
++          ],
++          "converged": [
++            true,
++            true
++          ],
++          "ridge": 1e-06,
++          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
++          "uses_test_original": false,
++          "valid_only_at_boundary": "conv1"
++        }
++      ]
++    }
++  },
++  "complete": true,
++  "canonical_counts": {
++    "train": 769,
++    "validation": 164,
++    "test": 164
++  },
++  "selection_policy": "decoder and deblur alpha and attack family selected by validation mean MSE only",
++  "no_test_original_gallery": true,
++  "reconstruction_target": "original unblurred 512px canonical image",
++  "completed_at": "2026-11-25T06:44:23.420+09:00",
++  "classifier_state_sha256": "5bd3866c3c28aeae4f8a36c1df5be3f7f3991ac8a38f0ce0eae19f4d458fcdcf"
++}
+\ No newline at end of file
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/results/full_finetune/sigma_192_classification.json" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/results/full_finetune/sigma_192_classification.json"
+new file mode 100644
+index 0000000..585b250
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/results/full_finetune/sigma_192_classification.json"	
+@@ -0,0 +1,731 @@
++{
++  "protocol": "input-blur-fixed10000-resnet50-multimetric-v12",
++  "run_id": "1bd1ba5a62d67ff7",
++  "sigma": 192,
++  "regime": "full_finetune",
++  "condition_id": "full_finetune:sigma_192",
++  "data_manifest_sha256": "a976960d1802a6b42fae83554376d58c21cd811ad8e77500c182358a89c922c5",
++  "plan_sha256": "8991d66400977a6a6f89272094634493b28e03c869e0338a11e0fe8cf7d07bf4",
++  "source_copy_manifest_sha256": "ee6c65177e478730ae47409503192ffb285cf7c0597e29ce5d61c3713fe37ce6",
++  "classifier_input": "actual_saved_png8",
++  "double_blur": false,
++  "validation": {
++    "generated": {
++      "accuracy": 0.7835671342685371,
++      "n_images": 1497,
++      "n_correct": 1173,
++      "n_errors": 324,
++      "auc": 0.8420746378415428,
++      "pr_auc": 0.8775219108858735,
++      "balanced_accuracy": 0.783569715056796,
++      "ok_accuracy": 0.7874331550802139,
++      "ng_accuracy": 0.7797062750333779,
++      "ok_support": 748,
++      "ng_support": 749,
++      "sensitivity": 0.7797062750333779,
++      "specificity": 0.7874331550802139,
++      "precision": 0.7860026917900403,
++      "negative_predictive_value": 0.7811671087533156,
++      "f1": 0.7828418230563002,
++      "mcc": 0.5671546151251865,
++      "brier_score": 0.16037436026365792,
++      "ece_10_bins": 0.051556194844162205,
++      "confusion_matrix": [
++        [
++          589,
++          159
++        ],
++        [
++          165,
++          584
++        ]
++      ],
++      "threshold": 0.5,
++      "ranking_score": "raw_logits",
++      "evaluation_unit": "image",
++      "patient_grouping": false,
++      "loss": 0.4915054065958419,
++      "forward_precision": "fp32",
++      "loss_precision": "fp64_hard_labels"
++    },
++    "canonical_source": {
++      "accuracy": 0.8536585365853658,
++      "n_images": 164,
++      "n_correct": 140,
++      "n_errors": 24,
++      "auc": 0.8709821428571429,
++      "pr_auc": 0.9114071872861442,
++      "balanced_accuracy": 0.8541666666666667,
++      "ok_accuracy": 0.875,
++      "ng_accuracy": 0.8333333333333334,
++      "ok_support": 80,
++      "ng_support": 84,
++      "sensitivity": 0.8333333333333334,
++      "specificity": 0.875,
++      "precision": 0.875,
++      "negative_predictive_value": 0.8333333333333334,
++      "f1": 0.8536585365853658,
++      "mcc": 0.7083333333333334,
++      "brier_score": 0.1317098744927511,
++      "ece_10_bins": 0.08630404507420289,
++      "confusion_matrix": [
++        [
++          70,
++          10
++        ],
++        [
++          14,
++          70
++        ]
++      ],
++      "threshold": 0.5,
++      "ranking_score": "raw_logits",
++      "evaluation_unit": "image",
++      "patient_grouping": false
++    },
++    "canonical_group": {
++      "accuracy": 0.8455284552845529,
++      "n_images": 123,
++      "n_correct": 104,
++      "n_errors": 19,
++      "auc": 0.8678038379530917,
++      "pr_auc": 0.916215231609627,
++      "balanced_accuracy": 0.8479477611940298,
++      "ok_accuracy": 0.875,
++      "ng_accuracy": 0.8208955223880597,
++      "ok_support": 56,
++      "ng_support": 67,
++      "sensitivity": 0.8208955223880597,
++      "specificity": 0.875,
++      "precision": 0.8870967741935484,
++      "negative_predictive_value": 0.8032786885245902,
++      "f1": 0.8527131782945736,
++      "mcc": 0.6931299973829855,
++      "brier_score": 0.13277623729876548,
++      "ece_10_bins": 0.08962437197492618,
++      "confusion_matrix": [
++        [
++          49,
++          7
++        ],
++        [
++          12,
++          55
++        ]
++      ],
++      "threshold": 0.5,
++      "ranking_score": "raw_logits",
++      "evaluation_unit": "image",
++      "patient_grouping": false
++    },
++    "per_source_class": {
++      "Bengin cases": {
++        "accuracy": 0.8058823529411765,
++        "n_images": 170,
++        "n_correct": 137,
++        "n_errors": 33,
++        "auc": null,
++        "pr_auc": null,
++        "balanced_accuracy": 0.8058823529411765,
++        "ok_accuracy": 0.8058823529411765,
++        "ng_accuracy": null,
++        "ok_support": 170,
++        "ng_support": 0,
++        "sensitivity": null,
++        "specificity": 0.8058823529411765,
++        "precision": 0.0,
++        "negative_predictive_value": 1.0,
++        "f1": 0.0,
++        "mcc": 0.0,
++        "brier_score": 0.15333671926354087,
++        "ece_10_bins": 0.06248503935535893,
++        "confusion_matrix": [
++          [
++            137,
++            33
++          ],
++          [
++            0,
++            0
++          ]
++        ],
++        "threshold": 0.5,
++        "ranking_score": "raw_logits",
++        "evaluation_unit": "image",
++        "patient_grouping": false
++      },
++      "Malignant cases": {
++        "accuracy": 0.7797062750333779,
++        "n_images": 749,
++        "n_correct": 584,
++        "n_errors": 165,
++        "auc": null,
++        "pr_auc": null,
++        "balanced_accuracy": 0.7797062750333779,
++        "ok_accuracy": null,
++        "ng_accuracy": 0.7797062750333779,
++        "ok_support": 0,
++        "ng_support": 749,
++        "sensitivity": 0.7797062750333779,
++        "specificity": null,
++        "precision": 1.0,
++        "negative_predictive_value": 0.0,
++        "f1": 0.8762190547636909,
++        "mcc": 0.0,
++        "brier_score": 0.1560070422842973,
++        "ece_10_bins": 0.09579199220508765,
++        "confusion_matrix": [
++          [
++            0,
++            0
++          ],
++          [
++            165,
++            584
++          ]
++        ],
++        "threshold": 0.5,
++        "ranking_score": "raw_logits",
++        "evaluation_unit": "image",
++        "patient_grouping": false
++      },
++      "Normal cases": {
++        "accuracy": 0.7820069204152249,
++        "n_images": 578,
++        "n_correct": 452,
++        "n_errors": 126,
++        "auc": null,
++        "pr_auc": null,
++        "balanced_accuracy": 0.7820069204152249,
++        "ok_accuracy": 0.7820069204152249,
++        "ng_accuracy": null,
++        "ok_support": 578,
++        "ng_support": 0,
++        "sensitivity": null,
++        "specificity": 0.7820069204152249,
++        "precision": 0.0,
++        "negative_predictive_value": 1.0,
++        "f1": 0.0,
++        "mcc": 0.0,
++        "brier_score": 0.168103633856324,
++        "ece_10_bins": 0.07470740950400422,
++        "confusion_matrix": [
++          [
++            452,
++            126
++          ],
++          [
++            0,
++            0
++          ]
++        ],
++        "threshold": 0.5,
++        "ranking_score": "raw_logits",
++        "evaluation_unit": "image",
++        "patient_grouping": false
++      }
++    },
++    "unique_source_images": 164,
++    "unique_source_groups": 123,
++    "note": "생성 사진 수는 독립 원본 수가 아닙니다. canonical_source는 원본별 첫 생성본, canonical_group은 유사 그룹당 한 원본입니다."
++  },
++  "test": {
++    "generated": {
++      "accuracy": 0.7474949899799599,
++      "n_images": 1497,
++      "n_correct": 1119,
++      "n_errors": 378,
++      "auc": 0.8269243126307447,
++      "pr_auc": 0.8481154699171727,
++      "balanced_accuracy": 0.7474618564503117,
++      "ok_accuracy": 0.7970627503337784,
++      "ng_accuracy": 0.6978609625668449,
++      "ok_support": 749,
++      "ng_support": 748,
++      "sensitivity": 0.6978609625668449,
++      "specificity": 0.7970627503337784,
++      "precision": 0.7744807121661721,
++      "negative_predictive_value": 0.7253948967193196,
++      "f1": 0.7341772151898734,
++      "mcc": 0.4973934984879349,
++      "brier_score": 0.17000947862736396,
++      "ece_10_bins": 0.05325695477756222,
++      "confusion_matrix": [
++        [
++          597,
++          152
++        ],
++        [
++          226,
++          522
++        ]
++      ],
++      "threshold": 0.5,
++      "ranking_score": "raw_logits",
++      "evaluation_unit": "image",
++      "patient_grouping": false,
++      "loss": 0.5162953255526278,
++      "forward_precision": "fp32",
++      "loss_precision": "fp64_hard_labels"
++    },
++    "canonical_source": {
++      "accuracy": 0.7621951219512195,
++      "n_images": 164,
++      "n_correct": 125,
++      "n_errors": 39,
++      "auc": 0.8486607142857143,
++      "pr_auc": 0.8685045390955952,
++      "balanced_accuracy": 0.7636904761904761,
++      "ok_accuracy": 0.825,
++      "ng_accuracy": 0.7023809523809523,
++      "ok_support": 80,
++      "ng_support": 84,
++      "sensitivity": 0.7023809523809523,
++      "specificity": 0.825,
++      "precision": 0.8082191780821918,
++      "negative_predictive_value": 0.7252747252747253,
++      "f1": 0.7515923566878981,
++      "mcc": 0.5304286218161711,
++      "brier_score": 0.15940266334623893,
++      "ece_10_bins": 0.08456485604426857,
++      "confusion_matrix": [
++        [
++          66,
++          14
++        ],
++        [
++          25,
++          59
++        ]
++      ],
++      "threshold": 0.5,
++      "ranking_score": "raw_logits",
++      "evaluation_unit": "image",
++      "patient_grouping": false
++    },
++    "canonical_group": {
++      "accuracy": 0.7580645161290323,
++      "n_images": 124,
++      "n_correct": 94,
++      "n_errors": 30,
++      "auc": 0.839224927991621,
++      "pr_auc": 0.8780116383763779,
++      "balanced_accuracy": 0.7630269704111023,
++      "ok_accuracy": 0.8245614035087719,
++      "ng_accuracy": 0.7014925373134329,
++      "ok_support": 57,
++      "ng_support": 67,
++      "sensitivity": 0.7014925373134329,
++      "specificity": 0.8245614035087719,
++      "precision": 0.8245614035087719,
++      "negative_predictive_value": 0.7014925373134329,
++      "f1": 0.7580645161290323,
++      "mcc": 0.5260539408222048,
++      "brier_score": 0.16851500009095727,
++      "ece_10_bins": 0.09052465532316839,
++      "confusion_matrix": [
++        [
++          47,
++          10
++        ],
++        [
++          20,
++          47
++        ]
++      ],
++      "threshold": 0.5,
++      "ranking_score": "raw_logits",
++      "evaluation_unit": "image",
++      "patient_grouping": false
++    },
++    "per_source_class": {
++      "Bengin cases": {
++        "accuracy": 0.7176470588235294,
++        "n_images": 170,
++        "n_correct": 122,
++        "n_errors": 48,
++        "auc": null,
++        "pr_auc": null,
++        "balanced_accuracy": 0.7176470588235294,
++        "ok_accuracy": 0.7176470588235294,
++        "ng_accuracy": null,
++        "ok_support": 170,
++        "ng_support": 0,
++        "sensitivity": null,
++        "specificity": 0.7176470588235294,
++        "precision": 0.0,
++        "negative_predictive_value": 1.0,
++        "f1": 0.0,
++        "mcc": 0.0,
++        "brier_score": 0.2115134356799916,
++        "ece_10_bins": 0.07054695523464735,
++        "confusion_matrix": [
++          [
++            122,
++            48
++          ],
++          [
++            0,
++            0
++          ]
++        ],
++        "threshold": 0.5,
++        "ranking_score": "raw_logits",
++        "evaluation_unit": "image",
++        "patient_grouping": false
++      },
++      "Malignant cases": {
++        "accuracy": 0.6978609625668449,
++        "n_images": 748,
++        "n_correct": 522,
++        "n_errors": 226,
++        "auc": null,
++        "pr_auc": null,
++        "balanced_accuracy": 0.6978609625668449,
++        "ok_accuracy": null,
++        "ng_accuracy": 0.6978609625668449,
++        "ok_support": 0,
++        "ng_support": 748,
++        "sensitivity": 0.6978609625668449,
++        "specificity": null,
++        "precision": 1.0,
++        "negative_predictive_value": 0.0,
++        "f1": 0.8220472440944881,
++        "mcc": 0.0,
++        "brier_score": 0.19467688744825418,
++        "ece_10_bins": 0.12011377092410468,
++        "confusion_matrix": [
++          [
++            0,
++            0
++          ],
++          [
++            226,
++            522
++          ]
++        ],
++        "threshold": 0.5,
++        "ranking_score": "raw_logits",
++        "evaluation_unit": "image",
++        "patient_grouping": false
++      },
++      "Normal cases": {
++        "accuracy": 0.8203799654576857,
++        "n_images": 579,
++        "n_correct": 475,
++        "n_errors": 104,
++        "auc": null,
++        "pr_auc": null,
++        "balanced_accuracy": 0.8203799654576857,
++        "ok_accuracy": 0.8203799654576857,
++        "ng_accuracy": null,
++        "ok_support": 579,
++        "ng_support": 0,
++        "sensitivity": null,
++        "specificity": 0.8203799654576857,
++        "precision": 0.0,
++        "negative_predictive_value": 1.0,
++        "f1": 0.0,
++        "mcc": 0.0,
++        "brier_score": 0.12595612025608144,
++        "ece_10_bins": 0.06888036942876369,
++        "confusion_matrix": [
++          [
++            475,
++            104
++          ],
++          [
++            0,
++            0
++          ]
++        ],
++        "threshold": 0.5,
++        "ranking_score": "raw_logits",
++        "evaluation_unit": "image",
++        "patient_grouping": false
++      }
++    },
++    "unique_source_images": 164,
++    "unique_source_groups": 124,
++    "note": "생성 사진 수는 독립 원본 수가 아닙니다. canonical_source는 원본별 첫 생성본, canonical_group은 유사 그룹당 한 원본입니다."
++  },
++  "test_tta_hflip2": {
++    "generated": {
++      "accuracy": 0.7521710086840347,
++      "n_images": 1497,
++      "n_correct": 1126,
++      "n_errors": 371,
++      "auc": 0.8331643617514977,
++      "pr_auc": 0.8553913385037779,
++      "balanced_accuracy": 0.7521392159242627,
++      "ok_accuracy": 0.7997329773030708,
++      "ng_accuracy": 0.7045454545454546,
++      "ok_support": 749,
++      "ng_support": 748,
++      "sensitivity": 0.7045454545454546,
++      "specificity": 0.7997329773030708,
++      "precision": 0.7784342688330872,
++      "negative_predictive_value": 0.7304878048780488,
++      "f1": 0.7396491228070176,
++      "mcc": 0.5065949321342953,
++      "brier_score": 0.16531662363127103,
++      "ece_10_bins": 0.04187851381981624,
++      "confusion_matrix": [
++        [
++          599,
++          150
++        ],
++        [
++          221,
++          527
++        ]
++      ],
++      "threshold": 0.5,
++      "ranking_score": "raw_logits",
++      "evaluation_unit": "image",
++      "patient_grouping": false,
++      "loss": 0.5004990034672455
++    },
++    "canonical_source": {
++      "accuracy": 0.7865853658536586,
++      "n_images": 164,
++      "n_correct": 129,
++      "n_errors": 35,
++      "auc": 0.8495535714285714,
++      "pr_auc": 0.8718942101060989,
++      "balanced_accuracy": 0.7880952380952381,
++      "ok_accuracy": 0.85,
++      "ng_accuracy": 0.7261904761904762,
++      "ok_support": 80,
++      "ng_support": 84,
++      "sensitivity": 0.7261904761904762,
++      "specificity": 0.85,
++      "precision": 0.8356164383561644,
++      "negative_predictive_value": 0.7472527472527473,
++      "f1": 0.7770700636942676,
++      "mcc": 0.5795202098397897,
++      "brier_score": 0.15512817567744458,
++      "ece_10_bins": 0.03626576667542494,
++      "confusion_matrix": [
++        [
++          68,
++          12
++        ],
++        [
++          23,
++          61
++        ]
++      ],
++      "threshold": 0.5,
++      "ranking_score": "raw_logits",
++      "evaluation_unit": "image",
++      "patient_grouping": false
++    },
++    "canonical_group": {
++      "accuracy": 0.7741935483870968,
++      "n_images": 124,
++      "n_correct": 96,
++      "n_errors": 28,
++      "auc": 0.8368682901283059,
++      "pr_auc": 0.8788348575446275,
++      "balanced_accuracy": 0.7792615868028279,
++      "ok_accuracy": 0.8421052631578947,
++      "ng_accuracy": 0.7164179104477612,
++      "ok_support": 57,
++      "ng_support": 67,
++      "sensitivity": 0.7164179104477612,
++      "specificity": 0.8421052631578947,
++      "precision": 0.8421052631578947,
++      "negative_predictive_value": 0.7164179104477612,
++      "f1": 0.7741935483870968,
++      "mcc": 0.558523173605656,
++      "brier_score": 0.1636131148829934,
++      "ece_10_bins": 0.03608782427048595,
++      "confusion_matrix": [
++        [
++          48,
++          9
++        ],
++        [
++          19,
++          48
++        ]
++      ],
++      "threshold": 0.5,
++      "ranking_score": "raw_logits",
++      "evaluation_unit": "image",
++      "patient_grouping": false
++    },
++    "per_source_class": {
++      "Bengin cases": {
++        "accuracy": 0.7235294117647059,
++        "n_images": 170,
++        "n_correct": 123,
++        "n_errors": 47,
++        "auc": null,
++        "pr_auc": null,
++        "balanced_accuracy": 0.7235294117647059,
++        "ok_accuracy": 0.7235294117647059,
++        "ng_accuracy": null,
++        "ok_support": 170,
++        "ng_support": 0,
++        "sensitivity": null,
++        "specificity": 0.7235294117647059,
++        "precision": 0.0,
++        "negative_predictive_value": 1.0,
++        "f1": 0.0,
++        "mcc": 0.0,
++        "brier_score": 0.19642128633613343,
++        "ece_10_bins": 0.09631125642234314,
++        "confusion_matrix": [
++          [
++            123,
++            47
++          ],
++          [
++            0,
++            0
++          ]
++        ],
++        "threshold": 0.5,
++        "ranking_score": "raw_logits",
++        "evaluation_unit": "image",
++        "patient_grouping": false
++      },
++      "Malignant cases": {
++        "accuracy": 0.7045454545454546,
++        "n_images": 748,
++        "n_correct": 527,
++        "n_errors": 221,
++        "auc": null,
++        "pr_auc": null,
++        "balanced_accuracy": 0.7045454545454546,
++        "ok_accuracy": null,
++        "ng_accuracy": 0.7045454545454546,
++        "ok_support": 0,
++        "ng_support": 748,
++        "sensitivity": 0.7045454545454546,
++        "specificity": null,
++        "precision": 1.0,
++        "negative_predictive_value": 0.0,
++        "f1": 0.8266666666666667,
++        "mcc": 0.0,
++        "brier_score": 0.1902479643505553,
++        "ece_10_bins": 0.10815602587936762,
++        "confusion_matrix": [
++          [
++            0,
++            0
++          ],
++          [
++            221,
++            527
++          ]
++        ],
++        "threshold": 0.5,
++        "ranking_score": "raw_logits",
++        "evaluation_unit": "image",
++        "patient_grouping": false
++      },
++      "Normal cases": {
++        "accuracy": 0.8221070811744386,
++        "n_images": 579,
++        "n_correct": 476,
++        "n_errors": 103,
++        "auc": null,
++        "pr_auc": null,
++        "balanced_accuracy": 0.8221070811744386,
++        "ok_accuracy": 0.8221070811744386,
++        "ng_accuracy": null,
++        "ok_support": 579,
++        "ng_support": 0,
++        "sensitivity": null,
++        "specificity": 0.8221070811744386,
++        "precision": 0.0,
++        "negative_predictive_value": 1.0,
++        "f1": 0.0,
++        "

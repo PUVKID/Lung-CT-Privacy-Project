@@ -1,0 +1,731 @@
+{
+  "protocol": "input-blur-fixed10000-resnet50-multimetric-v12",
+  "run_id": "1bd1ba5a62d67ff7",
+  "sigma": 32,
+  "regime": "full_finetune",
+  "condition_id": "full_finetune:sigma_32",
+  "data_manifest_sha256": "e9b8a16a057b717b80e6f1160151a16fdd6d86e7a41e0272db54863dedbe9916",
+  "plan_sha256": "8991d66400977a6a6f89272094634493b28e03c869e0338a11e0fe8cf7d07bf4",
+  "source_copy_manifest_sha256": "ee6c65177e478730ae47409503192ffb285cf7c0597e29ce5d61c3713fe37ce6",
+  "classifier_input": "actual_saved_png8",
+  "double_blur": false,
+  "validation": {
+    "generated": {
+      "accuracy": 0.9739478957915831,
+      "n_images": 1497,
+      "n_correct": 1458,
+      "n_errors": 39,
+      "auc": 0.9989701063093037,
+      "pr_auc": 0.9989641151910983,
+      "balanced_accuracy": 0.9739313737389603,
+      "ok_accuracy": 0.9491978609625669,
+      "ng_accuracy": 0.9986648865153538,
+      "ok_support": 748,
+      "ng_support": 749,
+      "sensitivity": 0.9986648865153538,
+      "specificity": 0.9491978609625669,
+      "precision": 0.9516539440203562,
+      "negative_predictive_value": 0.9985935302390999,
+      "f1": 0.9745928338762215,
+      "mcc": 0.9490543618442111,
+      "brier_score": 0.022091674572666687,
+      "ece_10_bins": 0.010606709181724402,
+      "confusion_matrix": [
+        [
+          710,
+          38
+        ],
+        [
+          1,
+          748
+        ]
+      ],
+      "threshold": 0.5,
+      "ranking_score": "raw_logits",
+      "evaluation_unit": "image",
+      "patient_grouping": false,
+      "loss": 0.09205280899460545,
+      "forward_precision": "fp32",
+      "loss_precision": "fp64_hard_labels"
+    },
+    "canonical_source": {
+      "accuracy": 0.9878048780487805,
+      "n_images": 164,
+      "n_correct": 162,
+      "n_errors": 2,
+      "auc": 0.999702380952381,
+      "pr_auc": 0.9997231450719821,
+      "balanced_accuracy": 0.9875,
+      "ok_accuracy": 0.975,
+      "ng_accuracy": 1.0,
+      "ok_support": 80,
+      "ng_support": 84,
+      "sensitivity": 1.0,
+      "specificity": 0.975,
+      "precision": 0.9767441860465116,
+      "negative_predictive_value": 1.0,
+      "f1": 0.9882352941176471,
+      "mcc": 0.9758717033480112,
+      "brier_score": 0.01250494080972128,
+      "ece_10_bins": 0.004741931981120411,
+      "confusion_matrix": [
+        [
+          78,
+          2
+        ],
+        [
+          0,
+          84
+        ]
+      ],
+      "threshold": 0.5,
+      "ranking_score": "raw_logits",
+      "evaluation_unit": "image",
+      "patient_grouping": false
+    },
+    "canonical_group": {
+      "accuracy": 0.991869918699187,
+      "n_images": 123,
+      "n_correct": 122,
+      "n_errors": 1,
+      "auc": 0.9997334754797441,
+      "pr_auc": 0.999780509218613,
+      "balanced_accuracy": 0.9910714285714286,
+      "ok_accuracy": 0.9821428571428571,
+      "ng_accuracy": 1.0,
+      "ok_support": 56,
+      "ng_support": 67,
+      "sensitivity": 1.0,
+      "specificity": 0.9821428571428571,
+      "precision": 0.9852941176470589,
+      "negative_predictive_value": 1.0,
+      "f1": 0.9925925925925926,
+      "mcc": 0.9837172255439735,
+      "brier_score": 0.008198903191581198,
+      "ece_10_bins": 0.003693421493468308,
+      "confusion_matrix": [
+        [
+          55,
+          1
+        ],
+        [
+          0,
+          67
+        ]
+      ],
+      "threshold": 0.5,
+      "ranking_score": "raw_logits",
+      "evaluation_unit": "image",
+      "patient_grouping": false
+    },
+    "per_source_class": {
+      "Bengin cases": {
+        "accuracy": 0.8823529411764706,
+        "n_images": 170,
+        "n_correct": 150,
+        "n_errors": 20,
+        "auc": null,
+        "pr_auc": null,
+        "balanced_accuracy": 0.8823529411764706,
+        "ok_accuracy": 0.8823529411764706,
+        "ng_accuracy": null,
+        "ok_support": 170,
+        "ng_support": 0,
+        "sensitivity": null,
+        "specificity": 0.8823529411764706,
+        "precision": 0.0,
+        "negative_predictive_value": 1.0,
+        "f1": 0.0,
+        "mcc": 0.0,
+        "brier_score": 0.10690743220563406,
+        "ece_10_bins": 0.10252754689825197,
+        "confusion_matrix": [
+          [
+            150,
+            20
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "threshold": 0.5,
+        "ranking_score": "raw_logits",
+        "evaluation_unit": "image",
+        "patient_grouping": false
+      },
+      "Malignant cases": {
+        "accuracy": 0.9986648865153538,
+        "n_images": 749,
+        "n_correct": 748,
+        "n_errors": 1,
+        "auc": null,
+        "pr_auc": null,
+        "balanced_accuracy": 0.9986648865153538,
+        "ok_accuracy": null,
+        "ng_accuracy": 0.9986648865153538,
+        "ok_support": 0,
+        "ng_support": 749,
+        "sensitivity": 0.9986648865153538,
+        "specificity": null,
+        "precision": 1.0,
+        "negative_predictive_value": 0.0,
+        "f1": 0.9993319973279893,
+        "mcc": 0.0,
+        "brier_score": 0.0013526429026088356,
+        "ece_10_bins": 0.009564406440355134,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            748
+          ]
+        ],
+        "threshold": 0.5,
+        "ranking_score": "raw_logits",
+        "evaluation_unit": "image",
+        "patient_grouping": false
+      },
+      "Normal cases": {
+        "accuracy": 0.9688581314878892,
+        "n_images": 578,
+        "n_correct": 560,
+        "n_errors": 18,
+        "auc": null,
+        "pr_auc": null,
+        "balanced_accuracy": 0.9688581314878892,
+        "ok_accuracy": 0.9688581314878892,
+        "ng_accuracy": null,
+        "ok_support": 578,
+        "ng_support": 0,
+        "sensitivity": null,
+        "specificity": 0.9688581314878892,
+        "precision": 0.0,
+        "negative_predictive_value": 1.0,
+        "f1": 0.0,
+        "mcc": 0.0,
+        "brier_score": 0.024020491048910422,
+        "ece_10_bins": 0.011321045354422476,
+        "confusion_matrix": [
+          [
+            560,
+            18
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "threshold": 0.5,
+        "ranking_score": "raw_logits",
+        "evaluation_unit": "image",
+        "patient_grouping": false
+      }
+    },
+    "unique_source_images": 164,
+    "unique_source_groups": 123,
+    "note": "생성 사진 수는 독립 원본 수가 아닙니다. canonical_source는 원본별 첫 생성본, canonical_group은 유사 그룹당 한 원본입니다."
+  },
+  "test": {
+    "generated": {
+      "accuracy": 0.9418837675350702,
+      "n_images": 1497,
+      "n_correct": 1410,
+      "n_errors": 87,
+      "auc": 0.9861651542520151,
+      "pr_auc": 0.9837218675035712,
+      "balanced_accuracy": 0.9419100690403605,
+      "ok_accuracy": 0.9025367156208278,
+      "ng_accuracy": 0.9812834224598931,
+      "ok_support": 749,
+      "ng_support": 748,
+      "sensitivity": 0.9812834224598931,
+      "specificity": 0.9025367156208278,
+      "precision": 0.909541511771995,
+      "negative_predictive_value": 0.9797101449275363,
+      "f1": 0.9440514469453376,
+      "mcc": 0.8865317377357054,
+      "brier_score": 0.05432377767856424,
+      "ece_10_bins": 0.043917677876940106,
+      "confusion_matrix": [
+        [
+          676,
+          73
+        ],
+        [
+          14,
+          734
+        ]
+      ],
+      "threshold": 0.5,
+      "ranking_score": "raw_logits",
+      "evaluation_unit": "image",
+      "patient_grouping": false,
+      "loss": 0.2392036457163226,
+      "forward_precision": "fp32",
+      "loss_precision": "fp64_hard_labels"
+    },
+    "canonical_source": {
+      "accuracy": 0.9512195121951219,
+      "n_images": 164,
+      "n_correct": 156,
+      "n_errors": 8,
+      "auc": 0.9849702380952381,
+      "pr_auc": 0.9816884245270923,
+      "balanced_accuracy": 0.950595238095238,
+      "ok_accuracy": 0.925,
+      "ng_accuracy": 0.9761904761904762,
+      "ok_support": 80,
+      "ng_support": 84,
+      "sensitivity": 0.9761904761904762,
+      "specificity": 0.925,
+      "precision": 0.9318181818181818,
+      "negative_predictive_value": 0.9736842105263158,
+      "f1": 0.9534883720930233,
+      "mcc": 0.9033438615214879,
+      "brier_score": 0.04700271866575828,
+      "ece_10_bins": 0.037544696867871874,
+      "confusion_matrix": [
+        [
+          74,
+          6
+        ],
+        [
+          2,
+          82
+        ]
+      ],
+      "threshold": 0.5,
+      "ranking_score": "raw_logits",
+      "evaluation_unit": "image",
+      "patient_grouping": false
+    },
+    "canonical_group": {
+      "accuracy": 0.9516129032258065,
+      "n_images": 124,
+      "n_correct": 118,
+      "n_errors": 6,
+      "auc": 0.9821942916993978,
+      "pr_auc": 0.9809994286981871,
+      "balanced_accuracy": 0.9499869075674261,
+      "ok_accuracy": 0.9298245614035088,
+      "ng_accuracy": 0.9701492537313433,
+      "ok_support": 57,
+      "ng_support": 67,
+      "sensitivity": 0.9701492537313433,
+      "specificity": 0.9298245614035088,
+      "precision": 0.9420289855072463,
+      "negative_predictive_value": 0.9636363636363636,
+      "f1": 0.9558823529411765,
+      "mcc": 0.9028150970737101,
+      "brier_score": 0.046367117610432745,
+      "ece_10_bins": 0.03702755394828472,
+      "confusion_matrix": [
+        [
+          53,
+          4
+        ],
+        [
+          2,
+          65
+        ]
+      ],
+      "threshold": 0.5,
+      "ranking_score": "raw_logits",
+      "evaluation_unit": "image",
+      "patient_grouping": false
+    },
+    "per_source_class": {
+      "Bengin cases": {
+        "accuracy": 0.8705882352941177,
+        "n_images": 170,
+        "n_correct": 148,
+        "n_errors": 22,
+        "auc": null,
+        "pr_auc": null,
+        "balanced_accuracy": 0.8705882352941177,
+        "ok_accuracy": 0.8705882352941177,
+        "ng_accuracy": null,
+        "ok_support": 170,
+        "ng_support": 0,
+        "sensitivity": null,
+        "specificity": 0.8705882352941177,
+        "precision": 0.0,
+        "negative_predictive_value": 1.0,
+        "f1": 0.0,
+        "mcc": 0.0,
+        "brier_score": 0.11787527888302073,
+        "ece_10_bins": 0.10539188484866643,
+        "confusion_matrix": [
+          [
+            148,
+            22
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "threshold": 0.5,
+        "ranking_score": "raw_logits",
+        "evaluation_unit": "image",
+        "patient_grouping": false
+      },
+      "Malignant cases": {
+        "accuracy": 0.9812834224598931,
+        "n_images": 748,
+        "n_correct": 734,
+        "n_errors": 14,
+        "auc": null,
+        "pr_auc": null,
+        "balanced_accuracy": 0.9812834224598931,
+        "ok_accuracy": null,
+        "ng_accuracy": 0.9812834224598931,
+        "ok_support": 0,
+        "ng_support": 748,
+        "sensitivity": 0.9812834224598931,
+        "specificity": null,
+        "precision": 1.0,
+        "negative_predictive_value": 0.0,
+        "f1": 0.99055330634278,
+        "mcc": 0.0,
+        "brier_score": 0.01778457527255095,
+        "ece_10_bins": 0.008260845180744734,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            14,
+            734
+          ]
+        ],
+        "threshold": 0.5,
+        "ranking_score": "raw_logits",
+        "evaluation_unit": "image",
+        "patient_grouping": false
+      },
+      "Normal cases": {
+        "accuracy": 0.9119170984455959,
+        "n_images": 579,
+        "n_correct": 528,
+        "n_errors": 51,
+        "auc": null,
+        "pr_auc": null,
+        "balanced_accuracy": 0.9119170984455959,
+        "ok_accuracy": 0.9119170984455959,
+        "ng_accuracy": null,
+        "ok_support": 579,
+        "ng_support": 0,
+        "sensitivity": null,
+        "specificity": 0.9119170984455959,
+        "precision": 0.0,
+        "negative_predictive_value": 1.0,
+        "f1": 0.0,
+        "mcc": 0.0,
+        "brier_score": 0.08286880046775306,
+        "ece_10_bins": 0.07412233475370932,
+        "confusion_matrix": [
+          [
+            528,
+            51
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "threshold": 0.5,
+        "ranking_score": "raw_logits",
+        "evaluation_unit": "image",
+        "patient_grouping": false
+      }
+    },
+    "unique_source_images": 164,
+    "unique_source_groups": 124,
+    "note": "생성 사진 수는 독립 원본 수가 아닙니다. canonical_source는 원본별 첫 생성본, canonical_group은 유사 그룹당 한 원본입니다."
+  },
+  "test_tta_hflip2": {
+    "generated": {
+      "accuracy": 0.9445557782231129,
+      "n_images": 1497,
+      "n_correct": 1414,
+      "n_errors": 83,
+      "auc": 0.9940580310288941,
+      "pr_auc": 0.9951167846944595,
+      "balanced_accuracy": 0.9445820809207286,
+      "ok_accuracy": 0.9052069425901201,
+      "ng_accuracy": 0.983957219251337,
+      "ok_support": 749,
+      "ng_support": 748,
+      "sensitivity": 0.983957219251337,
+      "specificity": 0.9052069425901201,
+      "precision": 0.9120198265179678,
+      "negative_predictive_value": 0.9826086956521739,
+      "f1": 0.9466237942122186,
+      "mcc": 0.8918921572000034,
+      "brier_score": 0.045682173971071334,
+      "ece_10_bins": 0.02755242395330566,
+      "confusion_matrix": [
+        [
+          678,
+          71
+        ],
+        [
+          12,
+          736
+        ]
+      ],
+      "threshold": 0.5,
+      "ranking_score": "raw_logits",
+      "evaluation_unit": "image",
+      "patient_grouping": false,
+      "loss": 0.17944998876145735
+    },
+    "canonical_source": {
+      "accuracy": 0.9512195121951219,
+      "n_images": 164,
+      "n_correct": 156,
+      "n_errors": 8,
+      "auc": 0.996875,
+      "pr_auc": 0.9973185015154366,
+      "balanced_accuracy": 0.9502976190476191,
+      "ok_accuracy": 0.9125,
+      "ng_accuracy": 0.9880952380952381,
+      "ok_support": 80,
+      "ng_support": 84,
+      "sensitivity": 0.9880952380952381,
+      "specificity": 0.9125,
+      "precision": 0.9222222222222223,
+      "negative_predictive_value": 0.9864864864864865,
+      "f1": 0.9540229885057471,
+      "mcc": 0.9046428775371725,
+      "brier_score": 0.04365752939057451,
+      "ece_10_bins": 0.03378844869588306,
+      "confusion_matrix": [
+        [
+          73,
+          7
+        ],
+        [
+          1,
+          83
+        ]
+      ],
+      "threshold": 0.5,
+      "ranking_score": "raw_logits",
+      "evaluation_unit": "image",
+      "patient_grouping": false
+    },
+    "canonical_group": {
+      "accuracy": 0.9516129032258065,
+      "n_images": 124,
+      "n_correct": 118,
+      "n_errors": 6,
+      "auc": 0.9963341188792878,
+      "pr_auc": 0.9972087613878661,
+      "balanced_accuracy": 0.9486776643100288,
+      "ok_accuracy": 0.9122807017543859,
+      "ng_accuracy": 0.9850746268656716,
+      "ok_support": 57,
+      "ng_support": 67,
+      "sensitivity": 0.9850746268656716,
+      "specificity": 0.9122807017543859,
+      "precision": 0.9295774647887324,
+      "negative_predictive_value": 0.9811320754716981,
+      "f1": 0.9565217391304348,
+      "mcc": 0.9040077758392459,
+      "brier_score": 0.03996019428009712,
+      "ece_10_bins": 0.027954028169307112,
+      "confusion_matrix": [
+        [
+          52,
+          5
+        ],
+        [
+          1,
+          66
+        ]
+      ],
+      "threshold": 0.5,
+      "ranking_score": "raw_logits",
+      "evaluation_unit": "image",
+      "patient_grouping": false
+    },
+    "per_source_class": {
+      "Bengin cases": {
+        "accuracy": 0.8823529411764706,
+        "n_images": 170,
+        "n_correct": 150,
+        "n_errors": 20,
+        "auc": null,
+        "pr_auc": null,
+        "balanced_accuracy": 0.8823529411764706,
+        "ok_accuracy": 0.8823529411764706,
+        "ng_accuracy": null,
+        "ok_support": 170,
+        "ng_support": 0,
+        "sensitivity": null,
+        "specificity": 0.8823529411764706,
+        "precision": 0.0,
+        "negative_predictive_value": 1.0,
+        "f1": 0.0,
+        "mcc": 0.0,
+        "brier_score": 0.105638744033325,
+        "ece_10_bins": 0.0828159665423128,
+        "confusion_matrix": [
+          [
+            150,
+            20
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "threshold": 0.5,
+        "ranking_score": "raw_logits",
+        "evaluation_unit": "image",
+        "patient_grouping": false
+      },
+      "Malignant cases": {
+        "accuracy": 0.983957219251337,
+        "n_images": 748,
+        "n_correct": 736,
+        "n_errors": 12,
+        "auc": null,
+        "pr_auc": null,
+        "balanced_accuracy": 0.983957219251337,
+        "ok_accuracy": null,
+        "ng_accuracy": 0.983957219251337,
+        "ok_support": 0,
+        "ng_support": 748,
+        "sensitivity": 0.983957219251337,
+        "specificity": null,
+        "precision": 1.0,
+        "negative_predictive_value": 0.0,
+        "f1": 0.9919137466307277,
+        "mcc": 0.0,
+        "brier_score": 0.016459040490398372,
+        "ece_10_bins": 0.008669782166603694,
+        "confusion_matrix": [
+          [
+            0,
+            0
+          ],
+          [
+            12,
+            736
+          ]
+        ],
+        "threshold": 0.5,
+        "ranking_score": "raw_logits",
+        "evaluation_unit": "image",
+        "patient_grouping": false
+      },
+      "Normal cases": {
+        "accuracy": 0.9119170984455959,
+        "n_images": 579,
+        "n_correct": 528,
+        "n_errors": 51,
+        "auc": null,
+        "pr_auc": null,
+        "balanced_accuracy": 0.9119170984455959,
+        "ok_accuracy": 0.9119170984455959,
+        "ng_accuracy": null,
+        "ok_support": 579,
+        "ng_support": 0,
+        "sensitivity": null,
+        "specificity": 0.9119170984455959,
+        "precision": 0.0,
+        "negative_predictive_value": 1.0,
+        "f1": 0.0,
+        "mcc": 0.0,
+        "brier_score": 0.06583120148913739,
+        "ece_10_bins": 0.041031805297307586,
+        "confusion_matrix": [
+          [
+            528,
+            51
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "threshold": 0.5,
+        "ranking_score": "raw_logits",
+        "evaluation_unit": "image",
+        "patient_grouping": false
+      }
+    },
+    "unique_source_images": 164,
+    "unique_source_groups": 124,
+    "note": "생성 사진 수는 독립 원본 수가 아닙니다. canonical_source는 원본별 첫 생성본, canonical_group은 유사 그룹당 한 원본입니다.",
+    "policy": "identity_plus_left_right_flip_soft_probability_average_2views",
+    "used_for_model_selection": false
+  },
+  "epochs_ran": 56,
+  "best_epoch": 31,
+  "stop_reason": "early_stopping_validation_loss",
+  "best_validation_loss": 0.09205280899460545,
+  "checkpoint_sha256": "367d1bd3ab5a3e5dfd73e8b8f17164ffcddb6412a6e22213202fef5eb55a401f",
+  "model_state_sha256": "bed69e01e9ecfafc560a7f8bd7b8d08090c19d8f2882106d4ac571fda78a9c3d",
+  "completed_at": "2026-11-26T15:55:30.255+09:00",
+  "test_selection_used": false,
+  "eval_optimizer_steps": 0,
+  "training_policy": {
+    "epochs": 200,
+    "batch_size": 2,
+    "gradient_accumulation_steps": 4,
+    "train_flip_probability": 0.25,
+    "seed": 42,
+    "precision": "bf16",
+    "early_stopping_enabled": true,
+    "early_stopping_min_epochs": 30,
+    "early_stopping_patience": 25,
+    "min_delta": 0.0001,
+    "dropout": 0.3,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "scheduler_patience": 8,
+    "scheduler_factor": 0.5,
+    "min_learning_rate": 1e-06,
+    "label_smoothing": 0.02,
+    "gradient_clip_norm": 1.0,
+    "input": "actual_saved_png8",
+    "online_image_augmentation": "horizontal_flip_train_only_0.25",
+    "oversample_after_split": false,
+    "validation_and_test_smoothing": 0.0,
+    "selection": "minimum_validation_raw_hard_label_loss",
+    "split_boundary": "conv1"
+  },
+  "early_stopping": {
+    "patience": 25,
+    "min_delta": 0.0001,
+    "min_epochs": 30,
+    "enabled": true,
+    "best_loss": 0.09205280899460545,
+    "best_epoch": 31,
+    "meaningful_best": 0.09205280899460545,
+    "stale_epochs": 25,
+    "stop_reason": "early_stopping_validation_loss"
+  },
+  "pipeline": {
+    "blur_domain": "input_image",
+    "sigma_unit": "resized_image_pixels",
+    "image_size": 512,
+    "transform_order": "copied_source_fixed_oversample_sigma0_png8_copy_blur_png8_load_normalize_conv1",
+    "exposed_feature_dtype": "float32",
+    "classifier_input": "materialized_png8",
+    "classifier_applies_blur_again": false,
+    "split_unit": "source_image_lineage_group",
+    "stage12_training": "microbatch2_accum4_bn_running_stats_frozen_trainonly_hflip25_validation_best200",
+    "batch_norm_running_stats_policy": "freeze_running_stats_train_gamma_beta"
+  },
+  "training_metrics_note": "학습 수치는 Dropout 활성 온라인 예측이며 학습 손실에는 label smoothing 0.02가 포함됩니다. 검증/시험은 eval 모드와 hard-label 손실입니다."
+}

@@ -1,0 +1,9 @@
+# LEVEL 2 - Explorer
+
+| Round | Same-level explanation |
+|---|---|
+| 12차 | [Read](../lung12.md#user-content-reading-level-2) |
+| 13차 | [Read](../lung13.md#user-content-reading-level-2) |
+| 16차 | [Read](../lung16.md#user-content-reading-level-2) |
+
+[한국어](../../../docs/읽기안내/레벨2.md) · [Project home](../../README.md)

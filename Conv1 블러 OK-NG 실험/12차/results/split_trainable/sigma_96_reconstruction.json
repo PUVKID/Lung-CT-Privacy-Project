@@ -1,0 +1,2692 @@
+{
+  "binding": {
+    "run_id": "1bd1ba5a62d67ff7",
+    "sigma": 96.0,
+    "regime": "split_trainable",
+    "selection": {
+      "protocol": "input-blur-fixed10000-resnet50-multimetric-v12",
+      "experiment_instance_id": "19750f36a1b1b7c8db876aee2c97bb29",
+      "run_id": "1bd1ba5a62d67ff7",
+      "sigma": 96,
+      "regime": "split_trainable",
+      "condition_id": "split_trainable:sigma_96",
+      "data_manifest_sha256": "b95310aae42900022dbf0b6e89b29916251ab5beba773ec63b96de6c5d75d9f8",
+      "plan_sha256": "8991d66400977a6a6f89272094634493b28e03c869e0338a11e0fe8cf7d07bf4",
+      "source_copy_manifest_sha256": "ee6c65177e478730ae47409503192ffb285cf7c0597e29ce5d61c3713fe37ce6",
+      "classifier_input": "actual_saved_png8",
+      "double_blur": false,
+      "checkpoint_sha256": "9081f35db8b017ae16034e268170bbd99c02251fe89d54816e01caa0b75e9363",
+      "model_state_sha256": "4f5075115edfec1fc0b5c1db10d509723d1aeedd0129e1112f47839a9651912e",
+      "best_epoch": 53,
+      "epochs_ran": 78,
+      "split_boundary": "conv1",
+      "pipeline": {
+        "blur_domain": "input_image",
+        "sigma_unit": "resized_image_pixels",
+        "image_size": 512,
+        "transform_order": "copied_source_fixed_oversample_sigma0_png8_copy_blur_png8_load_normalize_conv1",
+        "exposed_feature_dtype": "float32",
+        "classifier_input": "materialized_png8",
+        "classifier_applies_blur_again": false,
+        "split_unit": "source_image_lineage_group",
+        "stage12_training": "microbatch2_accum4_bn_running_stats_frozen_trainonly_hflip25_validation_best200",
+        "batch_norm_running_stats_policy": "freeze_running_stats_train_gamma_beta"
+      }
+    },
+    "budget": {
+      "decoder_epochs": 80,
+      "decoder_min_epochs": 20,
+      "decoder_patience": 12,
+      "batch_size": 2,
+      "learning_rate": 0.001,
+      "weight_decay": 1e-05,
+      "seed": 20261122,
+      "conv_inverse_iterations": 96,
+      "conv_inverse_ridge": 1e-06,
+      "conv_inverse_tolerance": 1e-06,
+      "deblur_alphas": [
+        1e-12,
+        1e-09,
+        1e-06,
+        0.001,
+        0.1,
+        1.0
+      ]
+    },
+    "canonical_data_sha256": "61b22dfd2bf4313124df6c4539d094644adb739d34aeab4f8a9efddeda9c862f",
+    "target": "unaugmented_sigma0_png8_per_source",
+    "observation": "actual_saved_sigma_png8_or_conv1_fp32"
+  },
+  "exposures": {
+    "blurred_image": {
+      "privacy_score": 64.49351311620106,
+      "relative_mse_unclipped": 0.6449351311620105,
+      "selected_test_mse": 0.03239857102272791,
+      "prior_test_mse": 0.05023539493709058,
+      "privacy_score_group_bootstrap_ci95": [
+        60.42706543574336,
+        68.41662933105948
+      ],
+      "n_source_images": 164,
+      "n_source_groups": 124,
+      "formula": "100 * clip(mean(selected_test_mse) / mean(train_mean_prior_test_mse), 0, 1)",
+      "meaning": "0: 원본 픽셀 복원이 쉬움, 100: 이 공격 예산에서 평균 영상 사전정보보다 개선되지 않음",
+      "limitation": "실험상 복원 난이도 지표. 보안 확률·차등 프라이버시·환자 신원 보호 보장이 아님.",
+      "undefined_reason": null,
+      "selected_attack": "whitebox_inverse",
+      "selected_alpha": 1e-06,
+      "alpha_validation_search": [
+        {
+          "alpha": 1e-12,
+          "validation_mse": 0.3200383118471014
+        },
+        {
+          "alpha": 1e-09,
+          "validation_mse": 0.04718497060838366
+        },
+        {
+          "alpha": 1e-06,
+          "validation_mse": 0.03259730942955347
+        },
+        {
+          "alpha": 0.001,
+          "validation_mse": 0.038150858243224256
+        },
+        {
+          "alpha": 0.1,
+          "validation_mse": 0.043810109100752705
+        },
+        {
+          "alpha": 1.0,
+          "validation_mse": 0.048181022253084134
+        }
+      ],
+      "test_metrics": {
+        "n_images": 164,
+        "mse": 0.03239857102272791,
+        "rmse": 0.17999603057492106,
+        "mae": 0.1285614320640167,
+        "psnr_db": 14.894741444424593,
+        "psnr_is_infinite": false,
+        "ssim": 0.5632555441612878,
+        "pcc": 0.7935585636447776,
+        "pcc_valid_images": 164,
+        "ssim_ge_080_rate": 0.0,
+        "ssim_ge_090_rate": 0.0,
+        "perfect_pixel_images": 0,
+        "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+        "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+        "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+        "center50": {
+          "n_images": 164,
+          "mse": 0.043841511358887635,
+          "rmse": 0.20938364635015705,
+          "mae": 0.17189810132729047,
+          "psnr_db": 13.58114482728266,
+          "psnr_is_infinite": false,
+          "ssim": 0.4134543916301393,
+          "pcc": 0.640638772540761,
+          "pcc_valid_images": 164,
+          "ssim_ge_080_rate": 0.0,
+          "ssim_ge_090_rate": 0.0,
+          "perfect_pixel_images": 0,
+          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+          "region": "fixed central 50% width and height; not a lung segmentation"
+        }
+      },
+      "validation_metrics": {
+        "mean_prior": {
+          "n_images": 164,
+          "mse": 0.052509495066893806,
+          "rmse": 0.2291495037456852,
+          "mae": 0.1650131041137048,
+          "psnr_db": 12.797621578835027,
+          "psnr_is_infinite": false,
+          "ssim": 0.5506073620352077,
+          "pcc": 0.6717933748139916,
+          "pcc_valid_images": 164,
+          "ssim_ge_080_rate": 0.0,
+          "ssim_ge_090_rate": 0.0,
+          "perfect_pixel_images": 0,
+          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+          "center50": {
+            "n_images": 164,
+            "mse": 0.061578232557892854,
+            "rmse": 0.24814961728338986,
+            "mae": 0.20856515588818,
+            "psnr_db": 12.105727805411341,
+            "psnr_is_infinite": false,
+            "ssim": 0.4023226632441326,
+            "pcc": 0.45057122951323325,
+            "pcc_valid_images": 164,
+            "ssim_ge_080_rate": 0.0,
+            "ssim_ge_090_rate": 0.0,
+            "perfect_pixel_images": 0,
+            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+            "region": "fixed central 50% width and height; not a lung segmentation"
+          }
+        },
+        "learned_decoder": {
+          "n_images": 164,
+          "mse": 0.04511674642395596,
+          "rmse": 0.21240703007187864,
+          "mae": 0.154012616060412,
+          "psnr_db": 13.456622268675885,
+          "psnr_is_infinite": false,
+          "ssim": 0.5569535646951054,
+          "pcc": 0.7107808891889786,
+          "pcc_valid_images": 164,
+          "ssim_ge_080_rate": 0.0,
+          "ssim_ge_090_rate": 0.0,
+          "perfect_pixel_images": 0,
+          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+          "center50": {
+            "n_images": 164,
+            "mse": 0.06391579155135349,
+            "rmse": 0.25281572647158146,
+            "mae": 0.22277467186423425,
+            "psnr_db": 11.94391828284094,
+            "psnr_is_infinite": false,
+            "ssim": 0.3950061089154787,
+            "pcc": 0.3801525252599876,
+            "pcc_valid_images": 164,
+            "ssim_ge_080_rate": 0.0,
+            "ssim_ge_090_rate": 0.0,
+            "perfect_pixel_images": 0,
+            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+            "region": "fixed central 50% width and height; not a lung segmentation"
+          }
+        },
+        "copy_blurred": {
+          "n_images": 164,
+          "mse": 0.060905736692396115,
+          "rmse": 0.24679087643670322,
+          "mae": 0.21737363431188558,
+          "psnr_db": 12.15341799378363,
+          "psnr_is_infinite": false,
+          "ssim": 0.5419637262366894,
+          "pcc": 0.6460952698760967,
+          "pcc_valid_images": 164,
+          "ssim_ge_080_rate": 0.0,
+          "ssim_ge_090_rate": 0.0,
+          "perfect_pixel_images": 0,
+          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+          "center50": {
+            "n_images": 164,
+            "mse": 0.08280336741812286,
+            "rmse": 0.2877557426327455,
+            "mae": 0.26740347895449396,
+            "psnr_db": 10.819520011212624,
+            "psnr_is_infinite": false,
+            "ssim": 0.4028955234282809,
+            "pcc": 0.1605883496140092,
+            "pcc_valid_images": 164,
+            "ssim_ge_080_rate": 0.0,
+            "ssim_ge_090_rate": 0.0,
+            "perfect_pixel_images": 0,
+            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+            "region": "fixed central 50% width and height; not a lung segmentation"
+          }
+        },
+        "whitebox_inverse": {
+          "n_images": 164,
+          "mse": 0.03259730942955346,
+          "rmse": 0.18054724985319898,
+          "mae": 0.12870071798936855,
+          "psnr_db": 14.86818244966434,
+          "psnr_is_infinite": false,
+          "ssim": 0.5630905565510436,
+          "pcc": 0.7960336567293427,
+          "pcc_valid_images": 164,
+          "ssim_ge_080_rate": 0.0,
+          "ssim_ge_090_rate": 0.0,
+          "perfect_pixel_images": 0,
+          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+          "center50": {
+            "n_images": 164,
+            "mse": 0.04416086193660109,
+            "rmse": 0.21014485941036268,
+            "mae": 0.17120633897699594,
+            "psnr_db": 13.54962458588268,
+            "psnr_is_infinite": false,
+            "ssim": 0.4116907489099881,
+            "pcc": 0.6321401369847794,
+            "pcc_valid_images": 164,
+            "ssim_ge_080_rate": 0.0,
+            "ssim_ge_090_rate": 0.0,
+            "perfect_pixel_images": 0,
+            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+            "region": "fixed central 50% width and height; not a lung segmentation"
+          }
+        }
+      },
+      "test_all_attacks": {
+        "mean_prior": {
+          "n_images": 164,
+          "mse": 0.05023539493709058,
+          "rmse": 0.22413253877358053,
+          "mae": 0.16134762283371437,
+          "psnr_db": 12.989901790852539,
+          "psnr_is_infinite": false,
+          "ssim": 0.5509541008803176,
+          "pcc": 0.6823082986647957,
+          "pcc_valid_images": 164,
+          "ssim_ge_080_rate": 0.0,
+          "ssim_ge_090_rate": 0.0,
+          "perfect_pixel_images": 0,
+          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+          "center50": {
+            "n_images": 164,
+            "mse": 0.058682581984840054,
+            "rmse": 0.24224488020356602,
+            "mae": 0.20438146613964825,
+            "psnr_db": 12.314907858120716,
+            "psnr_is_infinite": false,
+            "ssim": 0.4055782902713229,
+            "pcc": 0.48946158408300783,
+            "pcc_valid_images": 164,
+            "ssim_ge_080_rate": 0.0,
+            "ssim_ge_090_rate": 0.0,
+            "perfect_pixel_images": 0,
+            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+            "region": "fixed central 50% width and height; not a lung segmentation"
+          }
+        },
+        "learned_decoder": {
+          "n_images": 164,
+          "mse": 0.04501934215509133,
+          "rmse": 0.21217761935484933,
+          "mae": 0.15382488911308,
+          "psnr_db": 13.466008554150445,
+          "psnr_is_infinite": false,
+          "ssim": 0.5556081548878332,
+          "pcc": 0.7042946088033881,
+          "pcc_valid_images": 164,
+          "ssim_ge_080_rate": 0.0,
+          "ssim_ge_090_rate": 0.0,
+          "perfect_pixel_images": 0,
+          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+          "center50": {
+            "n_images": 164,
+            "mse": 0.06587204687825662,
+            "rmse": 0.2566555023338807,
+            "mae": 0.22796563456803134,
+            "psnr_db": 11.812988412780784,
+            "psnr_is_infinite": false,
+            "ssim": 0.3934988585959484,
+            "pcc": 0.3402954486474379,
+            "pcc_valid_images": 164,
+            "ssim_ge_080_rate": 0.0,
+            "ssim_ge_090_rate": 0.0,
+            "perfect_pixel_images": 0,
+            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+            "region": "fixed central 50% width and height; not a lung segmentation"
+          }
+        },
+        "copy_blurred": {
+          "n_images": 164,
+          "mse": 0.060313884469971955,
+          "rmse": 0.24558885249532797,
+          "mae": 0.2151694655784447,
+          "psnr_db": 12.195827002216742,
+          "psnr_is_infinite": false,
+          "ssim": 0.5413798758442082,
+          "pcc": 0.6396344838033537,
+          "pcc_valid_images": 164,
+          "ssim_ge_080_rate": 0.0,
+          "ssim_ge_090_rate": 0.0,
+          "perfect_pixel_images": 0,
+          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+          "center50": {
+            "n_images": 164,
+            "mse": 0.08299408813779592,
+            "rmse": 0.28808694544841135,
+            "mae": 0.2661206681776737,
+            "psnr_db": 10.809528423296484,
+            "psnr_is_infinite": false,
+            "ssim": 0.40431505566599163,
+            "pcc": 0.14965489951177802,
+            "pcc_valid_images": 164,
+            "ssim_ge_080_rate": 0.0,
+            "ssim_ge_090_rate": 0.0,
+            "perfect_pixel_images": 0,
+            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+            "region": "fixed central 50% width and height; not a lung segmentation"
+          }
+        },
+        "whitebox_inverse": {
+          "n_images": 164,
+          "mse": 0.03239857102272791,
+          "rmse": 0.17999603057492106,
+          "mae": 0.1285614320640167,
+          "psnr_db": 14.894741444424593,
+          "psnr_is_infinite": false,
+          "ssim": 0.5632555441612878,
+          "pcc": 0.7935585636447776,
+          "pcc_valid_images": 164,
+          "ssim_ge_080_rate": 0.0,
+          "ssim_ge_090_rate": 0.0,
+          "perfect_pixel_images": 0,
+          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+          "center50": {
+            "n_images": 164,
+            "mse": 0.043841511358887635,
+            "rmse": 0.20938364635015705,
+            "mae": 0.17189810132729047,
+            "psnr_db": 13.58114482728266,
+            "psnr_is_infinite": false,
+            "ssim": 0.4134543916301393,
+            "pcc": 0.640638772540761,
+            "pcc_valid_images": 164,
+            "ssim_ge_080_rate": 0.0,
+            "ssim_ge_090_rate": 0.0,
+            "perfect_pixel_images": 0,
+            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+            "region": "fixed central 50% width and height; not a lung segmentation"
+          }
+        }
+      },
+      "test_by_class": {
+        "OK": {
+          "n_images": 80,
+          "mse": 0.03054424964221819,
+          "rmse": 0.17476913240677883,
+          "mae": 0.12207033514577033,
+          "psnr_db": 15.150705393892917,
+          "psnr_is_infinite": false,
+          "ssim": 0.4961204440332949,
+          "pcc": 0.8023877775857992,
+          "pcc_valid_images": 80,
+          "ssim_ge_080_rate": 0.0,
+          "ssim_ge_090_rate": 0.0,
+          "perfect_pixel_images": 0,
+          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+          "center50": {
+            "n_images": 80,
+            "mse": 0.04334676523076956,
+            "rmse": 0.20819885982101236,
+            "mae": 0.17339384661514715,
+            "psnr_db": 13.63043306373334,
+            "psnr_is_infinite": false,
+            "ssim": 0.3169578053522855,
+            "pcc": 0.6498991323659524,
+            "pcc_valid_images": 80,
+            "ssim_ge_080_rate": 0.0,
+            "ssim_ge_090_rate": 0.0,
+            "perfect_pixel_images": 0,
+            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+            "region": "fixed central 50% width and height; not a lung segmentation"
+          }
+        },
+        "NG": {
+          "n_images": 84,
+          "mse": 0.034164591385118126,
+          "rmse": 0.18483666136651064,
+          "mae": 0.13474342912901327,
+          "psnr_db": 14.664237691531962,
+          "psnr_is_infinite": false,
+          "ssim": 0.6271937347593761,
+          "pcc": 0.7851497884628523,
+          "pcc_valid_images": 84,
+          "ssim_ge_080_rate": 0.0,
+          "ssim_ge_090_rate": 0.0,
+          "perfect_pixel_images": 0,
+          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+          "center50": {
+            "n_images": 84,
+            "mse": 0.044312698147571515,
+            "rmse": 0.21050581499704826,
+            "mae": 0.17047358200552218,
+            "psnr_db": 13.53471805487989,
+            "psnr_is_infinite": false,
+            "ssim": 0.5053559023709524,
+            "pcc": 0.631819382231055,
+            "pcc_valid_images": 84,
+            "ssim_ge_080_rate": 0.0,
+            "ssim_ge_090_rate": 0.0,
+            "perfect_pixel_images": 0,
+            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+            "region": "fixed central 50% width and height; not a lung segmentation"
+          }
+        }
+      },
+      "decoder": {
+        "best_epoch": 77,
+        "epochs_ran": 80,
+        "early_stopped": false,
+        "best_validation_mse": 0.04511674702530954
+      },
+      "whitebox_test_diagnostics": []
+    },
+    "split_feature": {
+      "privacy_score": 64.49348905355174,
+      "relative_mse_unclipped": 0.6449348905355174,
+      "selected_test_mse": 0.032398558934761,
+      "prior_test_mse": 0.05023539493709058,
+      "privacy_score_group_bootstrap_ci95": [
+        60.42705846039289,
+        68.41657545507543
+      ],
+      "n_source_images": 164,
+      "n_source_groups": 124,
+      "formula": "100 * clip(mean(selected_test_mse) / mean(train_mean_prior_test_mse), 0, 1)",
+      "meaning": "0: 원본 픽셀 복원이 쉬움, 100: 이 공격 예산에서 평균 영상 사전정보보다 개선되지 않음",
+      "limitation": "실험상 복원 난이도 지표. 보안 확률·차등 프라이버시·환자 신원 보호 보장이 아님.",
+      "undefined_reason": null,
+      "selected_attack": "whitebox_inverse",
+      "selected_alpha": 1e-06,
+      "alpha_validation_search": [
+        {
+          "alpha": 1e-12,
+          "validation_mse": 0.3200427074090159
+        },
+        {
+          "alpha": 1e-09,
+          "validation_mse": 0.0471847543975156
+        },
+        {
+          "alpha": 1e-06,
+          "validation_mse": 0.032597314704064954
+        },
+        {
+          "alpha": 0.001,
+          "validation_mse": 0.03815085809745038
+        },
+        {
+          "alpha": 0.1,
+          "validation_mse": 0.043810109102942356
+        },
+        {
+          "alpha": 1.0,
+          "validation_mse": 0.04818102222564165
+        }
+      ],
+      "test_metrics": {
+        "n_images": 164,
+        "mse": 0.032398558934761,
+        "rmse": 0.17999599699649155,
+        "mae": 0.12856128886245446,
+        "psnr_db": 14.894743064785658,
+        "psnr_is_infinite": false,
+        "ssim": 0.5632558226040224,
+        "pcc": 0.7935586410367096,
+        "pcc_valid_images": 164,
+        "ssim_ge_080_rate": 0.0,
+        "ssim_ge_090_rate": 0.0,
+        "perfect_pixel_images": 0,
+        "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+        "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+        "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+        "center50": {
+          "n_images": 164,
+          "mse": 0.04384141470326549,
+          "rmse": 0.20938341554016518,
+          "mae": 0.17189786755637612,
+          "psnr_db": 13.581154402009517,
+          "psnr_is_infinite": false,
+          "ssim": 0.41345454877378734,
+          "pcc": 0.6406394236153459,
+          "pcc_valid_images": 164,
+          "ssim_ge_080_rate": 0.0,
+          "ssim_ge_090_rate": 0.0,
+          "perfect_pixel_images": 0,
+          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+          "region": "fixed central 50% width and height; not a lung segmentation"
+        }
+      },
+      "validation_metrics": {
+        "mean_prior": {
+          "n_images": 164,
+          "mse": 0.052509495066893806,
+          "rmse": 0.2291495037456852,
+          "mae": 0.1650131041137048,
+          "psnr_db": 12.797621578835027,
+          "psnr_is_infinite": false,
+          "ssim": 0.5506073620352077,
+          "pcc": 0.6717933748139916,
+          "pcc_valid_images": 164,
+          "ssim_ge_080_rate": 0.0,
+          "ssim_ge_090_rate": 0.0,
+          "perfect_pixel_images": 0,
+          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+          "center50": {
+            "n_images": 164,
+            "mse": 0.061578232557892854,
+            "rmse": 0.24814961728338986,
+            "mae": 0.20856515588818,
+            "psnr_db": 12.105727805411341,
+            "psnr_is_infinite": false,
+            "ssim": 0.4023226632441326,
+            "pcc": 0.45057122951323325,
+            "pcc_valid_images": 164,
+            "ssim_ge_080_rate": 0.0,
+            "ssim_ge_090_rate": 0.0,
+            "perfect_pixel_images": 0,
+            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+            "region": "fixed central 50% width and height; not a lung segmentation"
+          }
+        },
+        "learned_decoder": {
+          "n_images": 164,
+          "mse": 0.03327335460142461,
+          "rmse": 0.18240985335618415,
+          "mae": 0.1190419288391095,
+          "psnr_db": 14.779034115915305,
+          "psnr_is_infinite": false,
+          "ssim": 0.5496854761660825,
+          "pcc": 0.7947370666083635,
+          "pcc_valid_images": 164,
+          "ssim_ge_080_rate": 0.0,
+          "ssim_ge_090_rate": 0.0,
+          "perfect_pixel_images": 0,
+          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+          "center50": {
+            "n_images": 164,
+            "mse": 0.04779108180062858,
+            "rmse": 0.21861171469211932,
+            "mae": 0.17623986144146728,
+            "psnr_db": 13.206531386625908,
+            "psnr_is_infinite": false,
+            "ssim": 0.37057813127502437,
+            "pcc": 0.5753757623917142,
+            "pcc_valid_images": 164,
+            "ssim_ge_080_rate": 0.0,
+            "ssim_ge_090_rate": 0.0,
+            "perfect_pixel_images": 0,
+            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+            "region": "fixed central 50% width and height; not a lung segmentation"
+          }
+        },
+        "whitebox_inverse": {
+          "n_images": 164,
+          "mse": 0.032597314704064954,
+          "rmse": 0.18054726446020986,
+          "mae": 0.12870057141569793,
+          "psnr_db": 14.868181746940376,
+          "psnr_is_infinite": false,
+          "ssim": 0.5630908431258144,
+          "pcc": 0.796033601993605,
+          "pcc_valid_images": 164,
+          "ssim_ge_080_rate": 0.0,
+          "ssim_ge_090_rate": 0.0,
+          "perfect_pixel_images": 0,
+          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+          "center50": {
+            "n_images": 164,
+            "mse": 0.04416083820807368,
+            "rmse": 0.21014480295280605,
+            "mae": 0.17120621223777863,
+            "psnr_db": 13.549626919435704,
+            "psnr_is_infinite": false,
+            "ssim": 0.4116908242335407,
+            "pcc": 0.6321399491419231,
+            "pcc_valid_images": 164,
+            "ssim_ge_080_rate": 0.0,
+            "ssim_ge_090_rate": 0.0,
+            "perfect_pixel_images": 0,
+            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+            "region": "fixed central 50% width and height; not a lung segmentation"
+          }
+        }
+      },
+      "test_all_attacks": {
+        "mean_prior": {
+          "n_images": 164,
+          "mse": 0.05023539493709058,
+          "rmse": 0.22413253877358053,
+          "mae": 0.16134762283371437,
+          "psnr_db": 12.989901790852539,
+          "psnr_is_infinite": false,
+          "ssim": 0.5509541008803176,
+          "pcc": 0.6823082986647957,
+          "pcc_valid_images": 164,
+          "ssim_ge_080_rate": 0.0,
+          "ssim_ge_090_rate": 0.0,
+          "perfect_pixel_images": 0,
+          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+          "center50": {
+            "n_images": 164,
+            "mse": 0.058682581984840054,
+            "rmse": 0.24224488020356602,
+            "mae": 0.20438146613964825,
+            "psnr_db": 12.314907858120716,
+            "psnr_is_infinite": false,
+            "ssim": 0.4055782902713229,
+            "pcc": 0.48946158408300783,
+            "pcc_valid_images": 164,
+            "ssim_ge_080_rate": 0.0,
+            "ssim_ge_090_rate": 0.0,
+            "perfect_pixel_images": 0,
+            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+            "region": "fixed central 50% width and height; not a lung segmentation"
+          }
+        },
+        "learned_decoder": {
+          "n_images": 164,
+          "mse": 0.033237291914919594,
+          "rmse": 0.18231097584873926,
+          "mae": 0.11942211586697941,
+          "psnr_db": 14.783743685918566,
+          "psnr_is_infinite": false,
+          "ssim": 0.5475424754819492,
+          "pcc": 0.7899109974526358,
+          "pcc_valid_images": 164,
+          "ssim_ge_080_rate": 0.0,
+          "ssim_ge_090_rate": 0.0,
+          "perfect_pixel_images": 0,
+          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+          "center50": {
+            "n_images": 164,
+            "mse": 0.048045668145041825,
+            "rmse": 0.21919322102894018,
+            "mae": 0.17750980470847788,
+            "psnr_db": 13.183457627407503,
+            "psnr_is_infinite": false,
+            "ssim": 0.3729708429153373,
+            "pcc": 0.5747724754880656,
+            "pcc_valid_images": 164,
+            "ssim_ge_080_rate": 0.0,
+            "ssim_ge_090_rate": 0.0,
+            "perfect_pixel_images": 0,
+            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+            "region": "fixed central 50% width and height; not a lung segmentation"
+          }
+        },
+        "whitebox_inverse": {
+          "n_images": 164,
+          "mse": 0.032398558934761,
+          "rmse": 0.17999599699649155,
+          "mae": 0.12856128886245446,
+          "psnr_db": 14.894743064785658,
+          "psnr_is_infinite": false,
+          "ssim": 0.5632558226040224,
+          "pcc": 0.7935586410367096,
+          "pcc_valid_images": 164,
+          "ssim_ge_080_rate": 0.0,
+          "ssim_ge_090_rate": 0.0,
+          "perfect_pixel_images": 0,
+          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+          "center50": {
+            "n_images": 164,
+            "mse": 0.04384141470326549,
+            "rmse": 0.20938341554016518,
+            "mae": 0.17189786755637612,
+            "psnr_db": 13.581154402009517,
+            "psnr_is_infinite": false,
+            "ssim": 0.41345454877378734,
+            "pcc": 0.6406394236153459,
+            "pcc_valid_images": 164,
+            "ssim_ge_080_rate": 0.0,
+            "ssim_ge_090_rate": 0.0,
+            "perfect_pixel_images": 0,
+            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+            "region": "fixed central 50% width and height; not a lung segmentation"
+          }
+        }
+      },
+      "test_by_class": {
+        "OK": {
+          "n_images": 80,
+          "mse": 0.030544237835169984,
+          "rmse": 0.17476909862778942,
+          "mae": 0.12207014246399366,
+          "psnr_db": 15.150707072682522,
+          "psnr_is_infinite": false,
+          "ssim": 0.49612086433917285,
+          "pcc": 0.802387871425456,
+          "pcc_valid_images": 80,
+          "ssim_ge_080_rate": 0.0,
+          "ssim_ge_090_rate": 0.0,
+          "perfect_pixel_images": 0,
+          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+          "center50": {
+            "n_images": 80,
+            "mse": 0.04334678317864384,
+            "rmse": 0.20819890292372784,
+            "mae": 0.1733938380024597,
+            "psnr_db": 13.63043126552277,
+            "psnr_is_infinite": false,
+            "ssim": 0.31695785219781103,
+            "pcc": 0.6498987201501043,
+            "pcc_valid_images": 80,
+            "ssim_ge_080_rate": 0.0,
+            "ssim_ge_090_rate": 0.0,
+            "perfect_pixel_images": 0,
+            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+            "region": "fixed central 50% width and height; not a lung segmentation"
+          }
+        },
+        "NG": {
+          "n_images": 84,
+          "mse": 0.03416457902960958,
+          "rmse": 0.18483662794373193,
+          "mae": 0.13474333305146483,
+          "psnr_db": 14.664239262143504,
+          "psnr_is_infinite": false,
+          "ssim": 0.6271938780943552,
+          "pcc": 0.7851498501902845,
+          "pcc_valid_images": 84,
+          "ssim_ge_080_rate": 0.0,
+          "ssim_ge_090_rate": 0.0,
+          "perfect_pixel_images": 0,
+          "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+          "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+          "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+          "center50": {
+            "n_images": 84,
+            "mse": 0.0443124923457623,
+            "rmse": 0.21050532616958248,
+            "mae": 0.17047313379820128,
+            "psnr_db": 13.534738224899186,
+            "psnr_is_infinite": false,
+            "ssim": 0.5053561645604315,
+            "pcc": 0.6318210459631951,
+            "pcc_valid_images": 84,
+            "ssim_ge_080_rate": 0.0,
+            "ssim_ge_090_rate": 0.0,
+            "perfect_pixel_images": 0,
+            "psnr_aggregation": "-10*log10(mean_image_mse), data_range=1",
+            "ssim_definition": "11x11 Gaussian sigma=1.5, population covariance, valid window, data_range=1",
+            "thresholds_note": "SSIM 0.8/0.9는 사전 고정한 실험상 기준이며 임상/신원 복원 성공을 보장하지 않음",
+            "region": "fixed central 50% width and height; not a lung segmentation"
+          }
+        }
+      },
+      "decoder": {
+        "best_epoch": 80,
+        "epochs_ran": 80,
+        "early_stopped": false,
+        "best_validation_mse": 0.03327335478601659
+      },
+      "whitebox_test_diagnostics": [
+        {
+          "iterations": [
+            58,
+            58
+          ],
+          "normal_relative_residual": [
+            9.64949429835072e-07,
+            9.565899316120623e-07
+          ],
+          "observed_feature_mse": [
+            5.1711328639519815e-12,
+            5.216020919149954e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            56,
+            57
+          ],
+          "normal_relative_residual": [
+            9.650521689028096e-07,
+            9.67168264879765e-07
+          ],
+          "observed_feature_mse": [
+            9.044743974596893e-12,
+            1.768181465374136e-11
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            59,
+            58
+          ],
+          "normal_relative_residual": [
+            9.281182469086624e-07,
+            9.451891917969341e-07
+          ],
+          "observed_feature_mse": [
+            4.502527655246258e-12,
+            5.434324264039113e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            56,
+            58
+          ],
+          "normal_relative_residual": [
+            8.985287633241897e-07,
+            9.221427197924894e-07
+          ],
+          "observed_feature_mse": [
+            7.381099061502012e-12,
+            6.158758819597293e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            56,
+            57
+          ],
+          "normal_relative_residual": [
+            9.813931116902706e-07,
+            9.58670427420963e-07
+          ],
+          "observed_feature_mse": [
+            8.180022482120728e-12,
+            9.791609616602944e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            59,
+            59
+          ],
+          "normal_relative_residual": [
+            8.488212558848479e-07,
+            8.935777043864839e-07
+          ],
+          "observed_feature_mse": [
+            1.179633251566453e-11,
+            2.5212060037625673e-11
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            56,
+            56
+          ],
+          "normal_relative_residual": [
+            9.194643514374945e-07,
+            9.62247864565563e-07
+          ],
+          "observed_feature_mse": [
+            1.0035919468015331e-11,
+            9.789555564351964e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            56,
+            57
+          ],
+          "normal_relative_residual": [
+            9.275361379004741e-07,
+            9.293096190676347e-07
+          ],
+          "observed_feature_mse": [
+            9.801667938502299e-12,
+            1.3943302239596237e-11
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            59,
+            57
+          ],
+          "normal_relative_residual": [
+            9.708602794293041e-07,
+            9.955311647655046e-07
+          ],
+          "observed_feature_mse": [
+            5.586829831082342e-12,
+            7.007513551443213e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            58,
+            60
+          ],
+          "normal_relative_residual": [
+            9.992552102859616e-07,
+            9.958861294948822e-07
+          ],
+          "observed_feature_mse": [
+            4.637040781305633e-12,
+            4.405938419717154e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            57,
+            58
+          ],
+          "normal_relative_residual": [
+            9.214042875245775e-07,
+            9.899498890256101e-07
+          ],
+          "observed_feature_mse": [
+            3.517374835727256e-11,
+            4.780806124296227e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            59,
+            58
+          ],
+          "normal_relative_residual": [
+            9.384264712140251e-07,
+            9.946812762068156e-07
+          ],
+          "observed_feature_mse": [
+            6.1581105492554e-12,
+            4.821722535202737e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            56,
+            59
+          ],
+          "normal_relative_residual": [
+            9.923243018635261e-07,
+            8.797408526447623e-07
+          ],
+          "observed_feature_mse": [
+            8.153524523349124e-12,
+            4.640473104740428e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            58,
+            60
+          ],
+          "normal_relative_residual": [
+            9.251854009204803e-07,
+            9.403144804822594e-07
+          ],
+          "observed_feature_mse": [
+            4.825890927475527e-12,
+            4.207776622640974e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            58,
+            55
+          ],
+          "normal_relative_residual": [
+            9.66798955550937e-07,
+            9.097776563567203e-07
+          ],
+          "observed_feature_mse": [
+            9.525250330592588e-12,
+            1.1946129709548265e-11
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            57,
+            56
+          ],
+          "normal_relative_residual": [
+            9.392562584019932e-07,
+            9.369068018026003e-07
+          ],
+          "observed_feature_mse": [
+            1.2768806862934854e-11,
+            9.747638673186251e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            59,
+            61
+          ],
+          "normal_relative_residual": [
+            8.669687117973522e-07,
+            9.142042146748612e-07
+          ],
+          "observed_feature_mse": [
+            1.0270353649059369e-11,
+            4.380386011707139e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            58,
+            57
+          ],
+          "normal_relative_residual": [
+            8.849534620046095e-07,
+            9.217267443394007e-07
+          ],
+          "observed_feature_mse": [
+            5.397249168194861e-12,
+            1.3460888066529129e-11
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            61,
+            58
+          ],
+          "normal_relative_residual": [
+            8.89542349140201e-07,
+            9.474215945647699e-07
+          ],
+          "observed_feature_mse": [
+            3.748051613857028e-12,
+            5.345326927241557e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            55,
+            56
+          ],
+          "normal_relative_residual": [
+            9.609042308925524e-07,
+            9.297784742957001e-07
+          ],
+          "observed_feature_mse": [
+            1.1761995590701419e-11,
+            9.821205608589453e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            57,
+            59
+          ],
+          "normal_relative_residual": [
+            9.474843175705787e-07,
+            8.79507155246178e-07
+          ],
+          "observed_feature_mse": [
+            6.038292629332738e-12,
+            1.0015560693752917e-11
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            59,
+            59
+          ],
+          "normal_relative_residual": [
+            8.650970617978437e-07,
+            8.831490014028942e-07
+          ],
+          "observed_feature_mse": [
+            1.0549944203754458e-11,
+            4.482618121039118e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            57,
+            58
+          ],
+          "normal_relative_residual": [
+            9.60558971451281e-07,
+            9.321100097143514e-07
+          ],
+          "observed_feature_mse": [
+            6.023734637744311e-12,
+            5.916890458655996e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            62,
+            58
+          ],
+          "normal_relative_residual": [
+            9.652748823757631e-07,
+            9.616845385136165e-07
+          ],
+          "observed_feature_mse": [
+            3.8581269814571905e-12,
+            5.147429520454371e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            62,
+            58
+          ],
+          "normal_relative_residual": [
+            9.193829424661055e-07,
+            9.767529477816018e-07
+          ],
+          "observed_feature_mse": [
+            3.815695152116913e-12,
+            5.0989640412332735e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            58,
+            58
+          ],
+          "normal_relative_residual": [
+            9.42910372661044e-07,
+            9.909622027298974e-07
+          ],
+          "observed_feature_mse": [
+            7.964764870074236e-12,
+            4.861763578227361e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            58,
+            59
+          ],
+          "normal_relative_residual": [
+            9.241850421334625e-07,
+            9.145326583544007e-07
+          ],
+          "observed_feature_mse": [
+            5.8775613234380174e-12,
+            6.56228206051914e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            56,
+            58
+          ],
+          "normal_relative_residual": [
+            9.52288466345607e-07,
+            9.628644340216416e-07
+          ],
+          "observed_feature_mse": [
+            6.966155420885517e-12,
+            2.3407495473217338e-11
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            58,
+            59
+          ],
+          "normal_relative_residual": [
+            9.465368541699553e-07,
+            9.136066474775433e-07
+          ],
+          "observed_feature_mse": [
+            4.951039316203552e-12,
+            4.052947132261976e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            59,
+            57
+          ],
+          "normal_relative_residual": [
+            9.708602794293041e-07,
+            9.809765889451191e-07
+          ],
+          "observed_feature_mse": [
+            5.586829831082342e-12,
+            8.189426584663149e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            58,
+            58
+          ],
+          "normal_relative_residual": [
+            9.995130369034104e-07,
+            9.240874360396051e-07
+          ],
+          "observed_feature_mse": [
+            2.4385204583935316e-11,
+            7.851479000649771e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            58,
+            58
+          ],
+          "normal_relative_residual": [
+            9.48642803324303e-07,
+            9.989419179630525e-07
+          ],
+          "observed_feature_mse": [
+            7.900706993858991e-12,
+            5.932676147719886e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            58,
+            55
+          ],
+          "normal_relative_residual": [
+            9.882323974563521e-07,
+            9.299257232750321e-07
+          ],
+          "observed_feature_mse": [
+            4.805940636796569e-12,
+            1.3662890676924546e-11
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            58,
+            59
+          ],
+          "normal_relative_residual": [
+            9.97647228923421e-07,
+            8.871989642774812e-07
+          ],
+          "observed_feature_mse": [
+            5.752905184017156e-12,
+            4.6776573122828115e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            59,
+            58
+          ],
+          "normal_relative_residual": [
+            9.384669496224298e-07,
+            9.245929674353294e-07
+          ],
+          "observed_feature_mse": [
+            5.588468462189506e-12,
+            7.909279271187809e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            59,
+            56
+          ],
+          "normal_relative_residual": [
+            9.818710121353863e-07,
+            9.906573850952342e-07
+          ],
+          "observed_feature_mse": [
+            5.9142344330621575e-12,
+            8.21133657810108e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            56,
+            57
+          ],
+          "normal_relative_residual": [
+            9.408922094733209e-07,
+            9.320066837110722e-07
+          ],
+          "observed_feature_mse": [
+            9.792016032466458e-12,
+            7.301520633722262e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            59,
+            60
+          ],
+          "normal_relative_residual": [
+            9.011272130380632e-07,
+            9.277475759558308e-07
+          ],
+          "observed_feature_mse": [
+            1.8336938645908997e-11,
+            4.945290795848762e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            57,
+            57
+          ],
+          "normal_relative_residual": [
+            9.197689527062117e-07,
+            9.28001727961018e-07
+          ],
+          "observed_feature_mse": [
+            9.73845714657744e-12,
+            8.254177111338261e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            57,
+            57
+          ],
+          "normal_relative_residual": [
+            9.534940780742035e-07,
+            9.05316988327168e-07
+          ],
+          "observed_feature_mse": [
+            1.721324793750187e-11,
+            1.0587066675961806e-11
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            56,
+            58
+          ],
+          "normal_relative_residual": [
+            9.815312532677946e-07,
+            9.589837905947233e-07
+          ],
+          "observed_feature_mse": [
+            1.0621467581752205e-11,
+            2.4057793909106297e-11
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            57,
+            58
+          ],
+          "normal_relative_residual": [
+            9.51055209709807e-07,
+            9.979611176280376e-07
+          ],
+          "observed_feature_mse": [
+            1.6921524548287766e-11,
+            1.1789485498442224e-11
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            56,
+            59
+          ],
+          "normal_relative_residual": [
+            8.672796959568141e-07,
+            9.380292508453422e-07
+          ],
+          "observed_feature_mse": [
+            6.773791204553104e-12,
+            4.746870871503699e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            60,
+            61
+          ],
+          "normal_relative_residual": [
+            9.96571637021998e-07,
+            8.845873154069101e-07
+          ],
+          "observed_feature_mse": [
+            4.091389733140536e-12,
+            4.12068593814897e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            61,
+            57
+          ],
+          "normal_relative_residual": [
+            9.045758540412941e-07,
+            9.237350447518322e-07
+          ],
+          "observed_feature_mse": [
+            4.005011938482161e-12,
+            7.1822299166116286e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            59,
+            57
+          ],
+          "normal_relative_residual": [
+            9.572873117980492e-07,
+            9.113166839945019e-07
+          ],
+          "observed_feature_mse": [
+            4.340679781503367e-12,
+            5.4560123237959635e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            60,
+            59
+          ],
+          "normal_relative_residual": [
+            9.835402631956259e-07,
+            9.571210895036825e-07
+          ],
+          "observed_feature_mse": [
+            3.88233986344786e-12,
+            4.862478780097112e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            57,
+            56
+          ],
+          "normal_relative_residual": [
+            9.924911223838635e-07,
+            8.699210719683921e-07
+          ],
+          "observed_feature_mse": [
+            4.885875655616402e-12,
+            6.737785534921349e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            59,
+            57
+          ],
+          "normal_relative_residual": [
+            8.778518821353586e-07,
+            9.826319386173002e-07
+          ],
+          "observed_feature_mse": [
+            5.156456096194811e-12,
+            1.1071793107785551e-11
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            61,
+            56
+          ],
+          "normal_relative_residual": [
+            9.810084261777967e-07,
+            9.94935010115634e-07
+          ],
+          "observed_feature_mse": [
+            4.0596477418620754e-12,
+            8.565903567921629e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            57,
+            59
+          ],
+          "normal_relative_residual": [
+            9.487001646468187e-07,
+            9.337253022209421e-07
+          ],
+          "observed_feature_mse": [
+            6.796939172196063e-12,
+            4.777693844994419e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            55,
+            61
+          ],
+          "normal_relative_residual": [
+            9.785463138978863e-07,
+            9.810084261777967e-07
+          ],
+          "observed_feature_mse": [
+            7.087282643668359e-12,
+            4.0596477418620754e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            57,
+            59
+          ],
+          "normal_relative_residual": [
+            9.637667586403771e-07,
+            9.908278062207103e-07
+          ],
+          "observed_feature_mse": [
+            7.1812010642625486e-12,
+            4.3126082534802864e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            56,
+            60
+          ],
+          "normal_relative_residual": [
+            8.899408582926924e-07,
+            9.991513679017968e-07
+          ],
+          "observed_feature_mse": [
+            9.653207063823059e-12,
+            4.233975595300073e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            59,
+            59
+          ],
+          "normal_relative_residual": [
+            9.69713778204265e-07,
+            9.960154089513798e-07
+          ],
+          "observed_feature_mse": [
+            4.3335095836004314e-12,
+            4.186905201442769e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            58,
+            56
+          ],
+          "normal_relative_residual": [
+            9.735224247282898e-07,
+            9.061479142869923e-07
+          ],
+          "observed_feature_mse": [
+            6.0795785579748214e-12,
+            1.0372072735131273e-11
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            59,
+            59
+          ],
+          "normal_relative_residual": [
+            9.139037018492408e-07,
+            8.826068531912099e-07
+          ],
+          "observed_feature_mse": [
+            5.436237987081284e-12,
+            4.696053512349807e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            58,
+            57
+          ],
+          "normal_relative_residual": [
+            9.480810506194435e-07,
+            9.205267336006602e-07
+          ],
+          "observed_feature_mse": [
+            6.7467558697797785e-12,
+            7.096235545423949e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            58,
+            58
+          ],
+          "normal_relative_residual": [
+            8.883030777960392e-07,
+            9.72998621703785e-07
+          ],
+          "observed_feature_mse": [
+            5.13731061030061e-12,
+            5.242270456776748e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            60,
+            55
+          ],
+          "normal_relative_residual": [
+            9.85923372279586e-07,
+            9.785463138978863e-07
+          ],
+          "observed_feature_mse": [
+            4.2611620974190935e-12,
+            7.087282643668359e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            61,
+            57
+          ],
+          "normal_relative_residual": [
+            9.046728405886031e-07,
+            9.237350447518322e-07
+          ],
+          "observed_feature_mse": [
+            3.9519758532083984e-12,
+            7.1822299166116286e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            56,
+            60
+          ],
+          "normal_relative_residual": [
+            9.37754447466594e-07,
+            9.872385677327105e-07
+          ],
+          "observed_feature_mse": [
+            6.104899668577619e-12,
+            4.105844710825637e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            58,
+            57
+          ],
+          "normal_relative_residual": [
+            9.305570091564261e-07,
+            9.956219702147217e-07
+          ],
+          "observed_feature_mse": [
+            5.069085790384506e-12,
+            7.58040654474031e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            62,
+            60
+          ],
+          "normal_relative_residual": [
+            9.570176615336902e-07,
+            9.826899835963191e-07
+          ],
+          "observed_feature_mse": [
+            3.856597919855843e-12,
+            4.106869018588868e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            60,
+            59
+          ],
+          "normal_relative_residual": [
+            9.670147273516986e-07,
+            8.967460898517295e-07
+          ],
+          "observed_feature_mse": [
+            4.1400388263953215e-12,
+            4.544657252301093e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            59,
+            58
+          ],
+          "normal_relative_residual": [
+            8.952395342191076e-07,
+            9.108280093902553e-07
+          ],
+          "observed_feature_mse": [
+            8.420762779581343e-12,
+            5.417194129459131e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            57,
+            58
+          ],
+          "normal_relative_residual": [
+            9.928902594385799e-07,
+            9.6931215503064e-07
+          ],
+          "observed_feature_mse": [
+            4.7105913089265975e-12,
+            4.397932861520102e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            61,
+            61
+          ],
+          "normal_relative_residual": [
+            9.781961293333247e-07,
+            9.008625333751814e-07
+          ],
+          "observed_feature_mse": [
+            3.829243510201326e-12,
+            3.9254840611475014e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            57,
+            59
+          ],
+          "normal_relative_residual": [
+            9.405661780582035e-07,
+            9.953121006325014e-07
+          ],
+          "observed_feature_mse": [
+            8.557092194923548e-12,
+            4.1408437253219805e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            57,
+            57
+          ],
+          "normal_relative_residual": [
+            9.341255024774728e-07,
+            9.260369847396992e-07
+          ],
+          "observed_feature_mse": [
+            6.809568350439926e-12,
+            7.1463992104035886e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            61,
+            60
+          ],
+          "normal_relative_residual": [
+            8.689618680905216e-07,
+            9.872385677327105e-07
+          ],
+          "observed_feature_mse": [
+            3.994636636080689e-12,
+            4.105844710825637e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            57,
+            61
+          ],
+          "normal_relative_residual": [
+            9.32386892191258e-07,
+            8.901547295192437e-07
+          ],
+          "observed_feature_mse": [
+            7.1352890870187165e-12,
+            3.9769496790511184e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            60,
+            56
+          ],
+          "normal_relative_residual": [
+            9.58775170231817e-07,
+            9.947929907110994e-07
+          ],
+          "observed_feature_mse": [
+            4.158041880886975e-12,
+            6.298177725582538e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            59,
+            58
+          ],
+          "normal_relative_residual": [
+            8.885603515703112e-07,
+            9.506762343616308e-07
+          ],
+          "observed_feature_mse": [
+            4.5958973742226844e-12,
+            6.699414438793588e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            57,
+            58
+          ],
+          "normal_relative_residual": [
+            9.12305631925291e-07,
+            9.2075577028905e-07
+          ],
+          "observed_feature_mse": [
+            5.472357266778753e-12,
+            5.06993544086453e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            57,
+            58
+          ],
+          "normal_relative_residual": [
+            9.550669584353194e-07,
+            9.503567597903328e-07
+          ],
+          "observed_feature_mse": [
+            7.250664520786008e-12,
+            6.4056398876746346e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            59,
+            57
+          ],
+          "normal_relative_residual": [
+            9.882966105350778e-07,
+            9.245188281385261e-07
+          ],
+          "observed_feature_mse": [
+            4.5469173339017856e-12,
+            7.137976057233587e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            58,
+            59
+          ],
+          "normal_relative_residual": [
+            9.698879606354134e-07,
+            9.586551986477044e-07
+          ],
+          "observed_feature_mse": [
+            5.333408425375706e-12,
+            4.128898071797025e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            58,
+            59
+          ],
+          "normal_relative_residual": [
+            9.958602686282403e-07,
+            8.689149879228255e-07
+          ],
+          "observed_feature_mse": [
+            5.320841128093689e-12,
+            8.690145015368315e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            59,
+            58
+          ],
+          "normal_relative_residual": [
+            8.682905119982465e-07,
+            9.914926180702445e-07
+          ],
+          "observed_feature_mse": [
+            4.879792166064867e-12,
+            5.085143451957892e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            59,
+            59
+          ],
+          "normal_relative_residual": [
+            9.538150392683901e-07,
+            9.517298504233453e-07
+          ],
+          "observed_feature_mse": [
+            5.3468939342561364e-12,
+            4.841173665317585e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        },
+        {
+          "iterations": [
+            60,
+            59
+          ],
+          "normal_relative_residual": [
+            9.712941117601113e-07,
+            9.962467961739844e-07
+          ],
+          "observed_feature_mse": [
+            4.537790124768898e-12,
+            4.195742438263461e-12
+          ],
+          "converged": [
+            true,
+            true
+          ],
+          "ridge": 1e-06,
+          "objective": "feature_mean_squared_error + ridge * prior_pixel_mean_squared_error",
+          "uses_test_original": false,
+          "valid_only_at_boundary": "conv1"
+        }
+      ]
+    }
+  },
+  "complete": true,
+  "canonical_counts": {
+    "train": 769,
+    "validation": 164,
+    "test": 164
+  },
+  "selection_policy": "decoder and deblur alpha and attack family selected by validation mean MSE only",
+  "no_test_original_gallery": true,
+  "reconstruction_target": "original unblurred 512px canonical image",
+  "completed_at": "2026-12-01T05:57:37.832+09:00",
+  "classifier_state_sha256": "4f5075115edfec1fc0b5c1db10d509723d1aeedd0129e1112f47839a9651912e"
+}

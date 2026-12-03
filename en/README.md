@@ -14,13 +14,13 @@
   <a href="README.md"><img src="../assets/readme/language-en-active.svg" alt="English · current language" width="126" height="32" /></a>
 </p>
 <p align="center">
-  <a href="../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md"><img src="../assets/readme/level-1.svg" alt="LEVEL 1 - Beginner (Korean source)" width="92" height="32" /></a>
-  <a href="../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md"><img src="../assets/readme/level-2.svg" alt="LEVEL 2 - Explorer (Korean source)" width="92" height="32" /></a>
-  <a href="../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md"><img src="../assets/readme/level-3.svg" alt="LEVEL 3 - Practitioner (Korean source)" width="92" height="32" /></a>
-  <a href="../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md"><img src="../assets/readme/level-4.svg" alt="LEVEL 4 - Advanced (Korean source)" width="92" height="32" /></a>
-  <a href="../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md"><img src="../assets/readme/level-5.svg" alt="LEVEL 5 - Expert (Korean source)" width="92" height="32" /></a>
+  <a href="docs/levels/level1.md"><img src="../assets/readme/level-1.svg" alt="LEVEL 1 - Beginner" width="92" height="32" /></a>
+  <a href="docs/levels/level2.md"><img src="../assets/readme/level-2.svg" alt="LEVEL 2 - Explorer" width="92" height="32" /></a>
+  <a href="docs/levels/level3.md"><img src="../assets/readme/level-3.svg" alt="LEVEL 3 - Practitioner" width="92" height="32" /></a>
+  <a href="docs/levels/level4.md"><img src="../assets/readme/level-4.svg" alt="LEVEL 4 - Advanced" width="92" height="32" /></a>
+  <a href="docs/levels/level5.md"><img src="../assets/readme/level-5.svg" alt="LEVEL 5 - Expert" width="92" height="32" /></a>
 </p>
-<p align="center"><small>LEVEL links open the Korean source at the same reading level.</small></p>
+<p align="center"><small>LEVEL links open the English guide at the same reading level. Earlier Korean research records remain linked from each guide.</small></p>
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../assets/readme/flow-en-dark-mobile.svg" />
   <source media="(max-width: 600px)" srcset="../assets/readme/flow-en-light-mobile.svg" />
@@ -30,17 +30,28 @@
 </picture>
 <!-- readme-header32:end -->
 
+## Added experiment and development records
+
+| Round | Scope | Explanation | Comparison |
+|---|---|---|---|
+| [12차](../Conv1%20블러%20OK-NG%20실험/12차/) | Completed 40-condition run | [Details](docs/lung12.md) | [Compare](../Conv1%20블러%20OK-NG%20실험/12차/docs/차수비교.md) |
+| [13차](../Conv1%20블러%20OK-NG%20실험/13차/) | Audit-method documentation | [Details](docs/lung13.md) | [Compare](../Conv1%20블러%20OK-NG%20실험/13차/docs/차수비교.md) |
+| [16차](../Conv1%20블러%20OK-NG%20실험/16차/) | Read-only dashboard source | [Details](docs/lung16.md) | [Compare](../Conv1%20블러%20OK-NG%20실험/16차/docs/차수비교.md) |
+
+Round 12 reuses image/similarity-lineage data; it is not patient-level clinical validation. Round 13 contains authored audit explanations, not received source code. Round 16 is UI development, not a new learning result.
+
+
 
 Compares the effects of blur/block transformations on lung CT classification and privacy.
 
 <!-- reading-levels17:start -->
 | Reading level | Guide contents |
 | --- | --- |
-| [LEVEL 1 - Beginner (Korean source)](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md) | Explains unfamiliar terms with concrete examples from input to results |
-| [LEVEL 2 - Explorer (Korean source)](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md) | Understand relationships between core concepts and processing flows |
-| [LEVEL 3 - Practitioner (Korean source)](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md) | Follow experiment/usage procedures and interpretation of results |
-| [LEVEL 4 - Advanced (Korean source)](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md) | Review code structure, settings, design choices, and constraints |
-| [LEVEL 5 - Expert (Korean source)](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md) | Compare papers, protocols, denominators, leakage, and unverified scope |
+| [LEVEL 1 - Beginner](docs/levels/level1.md) | Explains unfamiliar terms with concrete examples from input to results |
+| [LEVEL 2 - Explorer](docs/levels/level2.md) | Understand relationships between core concepts and processing flows |
+| [LEVEL 3 - Practitioner](docs/levels/level3.md) | Follow experiment/usage procedures and interpretation of results |
+| [LEVEL 4 - Advanced](docs/levels/level4.md) | Review code structure, settings, design choices, and constraints |
+| [LEVEL 5 - Expert](docs/levels/level5.md) | Compare papers, protocols, denominators, leakage, and unverified scope |
 <!-- reading-levels17:end -->
 
 <!-- fixed-model-publication-20261120:start -->
@@ -56,19 +67,19 @@ Actual round 3 means screen repairs for training round 2, not a new training exp
 
 | Actual round | Main change | Materials · details · preceding comparison |
 | --- | --- | --- |
-| Actual round 1 | First preliminary experiment with a 35-epoch cap and separation of exact duplicates | [Materials (Korean source)](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/1%EC%B0%A8) · [Details (Korean source)](../docs/revisions/conv1-okng-round1.md) · [Preceding comparison (Korean source)](../docs/revision-diffs/conv1-okng-round1-%EC%97%B4%EB%9E%8C.md) |
-| Actual round 2 | 100-epoch cap, similarity groups, and more precise evaluation | [Materials (Korean source)](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/2%EC%B0%A8) · [Details (Korean source)](../docs/revisions/conv1-okng-round2.md) · [Preceding comparison (Korean source)](../docs/revision-diffs/conv1-okng-round2-%EC%97%B4%EB%9E%8C.md) |
-| Actual round 3 · screen repair for training round 2 | Repairs training round 2 intensity-selection screen; no new training | [Materials (Korean source)](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/4%EC%B0%A8) · [Details (Korean source)](../docs/revisions/conv1-okng-round4.md) · [Preceding comparison (Korean source)](../docs/revision-diffs/conv1-okng-round4-%EC%97%B4%EB%9E%8C.md) |
-| Actual round 4 | 100 training epochs per intensity; comparison of end-of-training models for observation | [Materials (Korean source)](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/5%EC%B0%A8) · [Details (Korean source)](../docs/revisions/conv1-okng-round5.md) · [Preceding comparison (Korean source)](../docs/revision-diffs/conv1-okng-round5-%EC%97%B4%EB%9E%8C.md) |
-| Actual round 5 | Preserves and recovers training state while retaining scientific conditions | [Materials (Korean source)](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/%EC%8B%A4%EC%A0%9C5%EC%B0%A8_%ED%95%99%EC%8A%B5%EB%B3%B5%EA%B5%AC) · [Details (Korean source)](../docs/revisions/conv1-actual-round5-recovery.md) · [Preceding comparison (Korean source)](../docs/revision-diffs/conv1-actual-round5-recovery.md) |
-| Actual round 6 | Diagnoses blur formulas and differences between adaptive training and fixed models | [Materials (Korean source)](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/6%EC%B0%A8) · [Details (Korean source)](../docs/revisions/conv1-okng-round6.md) · [Preceding comparison (Korean source)](../docs/revision-diffs/conv1-okng-round6.md) |
-| Actual round 7 | Fixes one new σ0 model; evaluates ten intensities without additional training | [Materials (Korean source)](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/7%EC%B0%A8) · [Details (Korean source)](../docs/revisions/conv1-okng-round7.md) · [Preceding comparison (Korean source)](../docs/revision-diffs/conv1-okng-round7.md) |
+| Actual round 1 | First preliminary experiment with a 35-epoch cap and separation of exact duplicates | [Materials](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/1%EC%B0%A8) · [Details](../docs/revisions/conv1-okng-round1.md) · [Preceding comparison](../docs/revision-diffs/conv1-okng-round1-%EC%97%B4%EB%9E%8C.md) |
+| Actual round 2 | 100-epoch cap, similarity groups, and more precise evaluation | [Materials](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/2%EC%B0%A8) · [Details](../docs/revisions/conv1-okng-round2.md) · [Preceding comparison](../docs/revision-diffs/conv1-okng-round2-%EC%97%B4%EB%9E%8C.md) |
+| Actual round 3 · screen repair for training round 2 | Repairs training round 2 intensity-selection screen; no new training | [Materials](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/4%EC%B0%A8) · [Details](../docs/revisions/conv1-okng-round4.md) · [Preceding comparison](../docs/revision-diffs/conv1-okng-round4-%EC%97%B4%EB%9E%8C.md) |
+| Actual round 4 | 100 training epochs per intensity; comparison of end-of-training models for observation | [Materials](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/5%EC%B0%A8) · [Details](../docs/revisions/conv1-okng-round5.md) · [Preceding comparison](../docs/revision-diffs/conv1-okng-round5-%EC%97%B4%EB%9E%8C.md) |
+| Actual round 5 | Preserves and recovers training state while retaining scientific conditions | [Materials](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/%EC%8B%A4%EC%A0%9C5%EC%B0%A8_%ED%95%99%EC%8A%B5%EB%B3%B5%EA%B5%AC) · [Details](../docs/revisions/conv1-actual-round5-recovery.md) · [Preceding comparison](../docs/revision-diffs/conv1-actual-round5-recovery.md) |
+| Actual round 6 | Diagnoses blur formulas and differences between adaptive training and fixed models | [Materials](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/6%EC%B0%A8) · [Details](../docs/revisions/conv1-okng-round6.md) · [Preceding comparison](../docs/revision-diffs/conv1-okng-round6.md) |
+| Actual round 7 | Fixes one new σ0 model; evaluates ten intensities without additional training | [Materials](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/7%EC%B0%A8) · [Details](../docs/revisions/conv1-okng-round7.md) · [Preceding comparison](../docs/revision-diffs/conv1-okng-round7.md) |
 
 Actual round 6 is exploratory diagnosis using existing round 5 models and **the same 164 test images**.
 
 Actual round 7 is **a separate experiment starting from fresh ImageNet initialization**. At publication on 2026-11-20, training was in progress and final test results were unmeasured. Round 6 figures are not used to fill missing round 7 results.
 
-[This publication's change log (Korean source)](../docs/changes/2026-11-20-%EA%B3%A0%EC%A0%95%EB%AA%A8%EB%8D%B8%EC%8B%A4%ED%97%98%EA%B3%BC%EC%A7%84%EB%8B%A8.md) · [Full public-bundle comparison (Korean source)](../docs/changes/2026-11-20-%EA%B3%A0%EC%A0%95%EB%AA%A8%EB%8D%B8%EC%8B%A4%ED%97%98%EA%B3%BC%EC%A7%84%EB%8B%A8-%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md)
+[This publication's change log](../docs/changes/2026-11-20-%EA%B3%A0%EC%A0%95%EB%AA%A8%EB%8D%B8%EC%8B%A4%ED%97%98%EA%B3%BC%EC%A7%84%EB%8B%A8.md) · [Full public-bundle comparison](../docs/changes/2026-11-20-%EA%B3%A0%EC%A0%95%EB%AA%A8%EB%8D%B8%EC%8B%A4%ED%97%98%EA%B3%BC%EC%A7%84%EB%8B%A8-%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md)
 
 <!-- fixed-model-publication-20261120:end -->
 
@@ -77,7 +88,7 @@ Field: Computer vision › deep-learning image classification › input/feature 
 
 `Python` `TensorFlow` `Jupyter` `Papers and research materials`
 
-[Quick start](#quick-start) · [Repository structure](#repository-structure) · [Data and evaluation](#data-settings) · [Research stages (Korean source)](../docs/RESEARCH_STAGES.md) · [Writing/publication status (Korean source)](../docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md) · [Version history (Korean source)](../docs/VERSIONS.md)
+[Quick start](#quick-start) · [Repository structure](#repository-structure) · [Data and evaluation](#data-settings) · [Research stages](../docs/RESEARCH_STAGES.md) · [Writing/publication status](../docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md) · [Version history](../docs/VERSIONS.md)
 
 [Core structure](#input-processing-output)
 
@@ -93,7 +104,7 @@ Field: Computer vision › deep-learning image classification › input/feature 
 
 Applies blur and block rearrangement separately to 512×512 CT inputs, comparing classification accuracy, ROC-AUC, and confusion matrices.
 
-The three-page summer manuscript reports accuracy of 92.5% for originals, 53.3% for σ32, and 79.2% for Block32. [Study 1 details (Korean source)](../docs/versions/stage-1.md)
+The three-page summer manuscript reports accuracy of 92.5% for originals, 53.3% for σ32, and 79.2% for Block32. [Study 1 details](../docs/versions/stage-1.md)
 
 <a id="-연구-2--resnet50와-프라이버시정확도-절충"></a>
 
@@ -102,7 +113,7 @@ The three-page summer manuscript reports accuracy of 92.5% for originals, 53.3% 
 
 Compares classification performance with image-structure dissimilarity. This 19-page follow-up manuscript compares 20 standalone conditions and 100 Block → Blur combinations, computing Privacy Score from input-image MS-SSIM across all 1,097 images.
 
-Reported values for combined Block256 + σ0 are 98.17% accuracy and 49.65 points. The score is not reconstruction-attack success rate; read it alongside evaluation conditions including test pseudo-label use. [Study 2 details (Korean source)](../docs/versions/stage-2.md)
+Reported values for combined Block256 + σ0 are 98.17% accuracy and 49.65 points. The score is not reconstruction-attack success rate; read it alongside evaluation conditions including test pseudo-label use. [Study 2 details](../docs/versions/stage-2.md)
 
 <a id="-후속-코드--모델-분리와-특징맵-블러"></a>
 
@@ -111,21 +122,21 @@ Reported values for combined Block256 + σ0 are 98.17% accuracy and 49.65 points
 
 Extends an edge/cloud split model retaining input transformations to a Stage 1 experiment blurring **the features themselves** at `pool1_pool`. Models are connected in one process; this is not an actual remote-transmission implementation.
 
-Code computes feature SSIM/cosine and decoder-reconstruction PSNR/SSIM, but large-σ result reuse, a missing `Conv2D` import, and fallback-weight/example-result branches remain. [Follow-up feature-map details (Korean source)](../docs/versions/stage-3.md) · [Complete history (Korean source)](../docs/VERSIONS.md)
+Code computes feature SSIM/cosine and decoder-reconstruction PSNR/SSIM, but large-σ result reuse, a missing `Conv2D` import, and fallback-weight/example-result branches remain. [Follow-up feature-map details](../docs/versions/stage-3.md) · [Complete history](../docs/VERSIONS.md)
 
 <a name="preview"></a>
 
-![Original research figure (Korean source)](../assets/%EC%97%B0%EA%B5%AC%EA%B7%B8%EB%A6%BC/ResNet50_%EC%A0%95%ED%99%95%EB%8F%84_%ED%9E%88%ED%8A%B8%EB%A7%B5.png)
+![Original research figure](../assets/%EC%97%B0%EA%B5%AC%EA%B7%B8%EB%A6%BC/ResNet50_%EC%A0%95%ED%99%95%EB%8F%84_%ED%9E%88%ED%8A%B8%EB%A7%B5.png)
 
 **Original research figure** — page 12 of the revision 2 ResNet50 manuscript: aggregate accuracy by block size and blur intensity. The linked chart contains no original medical images. Cell numbers are manuscript accuracies displayed as integers, at different precision from the decimal values reported below.
 
-[Writing/publication status (Korean source)](../docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md)
+[Writing/publication status](../docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md)
 
-![Original research figure (Korean source)](../assets/%EC%97%B0%EA%B5%AC%EA%B7%B8%EB%A6%BC/%ED%95%98%EA%B3%84_%EB%B8%94%EB%9F%AC_%EC%A0%95%ED%99%95%EB%8F%84.png)
+![Original research figure](../assets/%EC%97%B0%EA%B5%AC%EA%B7%B8%EB%A6%BC/%ED%95%98%EA%B3%84_%EB%B8%94%EB%9F%AC_%EC%A0%95%ED%99%95%EB%8F%84.png)
 
 **Original research figure** — page 2 of the revision 1 EfficientNetV2-S summer manuscript: accuracy by blur intensity. This is a separately saved original graph.
 
-[Writing/publication status (Korean source)](../docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md)
+[Writing/publication status](../docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md)
 
 <a name="input-processing-output"></a>
 
@@ -148,14 +159,14 @@ Code computes feature SSIM/cosine and decoder-reconstruction PSNR/SSIM, but larg
 
 | Material | Original file |
 | --- | --- |
-| Study 1 final paper · EfficientNetV2-S | [Writing/publication status (Korean source)](../docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md) |
-| Study 2 final paper · ResNet50 | [Writing/publication status (Korean source)](../docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md) |
-| Final presentation · summer study | [Download PDF (Korean source)](../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C/%ED%95%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%20PPT.pdf) |
-| Final presentation · summer study | [Download PPTX (Korean source)](../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C/%ED%95%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%20PPT.pptx) |
-| Completed script · summer study | [Download PDF (Korean source)](../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C/%ED%95%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%20%EB%B0%9C%ED%91%9C%20%EB%8C%80%EB%B3%B8.pdf) |
-| Completed script · summer study | [Download DOCX (Korean source)](../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C/%ED%95%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%20%EB%B0%9C%ED%91%9C%20%EB%8C%80%EB%B3%B8.docx) |
+| Study 1 final paper · EfficientNetV2-S | [Writing/publication status](../docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md) |
+| Study 2 final paper · ResNet50 | [Writing/publication status](../docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md) |
+| Final presentation · summer study | [Download PDF](../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C/%ED%95%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%20PPT.pdf) |
+| Final presentation · summer study | [Download PPTX](../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C/%ED%95%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%20PPT.pptx) |
+| Completed script · summer study | [Download PDF](../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C/%ED%95%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%20%EB%B0%9C%ED%91%9C%20%EB%8C%80%EB%B3%B8.pdf) |
+| Completed script · summer study | [Download DOCX](../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C/%ED%95%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%20%EB%B0%9C%ED%91%9C%20%EB%8C%80%EB%B3%B8.docx) |
 
-[Material descriptions (Korean source)](../docs/PAPERS.md) · [Code revisions and change history (Korean source)](../docs/REVISION_INDEX.md)
+[Material descriptions](../docs/PAPERS.md) · [Code revisions and change history](../docs/REVISION_INDEX.md)
 
 <a id="️-차수별-프로젝트-안내"></a>
 
@@ -164,28 +175,28 @@ Code computes feature SSIM/cosine and decoder-reconstruction PSNR/SSIM, but larg
 
 | Revision/stage | Main contents | Materials · preceding comparison |
 | --- | --- | --- |
-| [Study 1 · summer EfficientNetV2-S (Korean source)](../docs/revisions/study-1.md) | <a id="layout18-table-4-row-1-field-1"></a>A three-page summer study comparing classification changes when Gaussian Blur and block rearrangement are separately applied to input CT images in EfficientNetV2-S. | [Folder (Korean source)](../%EB%85%BC%EB%AC%B8)<br>[Full comparison (Korean source)](../docs/revision-diffs/study-1-%EC%97%B4%EB%9E%8C.md) |
-| [Study 2 · ResNet50 follow-up manuscript (Korean source)](../docs/revisions/study-2.md) | <a id="layout18-table-4-row-2-field-1"></a>A 19-page follow-up manuscript comparing 20 standalone Block/Blur conditions and 100 Block → Blur combinations in ResNet50, considering classification accuracy alongside image-similarity-based scores. | [Folder (Korean source)](../%EB%85%BC%EB%AC%B8)<br>[Full comparison (Korean source)](../docs/revision-diffs/study-2-%EC%97%B4%EB%9E%8C.md) |
-| [Revision 1 (Korean source)](../docs/revisions/folder-1.md) | <a id="layout18-table-4-row-3-field-1"></a>A code-material revision covering rebuilt, same_settings, and metric_matched block/blur variants alongside notebook-modification helpers. | [Folder (Korean source)](../1%EC%B0%A8)<br>[Full comparison (Korean source)](../docs/revision-diffs/folder-1-%EC%97%B4%EB%9E%8C.md) |
-| [Folder revision 2 (Korean source)](../docs/revisions/folder-2.md) | <a id="layout18-table-4-row-4-field-1"></a>A JavaScript helper-tool stage aligning training/monitor outputs in existing Blur/Block notebooks and generating a Block→Blur combination notebook. | [Folder (Korean source)](../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/2%EC%B0%A8)<br>[Full comparison (Korean source)](../docs/revision-diffs/folder-2-%EC%97%B4%EB%9E%8C.md) |
-| [Folder revision 3 (Korean source)](../docs/revisions/folder-3.md) | <a id="layout18-table-4-row-5-field-1"></a>A material revision checking the SSIM-to-DSSIM-based Privacy Score calculation and saved results for 3 images/8 conditions.<br>Distinct from the full paper's 1,097-image experiment. | [Folder (Korean source)](../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/3%EC%B0%A8/tables)<br>[Full comparison (Korean source)](../docs/revision-diffs/folder-3-%EC%97%B4%EB%9E%8C.md) |
-| [Folder revision 4 (Korean source)](../docs/revisions/folder-4.md) | <a id="layout18-table-4-row-6-field-1"></a>A material revision connecting the ResNet50 follow-up manuscript with input-transformation, similarity, and chart code.<br>The actual code folder is `자료 차수/4차/코드`. | [Folder (Korean source)](../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/4%EC%B0%A8/%EC%BD%94%EB%93%9C)<br>[Full comparison (Korean source)](../docs/revision-diffs/folder-4-%EC%97%B4%EB%9E%8C.md) |
-| [Blur · experiment 2 (Korean source)](../docs/revisions/experiment-6.md) | <a id="layout18-table-4-row-7-field-1"></a>A 10-condition experiment applying PIL GaussianBlur to input images. σ0 copies the original array. | [Folder (Korean source)](../%EB%B8%94%EB%9F%AC/2%EC%B0%A8%20%EC%8B%A4%ED%97%98)<br>[Full comparison (Korean source)](../docs/revision-diffs/experiment-6-%EC%97%B4%EB%9E%8C.md) |
-| [Block · experiment 2 (Korean source)](../docs/revisions/experiment-7.md) | <a id="layout18-table-4-row-8-field-1"></a>Repositions input blocks using a seeded permutation while preserving pixels within each block.<br>Blocks no smaller than the image copy the original. | [Folder (Korean source)](../%EB%B8%94%EB%A1%9D/2%EC%B0%A8%20%EC%8B%A4%ED%97%98)<br>[Full comparison (Korean source)](../docs/revision-diffs/experiment-7-%EC%97%B4%EB%9E%8C.md) |
-| [Block+Blur · base (Korean source)](../docs/revisions/experiment-8.md) | <a id="layout18-table-4-row-9-field-1"></a>Compares 100 combinations of 10 block sizes and 10 blur intensities.<br>Rearranges input blocks before applying Gaussian Blur. | [Folder (Korean source)](../%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC)<br>[Full comparison (Korean source)](../docs/revision-diffs/experiment-8-%EC%97%B4%EB%9E%8C.md) |
-| [Blur edge · base (Korean source)](../docs/revisions/experiment-9.md) | <a id="layout18-table-4-row-10-field-1"></a>Blurs input images, then connects a model split into edge/cloud at ResNet50's pool1_pool boundary. | [Folder (Korean source)](../%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80)<br>[Full comparison (Korean source)](../docs/revision-diffs/experiment-9-%EC%97%B4%EB%9E%8C.md) |
-| [Block edge · base (Korean source)](../docs/revisions/experiment-10.md) | <a id="layout18-table-4-row-11-field-1"></a>Rearranges input blocks, then trains a model split into edge/cloud at the pool1_pool boundary. | [Folder (Korean source)](../%EB%B8%94%EB%A1%9D%20%EC%97%A3%EC%A7%80)<br>[Full comparison (Korean source)](../docs/revision-diffs/experiment-10-%EC%97%B4%EB%9E%8C.md) |
-| [Block+Blur edge · base (Korean source)](../docs/revisions/experiment-11.md) | <a id="layout18-table-4-row-12-field-1"></a>Connects a split model after 100 input Block → Blur combinations.<br>The transformation location differs from Stage1 experiments inserting FeatureGaussianBlur into boundary features. | [Folder (Korean source)](../%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80)<br>[Full comparison (Korean source)](../docs/revision-diffs/experiment-11-%EC%97%B4%EB%9E%8C.md) |
-| [Blur Stage 1 edge · base (Korean source)](../docs/revisions/experiment-12.md) | <a id="layout18-table-4-row-13-field-1"></a>Applies fixed per-channel Gaussian kernels to ResNet50 pool1_pool features with depthwise_conv2d. | [Folder (Korean source)](../%EB%B8%94%EB%9F%AC%20%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80%201%20%EC%97%A3%EC%A7%80)<br>[Full comparison (Korean source)](../docs/revision-diffs/experiment-12-%EC%97%B4%EB%9E%8C.md) |
-| [Original experiment · base (Korean source)](../docs/revisions/experiment-13.md) | <a id="layout18-table-4-row-14-field-1"></a>The Streamlit screen preprocesses uploaded images to 224×224 and displays Model.h5 predictions for 5 tissue-image labels.<br>The accompanying training notebook uses a 3-class MobileNetV2 configuration and must not be assumed to be the same model. | [Folder (Korean source)](../%EC%9B%90%EB%B3%B8%20%EC%8B%A4%ED%97%98/Lung%20Cancer)<br>[Full comparison (Korean source)](../docs/revision-diffs/experiment-13.diff) |
-| [Additional training models and experiments · base (Korean source)](../docs/revisions/experiment-14.md) | <a id="layout18-table-4-row-15-field-1"></a>Collects distinct EfficientNetV2-S/MobileNetV2/ResNet50 training cells and SSIM/MS-SSIM/chart code. | [Folder (Korean source)](../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98)<br>[Full comparison (Korean source)](../docs/revision-diffs/experiment-14-%EC%97%B4%EB%9E%8C.md) |
-| [Blur · experiment 1 (Korean source)](../docs/revisions/experiment-original-blur.md) | <a id="layout18-table-4-row-16-field-1"></a>Result JSON preserving accuracy, ROC-AUC, per-class Recall, and confusion matrices by input-transformation condition.<br>Saved results can be compared with graph inputs. | [Folder (Korean source)](../%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%9F%AC/1%EC%B0%A8%20%EC%8B%A4%ED%97%98/%EB%B8%94%EB%9F%AC%201/%EB%B8%94%EB%9F%AC%EB%A7%81%20%EA%B2%B0%EA%B3%BC)<br>[Full comparison (Korean source)](../docs/revision-diffs/experiment-original-blur.diff) |
-| [Block · experiment 1 (Korean source)](../docs/revisions/experiment-original-block.md) | <a id="layout18-table-4-row-17-field-1"></a>Result JSON preserving accuracy, ROC-AUC, per-class Recall, and confusion matrices by input-transformation condition.<br>Saved results can be compared with graph inputs. | [Folder (Korean source)](../%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%A1%9D/1%EC%B0%A8%20%EC%8B%A4%ED%97%98/%EB%B8%94%EB%A1%9D%201/%EB%B6%88%EB%A1%9D%20%EA%B2%B0%EA%B3%BC)<br>[Full comparison (Korean source)](../docs/revision-diffs/experiment-original-block.diff) |
-| Conv1 blur OK-NG experiment · round 1 | [Folder (Korean source)](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/1%EC%B0%A8) | [Description (Korean source)](../docs/revisions/conv1-okng-round1.md)<br>[Full comparison (Korean source)](../docs/revision-diffs/conv1-okng-round1-%EC%97%B4%EB%9E%8C.md) |
-| Conv1 blur OK-NG experiment · round 2 | [Folder (Korean source)](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/2%EC%B0%A8) | [Description (Korean source)](../docs/revisions/conv1-okng-round2.md)<br>[Full comparison (Korean source)](../docs/revision-diffs/conv1-okng-round2-%EC%97%B4%EB%9E%8C.md) |
-| Conv1 blur OK-NG experiment · round 3 (visualization) | [Folder (Korean source)](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/3%EC%B0%A8) | [Description (Korean source)](../docs/revisions/conv1-okng-round3.md)<br>[Full comparison (Korean source)](../docs/revision-diffs/conv1-okng-round3-%EC%97%B4%EB%9E%8C.md) |
-| Conv1 blur OK-NG experiment · round 4 (intensity-specific result selection) | [Folder (Korean source)](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/4%EC%B0%A8) | [Description (Korean source)](../docs/revisions/conv1-okng-round4.md)<br>[Full comparison (Korean source)](../docs/revision-diffs/conv1-okng-round4-%EC%97%B4%EB%9E%8C.md) |
-| Conv1 blur OK-NG experiment · round 5 (actual experiment 4, fixed 100 epochs) | [Folder (Korean source)](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/5%EC%B0%A8) | [Description (Korean source)](../docs/revisions/conv1-okng-round5.md)<br>[Full comparison (Korean source)](../docs/revision-diffs/conv1-okng-round5-%EC%97%B4%EB%9E%8C.md) |
+| [Study 1 · summer EfficientNetV2-S](../docs/revisions/study-1.md) | <a id="layout18-table-4-row-1-field-1"></a>A three-page summer study comparing classification changes when Gaussian Blur and block rearrangement are separately applied to input CT images in EfficientNetV2-S. | [Folder](../%EB%85%BC%EB%AC%B8)<br>[Full comparison](../docs/revision-diffs/study-1-%EC%97%B4%EB%9E%8C.md) |
+| [Study 2 · ResNet50 follow-up manuscript](../docs/revisions/study-2.md) | <a id="layout18-table-4-row-2-field-1"></a>A 19-page follow-up manuscript comparing 20 standalone Block/Blur conditions and 100 Block → Blur combinations in ResNet50, considering classification accuracy alongside image-similarity-based scores. | [Folder](../%EB%85%BC%EB%AC%B8)<br>[Full comparison](../docs/revision-diffs/study-2-%EC%97%B4%EB%9E%8C.md) |
+| [Revision 1](../docs/revisions/folder-1.md) | <a id="layout18-table-4-row-3-field-1"></a>A code-material revision covering rebuilt, same_settings, and metric_matched block/blur variants alongside notebook-modification helpers. | [Folder](../1%EC%B0%A8)<br>[Full comparison](../docs/revision-diffs/folder-1-%EC%97%B4%EB%9E%8C.md) |
+| [Folder revision 2](../docs/revisions/folder-2.md) | <a id="layout18-table-4-row-4-field-1"></a>A JavaScript helper-tool stage aligning training/monitor outputs in existing Blur/Block notebooks and generating a Block→Blur combination notebook. | [Folder](../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/2%EC%B0%A8)<br>[Full comparison](../docs/revision-diffs/folder-2-%EC%97%B4%EB%9E%8C.md) |
+| [Folder revision 3](../docs/revisions/folder-3.md) | <a id="layout18-table-4-row-5-field-1"></a>A material revision checking the SSIM-to-DSSIM-based Privacy Score calculation and saved results for 3 images/8 conditions.<br>Distinct from the full paper's 1,097-image experiment. | [Folder](../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/3%EC%B0%A8/tables)<br>[Full comparison](../docs/revision-diffs/folder-3-%EC%97%B4%EB%9E%8C.md) |
+| [Folder revision 4](../docs/revisions/folder-4.md) | <a id="layout18-table-4-row-6-field-1"></a>A material revision connecting the ResNet50 follow-up manuscript with input-transformation, similarity, and chart code.<br>The actual code folder is `자료 차수/4차/코드`. | [Folder](../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/4%EC%B0%A8/%EC%BD%94%EB%93%9C)<br>[Full comparison](../docs/revision-diffs/folder-4-%EC%97%B4%EB%9E%8C.md) |
+| [Blur · experiment 2](../docs/revisions/experiment-6.md) | <a id="layout18-table-4-row-7-field-1"></a>A 10-condition experiment applying PIL GaussianBlur to input images. σ0 copies the original array. | [Folder](../%EB%B8%94%EB%9F%AC/2%EC%B0%A8%20%EC%8B%A4%ED%97%98)<br>[Full comparison](../docs/revision-diffs/experiment-6-%EC%97%B4%EB%9E%8C.md) |
+| [Block · experiment 2](../docs/revisions/experiment-7.md) | <a id="layout18-table-4-row-8-field-1"></a>Repositions input blocks using a seeded permutation while preserving pixels within each block.<br>Blocks no smaller than the image copy the original. | [Folder](../%EB%B8%94%EB%A1%9D/2%EC%B0%A8%20%EC%8B%A4%ED%97%98)<br>[Full comparison](../docs/revision-diffs/experiment-7-%EC%97%B4%EB%9E%8C.md) |
+| [Block+Blur · base](../docs/revisions/experiment-8.md) | <a id="layout18-table-4-row-9-field-1"></a>Compares 100 combinations of 10 block sizes and 10 blur intensities.<br>Rearranges input blocks before applying Gaussian Blur. | [Folder](../%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC)<br>[Full comparison](../docs/revision-diffs/experiment-8-%EC%97%B4%EB%9E%8C.md) |
+| [Blur edge · base](../docs/revisions/experiment-9.md) | <a id="layout18-table-4-row-10-field-1"></a>Blurs input images, then connects a model split into edge/cloud at ResNet50's pool1_pool boundary. | [Folder](../%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80)<br>[Full comparison](../docs/revision-diffs/experiment-9-%EC%97%B4%EB%9E%8C.md) |
+| [Block edge · base](../docs/revisions/experiment-10.md) | <a id="layout18-table-4-row-11-field-1"></a>Rearranges input blocks, then trains a model split into edge/cloud at the pool1_pool boundary. | [Folder](../%EB%B8%94%EB%A1%9D%20%EC%97%A3%EC%A7%80)<br>[Full comparison](../docs/revision-diffs/experiment-10-%EC%97%B4%EB%9E%8C.md) |
+| [Block+Blur edge · base](../docs/revisions/experiment-11.md) | <a id="layout18-table-4-row-12-field-1"></a>Connects a split model after 100 input Block → Blur combinations.<br>The transformation location differs from Stage1 experiments inserting FeatureGaussianBlur into boundary features. | [Folder](../%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80)<br>[Full comparison](../docs/revision-diffs/experiment-11-%EC%97%B4%EB%9E%8C.md) |
+| [Blur Stage 1 edge · base](../docs/revisions/experiment-12.md) | <a id="layout18-table-4-row-13-field-1"></a>Applies fixed per-channel Gaussian kernels to ResNet50 pool1_pool features with depthwise_conv2d. | [Folder](../%EB%B8%94%EB%9F%AC%20%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80%201%20%EC%97%A3%EC%A7%80)<br>[Full comparison](../docs/revision-diffs/experiment-12-%EC%97%B4%EB%9E%8C.md) |
+| [Original experiment · base](../docs/revisions/experiment-13.md) | <a id="layout18-table-4-row-14-field-1"></a>The Streamlit screen preprocesses uploaded images to 224×224 and displays Model.h5 predictions for 5 tissue-image labels.<br>The accompanying training notebook uses a 3-class MobileNetV2 configuration and must not be assumed to be the same model. | [Folder](../%EC%9B%90%EB%B3%B8%20%EC%8B%A4%ED%97%98/Lung%20Cancer)<br>[Full comparison](../docs/revision-diffs/experiment-13.diff) |
+| [Additional training models and experiments · base](../docs/revisions/experiment-14.md) | <a id="layout18-table-4-row-15-field-1"></a>Collects distinct EfficientNetV2-S/MobileNetV2/ResNet50 training cells and SSIM/MS-SSIM/chart code. | [Folder](../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98)<br>[Full comparison](../docs/revision-diffs/experiment-14-%EC%97%B4%EB%9E%8C.md) |
+| [Blur · experiment 1](../docs/revisions/experiment-original-blur.md) | <a id="layout18-table-4-row-16-field-1"></a>Result JSON preserving accuracy, ROC-AUC, per-class Recall, and confusion matrices by input-transformation condition.<br>Saved results can be compared with graph inputs. | [Folder](../%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%9F%AC/1%EC%B0%A8%20%EC%8B%A4%ED%97%98/%EB%B8%94%EB%9F%AC%201/%EB%B8%94%EB%9F%AC%EB%A7%81%20%EA%B2%B0%EA%B3%BC)<br>[Full comparison](../docs/revision-diffs/experiment-original-blur.diff) |
+| [Block · experiment 1](../docs/revisions/experiment-original-block.md) | <a id="layout18-table-4-row-17-field-1"></a>Result JSON preserving accuracy, ROC-AUC, per-class Recall, and confusion matrices by input-transformation condition.<br>Saved results can be compared with graph inputs. | [Folder](../%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%A1%9D/1%EC%B0%A8%20%EC%8B%A4%ED%97%98/%EB%B8%94%EB%A1%9D%201/%EB%B6%88%EB%A1%9D%20%EA%B2%B0%EA%B3%BC)<br>[Full comparison](../docs/revision-diffs/experiment-original-block.diff) |
+| Conv1 blur OK-NG experiment · round 1 | [Folder](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/1%EC%B0%A8) | [Description](../docs/revisions/conv1-okng-round1.md)<br>[Full comparison](../docs/revision-diffs/conv1-okng-round1-%EC%97%B4%EB%9E%8C.md) |
+| Conv1 blur OK-NG experiment · round 2 | [Folder](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/2%EC%B0%A8) | [Description](../docs/revisions/conv1-okng-round2.md)<br>[Full comparison](../docs/revision-diffs/conv1-okng-round2-%EC%97%B4%EB%9E%8C.md) |
+| Conv1 blur OK-NG experiment · round 3 (visualization) | [Folder](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/3%EC%B0%A8) | [Description](../docs/revisions/conv1-okng-round3.md)<br>[Full comparison](../docs/revision-diffs/conv1-okng-round3-%EC%97%B4%EB%9E%8C.md) |
+| Conv1 blur OK-NG experiment · round 4 (intensity-specific result selection) | [Folder](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/4%EC%B0%A8) | [Description](../docs/revisions/conv1-okng-round4.md)<br>[Full comparison](../docs/revision-diffs/conv1-okng-round4-%EC%97%B4%EB%9E%8C.md) |
+| Conv1 blur OK-NG experiment · round 5 (actual experiment 4, fixed 100 epochs) | [Folder](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/5%EC%B0%A8) | [Description](../docs/revisions/conv1-okng-round5.md)<br>[Full comparison](../docs/revision-diffs/conv1-okng-round5-%EC%97%B4%EB%9E%8C.md) |
 
 
 <a id="-프로젝트-소개"></a>
@@ -224,7 +235,7 @@ Performance below consists of **values reported in the manuscripts**. Running no
 <a id="연구-1--efficientnetv2-s"></a>
 ### Study 1 · EfficientNetV2-S
 
-The study described under [writing/publication status (Korean source)](../docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md) classifies 512×512 CT images into Benign, Malignant, and Normal.
+The study described under [writing/publication status](../docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md) classifies 512×512 CT images into Benign, Malignant, and Normal.
 
 Separately applies Gaussian Blur and seeded block rearrangement to compare classification performance as morphology changes.
 
@@ -237,7 +248,7 @@ Separately applies Gaussian Blur and seeded block rearrangement to compare class
 
 In this experiment, transformations retaining local information within blocks preserved accuracy better than strong blur.
 
-The manuscript's conclusion proposes ResNet50 comparisons and edge-based distributed processing as follow-up directions. The [summer graph notebook (Korean source)](../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EA%B7%B8%EB%9E%98%ED%94%84/Blur_Block_1%EC%B0%A8_%EA%B7%B8%EB%9E%98%ED%94%84_white.ipynb) reads result JSON to generate charts.
+The manuscript's conclusion proposes ResNet50 comparisons and edge-based distributed processing as follow-up directions. The [summer graph notebook](../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EA%B7%B8%EB%9E%98%ED%94%84/Blur_Block_1%EC%B0%A8_%EA%B7%B8%EB%9E%98%ED%94%84_white.ipynb) reads result JSON to generate charts.
 
 Generating graphs alone does not mean retraining classification models or reproducing reported values.
 
@@ -248,7 +259,7 @@ Generating graphs alone does not mean retraining classification models or reprod
 <a id="연구-2resnet50와-정량적-트레이드오프"></a>
 ### Study 2 · ResNet50 and quantitative trade-offs
 
-The study described under [writing/publication status (Korean source)](../docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md) compares 20 standalone conditions and 100 combinations.
+The study described under [writing/publication status](../docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md) compares 20 standalone conditions and 100 combinations.
 
 One 100-combination notebook does not execute all 120 conditions. Block transformation repositions blocks with a fixed-seed permutation; combinations then apply PIL GaussianBlur.
 
@@ -346,12 +357,12 @@ Main experiment paths and summer research materials are organized as follows.
 
 | Material to read | Purpose |
 | --- | --- |
-| <a id="layout18-table-9-row-1"></a> [Standalone Block (Korean source)](../%EB%B8%94%EB%A1%9D/2%EC%B0%A8%20%EC%8B%A4%ED%97%98/block_encryption_resnet50_rebuilt_KO.ipynb) · [Standalone Blur (Korean source)](../%EB%B8%94%EB%9F%AC/2%EC%B0%A8%20%EC%8B%A4%ED%97%98/blur_resnet50_rebuilt2_KO.ipynb) · [100 combinations (Korean source)](../%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC/block_blur_resnet50_v4_KO.ipynb) | Training flows for each input transformation |
-| <a id="layout18-table-9-row-2"></a> [Input transformations and model splitting (Korean source)](../%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80/block_blur_resnet50_edge.ipynb) | Constructing and saving edge/cloud components |
-| <a id="layout18-table-9-row-3"></a> [Stage 1 feature-map blur (Korean source)](../%EB%B8%94%EB%9F%AC%20%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80%201%20%EC%97%A3%EC%A7%80/stage1_edge_feature_blur_resnet50.ipynb) | Additional intermediate-feature transformation and reconstruction-attack code |
-| <a id="layout18-table-9-row-4"></a> [Additional Train collection (Korean source)](../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/Train.ipynb) | Preserves five-class tissue training, EfficientNetV2-S transformation comparisons, and MobileNetV2 pooling experiments by cell |
-| <a id="layout18-table-9-row-5"></a> [Heatmaps (Korean source)](../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/heatmaps.py) · [Metric graphs (Korean source)](../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/plot_privacy_metrics_split.py) | Visualizes supplied result tables |
-| <a id="layout18-table-9-row-6"></a> [2×2 image composition (Korean source)](../%ED%8F%90%EC%95%94%202%EC%B0%A8%20%EB%85%BC%EB%AC%B8/%EC%BD%94%EB%93%9C/picture2x2.ipynb) | Arranges previously generated original/transformed example images |
+| <a id="layout18-table-9-row-1"></a> [Standalone Block](../%EB%B8%94%EB%A1%9D/2%EC%B0%A8%20%EC%8B%A4%ED%97%98/block_encryption_resnet50_rebuilt_KO.ipynb) · [Standalone Blur](../%EB%B8%94%EB%9F%AC/2%EC%B0%A8%20%EC%8B%A4%ED%97%98/blur_resnet50_rebuilt2_KO.ipynb) · [100 combinations](../%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC/block_blur_resnet50_v4_KO.ipynb) | Training flows for each input transformation |
+| <a id="layout18-table-9-row-2"></a> [Input transformations and model splitting](../%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80/block_blur_resnet50_edge.ipynb) | Constructing and saving edge/cloud components |
+| <a id="layout18-table-9-row-3"></a> [Stage 1 feature-map blur](../%EB%B8%94%EB%9F%AC%20%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80%201%20%EC%97%A3%EC%A7%80/stage1_edge_feature_blur_resnet50.ipynb) | Additional intermediate-feature transformation and reconstruction-attack code |
+| <a id="layout18-table-9-row-4"></a> [Additional Train collection](../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/Train.ipynb) | Preserves five-class tissue training, EfficientNetV2-S transformation comparisons, and MobileNetV2 pooling experiments by cell |
+| <a id="layout18-table-9-row-5"></a> [Heatmaps](../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/heatmaps.py) · [Metric graphs](../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/plot_privacy_metrics_split.py) | Visualizes supplied result tables |
+| <a id="layout18-table-9-row-6"></a> [2×2 image composition](../%ED%8F%90%EC%95%94%202%EC%B0%A8%20%EB%85%BC%EB%AC%B8/%EC%BD%94%EB%93%9C/picture2x2.ipynb) | Arranges previously generated original/transformed example images |
 
 
 <a name="초기-앱과-ct-연구의-구분"></a>
@@ -361,11 +372,11 @@ Main experiment paths and summer research materials are organized as follows.
 <a id="초기-앱과-ct-연구의-구분"></a>
 ### Distinguishing the early app from CT research
 
-The [early app (Korean source)](../%EC%9B%90%EB%B3%B8%20%EC%8B%A4%ED%97%98/Lung%20Cancer/main.py) loads `Model.h5` and displays **five tissue-image labels** for 224×224 images: colon adenocarcinoma, normal colon tissue, lung adenocarcinoma, normal lung tissue, and lung squamous-cell carcinoma.
+The [early app](../%EC%9B%90%EB%B3%B8%20%EC%8B%A4%ED%97%98/Lung%20Cancer/main.py) loads `Model.h5` and displays **five tissue-image labels** for 224×224 images: colon adenocarcinoma, normal colon tissue, lung adenocarcinoma, normal lung tissue, and lung squamous-cell carcinoma.
 
 Data meaning and output dimensions differ from the three CT classes Benign/Malignant/Normal.
 
-The [early Train (Korean source)](../%EC%9B%90%EB%B3%B8%20%EC%8B%A4%ED%97%98/Lung%20Cancer/Train.ipynb) in the same folder trains frozen MobileNetV2 with GAP, Dropout 0.3, and three-class softmax, saving `LungCancer_3Class_Model.h5`.
+The [early Train](../%EC%9B%90%EB%B3%B8%20%EC%8B%A4%ED%97%98/Lung%20Cancer/Train.ipynb) in the same folder trains frozen MobileNetV2 with GAP, Dropout 0.3, and three-class softmax, saving `LungCancer_3Class_Model.h5`.
 
 Do not connect these weights to the five-label app merely by renaming the file.
 
@@ -465,7 +476,7 @@ Experimental code is preserved in its historical state. Check these issues and i
 <a id="자료와-후속-방향"></a>
 ## Materials and follow-up directions
 
-[Research-stage details (Korean source)](../docs/RESEARCH_STAGES.md) separately organize manuscript/code correspondence, manuscript claims, and follow-up experiments.
+[Research-stage details](../docs/RESEARCH_STAGES.md) separately organize manuscript/code correspondence, manuscript claims, and follow-up experiments.
 
 Existing PDFs and complete original PDF/HWP files, including study 2 contact details/author photographs, are preserved locally. Current paper entries explain writing/publication status and the research; unpublished manuscript bodies and editable originals are not published.
 
@@ -487,12 +498,12 @@ Compares current public materials with the preceding publication. Stage-specific
 
 | Document | Material folder | Details · full comparison with the preceding publication |
 | --- | --- | --- |
-| Study 1 final paper · EfficientNetV2-S | [Folder (Korean source)](../%EB%85%BC%EB%AC%B8) | [Description (Korean source)](../docs/latest/lung-study1-efficientnet.md)<br>[Full comparison (Korean source)](../docs/changes/2026-11-02-%EC%B5%9C%EC%8B%A0%EB%AC%B8%EC%84%9C-%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) |
-| Study 2 final paper · ResNet50 | [Folder (Korean source)](../%EB%85%BC%EB%AC%B8) | [Description (Korean source)](../docs/latest/lung-study2-resnet.md)<br>[Full comparison (Korean source)](../docs/changes/2026-11-02-%EC%B5%9C%EC%8B%A0%EB%AC%B8%EC%84%9C-%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) |
-| Final presentation · summer study | [Folder (Korean source)](../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C) | [Description (Korean source)](../docs/latest/lung-study1-presentation.md)<br>[Full comparison (Korean source)](../docs/changes/2026-11-02-%EC%B5%9C%EC%8B%A0%EB%AC%B8%EC%84%9C-%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) |
-| Completed script · summer study | [Folder (Korean source)](../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C) | [Description (Korean source)](../docs/latest/lung-complete-talk-script.md)<br>[Full comparison (Korean source)](../docs/changes/2026-11-02-%EC%B5%9C%EC%8B%A0%EB%AC%B8%EC%84%9C-%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) |
+| Study 1 final paper · EfficientNetV2-S | [Folder](../%EB%85%BC%EB%AC%B8) | [Description](../docs/latest/lung-study1-efficientnet.md)<br>[Full comparison](../docs/changes/2026-11-02-%EC%B5%9C%EC%8B%A0%EB%AC%B8%EC%84%9C-%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) |
+| Study 2 final paper · ResNet50 | [Folder](../%EB%85%BC%EB%AC%B8) | [Description](../docs/latest/lung-study2-resnet.md)<br>[Full comparison](../docs/changes/2026-11-02-%EC%B5%9C%EC%8B%A0%EB%AC%B8%EC%84%9C-%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) |
+| Final presentation · summer study | [Folder](../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C) | [Description](../docs/latest/lung-study1-presentation.md)<br>[Full comparison](../docs/changes/2026-11-02-%EC%B5%9C%EC%8B%A0%EB%AC%B8%EC%84%9C-%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) |
+| Completed script · summer study | [Folder](../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C) | [Description](../docs/latest/lung-complete-talk-script.md)<br>[Full comparison](../docs/changes/2026-11-02-%EC%B5%9C%EC%8B%A0%EB%AC%B8%EC%84%9C-%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) |
 
-[Latest document-structure changes (Korean source)](../docs/changes/2026-11-02-%EC%B5%9C%EC%8B%A0%EB%AC%B8%EC%84%9C.md)
+[Latest document-structure changes](../docs/changes/2026-11-02-%EC%B5%9C%EC%8B%A0%EB%AC%B8%EC%84%9C.md)
 
 <a name="research-details"></a>
 
@@ -538,7 +549,7 @@ Saved Block512 accuracy 0.929166… and Blur σ0 accuracy 0.925 are baselines fr
 | Privacy interpretation | Analysis concerns input transformations' classification utility, distinct from proving resistance to actual privacy attacks. |
 | Material scope | Original medical images and patient records are excluded. |
 
-[File structure, core definitions, and usage order (Korean source)](../docs/revisions/study-1.md) · [Full comparison for this stage (Korean source)](../docs/revision-diffs/study-1-%EC%97%B4%EB%9E%8C.md)
+[File structure, core definitions, and usage order](../docs/revisions/study-1.md) · [Full comparison for this stage](../docs/revision-diffs/study-1-%EC%97%B4%EB%9E%8C.md)
 
 <a id="-연구-2--resnet50의-프라이버시정확도-절충"></a>
 
@@ -577,7 +588,7 @@ Privacy Score is a relative metric derived from structural differences between o
 | Reference images | Original medical images must be prepared separately and are not included in public attachments. |
 | Follow-up code | Do not mix pool1_pool feature-blur/reconstruction code with manuscript input-transformation results. |
 
-[File structure, core definitions, and usage order (Korean source)](../docs/revisions/study-2.md) · [Full comparison for this stage (Korean source)](../docs/revision-diffs/study-2-%EC%97%B4%EB%9E%8C.md)
+[File structure, core definitions, and usage order](../docs/revisions/study-2.md) · [Full comparison for this stage](../docs/revision-diffs/study-2-%EC%97%B4%EB%9E%8C.md)
 
 <a id="-자료-1차--resnet50-비교-노트북의-설정-정리"></a>
 
@@ -615,7 +626,7 @@ Calibrating image similarity does not guarantee equivalent classification perfor
 | File writing | Helpers can overwrite specified notebooks; prepare copies and paths. |
 | Evaluation criteria | Distinguish similarity matching from independent classification testing. |
 
-[File structure, core definitions, and usage order (Korean source)](../docs/revisions/folder-1.md) · [Full comparison for this stage (Korean source)](../docs/revision-diffs/folder-1-%EC%97%B4%EB%9E%8C.md)
+[File structure, core definitions, and usage order](../docs/revisions/folder-1.md) · [Full comparison for this stage](../docs/revision-diffs/folder-1-%EC%97%B4%EB%9E%8C.md)
 
 <a id="️-자료-2차--실험-방식-정렬과-조합-노트북-생성"></a>
 
@@ -653,7 +664,7 @@ Distinguish shared monitor-field/graph compatibility, transformation order, and 
 | Changing originals | Notebooks are rewritten directly, so distinguish originals from working copies. |
 | Exact replacement | If expected cells belong to another version, check pre-replacement conditions first. |
 
-[File structure, core definitions, and usage order (Korean source)](../docs/revisions/folder-2.md) · [Full comparison for this stage (Korean source)](../docs/revision-diffs/folder-2-%EC%97%B4%EB%9E%8C.md)
+[File structure, core definitions, and usage order](../docs/revisions/folder-2.md) · [Full comparison for this stage](../docs/revision-diffs/folder-2-%EC%97%B4%EB%9E%8C.md)
 
 <a id="-자료-3차--privacy-score의-소규모-계산-확인"></a>
 
@@ -691,7 +702,7 @@ These small-scale materials check calculation paths; they do not replace clinica
 | Score formula | These materials use SSIM, distinct from the final MS-SSIM-based score. |
 | Original images | Original medical/comparison images themselves are excluded. |
 
-[File structure, core definitions, and usage order (Korean source)](../docs/revisions/folder-3.md) · [Full comparison for this stage (Korean source)](../docs/revision-diffs/folder-3-%EC%97%B4%EB%9E%8C.md)
+[File structure, core definitions, and usage order](../docs/revisions/folder-3.md) · [Full comparison for this stage](../docs/revision-diffs/folder-3-%EC%97%B4%EB%9E%8C.md)
 
 <a id="-자료-4차--후속-원고와-지표도표-코드"></a>
 
@@ -729,7 +740,7 @@ The 0-byte pareto_scatter.ipynb is an empty original file. Check corresponding n
 | Material scope | Personal execution records and original medical images are excluded. |
 | Numbering distinction | Material revision 4 denotes a code/material archive category, not a fourth research paper. |
 
-[File structure, core definitions, and usage order (Korean source)](../docs/revisions/folder-4.md) · [Full comparison for this stage (Korean source)](../docs/revision-diffs/folder-4-%EC%97%B4%EB%9E%8C.md)
+[File structure, core definitions, and usage order](../docs/revisions/folder-4.md) · [Full comparison for this stage](../docs/revision-diffs/folder-4-%EC%97%B4%EB%9E%8C.md)
 
 <a id="️-블러-2차--입력-영상과-resnet50"></a>
 
@@ -783,7 +794,7 @@ Distinguish manuscript reports from this code's saved condition-specific results
 | <a id="layout18-table-32-row-6"></a> Input scale | load_image converts to float32 while retaining 0–255 inputs.<br>Check preprocessing assumptions when connecting ImageNet pretraining. |
 
 
-[File structure, core definitions, and usage order (Korean source)](../docs/revisions/experiment-6.md) · [Full comparison for this stage (Korean source)](../docs/revision-diffs/experiment-6-%EC%97%B4%EB%9E%8C.md)
+[File structure, core definitions, and usage order](../docs/revisions/experiment-6.md) · [Full comparison for this stage](../docs/revision-diffs/experiment-6-%EC%97%B4%EB%9E%8C.md)
 
 <a id="-블록-2차--위치-재배열과-resnet50"></a>
 
@@ -838,7 +849,7 @@ Distinguish manuscript reports from this code's saved condition-specific results
 | <a id="layout18-table-35-row-7"></a> Input scale | load_image converts to float32 while retaining 0–255 inputs.<br>Check preprocessing assumptions when connecting ImageNet pretraining. |
 
 
-[File structure, core definitions, and usage order (Korean source)](../docs/revisions/experiment-7.md) · [Full comparison for this stage (Korean source)](../docs/revision-diffs/experiment-7-%EC%97%B4%EB%9E%8C.md)
+[File structure, core definitions, and usage order](../docs/revisions/experiment-7.md) · [Full comparison for this stage](../docs/revision-diffs/experiment-7-%EC%97%B4%EB%9E%8C.md)
 
 <a id="️-조합기본--입력-blockblur100조건"></a>
 
@@ -892,7 +903,7 @@ Distinguish manuscript reports from this code's saved condition-specific results
 | <a id="layout18-table-38-row-6"></a> Input scale | load_image converts to float32 while retaining 0–255 inputs.<br>Check preprocessing assumptions when connecting ImageNet pretraining. |
 
 
-[File structure, core definitions, and usage order (Korean source)](../docs/revisions/experiment-8.md) · [Full comparison for this stage (Korean source)](../docs/revision-diffs/experiment-8-%EC%97%B4%EB%9E%8C.md)
+[File structure, core definitions, and usage order](../docs/revisions/experiment-8.md) · [Full comparison for this stage](../docs/revision-diffs/experiment-8-%EC%97%B4%EB%9E%8C.md)
 
 <a id="️-블러엣지--입력-블러와-분리-모델"></a>
 
@@ -950,7 +961,7 @@ Distinguish manuscript reports from this code's saved condition-specific results
 | <a id="layout18-table-41-row-9"></a> Input scale | load_image converts to float32 while retaining 0–255 inputs.<br>Check preprocessing assumptions when connecting ImageNet pretraining. |
 
 
-[File structure, core definitions, and usage order (Korean source)](../docs/revisions/experiment-9.md) · [Full comparison for this stage (Korean source)](../docs/revision-diffs/experiment-9-%EC%97%B4%EB%9E%8C.md)
+[File structure, core definitions, and usage order](../docs/revisions/experiment-9.md) · [Full comparison for this stage](../docs/revision-diffs/experiment-9-%EC%97%B4%EB%9E%8C.md)
 
 <a id="-블록엣지--입력-재배열과-분리-모델"></a>
 
@@ -1007,7 +1018,7 @@ Distinguish manuscript reports from this code's saved condition-specific results
 | <a id="layout18-table-44-row-8"></a> Input scale | load_image converts to float32 while retaining 0–255 inputs.<br>Check preprocessing assumptions when connecting ImageNet pretraining. |
 
 
-[File structure, core definitions, and usage order (Korean source)](../docs/revisions/experiment-10.md) · [Full comparison for this stage (Korean source)](../docs/revision-diffs/experiment-10-%EC%97%B4%EB%9E%8C.md)
+[File structure, core definitions, and usage order](../docs/revisions/experiment-10.md) · [Full comparison for this stage](../docs/revision-diffs/experiment-10-%EC%97%B4%EB%9E%8C.md)
 
 <a id="️-조합엣지--입력-100조합과-분리-모델"></a>
 
@@ -1063,7 +1074,7 @@ Distinguish manuscript reports from this code's saved condition-specific results
 | <a id="layout18-table-47-row-7"></a> Input scale | load_image converts to float32 while retaining 0–255 inputs.<br>Check preprocessing assumptions when connecting ImageNet pretraining. |
 
 
-[File structure, core definitions, and usage order (Korean source)](../docs/revisions/experiment-11.md) · [Full comparison for this stage (Korean source)](../docs/revision-diffs/experiment-11-%EC%97%B4%EB%9E%8C.md)
+[File structure, core definitions, and usage order](../docs/revisions/experiment-11.md) · [Full comparison for this stage](../docs/revision-diffs/experiment-11-%EC%97%B4%EB%9E%8C.md)
 
 <a id="-stage1엣지--특징맵-자체에-블러"></a>
 
@@ -1123,7 +1134,7 @@ Distinguish manuscript reports from this code's saved condition-specific results
 | <a id="layout18-table-50-row-9"></a> Reconstruction-code dependencies | The optional decoder uses Conv2D and requires its import/definition.<br>Check dependencies before running the attack experiment. |
 
 
-[File structure, core definitions, and usage order (Korean source)](../docs/revisions/experiment-12.md) · [Full comparison for this stage (Korean source)](../docs/revision-diffs/experiment-12-%EC%97%B4%EB%9E%8C.md)
+[File structure, core definitions, and usage order](../docs/revisions/experiment-12.md) · [Full comparison for this stage](../docs/revision-diffs/experiment-12-%EC%97%B4%EB%9E%8C.md)
 
 <a id="️-원본-실험--조직영상-화면과-학습-노트북"></a>
 
@@ -1161,7 +1172,7 @@ This early tissue-image code differs in inputs/models from later CT de-identific
 | Input scope | Distinguish tissue images from CT. |
 | Purpose | A research prediction screen, not evidence of clinical diagnostic approval. |
 
-[File structure, core definitions, and usage order (Korean source)](../docs/revisions/experiment-13.md) · [Full comparison for this stage (Korean source)](../docs/revision-diffs/experiment-13.diff)
+[File structure, core definitions, and usage order](../docs/revisions/experiment-13.md) · [Full comparison for this stage](../docs/revision-diffs/experiment-13.diff)
 
 <a id="-추가-실험--학습유사도도표-코드-모음"></a>
 
@@ -1199,7 +1210,7 @@ Check Markdown backticks at the end of the first training cell and syntax/settin
 | Score definition | Similarity, accuracy, and feature-count-ratio-derived values are different metrics. |
 | Syntax | Check backticks at the end of the first Train cell and syntax in each notebook. |
 
-[File structure, core definitions, and usage order (Korean source)](../docs/revisions/experiment-14.md) · [Full comparison for this stage (Korean source)](../docs/revision-diffs/experiment-14-%EC%97%B4%EB%9E%8C.md)
+[File structure, core definitions, and usage order](../docs/revisions/experiment-14.md) · [Full comparison for this stage](../docs/revision-diffs/experiment-14-%EC%97%B4%EB%9E%8C.md)
 
 <a id="️-블러-1차--저장된-10조건-분류-결과"></a>
 
@@ -1237,7 +1248,7 @@ Saved JSON records condition-specific results. Reproducing full training require
 | Reproduction inputs | Original images, models, splits, and training records are needed separately. |
 | Study distinction | Do not mix EfficientNetV2-S summer results with later ResNet50 results. |
 
-[File structure, core definitions, and usage order (Korean source)](../docs/revisions/experiment-original-blur.md) · [Full comparison for this stage (Korean source)](../docs/revision-diffs/experiment-original-blur.diff)
+[File structure, core definitions, and usage order](../docs/revisions/experiment-original-blur.md) · [Full comparison for this stage](../docs/revision-diffs/experiment-original-blur.diff)
 
 <a id="-블록-1차--저장된-10조건-분류-결과"></a>
 
@@ -1275,9 +1286,9 @@ Saved JSON records condition-specific results. Reproducing full training require
 | Reproduction inputs | Original images, models, splits, and training records are needed separately. |
 | Study distinction | Do not mix EfficientNetV2-S summer results with later ResNet50 results. |
 
-[File structure, core definitions, and usage order (Korean source)](../docs/revisions/experiment-original-block.md) · [Full comparison for this stage (Korean source)](../docs/revision-diffs/experiment-original-block.diff)
+[File structure, core definitions, and usage order](../docs/revisions/experiment-original-block.md) · [Full comparison for this stage](../docs/revision-diffs/experiment-original-block.diff)
 
-[Changes to revision guides (Korean source)](../docs/changes/2026-11-03-%EC%B0%A8%EC%88%98%EB%B3%84%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%95%88%EB%82%B4.md)
+[Changes to revision guides](../docs/changes/2026-11-03-%EC%B0%A8%EC%88%98%EB%B3%84%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%95%88%EB%82%B4.md)
 
 </details>
 
@@ -1291,7 +1302,7 @@ Round 8 is a separate experiment performing fresh 100-epoch training per intensi
 
 | Round | Behavior/current result | Materials · details · preceding comparison |
 | --- | --- | --- |
-| Actual round 8 | 100 epochs for each of ten intensities → classification/attack completion → next intensity. σ0 training in progress; classification performance and score unmeasured | [Materials (Korean source)](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/8%EC%B0%A8) · [Details (Korean source)](../docs/revisions/conv1-okng-round8.md) · [Preceding comparison (Korean source)](../docs/revision-diffs/conv1-okng-round8.md) |
+| Actual round 8 | 100 epochs for each of ten intensities → classification/attack completion → next intensity. σ0 training in progress; classification performance and score unmeasured | [Materials](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/8%EC%B0%A8) · [Details](../docs/revisions/conv1-okng-round8.md) · [Preceding comparison](../docs/revision-diffs/conv1-okng-round8.md) |
 
 The score is **gallery-residual-v1**, a research residual measure with a known encoder and a gallery of original candidates.
 
@@ -1301,6 +1312,6 @@ Measured zero scores remain zero; incomplete/error states are not filled with nu
 
 Read curves, accuracy, scores, and figures for the same intensity together, checking original ratios, correct counts, and denominators.
 
-[This publication's change log (Korean source)](../docs/changes/2026-11-20-%EA%B0%95%EB%8F%84%EB%B3%84%EB%8F%85%EB%A6%BD%ED%95%99%EC%8A%B5%EA%B3%BC%EC%A0%9C%EC%95%88%EC%A0%90%EC%88%98.md) · [Full public comparison (Korean source)](../docs/changes/2026-11-20-%EA%B0%95%EB%8F%84%EB%B3%84%EB%8F%85%EB%A6%BD%ED%95%99%EC%8A%B5%EA%B3%BC%EC%A0%9C%EC%95%88%EC%A0%90%EC%88%98-%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md)
+[This publication's change log](../docs/changes/2026-11-20-%EA%B0%95%EB%8F%84%EB%B3%84%EB%8F%85%EB%A6%BD%ED%95%99%EC%8A%B5%EA%B3%BC%EC%A0%9C%EC%95%88%EC%A0%90%EC%88%98.md) · [Full public comparison](../docs/changes/2026-11-20-%EA%B0%95%EB%8F%84%EB%B3%84%EB%8F%85%EB%A6%BD%ED%95%99%EC%8A%B5%EA%B3%BC%EC%A0%9C%EC%95%88%EC%A0%90%EC%88%98-%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md)
 
 <!-- independent-privacy-publication:end -->

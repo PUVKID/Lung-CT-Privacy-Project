@@ -1,0 +1,1365 @@
+LTS,width=124,height=48,color=False)
++        self.assertIn('복원 epoch 7/40',text)
++        self.assertIn('복원 배치 3/21',text)
++        self.assertIn('관측 Conv1 피처맵',text)
++        self.assertIn('공격 학습 복원기',text)
++        self.assertNotIn('epoch 100/100',text)
++        self.assertNotIn('1,250/1,250',text)
++        state.update(reconstruction_epoch=None,reconstruction_epochs=None,reconstruction_batch=None,reconstruction_batches=None,
++                     reconstruction_attack='attack_suite')
++        text=dashboard.render(view,DEFAULTS,width=124,height=48,color=False)
++        self.assertIn('복원 배치 --/--',text)
++        self.assertIn('복수 공격 비교',text)
++        self.assertNotIn('epoch 100/100',text)
++        for width,height in [(60,24),(80,30),(124,48)]:
++            lines=dashboard.render(view,DEFAULTS,width=width,height=height,color=False).splitlines()
++            self.assertTrue(all(dashboard.display_width(line)==width for line in lines))
++            self.assertLessEqual(len(lines),height)
++
++    def test_exact_reconstruction_psnr_is_infinite_not_missing(self):
++        view={'run_id':'d'*16,'status':'running','message':'복원 진행','control':{},
++              'state':{'phase':'reconstruction','reconstruction_photo':{'test_metrics':{'ssim':1.,'mse':0.,'psnr_db':None,'psnr_is_infinite':True}},
++                       'reconstruction_feature':{'test_metrics':{'ssim':.9,'psnr_db':22.3,'psnr_is_infinite':False}}}}
++        text=dashboard.render(view,DEFAULTS,width=124,height=48,color=False)
++        self.assertIn('PSNR ∞ / 22.30 dB',text)
++        self.assertEqual(dashboard.psnr_text({}),'--')
++
++
++if __name__=='__main__':unittest.main()
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_stage12_additions.py" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_stage12_additions.py"
+new file mode 100644
+index 0000000..0ad67e4
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_stage12_additions.py"	
+@@ -0,0 +1,55 @@
++import csv,json,math,tempfile,unittest
++from pathlib import Path
++from src import training
++from src.multimetric import construct_metrics
++from tools.compare_old import source_relabel, summary
++from tools.live_html import collect, Handler, PAGE
++
++class Stage12AddedTests(unittest.TestCase):
++    def test_binary_class_metrics(self):
++        result=training.binary_metrics([0,0,1,1],[-2,3,2,-1])
++        self.assertEqual(result['ok_accuracy'],.5)
++        self.assertEqual(result['ng_accuracy'],.5)
++        self.assertEqual(result['balanced_accuracy'],.5)
++    def test_prior_normalization_and_novel_scores(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            root=Path(tmp);path=root/'test_per_image_metrics.csv'
++            with path.open('w',encoding='utf-8-sig',newline='') as f:
++                w=csv.DictWriter(f,fieldnames=['id','class','attack','mse']);w.writeheader()
++                for cls in ('OK','NG'):
++                    w.writerow({'id':cls,'class':cls,'attack':'learned_decoder','mse':0.012 if cls=='OK' else 0.016})
++                    w.writerow({'id':cls,'class':cls,'attack':'mean_prior','mse':0.020})
++            from src.identity import file_sha256
++            artifact={'relative_path':path.name,'sha256':file_sha256(path)}
++            values={'blurred_image':{'selected_test_mse':.008,'prior_test_mse':.020,'test_metrics':{'ssim':.35},
++                                      'test_all_attacks':{'mean_prior':{'mse':.020},'copy_blurred':{'mse':.008}}},
++                    'split_feature':{'selected_test_mse':.014,'prior_test_mse':.020,'test_metrics':{'ssim':.20},
++                                      'selected_attack':'learned_decoder','artifacts':[artifact],
++                                      'test_all_attacks':{'mean_prior':{'mse':.020},'learned_decoder':{'mse':.014}}}}
++            cls={'test':{'canonical_source':{'balanced_accuracy':.95,'ok_accuracy':.9,'ng_accuracy':1.}}}
++            result=construct_metrics(cls,{'exposures':values},root,.96)
++            self.assertAlmostEqual(result['M1_edge_increment_signed'],30.)
++            self.assertAlmostEqual(result['M2_joint_exposure_resistance_0to100'],100*math.sqrt(.4*.7),places=6)
++            self.assertIsNotNone(result['M4_class_fair_feature_0to100'])
++            self.assertAlmostEqual(result['M7_accuracy_preserved_edge_increment_signed'],28.5)
++            self.assertEqual(result['M6_worst_attack_observed_0to100'],40.)
++    def test_prior_zero_yields_undefined_not_fake_100(self):
++        root=Path(tempfile.mkdtemp())
++        f={'selected_test_mse':0.,'prior_test_mse':0.,'test_metrics':{'ssim':.0},'test_all_attacks':{}}
++        cl={'test':{'canonical_source':{'balanced_accuracy':.5,'ok_accuracy':.5,'ng_accuracy':.5}}}
++        result=construct_metrics(cl,{'exposures':{'blurred_image':f,'split_feature':f}},root)
++        self.assertIsNone(result['P0_baseline_feature_0to100'])
++        self.assertIsNone(result['M1_edge_increment_signed'])
++    def test_legacy_binary_relabel_109(self):
++        c=[[10,0,2],[0,56,0],[0,0,41]]
++        self.assertEqual(source_relabel(c)['legacy_binary_accuracy'],1.)
++    def test_web_before_training_epoch_visible(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            root=Path(tmp);(root/'config.json').write_text(json.dumps({'epochs':200,'sigmas':[0,2],'regimes':['split_trainable']}),encoding='utf-8')
++            result=collect(root)
++            self.assertEqual(result['config']['epochs'],200)
++            self.assertEqual(result['latest_epoch'],{})
++            self.assertIn('0/200',PAGE)
++            self.assertIn('NG 정확도',PAGE)
++
++if __name__=='__main__':unittest.main()
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_stage12_deterministic_pool.py" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_stage12_deterministic_pool.py"
+new file mode 100644
+index 0000000..363c737
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_stage12_deterministic_pool.py"	
+@@ -0,0 +1,64 @@
++"""No adaptive pooling autograd ops under strict CUDA determinism."""
++from pathlib import Path
++import unittest
++from unittest import mock
++import torch
++from torch import nn
++from src.model import CloudResNet, deterministic_spatial_summary
++from torchvision.models import resnet50
++
++class DeterministicPoolingTests(unittest.TestCase):
++    def test_no_adaptive_pooling_called_in_head(self):
++        backbone=resnet50(weights=None)
++        cloud=CloudResNet(backbone,'conv1')
++        self.assertEqual(cloud.head[0].in_features,4096)
++        with mock.patch.object(torch.nn.functional,'adaptive_max_pool2d',side_effect=AssertionError('forbidden max pool')), \
++             mock.patch.object(torch.nn.functional,'adaptive_avg_pool2d',side_effect=AssertionError('forbidden avg pool')):
++            x=torch.randn(2,2048,4,4,requires_grad=True)
++            pooled=deterministic_spatial_summary(x)
++            self.assertEqual(tuple(pooled.shape),(2,4096))
++            out=cloud.head(pooled).sum()
++            out.backward()
++            self.assertTrue(torch.isfinite(x.grad).all())
++    def test_source_excludes_adaptive_pool_autograd_and_preserves_strict_mode(self):
++        source=(Path(__file__).resolve().parents[1]/'src/model.py').read_text('utf-8')
++        self.assertNotIn('torch.nn.functional.adaptive_max_pool2d(x, 1)',source)
++        self.assertNotIn('self.avgpool(x).flatten(1)',source)
++        config=(Path(__file__).resolve().parents[1]/'src/training.py').read_text('utf-8')
++        self.assertIn('torch.use_deterministic_algorithms(True)',config)
++
++if __name__=='__main__':unittest.main()
++
++
++def test_decoder_backward_both_exposures_cpu_smoke():
++    """The CUDA preflight's decoder loss graph is CPU-testable too."""
++    from tools.preflight_cuda import _verify_decoder_backward
++    torch.set_num_threads(2)
++    images = torch.rand(2, 3, 64, 64)
++    packet = torch.rand(2, 64, 32, 32)
++    # Avoid CUDA requirement solely for this CPU shape/gradient unit test.
++    with mock.patch.object(nn.Module, 'cuda', lambda self: self):
++        _verify_decoder_backward(images, images, 'blurred_image', image_size=64)
++        _verify_decoder_backward(packet, images, 'split_feature', image_size=64)
++
++
++def test_preflight_uses_actual_training_size_and_tests_both_reconstruction_paths():
++    source = (Path(__file__).resolve().parents[1]/'tools/preflight_cuda.py').read_text('utf-8')
++    assert "image_size = int(cfg['image_size'])" in source
++    assert 'image_size != 512 or microbatch != 2' in source
++    assert "'blurred_image'" in source and "'split_feature'" in source
++    assert 'test_image_size' in source
++    assert '96, 96' not in source
++
++
++def test_monolithic_and_split_streams_have_same_4096d_head_input():
++    from src.model import SplitResNet50
++    torch.set_num_threads(2)
++    for boundary in ('conv1', 'stem', 'layer1'):
++        model = SplitResNet50(pretrained=False, sigma=0, regime='full_finetune', split_boundary=boundary).eval()
++        imgs = torch.rand(2,3,64,64)
++        with torch.no_grad():
++            continuous = model.forward(imgs)
++            reference = model.monolithic_forward(imgs)
++        assert continuous.shape == reference.shape == (2,)
++        assert torch.allclose(continuous, reference, rtol=1e-6, atol=1e-6)
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_stage12_final.py" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_stage12_final.py"
+new file mode 100644
+index 0000000..b9ba1d5
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_stage12_final.py"	
+@@ -0,0 +1,117 @@
++"""Fast CPU-only methodological invariants for 12차 final bundle."""
++import csv,json,os,tempfile,unittest
++from pathlib import Path
++import numpy as np
++from src.multimetric import construct_metrics
++from src.identity import file_sha256
++from tools.after11 import check_stage11,SIGMAS,REGIMES,PROTOCOL11
++from tools.extra_evaluation import summary,wilson,optimize_temperature,optimize_threshold,group_bootstrap,evaluate
++from tools.paired_comparison import paired
++from tools.live_html import collect,PAGE
++
++
++def dump(path,obj):
++    path.parent.mkdir(parents=True,exist_ok=True)
++    path.write_text(json.dumps(obj,ensure_ascii=False),encoding='utf-8')
++
++class FinalCPU(unittest.TestCase):
++    def test_after11_never_guesses_40_completed(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            root=Path(tmp)/'11차';root.mkdir()
++            instance='0'*32;run_id='a'*16
++            dump(root/'config.json',{'protocol':PROTOCOL11,'experiment_instance_id':instance})
++            dump(root/'installation.json',{'protocol':PROTOCOL11})
++            rows=[]
++            for sigma in SIGMAS:
++                for regime in REGIMES:
++                    rows.append({'sigma':sigma,'regime':regime,'status':'completed'})
++                    p=root/f'work/results/run_{run_id}/{regime}/sigma_{sigma}/completion.json'
++                    data=p.parent/'classification.json';data.parent.mkdir(parents=True,exist_ok=True);data.write_text('{}')
++                    dump(p,{'protocol':PROTOCOL11,'experiment_instance_id':instance,'run_id':run_id,
++                            'sigma':sigma,'regime':regime,'classification_complete':True,
++                            'reconstruction_complete':True,'evidence_complete':True,
++                            'artifacts':[{'relative_path':data.relative_to(root).as_posix(),'sha256':'a'*64}]})
++            state={'status':'completed','phase':'completed','protocol':PROTOCOL11,'experiment_instance_id':instance,
++                   'run_id':run_id,'conditions':rows,'completed_conditions':40}
++            dump(root/'work/runtime/status.json',state)
++            self.assertTrue(check_stage11(root)[0])
++            state['status']='failed';dump(root/'work/runtime/status.json',state)
++            self.assertFalse(check_stage11(root)[0]);state['status']='completed'
++            state['conditions'][3]['status']='training';dump(root/'work/runtime/status.json',state)
++            self.assertFalse(check_stage11(root)[0]);state['conditions'][3]['status']='completed'
++            dump(root/'work/runtime/status.json',state)
++            completed=next((root/f'work/results/run_{run_id}/{regime}/sigma_{sigma}/completion.json' for regime in REGIMES for sigma in SIGMAS))
++            completed.unlink();self.assertFalse(check_stage11(root)[0])
++    def test_wilson_boundary(self):
++        a=wilson(0,10);b=wilson(10,10)
++        self.assertEqual(a[0],0);self.assertEqual(b[1],1)
++        self.assertLess(a[1],.4);self.assertGreater(b[0],.6)
++    def test_validation_threshold_and_calibration(self):
++        y=np.array([0,0,1,1]);z=np.array([-2,-1,1,2])
++        t=optimize_temperature(y,z); th=optimize_threshold(y,z)
++        self.assertTrue(.25<=t<=4 and .1<=th<=.9)
++        self.assertAlmostEqual(summary(y,z)['accuracy'],1.)
++        self.assertGreater(summary(y,np.array([-3,2,1,-1]))['ok_accuracy'],0)
++    def test_group_bootstrap_not_patient_proof(self):
++        rows=[{'source_id':str(i//2),'source_group':str(i//2)} for i in range(20)]
++        y=np.array(([0,1]*10));z=np.array([-1,1]*10)
++        result=group_bootstrap(rows,y,z,n_boot=120)
++        self.assertEqual(result['accuracy'],[1.,1.]);self.assertEqual(result['ok_accuracy'],[1.,1.])
++    def test_1000_randomized_metric_ranges_and_monotonicity(self):
++        rng=np.random.default_rng(20261122)
++        root=Path(tempfile.gettempdir())
++        for _ in range(1000):
++            prior=float(rng.uniform(.001,.2));a=float(rng.uniform(0,prior*1.3));b=float(rng.uniform(0,prior*1.3))
++            ba=float(rng.uniform(0,1));ok=float(rng.uniform(0,1));ng=float(rng.uniform(0,1))
++            exposures={name:{'selected_test_mse':v,'prior_test_mse':prior,'test_metrics':{'ssim':float(rng.uniform(-1,1))},
++                             'test_all_attacks':{'copy':{'mse':v}}} for name,v in [('blurred_image',a),('split_feature',b)]}
++            cls={'test':{'canonical_source':{'balanced_accuracy':ba,'ok_accuracy':ok,'ng_accuracy':ng}}}
++            m=construct_metrics(cls,{'exposures':exposures},root,ba)
++            for k,v in m.items():
++                if k.startswith(('P0_','M2_','M3_','M5_','M6_','M8_','M10_')) and isinstance(v,(int,float)):
++                    self.assertTrue(0<=v<=100,(k,v))
++            self.assertLessEqual(m['M8_worst_exposure_0to100'],m['P0_baseline_feature_0to100']+1e-5)
++            self.assertLessEqual(m['M8_worst_exposure_0to100'],m['P0_baseline_blurred_0to100']+1e-5)
++            self.assertLessEqual(m['M3_utility_conditioned_joint_0to100'],m['M2_joint_exposure_resistance_0to100']+1e-5)
++            self.assertAlmostEqual(m['M1_edge_increment_signed'],100*(b-a)/prior,places=5)
++    def test_html_dashboard_panels(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            root=Path(tmp);dump(root/'config.json',{'epochs':200,'sigmas':[0,2],'regimes':['split_trainable']})
++            got=collect(root)
++            self.assertEqual(got['config']['epochs'],200)
++            for marker in ('0/200','trainok','trainng','/results','M8','M10'):
++                self.assertIn(marker,PAGE)
++    def test_paired_rejects_different_source_group(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            root=Path(tmp);run_id='abc123def456abcd';sigma=2
++            for i,regime in enumerate(REGIMES):
++                folder=root/f'work/results/run_{run_id}/{regime}/sigma_{sigma}'
++                folder.mkdir(parents=True)
++                csvpath=folder/'test_predictions.csv'
++                with csvpath.open('w',encoding='utf-8-sig',newline='') as f:
++                    writer=csv.DictWriter(f,fieldnames=['id','label','predicted','source_id','source_group','source_class','canonical']);writer.writeheader()
++                    for j in range(20):writer.writerow({'id':f'id{j:03d}','label':j%2,'predicted':j%2 if (j+i)%3 else 1-(j%2),
++                                                           'source_id':f's{j}','source_group':f'grp{j}' if i==0 else f'other{j}',
++                                                           'source_class':'X','canonical':'True'})
++                dump(folder/'classification.json',{'run_id':run_id,'sigma':sigma,'regime':regime,'prediction_files':[
++                    {'relative_path':csvpath.relative_to(root).as_posix(),'sha256':file_sha256(csvpath)}]})
++            with self.assertRaises(ValueError):paired(root,run_id,sigma)
++    def test_reliability_output_created_from_real_csv(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            root=Path(tmp);run_id='abc123def456abcd';sigma=0;regime='split_trainable'
++            folder=root/f'work/results/run_{run_id}/{regime}/sigma_{sigma}';folder.mkdir(parents=True)
++            artifacts=[]
++            for split in ('validation','test'):
++                csvpath=folder/f'{split}_predictions.csv'
++                with csvpath.open('w',encoding='utf-8-sig',newline='') as f:
++                    writer=csv.DictWriter(f,fieldnames=['id','label','logit','source_id','source_group','canonical']);writer.writeheader()
++                    for j in range(30):writer.writerow({'id':f'{split}{j}','label':j%2,'logit':2. if j%2 else -2.,
++                                                           'source_id':f's{j}','source_group':f's{j}','canonical':'True'})
++                artifacts.append({'relative_path':csvpath.relative_to(root).as_posix(),'sha256':file_sha256(csvpath)})
++            dump(folder/'classification.json',{'run_id':run_id,'sigma':sigma,'regime':regime,'prediction_files':artifacts})
++            output=evaluate(root,run_id,sigma,regime,n_boot=100)
++            self.assertTrue((root/output['relative_path']).is_file())
++            data=json.loads((root/output['relative_path']).read_text('utf-8'))
++            self.assertEqual(data['canonical_source']['primary_threshold_0_5']['accuracy'],1.)
++
++if __name__=='__main__':unittest.main()
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_stage12_safe_start.py" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_stage12_safe_start.py"
+new file mode 100644
+index 0000000..99b1b3a
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_stage12_safe_start.py"	
+@@ -0,0 +1,82 @@
++"""Direct-start queue hand-off and real atomic Windows-like permission probes."""
++from __future__ import annotations
++import json
++from pathlib import Path
++import tempfile
++from unittest.mock import patch
++import pytest
++
++from src import checkpoint_io as C
++from src.state import atomic_json
++from tools import start_now, after11
++from test_runtime import RuntimeTests
++
++
++def test_atomic_probe_includes_actual_reconstruction_directory():
++    with tempfile.TemporaryDirectory() as temp:
++        folder = Path(temp)/'deep'/'full_finetune'/'sigma_0'/'blurred_image'
++        start_now._probe_directory(folder)
++        assert folder.is_dir()
++        assert list(folder.iterdir())==[]
++
++
++def test_atomic_probe_fails_closed_when_windows_denies_publish():
++    with tempfile.TemporaryDirectory() as temp:
++        directory=Path(temp)
++        def deny(src,dest):
++            raise PermissionError(13,'WinError5 simulated','decoder_last.pt')
++        with patch.object(C.os,'replace',side_effect=deny):
++            with pytest.raises(C.CheckpointSaveError):
++                # Timeout only applies to publish retries; no stage worker was launched.
++                C.atomic_torch_save(directory/'decoder_committed_epoch_0001_test.pt',{'epoch':1},timeout=.05)
++        assert list(directory.glob('*.pt'))==[]
++        assert any(directory.glob('*.tmp'))  # Fully serialized archive retained for diagnosis.
++
++
++def test_stage12_direct_start_cancels_queue_and_uses_single_lock():
++    fixture=RuntimeTests('test_user_pause_remains_while_toggling_auto')
++    fixture.setUp()
++    try:
++        # Runtime fixture root does not end in 12차, so use a renamed path after copying files.
++        project=fixture.root
++        target=project.parent/'12차'
++        # This test is intentionally a mocked launch: no actual GPU or Stage11 process.
++        with patch.object(start_now, 'preflight',return_value=None), \
++             patch.object(start_now,'read_config',return_value={}), \
++             patch.object(start_now,'_control_start',return_value={'run_id':'test','message':'starting'}):
++            import os
++            # No root physically needed for mocked code; the runtime exists.
++            result=start_now.start_now(target)
++        assert result['run_id']=='test'
++        assert (target/'work/runtime/after11_queue.cancel').is_file()
++        assert json.loads((target/'work/runtime/direct_start.json').read_text())['stage11_modified'] is False
++    finally:
++        fixture.tearDown()
++        if target.exists():
++            import shutil
++            shutil.rmtree(target,ignore_errors=True)
++
++
++def test_queue_watcher_must_respect_preexisting_cancel_marker():
++    with tempfile.TemporaryDirectory() as folder:
++        root=Path(folder)
++        source=root/'11차';target=root/'12차'
++        source.mkdir();target.mkdir()
++        atomic_json(target/'installation.json',{'protocol':after11.PROTOCOL12})
++        (target/'work/runtime').mkdir(parents=True)
++        (target/'work/runtime/after11_queue.cancel').write_text('cancel',encoding='utf-8')
++        with patch('src.identity.read_config',return_value={}),patch.object(after11,'check_stage11',return_value=(True,'completed')):
++            assert after11.watch(source,target,poll=.01,once=True)==0
++        record=json.loads((target/'work/runtime/after11_queue.json').read_text())
++        assert record['state']=='cancelled'
++        assert (target/'work/runtime/after11_queue.cancel').is_file()
++
++
++def test_from_queue_path_does_not_cancel_itself():
++    with tempfile.TemporaryDirectory() as folder:
++        root=Path(folder)/'12차';root.mkdir()
++        with patch.object(start_now,'read_config',return_value={}), \
++             patch.object(start_now,'preflight',return_value=None), \
++             patch.object(start_now,'_control_start',return_value={'run_id':'queue'}):
++            assert start_now.start_now(root,from_queue=True)['run_id']=='queue'
++        assert not (root/'work/runtime/after11_queue.cancel').exists()
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_windows_checkpoint.py" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_windows_checkpoint.py"
+new file mode 100644
+index 0000000..21fd9a0
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_windows_checkpoint.py"	
+@@ -0,0 +1,176 @@
++"""Regression tests for 11차 WinError 5 while writing decoder_last.pt."""
++from __future__ import annotations
++import os
++from pathlib import Path
++import tempfile
++import warnings
++from unittest.mock import patch
++
++import torch
++from src import checkpoint_io as C
++from src import reconstruction as R
++from test_reconstruction_evidence import TinyConvPacket, make_pairs
++
++
++def test_unique_temp_and_bounded_retry():
++    with tempfile.TemporaryDirectory() as t:
++        path = Path(t) / 'decoder_last.pt'
++        C.atomic_torch_save(path, {'epoch': 1, 'n': torch.tensor([7])})
++        original_replace = os.replace
++        attempts = []
++        def briefly_locked(source, dest):
++            attempts.append(Path(dest).name)
++            if Path(dest) == path and len(attempts) <= 3:
++                raise PermissionError(13, 'simulated Windows access denied', str(dest))
++            return original_replace(source, dest)
++        with patch.object(C.os, 'replace', side_effect=briefly_locked):
++            C.atomic_torch_save(path, {'epoch': 2, 'n': torch.tensor([9])}, timeout=2.)
++        assert torch.load(path, weights_only=True)['epoch'] == 2
++        assert len(attempts) == 4
++        assert not list(path.parent.glob('*.tmp'))
++
++
++def test_persistent_locked_alias_keeps_immutable_snapshot_and_original_alias():
++    with tempfile.TemporaryDirectory() as t:
++        root = Path(t)
++        alias = root/'decoder_last.pt'
++        C.atomic_torch_save(alias, {'epoch': 1})
++        snapshot = C.committed_snapshot_path(root, 2)
++        C.atomic_torch_save(snapshot, {'epoch': 2})
++        original_replace = os.replace
++        def permanently_locked(source, dest):
++            if Path(dest) == alias:
++                raise PermissionError(13, 'simulated Windows access denied', str(dest))
++            return original_replace(source, dest)
++        with warnings.catch_warnings(record=True) as notes, patch.object(C.os, 'replace', side_effect=permanently_locked):
++            warnings.simplefilter('always')
++            success = C.best_effort_alias(snapshot, alias, timeout=.09)
++        assert success is False
++        assert torch.load(alias, weights_only=True)['epoch'] == 1
++        assert torch.load(snapshot, weights_only=True)['epoch'] == 2
++        assert any('정상 재개' in str(item.message) for item in notes)
++
++
++def test_real_decoder_resume_after_locked_alias_for_every_epoch():
++    with tempfile.TemporaryDirectory() as t:
++        root = Path(t)
++        model = TinyConvPacket(2)
++        splits = make_pairs(root, 2, size=32)
++        datasets = {split:R.PairedPNGs(root, [row for row in rows if row['canonical']], 32)
++                    for split,rows in splits.items() if split in ('train','validation')}
++        budget = {**R.DEFAULT_BUDGET, 'decoder_epochs': 3, 'decoder_min_epochs': 3,
++                  'decoder_patience': 100, 'batch_size': 2, 'seed': 20261122}
++        binding = {'test': 'windows-access-denied', 'seed': budget['seed']}
++        baseline_dir = root/'baseline'
++        interrupted_dir = root/'locked'
++        baseline_dir.mkdir()
++        interrupted_dir.mkdir()
++        torch.set_num_threads(2)
++        with R.preserve_classifier(model), patch.object(R, 'check_stop_requested', return_value=None):
++            baseline, baseline_info = R.fit_decoder(model, datasets['train'], datasets['validation'],
++                            'blurred_image', budget, root, baseline_dir, binding)
++            baseline_weights = R.tensor_digest(baseline.state_dict())
++            alias = interrupted_dir/'decoder_last.pt'
++            # First epoch publishes the legacy alias normally.
++            R.fit_decoder(model, datasets['train'], datasets['validation'], 'blurred_image',
++                          {**budget, 'decoder_epochs':1}, root, interrupted_dir, binding)
++            assert torch.load(alias, weights_only=True)['epoch'] == 1
++            original_replace = os.replace
++            def lock_alias(source, dest):
++                if Path(dest) == alias:
++                    raise PermissionError(13, 'simulated WinError 5', str(dest))
++                return original_replace(source, dest)
++            short_alias = lambda s, a, **kw: C.best_effort_alias(s, a, timeout=.04)
++            with patch.object(C.os,'replace',side_effect=lock_alias), patch.object(R,'best_effort_alias',side_effect=short_alias):
++                with warnings.catch_warnings():
++                    warnings.simplefilter('ignore', RuntimeWarning)
++                    # Persistent WinError 5 on epoch 2 leaves legacy alias stale.
++                    R.fit_decoder(model, datasets['train'], datasets['validation'], 'blurred_image',
++                                  {**budget, 'decoder_epochs':2}, root, interrupted_dir, binding)
++            assert torch.load(alias, weights_only=True)['epoch'] == 1
++            committed = C.committed_snapshots(interrupted_dir)
++            assert len(committed) == 2
++            assert R._resume_decoder(interrupted_dir, alias, binding, root, torch.device('cpu'))['epoch'] == 2
++            replayed, replay_info = R.fit_decoder(model, datasets['train'], datasets['validation'],
++                         'blurred_image', budget, root, interrupted_dir, binding)
++            assert replay_info['epochs_ran'] == baseline_info['epochs_ran'] == 3
++            assert R.tensor_digest(replayed.state_dict()) == baseline_weights
++            assert torch.load(alias, weights_only=True)['epoch'] == 3
++            assert len(C.committed_snapshots(interrupted_dir)) == 3
++
++
++def test_unique_temp_prevents_stale_fixed_tmp_collision():
++    with tempfile.TemporaryDirectory() as t:
++        root=Path(t)
++        stale=root/'decoder_last.pt.tmp'
++        stale.write_bytes(b'old junk; must not be touched')
++        path=root/'decoder_last.pt'
++        C.atomic_torch_save(path, {'epoch': 4})
++        assert stale.read_bytes() == b'old junk; must not be touched'
++        assert torch.load(path, weights_only=True)['epoch'] == 4
++
++
++def test_classifier_recovers_after_permanently_locked_last_alias():
++    """True training, then resume without an accessible last.pt alias."""
++    # Name is the actual test class in current fixture; reuse its data generator.
++    import importlib
++    T = importlib.import_module('src.training')
++    from src import checkpoint_io as C
++    import test_fixed_training as tests
++    fixture_cls = next(v for v in vars(tests).values()
++                       if isinstance(v,type) and hasattr(v,'fit') and hasattr(v,'fresh_model')
++                       and hasattr(v,'setUp'))
++    fixture=fixture_cls('test_actual_three_epochs_and_final_prediction_counts')
++    fixture.setUp()
++    try:
++        base=fixture.fit(fixture.fresh_model(),fixture.root/'clean_model')
++        expected=torch.load(fixture.root/'clean_model/last.pt',weights_only=True)
++        orig_replace=os.replace
++        def lock_last(src,dst):
++            if Path(dst).name=='last.pt':
++                raise PermissionError(13,'WinError5 simulated: last.pt locked',str(dst))
++            return orig_replace(src,dst)
++        short_alias=lambda src,alias,**kw:C.best_effort_alias(src,alias,timeout=.035)
++        with patch.object(C.os,'replace',side_effect=lock_last),patch.object(T,'best_effort_alias',side_effect=short_alias):
++            with warnings.catch_warnings():
++                warnings.simplefilter('ignore',RuntimeWarning)
++                produced=fixture.fit(fixture.fresh_model(),fixture.root/'locked_model')
++        assert produced['epochs_ran']==base['epochs_ran']
++        commits=C.classifier_snapshots(fixture.root/'locked_model')
++        assert len(commits)==3
++        assert not (fixture.root/'locked_model/last.pt').exists()
++        assert torch.load(commits[0],weights_only=True)['epoch']==3
++        final_model=fixture.fresh_model()
++        resumed=fixture.fit(final_model,fixture.root/'locked_model')
++        assert resumed['epochs_ran']==3
++        assert T.tensor_state_digest(final_model.state_dict())==T.tensor_state_digest(expected['best_model'])
++    finally:
++        fixture.tearDown()
++
++
++def test_classifier_locked_best_alias_has_unique_valid_recovery():
++    """Permanent best.pt access refusal never discards the committed model."""
++    import importlib
++    T=importlib.import_module('src.training')
++    import test_fixed_training as tests
++    fixture_cls=next(v for v in vars(tests).values() if isinstance(v,type)
++                     and hasattr(v,'fit') and hasattr(v,'fresh_model') and hasattr(v,'setUp'))
++    fixture=fixture_cls('test_actual_three_epochs_and_final_prediction_counts')
++    fixture.setUp()
++    try:
++        original=T._atomic_torch
++        def deny_alias_only(path,value):
++            if Path(path).name=='best.pt':
++                raise C.CheckpointSaveError('simulated NTFS denial')
++            return original(path,value)
++        with patch.object(T,'_atomic_torch',side_effect=deny_alias_only):
++            saved=fixture.fit(fixture.fresh_model(),fixture.root/'locked_best')
++        assert saved['best_path'].is_file()
++        assert saved['best_path'].name.startswith('best_recovery_epoch_')
++        assert torch.load(saved['best_path'],weights_only=True)['epoch']==saved['best_epoch']
++        with patch.object(T,'_atomic_torch',side_effect=deny_alias_only):
++            resumed=fixture.fit(fixture.fresh_model(),fixture.root/'locked_best')
++        assert resumed['best_path'].is_file()
++        assert resumed['best_epoch']==saved['best_epoch']
++    finally:
++        fixture.tearDown()
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/verify_10000_randomized.py" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/verify_10000_randomized.py"
+new file mode 100644
+index 0000000..fe08fab
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/verify_10000_randomized.py"	
+@@ -0,0 +1,99 @@
++"""10,000 reproducible randomized equation/edge-case checks (not 10,000 GPU runs).
++
++Run: PYTHONPATH=. python tests/verify_10000_randomized.py
++Tests Stage12's *actual* metric implementation against independently calculated
++reference arithmetic, including OK/NG subgroup privacy and undefined branches.
++"""
++from __future__ import annotations
++import csv
++import hashlib
++import json
++import math
++import random
++import tempfile
++from pathlib import Path
++
++from src.multimetric import construct_metrics
++
++SEED = 20261122
++CASES = 10_000
++
++
++def close(actual, expected, description, i):
++    if expected is None:
++        assert actual is None, (i, description, actual, expected)
++    else:
++        assert actual is not None and math.isfinite(actual), (i, description, actual, expected)
++        assert math.isclose(actual, expected, rel_tol=2e-7, abs_tol=1.1e-5), (i, description, actual, expected)
++
++
++def test_all():
++    rnd = random.Random(SEED)
++    checked = 0
++    with tempfile.TemporaryDirectory(prefix='12차_10000_') as temp:
++        root = Path(temp)
++        file = root/'test_per_image_metrics.csv'
++        for i in range(CASES):
++            prior = 10 ** rnd.uniform(-6, -.3)
++            scale = rnd.uniform(.65, 1.35)
++            p_ok, p_ng = prior * scale, prior * (2-scale)
++            f_ok, f_ng = p_ok*rnd.uniform(0, 2), p_ng*rnd.uniform(0, 2)
++            f_mse = (f_ok + f_ng)/2
++            b_mse = prior * rnd.uniform(0, 2)
++            # Additional attack candidates, predeclared independent of selection.
++            b_alt = prior*rnd.uniform(0,2)
++            f_alt = prior*rnd.uniform(0,2)
++            ba, ok, ng = rnd.random(), rnd.random(), rnd.random()
++            ssim = rnd.random()
++            reference = rnd.random()
++            with file.open('w', encoding='utf-8-sig', newline='') as fd:
++                w = csv.DictWriter(fd, fieldnames=['id', 'class', 'attack', 'mse']); w.writeheader()
++                for cls, mse, base in (('OK', f_ok, p_ok), ('NG', f_ng, p_ng)):
++                    w.writerow({'id': cls, 'class': cls, 'attack': 'learned_decoder', 'mse': mse})
++                    w.writerow({'id': cls, 'class': cls, 'attack': 'mean_prior', 'mse': base})
++            artifact = {'relative_path': file.name, 'sha256': hashlib.sha256(file.read_bytes()).hexdigest()}
++            summary = {
++                'blurred_image': {'selected_test_mse': b_mse, 'prior_test_mse': prior,
++                    'test_all_attacks': {'mean_prior': {'mse': prior}, 'copy_blurred': {'mse': b_mse},
++                                         'predeclared_deblur': {'mse': b_alt}}},
++                'split_feature': {'selected_test_mse': f_mse, 'prior_test_mse': prior,
++                    'selected_attack':'learned_decoder', 'artifacts':[artifact],
++                    'test_metrics': {'ssim': ssim},
++                    'test_all_attacks': {'mean_prior': {'mse': prior}, 'learned_decoder': {'mse': f_mse},
++                                         'predeclared_analytic': {'mse': f_alt}}},
++            }
++            classification = {'test':{'canonical_source':{'balanced_accuracy': ba,
++                                                         'ok_accuracy':ok, 'ng_accuracy':ng}}}
++            result=construct_metrics(classification, {'exposures':summary}, root, reference)
++            bounded=lambda x:max(0.,min(1.,x))
++            pb,pf=bounded(b_mse/prior),bounded(f_mse/prior)
++            q_ok,q_ng=bounded(f_ok/p_ok),bounded(f_ng/p_ng)
++            joint=math.sqrt(pb*pf)
++            inc=100*(f_mse-b_mse)/prior
++            worst=min(pb,pf)
++            norm=100
++            targets={
++                'P0_baseline_blurred_0to100':norm*pb,
++                'P0_baseline_feature_0to100':norm*pf,
++                'M1_edge_increment_signed':inc,
++                'M2_joint_exposure_resistance_0to100':norm*joint,
++                'M3_utility_conditioned_joint_0to100':norm*ba*joint,
++                'M4_class_fair_feature_0to100':norm*min(ok,ng)*math.sqrt(q_ok*q_ng),
++                'M5_structural_nonreconstruction_0to100':norm*(1-ssim),
++                'M6_worst_attack_observed_0to100':norm*min(pb,pf,bounded(b_alt/prior),bounded(f_alt/prior)),
++                'M7_accuracy_preserved_edge_increment_signed':inc*ba if ba>=reference-.05 else None,
++                'M8_worst_exposure_0to100':norm*worst,
++                'M9_worst_class_feature_0to100':norm*min(q_ok,q_ng),
++                'M10_utility_privacy_harmonic_0to100':norm*(2*ba*worst/(ba+worst) if ba+worst else 0),
++            }
++            for name, expected in targets.items():
++                close(result[name],expected,name,i)
++            checked+=1
++    return {'check_type':'randomized independent numeric reference', 'seed':SEED,
++            'cases':checked, 'metric_claims_per_case':len(targets),
++            'checked_arithmetic_assertions':checked*len(targets),
++            'gpu_runs':0, 'scope':'P0 and M1-M10 + OK/NG class summaries + threshold guards',
++            'status':'passed'}
++
++if __name__=='__main__':
++    print(json.dumps(test_all(),ensure_ascii=False,indent=2))
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/after11.py" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/after11.py"
+new file mode 100644
+index 0000000..cb80224
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/after11.py"	
+@@ -0,0 +1,170 @@
++"""11차 실제 40조건 완료 증거를 읽어 12차 학습을 한 번만 요청하는 감시자.
++
++11차에는 어떤 쓰기도 하지 않습니다. GPU/torch를 사용하지 않습니다.
++부팅 후 PC가 켜져 있고 감시자 프로세스가 살아 있을 때만 작동합니다.
++"""
++from __future__ import annotations
++import argparse, json, os, subprocess, sys, time, hashlib
++from pathlib import Path
++from datetime import datetime, timezone
++from contextlib import contextmanager
++
++PROJECT = Path(__file__).resolve().parents[1]
++if str(PROJECT) not in sys.path:sys.path.insert(0,str(PROJECT))
++
++SIGMAS = (0,1,2,4,6,8,10,12,16,20,24,32,40,48,64,80,96,128,192,256)
++REGIMES = ('split_trainable','full_finetune')
++PROTOCOL11 = 'input-blur-fixed10000-split-reconstruction-v4'
++PROTOCOL12 = 'input-blur-fixed10000-resnet50-multimetric-v12'
++
++
++def read_json(path):
++    try:
++        with Path(path).open('r',encoding='utf-8-sig') as f:return json.load(f)
++    except (OSError,ValueError):return None
++
++
++def proc_state(owner):
++    """Returns alive/ended/unknown. Prevent PID-reuse false positives via OS creation time."""
++    if not owner or not isinstance(owner.get('pid'),int):return 'ended'
++    from src.state import process_info
++    found=process_info(owner['pid'],owner.get('created'),owner.get('started_at'))
++    if found['alive'] is True:return 'alive'
++    if found['alive'] is False:return 'ended'
++    return 'unknown'
++
++
++def check_stage11(root):
++    """Strict source-derived completion witness; not merely 'PID is gone'. No writes."""
++    root=Path(root)
++    if root.name!='11차':return False,'11차 폴더가 아님'
++    config=read_json(root/'config.json') or {}
++    inst=read_json(root/'installation.json') or {}
++    state=read_json(root/'work/runtime/status.json') or {}
++    if config.get('protocol')!=PROTOCOL11 or inst.get('protocol')!=PROTOCOL11:
++        return False,'11차 설정/설치 식별자 불일치'
++    if state.get('status')!='completed' or state.get('phase')!='completed':
++        return False,'11차 실험 완료 기록 대기 (일시정지/오류도 시작하지 않음)'
++    if state.get('protocol')!=PROTOCOL11 or state.get('experiment_instance_id')!=config.get('experiment_instance_id'):
++        return False,'11차 실행 식별자 불일치'
++    run_id=state.get('run_id')
++    if not isinstance(run_id,str) or len(run_id)!=16:
++        return False,'11차 실행 ID 누락'
++    wanted={(s,r) for s in SIGMAS for r in REGIMES}
++    rows=state.get('conditions') or []
++    got={(row.get('sigma'),row.get('regime')) for row in rows if isinstance(row,dict) and row.get('status')=='completed'}
++    if len(rows)!=len(wanted) or got!=wanted or state.get('completed_conditions')!=len(wanted):
++        return False,f'11차 완료 조건 대기: {len(got)}/{len(wanted)}'
++    owner=read_json(root/'work/runtime/owner.json')
++    process=proc_state(owner)
++    if process!='ended':return False,f'11차 학습 프로세스 종료 확인 대기 ({process})'
++    for sigma, regime in wanted:
++        marker=read_json(root/f'work/results/run_{run_id}/{regime}/sigma_{sigma}/completion.json')
++        if not isinstance(marker,dict):return False,f'완료 증거 대기: σ{sigma}, {regime}'
++        if (marker.get('run_id')!=run_id or marker.get('sigma')!=sigma or marker.get('regime')!=regime
++            or marker.get('protocol')!=PROTOCOL11 or marker.get('experiment_instance_id')!=config.get('experiment_instance_id')
++            or not all(marker.get(field) is True for field in ('classification_complete','reconstruction_complete','evidence_complete'))):
++            return False,f'완료 증거 불일치: σ{sigma}, {regime}'
++        if not isinstance(marker.get('artifacts'),list) or not marker['artifacts']:
++            return False,f'산출물 증거 목록 없음: σ{sigma}, {regime}'
++        # Files and metadata must still exist; large feature tensors are not rehashed in every poll.
++        for item in marker['artifacts']:
++            relative=item.get('relative_path') if isinstance(item,dict) else None
++            if not isinstance(relative,str) or not isinstance(item.get('sha256'),str):
++                return False,f'산출물 명세 오류: σ{sigma}'
++            candidate=root/relative
++            try:
++                if (not candidate.resolve().is_relative_to(root.resolve()) or candidate.is_symlink()
++                    or not candidate.is_file()):return False,f'산출물 누락: {relative}'
++            except (OSError,ValueError):return False,f'산출물 경로 오류: {relative}'
++    return True,f'11차 실제 40조건 완료 · 실행 {run_id} · 프로세스 종료 확인'
++
++
++def now():return datetime.now(timezone.utc).astimezone().isoformat(timespec='seconds')
++
++
++def write_json(path, data):
++    from src.state import atomic_json
++    atomic_json(path, data)
++
++
++@contextmanager
++def single_instance(path):
++    path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
++    with path.open('a+b') as f:
++        try:
++            f.seek(0)
++            if os.name=='nt':
++                import msvcrt
++                if not f.read(1):f.write(b'0');f.flush()
++                f.seek(0);msvcrt.locking(f.fileno(),msvcrt.LK_NBLCK,1)
++            else:
++                import fcntl
++                fcntl.flock(f.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
++        except OSError as exc:raise RuntimeError('이미 11차 완료 감시자가 실행 중입니다.') from exc
++        yield
++
++
++def watch(source,target,poll=30,once=False):
++    source,target=Path(source).absolute(),Path(target).absolute()
++    if source.name!='11차' or target.name!='12차' or source.parent!=target.parent:
++        raise ValueError('같은 프로젝트의 11차→12차 전용 감시자입니다.')
++    install=read_json(target/'installation.json') or {}
++    if install.get('protocol')!=PROTOCOL12:raise ValueError('12차 설치 기록이 없습니다.')
++    from src.identity import read_config
++    read_config(target,verify=True)
++    state_path=target/'work/runtime/after11_queue.json'
++    cancel=target/'work/runtime/after11_queue.cancel'
++    lock=target/'work/runtime/after11_queue.lock'
++    with single_instance(lock):
++        attempts, success_in_a_row=0,0
++        while True:
++            attempts+=1
++            if cancel.is_file():
++                write_json(state_path,{'state':'cancelled','updated_at':now(),'attempts':attempts})
++                return 0
++            ready,reason=check_stage11(source)
++            success_in_a_row=success_in_a_row+1 if ready else 0
++            write_json(state_path,{'state':'ready' if ready else 'waiting','reason':reason,
++                                   'confirmations':success_in_a_row,'attempts':attempts,'updated_at':now(),
++                                   'read_only_stage11':True})
++            if ready and success_in_a_row>=2:
++                # Revalidate just before launching; a direct-start cancellation must win.
++                if cancel.is_file():
++                    write_json(state_path,{'state':'cancelled','updated_at':now(),'attempts':attempts})
++                    return 0
++                ready,reason=check_stage11(source)
++                if ready:
++                    write_json(state_path,{'state':'launching','reason':reason,'attempts':attempts,'updated_at':now()})
++                    command=[sys.executable,'-B','-X','utf8','-u',str(target/'tools/start_now.py'),
++                             '--root',str(target),'--from-queue']
++                    output=subprocess.run(command,cwd=target,text=True,encoding='utf-8',errors='replace',
++                                          stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=120)
++                    if output.returncode:
++                        write_json(state_path,{'state':'start_failed','exit_code':output.returncode,
++                                               'message':output.stdout[-4000:],'updated_at':now()})
++                        return output.returncode
++                    write_json(state_path,{'state':'start_requested','message':output.stdout[-4000:],
++                                           'updated_at':now(),'stage11_untouched':True})
++                    return 0
++            if once:return 0
++            time.sleep(max(5,float(poll)))
++
++
++def main():
++    p=argparse.ArgumentParser()
++    p.add_argument('--source',required=True);p.add_argument('--target',required=True)
++    p.add_argument('--poll',type=float,default=30);p.add_argument('--once',action='store_true')
++    p.add_argument('--check',action='store_true',help='읽기 전용 11차 완료 검사만 수행')
++    args=p.parse_args()
++    if args.check:
++        ready,reason=check_stage11(args.source)
++        print(json.dumps({'ready':ready,'reason':reason},ensure_ascii=False))
++        return 0 if ready else 2
++    try:return watch(args.source,args.target,args.poll,args.once)
++    except Exception as exc:
++        target=Path(args.target)
++        write_json(target/'work/runtime/after11_queue.json',{'state':'error','error':str(exc),'updated_at':now()})
++        print('12차 예약 시작 감시 오류:',exc,file=sys.stderr)
++        return 1
++if __name__=='__main__':raise SystemExit(main())
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/audit_images12.py" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/audit_images12.py"
+new file mode 100644
+index 0000000..4e02fd2
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/audit_images12.py"	
+@@ -0,0 +1,122 @@
++"""Independent CPU-only audit of 12차 saved PNGs, lineage and sigma0-based blur.
++
++Default mode samples 32 matching IDs per completed sigma, including at least one OK/NG;
++--full reads and recomputes every file and can be expensive (20x10,000).
++No training process is started or stopped. Never alter scientific input files.
++"""
++from __future__ import annotations
++import argparse,hashlib,json,sys,os
++from pathlib import Path
++from collections import Counter
++import numpy as np
++from PIL import Image
++PROJECT=Path(__file__).resolve().parents[1]
++if str(PROJECT) not in sys.path:sys.path.insert(0,str(PROJECT))
++from src.identity import SIGMAS, file_sha256, read_json, json_digest
++from src.state import atomic_json,now_kst
++from src.fixed_data import gaussian_blur_pixels,assert_lineage_disjoint
++
++
++def verify_seal(data,key):
++    if not isinstance(data,dict) or data.get(key)!=json_digest({k:v for k,v in data.items() if k!=key}):
++        raise ValueError('생성 명세의 SHA가 다릅니다: '+key)
++
++
++def read_pixels(path,size):
++    with Image.open(path) as img:
++        img.load()
++        if img.format!='PNG' or img.mode!='L' or img.size!=(size,size):
++            raise ValueError('PNG 형식/크기 불일치: '+str(path))
++        return np.array(img,dtype=np.uint8,copy=True)
++
++
++def choose_samples(rows,n):
++    rows=sorted(rows,key=lambda x:(x['label'],x['id']))
++    if n>=len(rows):return rows
++    by=[r for r in rows if r['label']==0],[r for r in rows if r['label']==1]
++    wanted=[]
++    for group in by:
++        picks=np.linspace(0,len(group)-1,max(1,n//2),dtype=int)
++        wanted.extend(group[int(i)] for i in picks)
++    return wanted[:n]
++
++
++def inspect(root,sample_size=32,full=False):
++    root=Path(root).resolve()
++    if root.name!='12차':raise ValueError('12차 폴더만 검사합니다.')
++    config=read_json(root/'config.json');size=int(config['image_size'])
++    results={'created_at':now_kst(),'root':str(root),'full_pixel_audit':bool(full),
++             'per_sigma':[],'notes':['원본/유사 영상 계보 분리이며 환자 단위 분리의 증명은 아닙니다.',
++                                   '샘플 검사는 전수 검사가 아닙니다. --full일 때 완료 강도의 모든 PNG 픽셀을 재계산합니다.']}
++    plan_path=root/'work/data/fixed_plan.json';inv_path=root/'work/data/source_inventory.json'
++    if not plan_path.is_file() or not inv_path.is_file():
++        results['state']='pending';return results
++    plan=read_json(plan_path);inventory=read_json(inv_path)
++    verify_seal(plan,'plan_sha256');verify_seal(inventory,'source_copy_manifest_sha256')
++    samples=plan['samples']
++    if len(samples)!=10000 or Counter(r['label'] for r in samples)!={0:5000,1:5000}:
++        raise ValueError('고정 계획 사진 장수가 OK5000/NG5000이 아닙니다.')
++    by_split={name:[r for r in samples if r['split']==name] for name in ('train','validation','test')}
++    assert_lineage_disjoint(by_split)
++    ids={r['id']:r for r in samples}
++    base_path=root/'work/data/condition_sigma_000.json'
++    baseline=None
++    if base_path.is_file():
++        baseline=read_json(base_path);verify_seal(baseline,'manifest_sha256')
++    base_lookup={r['id']:r for values in baseline['splits'].values() for r in values} if baseline else {}
++    for sigma in config['sigmas']:
++        manifest_path=root/f'work/data/condition_sigma_{sigma:03d}.json'
++        if not manifest_path.is_file():
++            results['per_sigma'].append({'sigma':sigma,'state':'pending'});continue
++        try:
++            m=read_json(manifest_path);verify_seal(m,'manifest_sha256')
++            rows=[r for group in m['splits'].values() for r in group]
++            if (m['sigma']!=sigma or len(rows)!=10000 or set(r['id'] for r in rows)!=set(ids)
++                or Counter(r['label'] for r in rows)!={0:5000,1:5000}):
++                raise ValueError('개수·ID·강도 불일치')
++            assert_lineage_disjoint(m['splits'])
++            for r in rows:
++                original=ids[r['id']]
++                if any(r[k]!=original[k] for k in ('split','label','source_id','source_group','canonical')):
++                    raise ValueError('분할 또는 원본 계보 변조: '+r['id'])
++            selection=rows if full else choose_samples(rows,sample_size)
++            for r in selection:
++                path=(root/r['path']).resolve() if not Path(r['path']).is_absolute() else Path(r['path']).resolve()
++                if not path.is_relative_to(root) or path.is_symlink():raise ValueError('외부/링크 PNG: '+str(path))
++                if file_sha256(path)!=r['byte_sha256']:raise ValueError('PNG SHA 불일치: '+r['id'])
++                pixels=read_pixels(path,size)
++                if hashlib.sha256(pixels.tobytes()).hexdigest()!=r['pixel_sha256']:
++                    raise ValueError('PNG 픽셀 해시 불일치: '+r['id'])
++                if sigma>0:
++                    if not baseline:raise ValueError('σ0 기준 사진 명세가 없습니다.')
++                    x=base_lookup[r['id']];p=Path(x['path']).resolve()
++                    if not p.is_relative_to(root) or file_sha256(p)!=x['byte_sha256']:
++                        raise ValueError('σ0 원본 파일 불일치: '+r['id'])
++                    origin=read_pixels(p,size)
++                    expected=gaussian_blur_pixels(origin,sigma)
++                    if not np.array_equal(expected,pixels):raise ValueError('σ0 독립 블러 픽셀 불일치: '+r['id'])
++                else:
++                    # σ0 self identity; full source/augmentation lineage is audited by generator source plan.
++                    if r['unblurred_pixel_sha256']!=r['pixel_sha256']:
++                        raise ValueError('블러0 원본 픽셀 증거 불일치: '+r['id'])
++            results['per_sigma'].append({'sigma':sigma,'state':'passed' if full else 'sample_passed',
++                                         'file_count':len(rows),'ok':5000,'ng':5000,
++                                         'numerical_pixel_checked':len(selection),
++                                         'full':full})
++        except Exception as e:
++            results['per_sigma'].append({'sigma':sigma,'state':'failed','error':str(e)})
++    results['state']='failed' if any(x['state']=='failed' for x in results['per_sigma']) else (
++        'passed' if all(x['state']=='passed' for x in results['per_sigma']) else 'incomplete_or_sampled')
++    return results
++
++
++def main():
++    p=argparse.ArgumentParser();p.add_argument('--root',required=True);p.add_argument('--sample',type=int,default=32);p.add_argument('--full',action='store_true')
++    a=p.parse_args(); root=Path(a.root).resolve()
++    try:r=inspect(root,max(2,a.sample),a.full)
++    except Exception as e:r={'state':'failed','error':str(e),'created_at':now_kst()}
++    out=root/'04_상세결과_표/12차_실제사진_블러검사.json'
++    atomic_json(out,r)
++    print(json.dumps({'state':r['state'],'by_sigma':[{k:v for k,v in row.items() if k in ('sigma','state','numerical_pixel_checked','error')} for row in r.get('per_sigma',[])], 'report':str(out)},ensure_ascii=False))
++    return 2 if r['state']=='failed' else 0
++if __name__=='__main__':raise SystemExit(main())
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/compare_old.py" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/compare_old.py"
+new file mode 100644
+index 0000000..df1c38d
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/compare_old.py"	
+@@ -0,0 +1,45 @@
++"""Fairly label former-3-class binary re-score and stage12 actual measurements; NO model performance inference."""
++from __future__ import annotations
++import csv,json,math,sys
++from pathlib import Path
++
++def source_relabel(matrix):
++    # source labels are [Benign, Malignant, Normal], OK={Benign,Normal}, NG={Malignant}
++    c=matrix
++    if len(c)!=3 or any(len(row)!=3 for row in c): raise ValueError('3x3 혼동행렬이 아닙니다.')
++    tn=sum(c[i][j] for i in (0,2) for j in (0,2)); fp=sum(c[i][1] for i in (0,2))
++    fn=c[1][0]+c[1][2];tp=c[1][1]
++    a=tn+fp; b=tp+fn
++    return dict(legacy_binary_accuracy=(tn+tp)/(a+b),legacy_ok_accuracy=tn/a if a else None,
++                legacy_ng_accuracy=tp/b if b else None,legacy_n=a+b)
++
++def summary(root,run_id=None):
++    root=Path(root)
++    reference=json.loads((root/'assets/이전_ResNet50_3분류_실측.json').read_text('utf-8'))
++    if run_id is None:
++        state=root/'work/runtime/status.json'
++        run_id=json.loads(state.read_text('utf-8')).get('run_id') if state.is_file() else None
++    out=[]
++    for sig in sorted(map(int,reference)):
++        old=reference[str(sig)]
++        base={"sigma":sig,'legacy_3class_accuracy':old['acc'],**source_relabel(old['cm'])}
++        for regime in ('split_trainable','full_finetune'):
++            row={'regime':regime,**base,'stage12_accuracy':None,'stage12_ok_accuracy':None,
++                 'stage12_ng_accuracy':None,'stage12_canonical_accuracy':None,
++                 'delta_vs_legacy_binary':None,'comparison_warning':'3-class->binary relabel vs independently trained 2-class; NOT matched methodology'}
++            target=root/f'work/results/run_{run_id}/{regime}/sigma_{sig}/classification.json'
++            if target.is_file():
++                measured=json.loads(target.read_text('utf-8'))
++                if measured.get('sigma')==sig and measured.get('regime')==regime and measured.get('run_id')==run_id:
++                    gen=measured['test']['generated']; canon=measured['test']['canonical_source'] or {}
++                    row.update(stage12_accuracy=gen.get('accuracy'),stage12_ok_accuracy=gen.get('ok_accuracy'),
++                               stage12_ng_accuracy=gen.get('ng_accuracy'),stage12_canonical_accuracy=canon.get('accuracy'))
++                    row['delta_vs_legacy_binary']=gen['accuracy']-row['legacy_binary_accuracy']
++            out.append(row)
++    dest=root/'04_상세결과_표/이전3분류와_12차_정확도_비교.csv'
++    dest.parent.mkdir(parents=True,exist_ok=True)
++    with dest.open('w',encoding='utf-8-sig',newline='') as f:
++        w=csv.DictWriter(f,fieldnames=list(out[0])); w.writeheader();w.writerows(out)
++    return dest
++if __name__=='__main__':
++    print(summary(sys.argv[1],sys.argv[2] if len(sys.argv)>2 else None))
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/control.py" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/control.py"
+new file mode 100644
+index 0000000..52dd067
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tools/control.py"	
+@@ -0,0 +1,375 @@
++"""Persistent experiment supervisor. S is cooperative exit, R checkpoint resume."""
++from __future__ import annotations
++
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import re
++import secrets
++import subprocess
++import sys
++import threading
++import time
++import traceback
++
++PROJECT = Path(__file__).resolve().parents[1]
++if str(PROJECT) not in sys.path:
++    sys.path.insert(0, str(PROJECT))
++from src.state import (PROTOCOL, RunLock, atomic_json, binding, lock_free, matches,
++                       now_kst, process_info, process_record, read_json, timestamp)
++
++EXIT_PAUSED, EXIT_OOM = 20, 21
++
++
++def context(value, verify=True):
++    root = Path(value).absolute()
++    for parent in (root, *root.parents):
++        if parent.is_symlink() or (hasattr(parent, "is_junction") and parent.is_junction()):
++            raise ValueError("연결된 실험 경로는 제어하지 않습니다.")
++    root = root.resolve(strict=True)
++    from src.identity import read_config, get_run_id
++    config = read_config(root, verify=verify)
++    if config.get("protocol") != PROTOCOL:
++        raise ValueError("고정 10,000장 v4 실험 전용 제어기입니다.")
++    instance = config.get("experiment_instance_id")
++    if not isinstance(instance, str) or re.fullmatch(r"[0-9a-f]{32}", instance) is None:
++        raise ValueError("설치 식별자가 올바르지 않습니다.")
++    return root, config, binding(root, config, get_run_id(root, config))
++
++
++def read_bound(root, filename, expected):
++    value = read_json(root / "work/runtime" / filename)
++    if value is not None and not matches(value, expected):
++        raise ValueError("다른 실행의 기록을 사용하지 않습니다: " + filename)
++    return value
++
++
++def initial_control(identity):
++    return {**identity, "desired": "paused", "reason": "user", "auto_recovery": False,
++            "generation": 0, "updated_at": now_kst(), "request_id": None,
++            "ignored_error": None, "retries": 0, "message": "실험 시작 대기 · R 시작"}
++
++
++def read_control(root, identity):
++    value = read_bound(root, "control.json", identity) or initial_control(identity)
++    if (value.get("desired") not in {"running", "paused"} or type(value.get("auto_recovery")) is not bool
++            or type(value.get("generation")) is not int or value["generation"] < 0):
++        raise ValueError("실행 의도/자동 복구/세대 기록이 올바르지 않습니다.")
++    return value
++
++
++def save_control(root, value, **changes):
++    value.update(changes, updated_at=now_kst())
++    atomic_json(root / "work/runtime/control.json", value)
++    return value
++
++
++def record_probe(record):
++    if not record:
++        return {"alive": False, "verified": False, "pid": None}
++    return process_info(record.get("pid"), record.get("created"), record.get("started_at"))
++
++
++def exit_observation(root, identity):
++    owner = read_bound(root, "owner.json", identity)
++    launch = read_bound(root, "launch.json", identity)
++    owner_probe, launch_probe = record_probe(owner), record_probe(launch)
++    handoff = True
++    if launch and launch.get("in_flight"):
++        # A launch record is written before Popen, while control.lock is held.
++        # A crashed parent must not allow a second child to overwrite that gap.
++        adopted = bool(owner and owner.get("launch_id") == launch.get("launch_id"))
++        handoff = adopted or launch.get("reaped") is True
++    processes_gone = owner_probe.get("alive") is False and launch_probe.get("alive") is False
++    unlocked = lock_free(root)
++    return {"worker_exited": processes_gone and handoff, "training_lock_free": unlocked,
++            "gpu_release_confirmed": processes_gone and handoff and unlocked,
++            "handoff_confirmed": handoff, "worker": owner_probe, "launcher": launch_probe}
++
++
++def error_key(state):
++    if state.get("status") not in {"failed", "error"}:
++        return None
++    payload = [state.get("updated_at"), state.get("error_kind"), state.get("error"), state.get("message")]
++    return hashlib.sha256(json.dumps(payload, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
++
++
++def is_oom(state, code=None):
++    words = (str(state.get("error_kind")) + " " + str(state.get("error")) + " " + str(state.get("message"))).lower()
++    return code == EXIT_OOM or "outofmemory" in words or ("out of memory" in words and "cuda" in words) or state.get("error_kind") == "oom"
++
++
++def snapshot(root, identity):
++    state = read_bound(root, "status.json", identity) or {}
++    control = read_control(root, identity)
++    manager = read_bound(root, "supervisor.json", identity)
++    observation = exit_observation(root, identity)
++    manager_probe = record_probe(manager)
++    if state.get("status") == "completed":
++        status, message = "completed", "전체 학습·평가 완료 · 결과 보존"
++    elif control.get("desired") == "paused":
++        if observation["gpu_release_confirmed"]:
++            status = "oom_paused" if control.get("reason") == "oom" else "paused"
++            message = "OOM 보호 대기 · 다른 GPU 작업을 정리한 뒤 R" if status == "oom_paused" else "일시정지 완료 · 실제 학습 프로세스 종료 확인"
++        else:
++            status, message = "pausing", "일시정지 처리 중 · 실제 프로세스 종료와 잠금 해제 대기"
++    elif observation["worker"].get("alive") is True and observation["worker"].get("verified") is True:
++        status, message = "running", "실험 실행 중 · S 일시정지"
++    elif manager_probe.get("alive") is True and manager_probe.get("verified") is True:
++        status, message = "starting", "저장 상태 확인 및 실험 시작 준비 중"
++    else:
++        status, message = "waiting", "관리자 실행 확인 대기 · R 재개"
++    if not observation["handoff_confirmed"]:
++        message = "실행 인계 종료 미확인 · 중복 시작 보류, work/runtime/launch.json 확인"
++    return {**identity, "status": status, "message": message, "control": control,
++            "state": state, "supervisor": manager, "supervisor_probe": manager_probe,
++            **observation, "observed_at": now_kst()}
++
++
++def detached_options():
++    if os.name == "nt":
++        return {"creationflags": subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP}
++    return {"start_new_session": True}
++
++
++def ensure_supervisor(root, identity):
++    """Called under control.lock; no training process is started here."""
++    record = read_bound(root, "supervisor.json", identity)
++    probe = record_probe(record)
++    if probe.get("alive") is True and probe.get("verified") is True:
++        return
++    if probe.get("alive") is not False:
++        raise RuntimeError("기존 관리자의 PID 소속을 확인할 수 없어 중복 시작하지 않았습니다.")
++    if not lock_free(root, "supervisor.lock"):
++        return  # It is starting, before the first manager record.
++    logs = root / "work/logs"
++    logs.mkdir(parents=True, exist_ok=True)
++    with (logs / "supervisor.out.log").open("ab") as out, (logs / "supervisor.err.log").open("ab") as err:
++        process = subprocess.Popen([sys.executable, "-B", "-X", "utf8", "-u", str(Path(__file__).resolve()),
++                          "--root", str(root), "--action", "supervise"], cwd=root,
++                         stdin=subprocess.DEVNULL, stdout=out, stderr=err, close_fds=True,
++                         env={**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}, **detached_options())
++        threading.Thread(target=process.wait, daemon=True).start()
++
++
++def request(root, identity, action, *, timeout=0, ensure=True, requested_at_ns=None):
++    if action == "status":
++        return snapshot(root, identity)
++    with RunLock(root, "control.lock", timeout=5):
++        control = read_control(root, identity)
++        request_time = time.time_ns() if requested_at_ns is None else requested_at_ns
++        if type(request_time) is not int or request_time < 1:
++            raise ValueError("명령 생성 시각이 올바르지 않습니다.")
++        if request_time < control.get("last_requested_at_ns", 0):
++            return {**snapshot(root, identity), "message": "더 최근 명령이 있어 이전 명령을 적용하지 않았습니다."}
++        control["last_requested_at_ns"] = request_time
++        state = read_bound(root, "status.json", identity) or {}
++        if action in {"start", "resume"}:
++            if state.get("status") == "completed":
++                return snapshot(root, identity)
++            observed = exit_observation(root, identity)
++            if not observed["handoff_confirmed"]:
++                raise RuntimeError("이전 실행 준비의 종료가 확인되지 않아 재개를 보류합니다.")
++            if control.get("desired") == "paused" and not observed["gpu_release_confirmed"]:
++                return {**snapshot(root, identity), "message": "일시정지 처리가 끝난 뒤 R을 누르세요."}
++            if control.get("desired") == "running" and not observed["gpu_release_confirmed"]:
++                if ensure:
++                    ensure_supervisor(root, identity)
++                return {**snapshot(root, identity), "message": "기존 실행을 유지하며 관리자를 확인했습니다."}
++            stop_path = root / "work/runtime/stop.request"
++            if stop_path.exists():
++                stop = read_json(stop_path)
++                if not matches(stop, identity) or stop.get("origin") != "fixed-v4-control":
++                    raise RuntimeError("다른 제어기가 남긴 중단 요청을 임의로 제거하지 않습니다.")
++                if not observed["gpu_release_confirmed"]:
++                    return {**snapshot(root, identity), "message": "이전 학습 종료 확인 후 R을 누르세요."}
++                stop_path.unlink()
++            save_control(root, control, desired="running", reason=None, retries=0, retry_after=None,
++                         ignored_error=error_key(state), request_id=secrets.token_hex(16),
++                         generation=control.get("generation", 0) + 1,
++                         message="체크포인트와 고정 사진을 확인하고 재개합니다.")
++        elif action == "pause":
++            save_control(root, control, desired="paused", reason="user", auto_recovery=False,
++                         generation=control.get("generation", 0) + 1, request_id=secrets.token_hex(16),
++                         message="일시정지 요청 · 미완료 에폭은 재개 시 다시 계산")
++            atomic_json(root / "work/runtime/stop.request", {**identity, "origin": "fixed-v4-control", "time": now_kst()})
++        elif action == "toggle-auto":
++            save_control(root, control, auto_recovery=not bool(control.get("auto_recovery")),
++                         message="자동 복구 설정 변경 · 일시정지/OOM 보호는 R로만 해제")
++        else:
++            raise ValueError("알 수 없는 제어 명령")
++        if ensure:
++            ensure_supervisor(root, identity)
++    deadline = time.monotonic() + timeout
++    while action == "pause" and time.monotonic() < deadline:
++        value = snapshot(root, identity)
++        if value["gpu_release_confirmed"] or value["control"].get("desired") != "paused":
++            return value
++        time.sleep(.2)
++    return snapshot(root, identity)
++
++
++def launch_worker(root, identity, supervisor_info):
++    """The control mutex covers final intent check, launch barrier and Popen."""
++    with RunLock(root, "control.lock", timeout=5):
++        control = read_control(root, identity)
++        if control.get("desired") != "running":
++            return None
++        if not exit_observation(root, identity)["gpu_release_confirmed"]:
++            return None
++        from src.identity import read_config, get_run_id
++        config = read_config(root, verify=True)
++        if binding(root, config, get_run_id(root, config)) != identity:
++            raise RuntimeError("실행 준비 중 설치·설정·코드가 변경되었습니다.")
++        launch_id = secrets.token_hex(16)
++        record = {**identity, "launch_id": launch_id, "supervisor_pid": supervisor_info["pid"],
++                  "generation": control.get("generation", 0),
++                  "pid": None, "created": None, "started_at": now_kst(), "in_flight": True, "reaped": False}
++        atomic_json(root / "work/runtime/launch.json", record)
++        log_path = root / "work/logs" / ("training-" + datetime_filename() + "-" + launch_id[:8] + ".log")
++        log_path.parent.mkdir(parents=True, exist_ok=True)
++        try:
++            with log_path.open("ab") as stream:
++                child = subprocess.Popen([sys.executable, "-B", "-X", "utf8", "-u", str(root / "run_training.py"), "train"],
++                                         cwd=root, stdin=subprocess.DEVNULL, stdout=stream, stderr=stream,
++                                         close_fds=True, env={**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8",
++                                                              "CXR_LAUNCH_ID": launch_id}, **detached_options())
++            record.update(pid=child.pid, created=process_info(child.pid).get("created"), log=str(log_path))
++            atomic_json(root / "work/runtime/launch.json", record)
++            return child
++        except BaseException:
++            # If Popen succeeded but recording failed, keep an unresolved barrier.
++            if "child" not in locals():
++                record.update(in_flight=False, reaped=True, returncode=None, launch_failed=True)
++                atomic_json(root / "work/runtime/launch.json", record)
++            raise
++
++
++def datetime_filename():
++    return time.strftime("%Y%m%d-%H%M%S", time.localtime())
++
++
++def consume_exit(root, identity, code):
++    state = read_bound(root, "status.json", identity) or {}
++    with RunLock(root, "control.lock", timeout=5):
++        control = read_control(root, identity)
++        launch = read_bound(root, "launch.json", identity) or {}
++        control["handled_launch_id"] = launch.get("launch_id")
++        # R can arrive after the OS has exited but just before this manager
++        # reaps the old child. Do not let that old pause/OOM exit undo R.
++        if (control.get("desired") == "running" and type(launch.get("generation")) is int
++                and control.get("generation", 0) > launch["generation"]):
++            save_control(root, control, message="이전 프로세스 종료 확인 · 최신 재개 요청 유지")
++            return
++        if state.get("status") == "completed" and code == 0:
++            save_control(root, control, desired="paused", reason="completed", message="전체 실험 완료")
++        elif is_oom(state, code):
++            save_control(root, control, desired="paused", reason="oom", auto_recovery=False,
++                         ignored_error=error_key(state), message="CUDA 메모리 부족 · 자동 재시작 차단, 메모리 확보 후 R")
++        elif control.get("desired") == "paused" or code == EXIT_PAUSED or state.get("status") == "stopped":
++            save_control(root, control, desired="paused", reason=control.get("reason") or "user",
++                         message="일시정지 요청 유지 · 실제 프로세스 종료 확인 중")
++        elif control.get("auto_recovery") and int(control.get("retries", 0)) < 3:
++            attempts = int(control.get("retries", 0)) + 1
++            save_control(root, control, retries=attempts, retry_after=time.time() + 5 * 2 ** (attempts - 1),
++                         ignored_error=error_key(state), message=f"자동 복구 대기 · {attempts}/3회")
++        else:
++            save_control(root, control, desired="paused", reason="error", ignored_error=error_key(state),
++                         message="실험 오류 · 결과 보존, 로그 확인 후 R")
++
++
++def supervisor_loop(root, identity, *, tick=.25):
++    info = {**identity, **process_record(), "active": True, "heartbeat": now_kst(), "status": "watching"}
++    child = None
++    with RunLock(root, "supervisor.lock"):
++        atomic_json(root / "work/runtime/supervisor.json", info)
++        try:
++            while True:
++                # A first stale owner is adopted, never started a second time.
++                if child is not None:
++                    code = child.poll()
++                    if code is not None:
++                        child.wait()
++                        launch = read_bound(root, "launch.json", identity)
++                        if launch and launch.get("pid") == child.pid:
++                            launch.update(reaped=True, in_flight=False, returncode=code, finished_at=now_kst())
++                            atomic_json(root / "work/runtime/launch.json", launch)
++                        child = None
++                        consume_exit(root, identity, code)
++                state = read_bound(root, "status.json", identity) or {}
++                with RunLock(root, "control.lock", timeout=5):
++                    control = read_control(root, identity)
++                    key = error_key(state)
++                    if key and key != control.get("ignored_error") and is_oom(state):
++                        save_control(root, control, desired="paused", reason="oom", auto_recovery=False,
++                                     ignored_error=key, message="OOM 보호 대기 · 메모리 확보 후 R")
++                    if control.get("desired") == "paused":
++                        stop_path = root / "work/runtime/stop.request"
++                        if not exit_observation(root, identity)["gpu_release_confirmed"] and not stop_path.exists():
++                            atomic_json(stop_path, {**identity, "origin": "fixed-v4-control", "time": now_kst()})
++                observed = exit_observation(root, identity)
++                if (control.get("desired") == "running" and state.get("status") != "completed"
++                        and observed["gpu_release_confirmed"] and child is None
++                        and time.time() >= (control.get("retry_after") or 0)):
++                    # If a pre-existing worker ended while we were adopting it,
++                    # use its terminal state before deciding whether to relaunch.
++                    terminal_key = error_key(state)
++                    launch = read_bound(root, "launch.json", identity) or {}
++                    unhandled_exit = (launch.get("launch_id")
++                                      and launch.get("generation") == control.get("generation")
++                                      and launch.get("launch_id") != control.get("handled_launch_id"))
++                    if terminal_key and terminal_key != control.get("ignored_error"):
++                        consume_exit(root, identity, EXIT_OOM if is_oom(state) else 1)
++                    elif unhandled_exit:
++                        consume_exit(root, identity, EXIT_PAUSED if state.get("status") == "stopped" else 1)
++                    else:
++                        child = launch_worker(root, identity, info)
++                elif observed["worker"].get("verified") and observed["worker"].get("alive") and child is None:
++                    info["adopted"] = True
++                info.update(heartbeat=now_kst(), status="paused" if control.get("desired") == "paused" else "watching",
++                            worker_pid=(read_bound(root, "owner.json", identity) or {}).get("pid"),
++                            auto_recovery=bool(control.get("auto_recovery")))
++                atomic_json(root / "work/runtime/supervisor.json", info)
++                time.sleep(tick)
++        except BaseException as error:
++            info["error"] = type(error).__name__ + ": " + str(error)
++            raise
++        finally:
++            info.update(active=False, stopped_at=now_kst(), heartbeat=now_kst())
++            atomic_json(root / "work/runtime/supervisor.json", info)
++
++
++def main(argv=None):
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--root", default=str(PROJECT))
++    parser.add_argument("--action", choices=["start", "pause", "resume", "toggle-auto", "status", "supervise"], defau
