@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "repository": "PUVKID/Lung-CT-Privacy-Project",
+  "entries": [
+    {
+      "id": "lung12-13-16-records",
+      "date": "2026-12-05",
+      "not_before": "2026-12-05T09:00:00+09:00",
+      "payload_commit": "6cbfdd4a2e68db1eab2f0765d477596d98800a89",
+      "payload_sha256": "20e184159b1dc73b95d642035a4a4bf769abea7d00dd3f806a871cf9b1378ed1"
+    }
+  ]
+}
