@@ -1,0 +1,595 @@
+rEach(([label,value])=>tipFields.append(node("dt","",label),node("dd","",value)));
++    tipNote.textContent=(data.note||"실제 저장 완료 회차의 값입니다.")+" 표시는 소수 첫째 자리 반올림입니다. 미기록 정답 수·분모는 비율에서 역산하지 않습니다. Escape로 닫기";
++    item.element.setAttribute("aria-describedby",accuracyTip.id);accuracyTip.hidden=false;positionAccuracyTip(item.element);
++  }
++  function attachAccuracyPoint(svg,dot,key,data){
++    const group=svgNode("g",{"data-accuracy-point":key,tabindex:0,role:"button","aria-label":data.metric+" · σ "+data.sigma+" · "+(regimes[data.regime]||data.regime||"방식 미기록")+" · "+accuracy(data.value)+"% · 설명 보기",class:"accuracy-point"});
++    const target=svgNode("circle",{cx:dot.getAttribute("cx"),cy:dot.getAttribute("cy"),r:12,fill:"transparent",class:"accuracy-point-target"});
++    dot.setAttribute("class","accuracy-point-dot");group.append(target,dot);svg.appendChild(group);accuracyPoints.set(key,{element:group,data,plotId:svg.id});
++  }
++  function syncAccuracyTip(svg,restoreFocus){
++    if(!activeAccuracyPoint||!activeAccuracyPoint.key.startsWith(svg.id+"|"))return;
++    const state={...activeAccuracyPoint},item=accuracyPoints.get(state.key);
++    if(!item){hideAccuracyTip();return;}
++    if(restoreFocus)item.element.focus({preventScroll:true});
++    showAccuracyTip(state.key,state.origin,state.pinned);
++  }
++  const pointOf=target=>target&&typeof target.closest==="function"?target.closest("[data-accuracy-point]"):null;
++  document.addEventListener("pointerover",event=>{const point=pointOf(event.target);if(point&&event.pointerType!=="touch"&&!activeAccuracyPoint?.pinned)showAccuracyTip(point.getAttribute("data-accuracy-point"));});
++  document.addEventListener("pointerout",event=>{const point=pointOf(event.target);if(point&&!point.contains(event.relatedTarget)&&!accuracyTip.contains(event.relatedTarget)&&activeAccuracyPoint?.origin==="pointer"&&!activeAccuracyPoint.pinned)hideAccuracyTip();});
++  document.addEventListener("focusin",event=>{const point=pointOf(event.target);if(point)showAccuracyTip(point.getAttribute("data-accuracy-point"),"focus");});
++  document.addEventListener("focusout",event=>{if(!accuracyPlotUpdating&&pointOf(event.target)&&!pointOf(event.relatedTarget))hideAccuracyTip();});
++  document.addEventListener("click",event=>{const point=pointOf(event.target);if(!point)return;const key=point.getAttribute("data-accuracy-point");if(activeAccuracyPoint?.key===key&&activeAccuracyPoint.pinned)hideAccuracyTip();else showAccuracyTip(key,"click",true);});
++  document.addEventListener("pointerdown",event=>{if(!pointOf(event.target)&&!accuracyTip.contains(event.target))hideAccuracyTip();});
++  document.addEventListener("keydown",event=>{if(event.key==="Escape"){hideAccuracyTip();return;}const point=pointOf(event.target);if(point&&(event.key==="Enter"||event.key===" ")){event.preventDefault();showAccuracyTip(point.getAttribute("data-accuracy-point"),"focus",true);}});
++  document.addEventListener("change",hideAccuracyTip,true);
++  document.addEventListener("scroll",event=>{if(event.target!==accuracyTip)hideAccuracyTip();},true);
++  document.addEventListener("toggle",hideAccuracyTip,true);
++  window.addEventListener("resize",hideAccuracyTip);
++
++  accuracyTip.addEventListener("pointerleave",event=>{if(!pointOf(event.relatedTarget)&&activeAccuracyPoint?.origin==="pointer"&&!activeAccuracyPoint.pinned)hideAccuracyTip();});
++
++  function accuracyPlot(svg,labels,series,axisLabel) {
++    const restoreFocus=activeAccuracyPoint?.origin==="focus"&&activeAccuracyPoint.key.startsWith(svg.id+"|");
++    accuracyPlotUpdating=true;
++    accuracyPoints.forEach((item,key)=>{if(item.plotId===svg.id)accuracyPoints.delete(key);});
++    svg.setAttribute("role","group");
++    svg.replaceChildren();
++    const width=Math.max(850,labels.length*48),left=55,right=width-24,top=22,bottom=242;
++    svg.setAttribute("viewBox",`0 0 ${width} 295`);
++    svg.style.minWidth=width+"px";
++    const x=i=>left+(labels.length<2?0:i/(labels.length-1))*(right-left),y=v=>bottom-v*220;
++    [0,25,50,75,100].forEach(v=>{
++      svg.append(svgNode("line",{x1:left,y1:y(v/100),x2:right,y2:y(v/100),class:"plot-grid"}),svgNode("text",{x:left-9,y:y(v/100)+4,"text-anchor":"end",class:"plot-label"},v+"%"));
++    });
++    labels.forEach((label,i)=>svg.appendChild(svgNode("text",{x:x(i),y:264,"text-anchor":"middle",class:"plot-label"},label)));
++    svg.appendChild(svgNode("text",{x:(left+right)/2,y:289,"text-anchor":"middle",class:"plot-label"},axisLabel));
++    series.forEach((s,seriesIndex)=>{
++      let segment=[];
++      const flush=()=>{if(segment.length)svg.appendChild(svgNode("polyline",{points:segment.join(" "),fill:"none",stroke:s.color,"stroke-width":3,"stroke-dasharray":seriesIndex?"8 4":""}));segment=[];};
++      s.values.forEach((value,i)=>{
++        const v=fraction(value);
++        if(v===null){flush();return;}
++        segment.push(x(i)+","+y(v));
++      });flush();
++      s.values.forEach((value,i)=>{
++        const v=fraction(value);if(v===null)return;
++        const dot=svgNode("circle",{cx:x(i),cy:y(v),r:s.active===i?7:4,fill:s.color,stroke:"var(--paper)","stroke-width":2});
++        const data={...object(list(s.details)[i]),value:v,color:s.color};
++        const key=[svg.id,s.name,labels[i],data.metric,data.sigma,data.regime].join("|");
++        attachAccuracyPoint(svg,dot,key,data);
++      });
++    });
++    accuracyPlotUpdating=false;
++    syncAccuracyTip(svg,restoreFocus);
++  }
++  let lastAccuracyKey="";
++  function renderAccuracyGraphs() {
++    if(!snapshot)return;
++    const current=object(snapshot.current),rows=list(snapshot.conditions).map(object),config=object(snapshot.config);
++    const sigmas=[...new Set([...list(config.sigmas),...rows.map(r=>r.sigma)].filter(v=>positive(v)!==null))].sort((a,b)=>a-b);
++    const mode=$("accuracy-kind").value,selected=$("accuracy-condition");
++    const keyOf=r=>r.regime+"|"+r.sigma,old=selected.value;
++    const keys=rows.map(keyOf);
++    if(Array.from(selected.options).map(o=>o.value).join(";")!==["*",...keys].join(";")){
++      const auto=node("option","","현재 조건 자동 선택");auto.value="*";selected.replaceChildren(auto);
++      rows.forEach(r=>{const o=node("option","",(regimes[r.regime]||r.regime)+" · σ "+r.sigma);o.value=keyOf(r);selected.appendChild(o);});
++      selected.value=keys.includes(old)?old:"*";
++    }
++    const chosen=selected.value==="*"?keyOf(current):selected.value;
++    const key=JSON.stringify([rows,current.sigma,current.regime,current.history,current.latest_epoch,mode,chosen,sigmas]);
++    if(key===lastAccuracyKey)return;lastAccuracyKey=key;
++    const kindLabels={validation:"최근 저장 완료 회차 검증",test:"최종 생성 시험",canonical:"최종 원본 대표 시험"};
++    function rowValue(row){
++      if(!row)return null;
++      if(mode==="validation")return object(row.latest_epoch).val_accuracy;
++      return mode==="canonical"?row.canonical_accuracy:row.test_accuracy;
++    }
++    const allRegimes=[...new Set([...list(config.regimes),...rows.map(r=>r.regime)])],colors=["var(--blue)","var(--violet)"];
++    const series=allRegimes.map((r,i)=>({name:regimes[r]||r,color:colors[i%2],values:sigmas.map(s=>rowValue(rows.find(row=>row.sigma===s&&row.regime===r))),active:current.regime===r?sigmas.indexOf(current.sigma):-1}));
++    series.forEach((seriesItem,index)=>{seriesItem.details=sigmas.map(sigma=>accuracyPointDetails(rows.find(row=>row.sigma===sigma&&row.regime===allRegimes[index]),mode));});
++    accuracyPlot($("sigma-accuracy-plot"),sigmas.map(String),series,"블러 강도 σ · 범주형 동일 간격");
++    text("accuracy-live-state",(regimes[current.regime]||"방식 미기록")+" · σ "+(current.sigma??"—")+" · "+(phases[current.phase]||statuses[current.phase]||"단계 기록 대기"));
++    text("accuracy-kind-note",kindLabels[mode]+" · "+(mode==="validation"?"각 조건의 가장 최근 저장 회차 값이며 최적 회차·최종 시험과 다릅니다.":mode==="test"?"생성 시험사진 기준입니다. 원본 대표 시험과 분모가 다릅니다.":"원본 대표 사진 기준입니다. 생성 시험사진 전체와 분모가 다릅니다.")+" · 소수 첫째 자리 반올림, 원값은 점 도움말·조건 상세 JSON에 보존됩니다. 100.0% 표시는 반올림일 수 있습니다.");
++    const head=node("tr");["강도 σ",...series.map(s=>s.name+" · "+kindLabels[mode]+" %")].forEach(v=>head.appendChild(node("th","",v)));$("accuracy-table-head").replaceChildren(head);
++    const body=$("accuracy-table-body");body.replaceChildren();
++    sigmas.forEach((s,i)=>{
++      const tr=node("tr",s===current.sigma?"active":"");
++      const cell=node("td"),button=node("button","sigma-link",String(s));button.type="button";button.title="조건별 결과 표에서 이 강도 보기";
++      button.addEventListener("click",()=>{$("filter-sigma").value=String(s);renderTable();activateView("results");$("condition-body").scrollIntoView({behavior:"auto",block:"center"});});cell.appendChild(button);tr.appendChild(cell);
++      allRegimes.forEach((regime,j)=>{const row=rows.find(r=>r.sigma===s&&r.regime===regime),v=fraction(series[j].values[i]),td=node("td","",v===null?"— · 미측정":accuracy(v));td.title=v===null?"저장된 정확도 없음":"원비율 "+v;const meta=mode==="validation"?"회차 "+(object(object(row).latest_epoch).epoch??"—") : "평가 사진 "+integer(mode==="test"?object(row).test_images:object(object(row).canonical_metrics).n_images??object(object(row).canonical_metrics).test_images);td.appendChild(node("small","plot-cell-note",meta+" · "+(statuses[object(row).status]||"대기")));tr.appendChild(td);});body.appendChild(tr);
++    });
++    const item=rows.find(r=>keyOf(r)===chosen),isCurrent=chosen===keyOf(current);
++    const history=list(isCurrent&&list(current.history).length?current.history:object(item).epoch_history).map(object).filter(r=>positive(r.epoch)!==null).sort((a,b)=>a.epoch-b.epoch);
++    accuracyPlot($("epoch-accuracy-plot"),history.map(r=>String(r.epoch)),[{name:"학습",color:colors[0],values:history.map(r=>r.train_accuracy),details:history.map(r=>({sigma:object(item).sigma??current.sigma,regime:object(item).regime??current.regime,metric:"완료 회차 · 학습 정확도",epoch:r.epoch,correct:r.train_correct,total:r.train_images,status:statuses[object(item).status]||"상태 미기록",note:"한 회차의 학습이 끝난 실제 저장값입니다. 진행 중 배치의 부분값이 아닙니다."}))},{name:"검증",color:colors[1],values:history.map(r=>r.val_accuracy),details:history.map(r=>({sigma:object(item).sigma??current.sigma,regime:object(item).regime??current.regime,metric:"완료 회차 · 검증 정확도",epoch:r.epoch,correct:r.val_correct,total:r.val_images,status:statuses[object(item).status]||"상태 미기록",note:"같은 완료 회차의 검증값입니다. 최종 시험 정확도와 다릅니다."}))}],"저장 완료 회차 · 범주형 동일 간격");
++    text("epoch-accuracy-note",(item?(regimes[item.regime]||item.regime)+" · σ "+item.sigma:"현재 조건 준비 중")+" · "+(history.length?"저장 완료 이력 "+history.length+"개 · 파랑: 학습 / 보라 점선: 검증 · 최종 시험 곡선이 아닙니다.":"저장 완료 회차 이력이 아직 없습니다."));
++  }
++  $("accuracy-kind").addEventListener("change",renderAccuracyGraphs);
++  $("accuracy-condition").addEventListener("change",renderAccuracyGraphs);
++
++  let galleryKey="",galleryLimit=24,previousEpochKey="";
++  const galleryNames={copy_blurred:"🌫️ 흐린 입력을 그대로 사용한 기준",original:"🫁 원래 사진",original_target:"🫁 정답 원본 사진",actual_blurred:"🌫️ 실제 흐리게 만든 입력",actual_blurred_input:"🌫️ 실제 흐리게 만든 입력",conv1_all64:"🔎 첫 번째 관찰창 · 64개 특징",conv1_fixed_scale:"🔎 같은 밝기 기준으로 본 특징",bn1_relu:"🧩 특징을 정리한 모습",maxpool:"🧺 특징을 모아 줄인 모습",layer1:"🧱 첫 번째 특징 묶음",layer2:"🧱 두 번째 특징 묶음",layer3:"🧱 세 번째 특징 묶음",layer4:"🧱 마지막 특징 묶음",learned_decoder:"🎨 학습한 복원기가 다시 그린 사진",mean_prior:"🖼️ 평균 사진을 이용한 기준",whitebox_inverse:"🛠️ 모델 정보를 이용한 복원"};
++  function galleryLabel(item){const stem=item.name.replace(/^\d+_/,"").replace(/_512.*$/,"").replace(/_설명포함$/,"");return galleryNames[stem]||item.name;}
++  function galleryExplanation(item){
++    if(item.name.includes("copy_blurred"))return "🌫️ 다시 그리지 않고 흐린 입력 사진을 그대로 사용한 비교 기준이에요. 복원기가 만든 결과와 얼마나 다른지 비교해요.";
++    if(item.name.includes("original"))return "🫁 흐리게 만들기 전 사진이에요. 다른 그림과 비교할 때 기준으로 봐요.";
++    if(item.name.includes("actual_blurred"))return "🌫️ 사진에 안개를 한 번 씌운 것처럼 흐리게 만들었어요. 이번 실험은 이 입력 PNG를 모델에 넣어요. 숫자 σ는 흐림 설정이에요.";
++    if(item.name.includes("learned_decoder"))return "🎨 복원기가 남아 있는 정보를 보고 원래 사진을 다시 그려 본 결과예요. 정답 사진과 똑같다는 뜻은 아니에요.";
++    if(item.name.includes("mean_prior"))return "🖼️ 여러 사진의 평균 모양을 이용한 비교 기준이에요. 이 사진 한 장을 정확하게 복원했다는 뜻은 아니에요.";
++    if(item.name.includes("whitebox"))return "🛠️ 모델 안의 정보를 이용해 원래 모습을 되찾아 본 결과예요. 정답 원본과 나란히 비교해요.";
++    if(item.name.includes("conv1_all64"))return "🔎 새 CT 사진 64장이 아니에요. 같은 사진 한 장을 64개 필터로 본 특징 지도예요. 밝기는 필터 반응이며 암 위치를 판정한 그림은 아니에요. 각 칸의 대비를 자동 조절한 보기용 그림이므로 다른 강도의 밝기를 직접 수치 비교하면 안 돼요.";
++    return "🔎 컴퓨터가 사진에서 찾은 모양과 무늬예요. 칸마다 다른 특징을 봐요. 밝다고 병이 있다는 뜻은 아니에요. 이것은 진단 화면이 아니에요.";
++  }
++  function showGalleryImage(item,trigger){
++    const modal=$("gallery-modal"),image=$("gallery-large-image");image.onerror=()=>text("gallery-explanation","⚠️ 사진을 읽지 못했습니다. 다음 갱신 후 다시 선택해 주세요.");image.src=item.src;image.alt=galleryLabel(item);
++    text("gallery-modal-title",galleryLabel(item));text("gallery-explanation",galleryExplanation(item));
++    const config=object(snapshot.config),phase={before_training:"학습 전",best_model:"검증 기준 최적 모델", "복원 평가":"복원 평가"}[item.phase]||item.phase;
++    text("gallery-settings",[item.category,"블러 σ "+item.sigma,regimes[item.regime]||item.regime,"분류 "+item.class_label,phase,"이미지 크기 "+(config.image_size??"미기록"),"분류 배치 크기 "+(config.batch_size??"미기록"),"최대 분류 회차 "+(config.epochs??"미기록"),"사진 모델의 최적 회차 "+(object(item.selection).best_epoch??"미기록"),"사진 모델의 실행 회차 "+(object(item.selection).epochs_ran??"미기록")].join(" · "));
++    text("gallery-source",item.relative);modal.showModal();
++  }
++  function renderGallery(){
++    if(!snapshot)return;
++    const gallery=object(snapshot.gallery),current=object(snapshot.current),items=gallery.run_id===snapshot.run_id?list(gallery.items):[];
++    const sigma=$("gallery-sigma"),regime=$("gallery-regime"),category=$("gallery-category"),phase=$("gallery-phase"),label=$("gallery-class");
++    fillOptions("gallery-phase",[...new Set(items.map(i=>i.phase))],v=>({before_training:"학습 전",best_model:"최적 학습 후"}[v]||v));
++    fillOptions("gallery-class",[...new Set(items.map(i=>i.class_label))],v=>v);
++    fillOptions("gallery-sigma",[...new Set(items.map(i=>i.sigma))].sort((a,b)=>a-b),v=>"σ "+v);
++    fillOptions("gallery-regime",[...new Set(items.map(i=>i.regime))],v=>regimes[v]||v);
++    fillOptions("gallery-category",[...new Set(items.map(i=>i.category))],v=>v);
++    const selected=items.filter(i=>(sigma.value==="*"||String(i.sigma)===sigma.value)&&(regime.value==="*"||i.regime===regime.value)&&(category.value==="*"||i.category===category.value)&&(phase.value==="*"||i.phase===phase.value)&&(label.value==="*"||i.class_label===label.value));
++    const key=JSON.stringify([selected,sigma.value,regime.value,category.value,galleryLimit]);if(key===galleryKey)return;galleryKey=key;
++    const grid=$("gallery-grid");grid.replaceChildren();
++    selected.slice(0,galleryLimit).forEach(item=>{
++      const button=node("button","gallery-card"),img=node("img");button.type="button";img.src=item.src;img.alt=galleryLabel(item);img.loading="lazy";img.decoding="async";img.addEventListener("error",()=>{img.alt="사진을 읽지 못했습니다. 다음 갱신 후 다시 선택해 주세요.";button.appendChild(node("span","","⚠️ 사진 읽기 실패"));});
++      button.append(img,node("strong","",item.category+" · "+galleryLabel(item)),node("span","", "σ "+item.sigma+" · "+(regimes[item.regime]||item.regime)+" · "+item.class_label+" · "+({before_training:"학습 전",best_model:"최적 학습 후"}[item.phase]||item.phase)));
++      button.addEventListener("click",()=>showGalleryImage(item,button));grid.appendChild(button);
++    });
++    text("gallery-count",selected.length?"저장 사진 "+selected.length+"장 중 "+Math.min(selected.length,galleryLimit)+"장 표시 · 사진을 누르면 크게 볼 수 있어요.":"이 조건에서 저장이 끝난 대표 사진을 기다립니다. 없는 사진을 만들어 표시하지 않습니다.");
++    $("gallery-more").hidden=selected.length<=galleryLimit;
++    text("gallery-errors",list(gallery.errors).length?"일부 생성 중 사진은 다음 30초 갱신에서 다시 확인합니다. 조회 보류 "+gallery.errors.length+"건":"저장된 대표 사진만 로컬에서 표시합니다. 원본·학습 데이터 전체를 복사하지 않습니다.");
++  }
++  ["gallery-sigma","gallery-regime","gallery-category","gallery-phase","gallery-class"].forEach(id=>$(id).addEventListener("change",()=>{galleryLimit=24;renderGallery();}));
++  $("gallery-more").addEventListener("click",()=>{galleryLimit+=24;renderGallery();});
++  $("gallery-close").addEventListener("click",()=>$("gallery-modal").close());
++  $("gallery-modal").addEventListener("click",event=>{if(event.target===$("gallery-modal"))$("gallery-modal").close();});
++  function renderEpochEvent(){
++    const current=object(snapshot.current),latest=object(current.latest_epoch),history=list(current.history),epoch=positive(latest.epoch)??positive(object(history[history.length-1]).epoch),key=JSON.stringify([snapshot.run_id,current.regime,current.sigma,epoch]);
++    if(key!==previousEpochKey){
++      if(previousEpochKey&&epoch!==null){$("epoch-accuracy-plot").classList.remove("epoch-arrived");void $("epoch-accuracy-plot").offsetWidth;$("epoch-accuracy-plot").classList.add("epoch-arrived");}
++      previousEpochKey=key;
++    }
++    text("epoch-live-explanation",current.phase==="reconstruction"?"현재는 원본 복원 평가 중이에요. 분류 학습·검증은 끝났으므로 위 분류 정확도 점은 그대로인 것이 정상입니다. 다음 조건에서 분류 회차가 끝나면 실제 저장 기록으로 새 점이 추가됩니다.":"한 회차의 학습과 검증이 모두 끝나 저장되면 실제 정확도 점이 추가됩니다. 진행 중인 배치의 부분값이나 가짜 중간 점은 넣지 않습니다.");
++  }
++
++  let lastReconstructionKey="";
++  function renderReconstructionCurve(){
++    const data=object(snapshot.reconstruction_history),current=object(snapshot.current),valid=data.run_id===snapshot.run_id&&data.regime===current.regime&&data.sigma===current.sigma;
++    const history=valid?list(data.history).map(object).filter(r=>positive(r.epoch)!==null).sort((a,b)=>a.epoch-b.epoch):[];
++    const key=JSON.stringify([data.run_id,data.regime,data.sigma,data.exposure,history]);if(key===lastReconstructionKey)return;lastReconstructionKey=key;
++    const svg=$("reconstruction-curve");svg.replaceChildren();
++    text("reconstruction-curve-note",history.length?(regimes[data.regime]||data.regime)+" · σ "+data.sigma+" · "+(data.exposure==="blurred_image"?"사진 노출":"피처맵 노출")+" · 최근 완료"+" "+history[history.length-1].epoch+"회차 · 파랑: 학습 / 보라 점선: 검증":"현재 조건의 저장된 복원 회차 이력을 기다립니다.");
++    const values=history.flatMap(r=>[positive(r.train_mse),positive(r.validation_mse)]).filter(v=>v!==null);
++    if(!values.length)return;
++    const width=Math.max(850,history.length*14),left=88,right=width-25,bottom=240,top=20,max=Math.max(...values)*1.08||1;
++    svg.setAttribute("viewBox",`0 0 ${width} 290`);svg.style.minWidth=width+"px";
++    const x=i=>left+(history.length<2?0:i/(history.length-1))*(right-left),y=v=>bottom-v/max*(bottom-top);
++    for(let i=0;i<=4;i++){const v=max*i/4;svg.append(svgNode("line",{x1:left,y1:y(v),x2:right,y2:y(v),class:"plot-grid"}),svgNode("text",{x:left-10,y:y(v)+4,"text-anchor":"end",class:"plot-label"},v.toPrecision(3)));}
++    history.forEach((r,i)=>{if(i===0||i===history.length-1||i%10===0)svg.appendChild(svgNode("text",{x:x(i),y:263,"text-anchor":"middle",class:"plot-label"},r.epoch));});
++    [["train_mse","학습","var(--blue)"],["validation_mse","검증","var(--violet)"]].forEach(([field,label,color],seriesIndex)=>{
++      let segment=[];const flush=()=>{if(segment.length)svg.appendChild(svgNode("polyline",{points:segment.join(" "),fill:"none",stroke:color,"stroke-width":2,"stroke-dasharray":seriesIndex?"8 4":""}));segment=[];};
++      history.forEach((r,i)=>{const v=positive(r[field]);if(v===null){flush();return;}segment.push(x(i)+","+y(v));});flush();
++      history.forEach((r,i)=>{const v=positive(r[field]);if(v===null)return;const dot=svgNode("circle",{cx:x(i),cy:y(v),r:i===history.length-1?5:2.5,fill:color});dot.appendChild(svgNode("title",{},label+" · 완료 "+r.epoch+"회차 · MSE 원값 "+v));svg.appendChild(dot);});
++    });
++    svg.appendChild(svgNode("text",{x:(left+right)/2,y:287,"text-anchor":"middle",class:"plot-label"},"실제 저장 완료 복원 회차 · MSE (낮을수록 원본에 가까움)"));
++    svg.classList.remove("epoch-arrived");void svg.offsetWidth;svg.classList.add("epoch-arrived");
++  }
++
++  // 최초 구성 때 기존 관측 DOM을 이동합니다. 수신 때 탭이나 선택값은 다시 만들지 않습니다.
++  const viewDefinitions=[
++    ["overview","실시간 현황","지금 진행하는 일과 최근 저장 완료 회차를 확인합니다.","◉"],
++    ["accuracy","정확도","강도별 비교와 실제 완료 회차의 학습·검증 정확도를 봅니다.","↗"],
++    ["gallery","사진과 피처맵","저장된 원본·흐린 입력·특징 지도를 찾아 크게 봅니다.","▧"],
++    ["reconstruction","복원 평가","실제 복원 회차별 오차와 사진·피처맵 노출 결과를 구분합니다.","◇"],
++    ["results","상세 결과","조건별 시험 결과·클래스 정확도·프라이버시와 원값을 확인합니다.","▤"],
++    ["audit","저장 자료 검증","저장 파일 검사 진행과 계획 전체의 완료 여부를 구분합니다.","✓"],
++    ["system","시스템","GPU·메모리·체크포인트·복구 관리자와 최근 이벤트를 확인합니다.","⚙"]
++  ];
++  const viewPanels=new Map(),viewButtons=new Map();
++  function activateView(name,focus=false){
++    hideAccuracyTip();
++    if(!viewPanels.has(name))name="overview";
++    viewPanels.forEach((panel,key)=>{
++      const active=key===name;panel.hidden=!active;
++      const button=viewButtons.get(key);button.setAttribute("aria-selected",String(active));button.tabIndex=active?0:-1;
++    });
++    if(focus)viewButtons.get(name).focus();
++  }
++  function buildNavigation(){
++    const main=document.querySelector("main"),shell=node("div","workspace-grid"),sidebar=node("aside","workspace-sidebar"),nav=node("nav","workspace-tabs"),content=node("div","workspace-content");
++    sidebar.appendChild(node("div","sidebar-title","12차 실험 관측"));
++    sidebar.appendChild(node("p","sidebar-caption","보고 싶은 항목을 선택하세요."));
++    nav.setAttribute("role","tablist");nav.setAttribute("aria-label","대시보드 카테고리");nav.setAttribute("aria-orientation",window.matchMedia("(max-width: 900px)").matches?"horizontal":"vertical");
++    viewDefinitions.forEach(([key,label,description,icon],index)=>{
++      const button=node("button","workspace-tab"),panel=node("section","workspace-view");button.type="button";button.id="tab-"+key;button.setAttribute("role","tab");button.setAttribute("aria-controls","view-"+key);
++      button.append(node("span","tab-icon",icon),node("span","",label));
++      panel.id="view-"+key;panel.setAttribute("role","tabpanel");panel.setAttribute("aria-labelledby",button.id);panel.tabIndex=0;
++      const header=node("header","view-heading");header.append(node("div","view-kicker","실시간 대시보드"),node("h2","",label),node("p","",description));panel.appendChild(header);
++      button.addEventListener("click",()=>{activateView(key);window.scrollTo({top:0,behavior:"auto"});});
++      button.addEventListener("keydown",event=>{
++        let target=index;
++        if(event.key==="ArrowDown"||event.key==="ArrowRight")target=(index+1)%viewDefinitions.length;
++        else if(event.key==="ArrowUp"||event.key==="ArrowLeft")target=(index+viewDefinitions.length-1)%viewDefinitions.length;
++        else if(event.key==="Home")target=0;else if(event.key==="End")target=viewDefinitions.length-1;else return;
++        event.preventDefault();activateView(viewDefinitions[target][0],true);
++      });
++      viewPanels.set(key,panel);viewButtons.set(key,button);nav.appendChild(button);content.appendChild(panel);
++    });
++    sidebar.append(nav,node("p","sidebar-footnote","보기 전용 · 학습 제어 없음"));shell.append(sidebar,content);
++    main.insertBefore(shell,main.querySelector(".accuracy-panel"));
++    const move=(name,element)=>{if(element)viewPanels.get(name).appendChild(element);};
++    const sectionOf=id=>$(id).closest("section");
++    move("overview",main.querySelector(".primary"));move("overview",sectionOf("latest-epoch-number"));
++    move("accuracy",main.querySelector(".accuracy-panel"));
++    move("gallery",main.querySelector(".gallery-panel"));
++    move("reconstruction",sectionOf("reconstruction-curve"));move("reconstruction",$("reconstruction-details").closest("details.panel"));
++    move("results",main.querySelector(".table-panel"));move("results",sectionOf("s12-ok-train"));move("results",main.querySelector(".condition-details-panel"));
++    move("accuracy",$("epoch-history-body").closest("details.panel"));
++    move("audit",$("data-audit-panel"));
++    move("system",main.querySelector(".hardware"));move("system",$("worker-process").closest("details.panel"));move("system",$("events-list").closest("details.panel"));move("system",$("warning-details"));
++    const secondary=main.querySelector(".secondary");
++    if(secondary){Array.from(secondary.children).forEach(child=>move("system",child));secondary.remove();}
++    // 전용 화면에서는 주요 상세 내용을 기본으로 펼칩니다.
++    ["results","audit","reconstruction"].forEach(key=>viewPanels.get(key).querySelectorAll("details.panel").forEach(detail=>{detail.open=true;}));
++    document.querySelectorAll("select[id]").forEach(select=>{
++      const label=document.querySelector('label[for="'+select.id+'"]');if(!label)return;
++      const field=node("div","field-control");select.parentNode.insertBefore(field,select);field.append(label,select);
++    });
++    // 다섯 갤러리 필터를 같은 그리드 안에 두어 폭과 간격을 맞춥니다.
++    const galleryTools=$("gallery-sigma").closest(".accuracy-tools");
++    galleryTools.classList.add("gallery-tools");
++    ["gallery-sigma","gallery-regime","gallery-category","gallery-phase","gallery-class"].forEach(id=>galleryTools.appendChild($(id).closest(".field-control")));
++    const media=window.matchMedia("(max-width: 900px)");media.addEventListener("change",()=>nav.setAttribute("aria-orientation",media.matches?"horizontal":"vertical"));
++    activateView("overview");
++  }
++  buildNavigation();
++
++  window.Stage11Monitor = Object.freeze({receive(data) {
++    if (!data || typeof data !== "object" || Array.isArray(data) || data.version !== 1) {
++      loaderFailure = "모니터 자료 형식이 맞지 않습니다. 마지막 정상 수집값을 유지합니다."; refreshStatus(); return;
++    }
++    if(snapshot && snapshot.run_id !== data.run_id) { hideAccuracyTip(); accuracyPoints.clear(); lastAccuracyKey=""; lastTableKey=""; galleryKey=""; previousEpochKey=""; if($("gallery-modal").open)$("gallery-modal").close(); $("gallery-large-image").removeAttribute("src"); $("accuracy-condition").value="*"; }
++    snapshot = data; loaderFailure = "";
++    renderCurrent(data); renderCompletedEpoch(data); renderStage12Extra(data); renderGPU(data); renderTable(); renderDataAudit(data); renderConditionDetails(); renderSecondary(data); renderAccuracyGraphs(); renderGallery(); renderEpochEvent(); renderReconstructionCurve(); refreshStatus();
++  }});
++  function loadSnapshot() {
++    if (loaderBusy) return;
++    loaderBusy = true;
++    const script = document.createElement("script"); let settled = false;
++    function finish(error) { if (settled) return; settled = true; loaderBusy = false; script.remove(); if (error) loaderFailure = "외부 모니터 폴더의 snapshot.js를 읽지 못했습니다. 수집 프로그램이 실행 중인지 확인하세요."; refreshStatus(); }
++    script.src = "snapshot.js?t=" + Date.now() + "&n=" + (++loaderSequence);
++    script.onload = () => finish(false); script.onerror = () => finish(true);
++    document.head.appendChild(script); setTimeout(() => finish(true), 2200);
++  }
++  ["filter-sigma","filter-regime","filter-status"].forEach(id => $(id).addEventListener("change",renderTable));
++  $("detail-condition-select").addEventListener("change",renderConditionDetails);
++  refreshStatus(); loadSnapshot(); setInterval(loadSnapshot,1000); setInterval(refreshStatus,1000);
++})();
++'''
++
++
++def render_html(root: Path) -> str:
++    """Return a complete offline live dashboard; do not create or modify files."""
++    gallery = escape(_file_uri(root, "00_사진과_결과_바로보기.html"), quote=True)
++    training = escape(_file_uri(root, "05_학습사진_찾기.html"), quote=True)
++    folder = escape(_file_uri(root), quote=True)
++    audit_json = quote("12차_데이터검증_결과.json", safe="")
++    audit_report = quote("12차_데이터검증_요약.md", safe="")
++    path = escape(str(root))
++    return ('<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
++            '<meta name="color-scheme" content="light dark"><title>12차 · 실시간 학습 현황 · 보기 전용</title><link rel="stylesheet" href="/astryx-neutral.css"><style>'+CSS+'</style><link rel="stylesheet" href="/astryx-tokens.css"><link rel="stylesheet" href="/astryx-research.css"></head><body>'
++            '<header class="top"><div class="wrap top-inner"><div class="brand"><span class="brand-mark" aria-hidden="true">◈</span><div><div class="eyebrow">WINDOWS · PYTHON · CUDA</div><h1>12차 실시간 학습 현황</h1></div></div>'
++            '<div class="top-right"><button id="theme-toggle" type="button" class="button" aria-pressed="false" aria-label="어두운 테마 사용">다크 모드로 전환</button><span class="readonly">보기 전용 · 실험 제어 없음</span><span id="page-clock" class="clock">—</span><a class="button" href="'+gallery+'" target="_blank" rel="noopener">사진·결과 모음 열기 ↗</a></div></div></header>'
++            '<main class="wrap"><div class="statusline"><span id="status-badge" class="status-badge" role="status">첫 상태 수집 대기</span><div class="ages"><span>모니터 수집 <strong id="monitor-age">아직 수집되지 않음</strong></span><span>학습 진행 기록 <strong id="source-age">확인 대기</strong></span><span>1초 간격 갱신</span></div></div>'
++            '<div id="alert" class="alert" role="status" hidden></div><section class="panel accuracy-panel" aria-labelledby="accuracy-heading"><div class="panel-title"><h2 id="accuracy-heading">블러 강도별 정확도</h2><span id="accuracy-live-state" class="hint">관측 대기</span></div><div class="accuracy-tools"><label for="accuracy-kind">평가 종류</label><select id="accuracy-kind"><option value="validation">최근 회차 검증</option><option value="test">최종 생성 시험</option><option value="canonical">최종 원본 대표 시험</option></select></div><p id="accuracy-kind-note" class="fine-note"></p><div class="plot-legend"><span class="plot-blue">● 실선 · Conv1 분할</span><span class="plot-violet">● 점선 · 전체 연결</span><span>큰 점: 현재 조건 · 빈 구간: 미측정</span></div><div class="plot-scroll" tabindex="0" role="region" aria-label="모든 강도의 정확도 그래프, 가로 스크롤"><svg id="sigma-accuracy-plot" class="accuracy-svg" role="img" aria-label="강도별 두 학습 방식 정확도, 세로축 0부터 100퍼센트"></svg></div><details><summary>모든 강도의 수치·상태와 조건별 표 연결</summary><div class="plot-scroll"><table class="accuracy-table"><thead id="accuracy-table-head"></thead><tbody id="accuracy-table-body"></tbody></table></div></details><details open><summary>선택한 조건의 회차별 학습·검증 정확도</summary><div class="accuracy-tools"><label for="accuracy-condition">학습 방식과 강도</label><select id="accuracy-condition"><option value="*">현재 조건 자동 선택</option></select></div><p id="epoch-accuracy-note" class="fine-note"></p><p id="epoch-live-explanation" class="fine-note" role="status"></p><div class="plot-scroll" tabindex="0" role="region" aria-label="회차별 정확도, 가로 스크롤"><svg id="epoch-accuracy-plot" class="accuracy-svg" role="img" aria-label="선택 조건 회차별 정확도"></svg></div></details></section><section class="primary" aria-label="현재 및 전체 진행">'
++            '<article class="panel"><div class="panel-title"><h2>현재 하는 일</h2><span id="current-condition" class="condition-label">실행 조건 기록 대기</span></div><div id="current-stage" class="stage-label">진행 단계 기록 대기</div>'
++            '<div class="progress-head"><span id="current-count" class="progress-count">— / 전체량 미기록</span><span id="current-percent" class="percentage">—</span></div><div class="track unknown" id="current-progress" role="progressbar" aria-label="현재 단계 진행률" aria-valuemin="0" aria-valuemax="100"><span id="current-progress-fill"></span></div>'
++            '<div class="progress-caption"><span id="current-rate">속도 측정 대기</span><span id="current-eta">현재 단계 잔여: 계산 대기</span></div>'
++            '<dl class="live-values"><div><dt>현재 / 최대 회차</dt><dd id="current-epoch">—</dd></div><div><dt>진행 회차 학습 정확도 · 부분</dt><dd id="partial-train-accuracy">—</dd></div><div><dt>진행 회차 학습 손실 · 부분</dt><dd id="train-loss">—</dd></div><div><dt>현재 분류 학습률</dt><dd id="learning-rate">—</dd></div></dl><div id="current-message" class="status-message"></div></article>'
++            '<article class="panel"><div class="panel-title"><h2>전체 실험 진행</h2><span class="hint">최종 완료 조건 기준</span></div><div class="overall-top"><div class="overall-number"><span id="overall-completed">—</span><small> / <span id="overall-total">—</span></small></div><span class="overall-label">조건 완료</span><span id="overall-percent" class="percentage">—</span></div>'
++            '<div id="overall-progress" class="track unknown" role="progressbar" aria-label="전체 조건 완료율" aria-valuemin="0" aria-valuemax="100"><span id="overall-progress-fill"></span></div><div class="overall-extra"><div class="between"><span>저장 회차 / 최대 학습량</span><strong id="saved-epochs">—</strong></div><div class="between"><span>최대 회차 기준 진행</span><strong id="epoch-percent">—</strong></div><div class="between"><span>실행 번호</span><strong id="run-id" class="monospace">기록 대기</strong></div></div><p class="fine-note">조기 종료를 사용하므로 최대 회차 기준이 100%가 되기 전에 조건이 완료될 수 있습니다. 전체량을 알 수 없는 단계는 진행률을 추정하지 않습니다.</p></article></section>'
++            '<section class="panel completed-epoch-panel" aria-label="최근 저장 완료 회차의 학습 및 검증 결과"><div class="panel-title"><h2>최근 저장 완료 회차 <span id="latest-epoch-number" class="epoch-number">첫 회차 저장 대기</span></h2><span id="latest-epoch-updated" class="hint">학습과 검증 종료 후 표시</span></div><dl class="epoch-metrics"><div><dt>완료 회차 학습 정확도</dt><dd id="latest-train-accuracy" class="accuracy-value">—</dd></div><div><dt>같은 회차 검증 정확도</dt><dd id="latest-val-accuracy" class="accuracy-value">—</dd></div><div><dt>같은 회차 검증 AUC</dt><dd id="latest-val-auc">—</dd></div><div><dt>같은 회차 학습 손실</dt><dd id="latest-train-loss">—</dd></div><div><dt>같은 회차 검증 손실</dt><dd id="val-loss">—</dd></div><div><dt>저장된 학습률</dt><dd id="latest-learning-rate">—</dd></div></dl><div class="epoch-note">한 회차의 학습·검증이 끝나 저장되면 함께 갱신됩니다. 위쪽 진행 회차의 부분 학습값과 구분합니다. 시험 정확도와 프라이버시는 해당 조건의 시험·복원 평가 완료 후 표시됩니다.</div></section>'
++            '<section class="panel completed-epoch-panel" aria-label="12차 클래스별 분류 정확도와 신규 프라이버시"><div class="panel-title"><h2>12차 · OK / NG 정확도와 추가 프라이버시 점수</h2><span class="hint">최근 저장 완료 에폭 · 시험 점수는 최종 평가 후 표시</span></div><dl class="epoch-metrics"><div><dt>이번 완료 에폭 학습 OK</dt><dd id="s12-ok-train">—</dd></div><div><dt>이번 완료 에폭 검증 OK</dt><dd id="s12-ok-val">—</dd></div><div><dt>이번 완료 에폭 학습 NG</dt><dd id="s12-ng-train">—</dd></div><div><dt>이번 완료 에폭 검증 NG</dt><dd id="s12-ng-val">—</dd></div><div><dt>최종 시험 OK</dt><dd id="s12-ok-test">—</dd></div><div><dt>최종 시험 NG</dt><dd id="s12-ng-test">—</dd></div></dl><details class="raw-details"><summary>제안 프라이버시 점수 M1~M10 상세</summary><div id="s12-metrics" class="detail-metrics">최종 평가 후 표시</div></details></section><section class="panel hardware" aria-label="GPU와 컴퓨터 전체 상태"><div class="panel-title"><h2>GPU · 컴퓨터 실시간 관측</h2><span class="hint">GPU 수치는 다른 프로그램을 포함한 장치 전체 사용량</span></div><div id="gpu-list" class="gpu-list"><div class="empty">GPU 조회 대기 · 아직 관측값이 없습니다.</div></div><div class="system-row"><span>CPU 전체<strong id="cpu-percent">—</strong></span><span>RAM 사용 / 전체<strong id="ram-usage">—</strong></span><span>RAM 점유<strong id="ram-percent">—</strong></span><span>실험 드라이브 여유<strong id="disk-free">—</strong></span></div></section>'
++            '<section class="panel completed-epoch-panel"><div class="panel-title"><h2>🎨 복원 학습 · 실제 완료 회차별 오차</h2></div><p id="reconstruction-curve-note" class="fine-note">기록 대기</p><p class="fine-note">원래 사진을 다시 그린 결과의 오차(MSE)예요. 낮을수록 원본과 가까워요. 정확도 퍼센트와 다른 수치예요. 저장 완료된 회차만 점으로 표시하며 중간 점을 만들어 넣지 않습니다.</p><div class="plot-scroll" tabindex="0" role="region" aria-label="복원 오차 이력"><svg id="reconstruction-curve" class="accuracy-svg" role="img" aria-label="현재 조건 실제 저장 완료 복원 학습과 검증 MSE"></svg></div></section><section class="panel gallery-panel" aria-labelledby="gallery-heading"><div class="panel-title"><h2 id="gallery-heading">🫁 사진으로 보는 실험</h2><span class="hint">저장된 대표 사진 · 클릭해서 확대</span></div><div class="accuracy-tools"><label for="gallery-sigma">강도</label><select id="gallery-sigma"><option value="*">전체</option></select><label for="gallery-regime">방식</label><select id="gallery-regime"><option value="*">전체</option></select><label for="gallery-category">종류</label><select id="gallery-category"><option value="*">전체</option></select></div><label for="gallery-phase">학습 시점</label><select id="gallery-phase"><option value="*">전체</option></select><label for="gallery-class">분류</label><select id="gallery-class"><option value="*">전체</option></select><p id="gallery-count" class="fine-note">저장 사진 확인 중</p><div id="gallery-grid" class="gallery-grid"></div><button id="gallery-more" class="gallery-close" type="button" hidden>다음 사진 24장 더 보기</button><p id="gallery-errors" class="fine-note"></p></section><dialog id="gallery-modal" class="gallery-modal" aria-labelledby="gallery-modal-title"><header><h2 id="gallery-modal-title">사진 크게 보기</h2><button id="gallery-close" class="gallery-close" type="button" autofocus>닫기 ✕</button></header><img id="gallery-large-image" alt="선택한 저장 사진"><p id="gallery-explanation"></p><p id="gallery-settings" class="fine-note"></p><p id="gallery-source" class="fine-note"></p><p class="fine-note">Escape 키로도 닫을 수 있어요. 의료 진단을 위한 화면이 아닙니다.</p></dialog><section class="panel table-panel"><div class="panel-title"><h2>조건별 학습 및 평가</h2><span class="hint" id="visible-conditions">기록 대기</span></div><div class="table-tools"><div class="filters"><label for="filter-sigma">블러</label><select id="filter-sigma"><option value="*">전체</option></select><label for="filter-regime">방식</label><select id="filter-regime"><option value="*">전체</option></select><label for="filter-status">상태</label><select id="filter-status"><option value="*">전체</option><option value="active">진행 중</option><option value="completed">완료</option><option value="pending">대기</option><option value="failed">오류</option><option value="stopped">중단</option></select></div><span class="table-note">— = 아직 기록 없음 · 0은 실제 기록값 · 프라이버시 0~100</span></div>'
++            '<div class="table-scroll" tabindex="0" role="region" aria-label="조건별 결과 표"><table><thead><tr><th scope="col">블러</th><th scope="col">방식</th><th scope="col">상태</th><th scope="col">저장 회차</th><th scope="col">최근 완료<br>학습 %</th><th scope="col">같은 회차<br>검증 %</th><th scope="col">같은 회차<br>검증 AUC</th><th scope="col">OK<br>시험 %</th><th scope="col">NG<br>시험 %</th><th scope="col">최종<br>시험 %</th><th scope="col">최종<br>시험 AUC</th><th scope="col">최종<br>시험 F1</th><th scope="col">프라이버시<br>사진</th><th scope="col">프라이버시<br>피처맵</th><th scope="col">복원 MSE<br>사진</th><th scope="col">복원 MSE<br>피처맵</th></tr></thead><tbody id="condition-body"><tr><td colspan="16" class="empty">조건별 기록을 기다리고 있습니다.</td></tr></tbody></table></div><div class="table-foot">학습·검증·검증 AUC는 같은 저장 완료 회차의 값입니다. 최종 시험·복원·프라이버시는 조건별 평가가 끝날 때 기록되며 에폭마다 계산한 값이 아닙니다. 아래 <strong>조건별 상세 지표</strong>에서 혼동행렬과 복원 수치를 확인할 수 있습니다.</div></section>'
++            '<details id="data-audit-panel" class="panel details-panel audit-panel"><summary>저장 사진·블러 적용 검증 <span id="data-audit-summary" class="audit-summary">데이터 검증 대기</span></summary><div class="details-content"><p id="audit-message" class="audit-message">실제 생성된 사진과 명세를 읽는 검증 기록을 기다립니다.</p><div class="audit-state-scopes"><span id="audit-ready-state">현재 생성 완료분: 확인 대기</span><span id="audit-all-data-state">계획 전체 데이터: 확인 대기</span><span id="audit-training-state">학습 최종 기록: 확인 대기</span></div><div class="audit-progress-head"><div><strong id="audit-examined">— / —장</strong><small>생성 완료분에 대한 파일 검사 진행</small></div><span id="audit-percent" class="percentage">—</span></div><div id="audit-progress" class="track unknown" role="progressbar" aria-label="생성 완료 사진 검사 진행" aria-valuemin="0" aria-valuemax="100"><span id="audit-progress-fill"></span></div><p id="audit-scope" class="audit-scope">검사 대상과 계획 전체 수 확인 대기</p><p class="fine-note">현재 생성 완료분을 모두 검사해도 아직 만들지 않은 강도는 대기입니다. 파일 검사 진행률과 검증 통과 여부는 별개입니다. 통합 검증은 모든 강도의 데이터와 모든 조건의 최종 학습 기록이 확인되어야 통과합니다. 아래 검사는 저장 파일과 코드의 일치를 확인하며, 현재 학습 프로세스의 메모리 안 실행을 직접 증명하지 않습니다.</p><div id="audit-checks" class="audit-checks"></div><div class="audit-stage-scroll"><table class="audit-stage-table"><thead><tr><th scope="col">블러</th><th scope="col">검증 상태</th><th scope="col">실제 OK</th><th scope="col">실제 NG</th><th scope="col">실제 합계</th><th scope="col">명세 합계</th><th scope="col">파일 해시<br>통과</th><th scope="col">픽셀 해시<br>통과</th><th scope="col">블러 수치<br>통과</th><th scope="col">원본 0과<br>다른 사진</th></tr></thead><tbody id="audit-stage-body"><tr><td colspan="10" class="empty">강도별 검증 기록 대기</td></tr></tbody></table></div><p class="fine-note">원본 0은 기준 픽셀의 동일 여부를, 나머지 강도는 원본 0 PNG에서 해당 강도의 블러를 한 번 적용한 결과를 검사합니다. 수치 검증 수가 비어 있으면 아직 확인되지 않은 상태입니다.</p><section id="audit-errors" class="audit-errors" hidden><h3 id="audit-error-count">불일치·조회 오류</h3><ul id="audit-error-list"></ul></section><ul id="audit-limitations" class="audit-limitations"></ul><p class="audit-report-links"><a href="'+audit_json+'" target="_blank" rel="noopener">전체 검증 결과 JSON 열기 ↗</a><a href="'+audit_report+'" target="_blank" rel="noopener">한글 검증 요약 열기 ↗</a><span>이 대시보드와 같은 폴더의 보고서입니다.</span></p></div></details>'
++            '<section class="secondary" aria-label="추가 상세 관측"><details class="panel details-panel condition-details-panel"><summary>조건별 상세 지표 · 분류 성능 · 혼동행렬 · 사진/피처맵 복원</summary><div class="details-content"><div class="condition-detail-toolbar"><label for="detail-condition-select">확인할 조건</label><select id="detail-condition-select"><option value="*">현재 조건 자동 선택</option></select><span id="detail-condition-title" class="detail-title">조건 기록 대기</span></div><div id="detail-classification" class="detail-metrics"></div><div class="confusion-layout"><div><h3 class="mini-heading">생성 시험사진 혼동행렬</h3><div id="detail-confusion" class="empty">기록 대기</div></div><p class="detail-note">OK는 정상+양성, NG는 악성입니다. 행은 실제 정답, 열은 모델 예측입니다.<br>0은 실제 기록값이며 —는 아직 저장되지 않은 값입니다. 표시한 값은 해당 조건의 저장된 평가 결과입니다.</p></div><details id="canonical-details" class="raw-details" hidden><summary>원본 대표 사진 기준 분류 지표도 보기</summary><div id="detail-canonical" class="detail-metrics"></div><div id="detail-canonical-confusion"></div></details><h3 class="mini-heading detail-recon">사진 노출과 피처맵 노출의 원본 복원</h3><div id="detail-condition-reconstruction" class="recon-grid"></div><details class="raw-details"><summary>이 조건의 기록 전체 보기 · 원본 JSON</summary><pre id="detail-raw-json">기록 대기</pre></details></div></details>'
++            '<details class="panel details-panel"><summary>회차별 완료 이력과 학습·검증 상세</summary><div class="details-content"><dl class="keyvalues"><dt>진행 회차 학습 정확도 · 부분</dt><dd id="train-accuracy">—</dd><dt>상태 파일의 최근 검증 정확도</dt><dd id="val-accuracy">—</dd><dt>검증 최적 회차</dt><dd id="best-epoch">—</dd><dt>개선 대기 회차</dt><dd id="stale-epochs">—</dd><dt>학습 설정</dt><dd id="training-config">—</dd><dt>원본 사진 수</dt><dd id="source-original-total">기록 대기</dd><dt>원본 클래스별 수</dt><dd id="source-counts">기록 대기</dd><dt>학습용 분할</dt><dd id="split-train">기록 대기</dd><dt>검증용 분할</dt><dd id="split-validation">기록 대기</dd><dt>시험용 분할</dt><dd id="split-test">기록 대기</dd><dt>생성 사진 전체</dt><dd id="split-total">기록 대기</dd></dl><p class="fine-note">분할 수는 실험 기록의 명세를 표시합니다. 생성 사진 전체를 학습용 사진 수로 표시하지 않습니다.</p><h3 class="mini-heading">최근 저장 완료 회차 · 최대 10개, 최신순</h3><div class="epoch-history-scroll"><table class="epoch-history"><thead><tr><th scope="col">완료 회차</th><th scope="col">학습 %</th><th scope="col">검증 %</th><th scope="col">검증 AUC</th><th scope="col">학습 손실</th><th scope="col">검증 손실</th><th scope="col">학습률</th></tr></thead><tbody id="epoch-history-body"><tr><td colspan="7" class="empty">저장 완료 회차 이력 대기</td></tr></tbody></table></div><p class="fine-note">각 행은 같은 회차의 학습·검증 완료 기록입니다. 최종 시험·프라이버시 평가는 이 회차별 이력과 별개입니다.</p><div class="spark-legend"><span>분류 학습 손실</span><span>분류 검증 손실</span></div><div id="loss-empty" class="chart-empty">실제 저장된 손실 이력을 기다리고 있습니다.</div><svg id="loss-spark" class="spark" viewBox="0 0 500 90" role="img" aria-label="최근 실제 분류 학습 및 검증 손실" hidden></svg><div id="loss-caption" class="loss-caption"></div></div></details>'
++            '<details class="panel details-panel"><summary>체크포인트와 복구 관리자 관측</summary><div class="details-content"><dl class="keyvalues"><dt>학습 프로세스</dt><dd id="worker-process">—</dd><dt>복구 관리자</dt><dd id="supervisor-process">—</dd><dt>자동 복구 설정</dt><dd id="auto-recovery">기록 대기</dd><dt>기록된 요청 상태</dt><dd id="control-desired">—</dd><dt>최근 체크포인트</dt><dd id="checkpoint-path" class="path">아직 저장 기록 없음</dd><dt>저장 크기</dt><dd id="checkpoint-size">—</dd><dt>저장 시각</dt><dd id="checkpoint-time">—</dd></dl><p id="recovery-note" class="fine-note">관측된 기록만 표시합니다. 실험을 시작·중단·복구하지 않습니다.</p></div></details>'
++            '<details class="panel details-panel"><summary>현재 조건의 원본 복원 평가 상세</summary><div class="details-content"><div id="reconstruction-details" class="recon-grid"><div class="empty">현재 조건의 복원 평가 기록 대기</div></div><p class="fine-note">사진 노출과 피처맵 노출을 구분합니다. 선택한 공격의 실제 시험 기록만 표시합니다.</p></div></details>'
++            '<details class="panel details-panel"><summary>최근 이벤트</summary><div class="details-content"><ul id="events-list" class="event-list"><li>최근 이벤트 기록 없음</li></ul></div></details>'
++            '<details id="warning-details" class="panel details-panel" hidden><summary>자료 조회 안내</summary><div class="details-content"><ul id="warning-list" class="warning-list"></ul></div></details></section>'
++            '<footer class="footer"><div>보기 전용 모니터 · 실험 파일과 한글 결과 폴더를 변경하지 않습니다.<br>관측 대상: <span class="path">'+path+'</span></div><div><a href="'+training+'" target="_blank" rel="noopener">전체 학습사진 폴더 찾기 ↗</a>　<a href="'+folder+'" target="_blank" rel="noopener">12차 폴더 열기 ↗</a><br>창을 닫아도 실험에 종료 신호를 보내지 않습니다.</div></footer></main><script>'+SCRIPT+'</script></body></html>')
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/16\354\260\250/source/render_page.py" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/16\354\260\250/source/render_page.py"
+new file mode 100644
+index 0000000..e4f8e0e
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/16\354\260\250/source/render_page.py"	
+@@ -0,0 +1,7 @@
++"""Render the read-only dashboard; private roots are supplied locally."""
++from pathlib import Path
++from html_dashboard import render_html
++import os
++import sys
++root = Path(os.environ.get("CT_EXPERIMENT_ROOT", str(Path(__file__).resolve().parent / "private-experiment")))
++sys.stdout.buffer.write(render_html(root).encode("utf-8"))
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/16\354\260\250/source/server.mjs" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/16\354\260\250/source/server.mjs"
+new file mode 100644
+index 0000000..060add7
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/16\354\260\250/source/server.mjs"	
+@@ -0,0 +1,54 @@
++import http from 'node:http';
++import { promises as fs } from 'node:fs';
++import path from 'node:path';
++import { fileURLToPath } from 'node:url';
++import { execFileSync } from 'node:child_process';
++const HERE = path.dirname(fileURLToPath(import.meta.url));
++const PYTHON = process.env.PYTHON_EXECUTABLE || 'python';
++export const VIEWER = process.env.CT_VIEWER_ROOT || path.join(HERE, 'private-viewer');
++const TYPES = { '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.json':'application/json; charset=utf-8', '.md':'text/plain; charset=utf-8', '.png':'image/png', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.webp':'image/webp', '.ttf':'font/ttf', '.txt':'text/plain; charset=utf-8' };
++export async function readSafe(root, relative) {
++  const target = path.resolve(root, relative), relation = path.relative(root, target);
++  if (relation.startsWith('..') || path.isAbsolute(relation)) throw new Error('허용 범위 밖의 경로');
++  let cursor = path.resolve(root);
++  for (const part of ['', ...relation.split(path.sep).filter(Boolean)]) {
++    if (part) cursor = path.join(cursor, part);
++    if ((await fs.lstat(cursor)).isSymbolicLink()) throw new Error('연결 경로 조회 금지');
++  }
++  const info = await fs.stat(target);
++  if (!info.isFile() || info.size > 32 * 1024 * 1024) throw new Error('일반 파일 또는 크기 제한 확인 실패');
++  return fs.readFile(target);
++}
++export function createServer() {
++  const html = execFileSync(PYTHON, ['-B', '-X', 'utf8', path.join(HERE, 'render_page.py')], { cwd: HERE, maxBuffer: 2 * 1024 * 1024 });
++  return http.createServer(async (req, res) => {
++    res.setHeader('X-Content-Type-Options', 'nosniff');
++    res.setHeader('Referrer-Policy', 'no-referrer');
++    res.setHeader('Cache-Control', 'no-store');
++    res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
++    const send = (code, body, type = 'application/json; charset=utf-8') => {
++      res.writeHead(code, { 'Content-Type': type });
++      res.end(req.method === 'HEAD' ? undefined : typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
++    };
++    try {
++      if (!/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(req.headers.host || '')) return send(403, { error: '이 PC에서만 조회할 수 있습니다.' });
++      if (!['GET', 'HEAD'].includes(req.method)) { res.setHeader('Allow', 'GET, HEAD'); return send(405, { error: '조회 전용 화면입니다.' }); }
++      const u = new URL(req.url, 'http://127.0.0.1');
++      if (u.pathname === '/api/health') return send(200, { service: 'CT16-dashboard', read_only: true, training_start_available: false });
++      if (u.pathname === '/') return send(200, html, 'text/html; charset=utf-8');
++      const rel = decodeURIComponent(u.pathname).slice(1), ext = path.extname(rel).toLowerCase();
++      if (!TYPES[ext]) return send(404, { error: '지원하지 않는 조회입니다.' });
++      const local = ['astryx-neutral.css', 'astryx-tokens.css', 'astryx-research.css'].includes(rel) || /^fonts\/[A-Za-z0-9_.-]+$/.test(rel);
++      const observed = ['snapshot.js', '12차_데이터검증_결과.json', '12차_데이터검증_요약.md'].includes(rel) || rel.startsWith('갤러리자산/');
++      if (!local && !observed) return send(404, { error: '등록된 화면 자료만 조회합니다.' });
++      return send(200, await readSafe(local ? HERE : VIEWER, rel), TYPES[ext]);
++    } catch (e) { return send(e.code === 'ENOENT' ? 404 : 400, { error: '자료를 조회하지 못했습니다.', detail: e.message }); }
++  });
++}
++if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
++  const i = process.argv.indexOf('--port'), port = i < 0 ? 8768 : Number(process.argv[i + 1]);
++  if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('포트 범위 오류');
++  const server = createServer();
++  server.on('error', e => { console.error(e.message); process.exitCode = 1; });
++  server.listen(port, '127.0.0.1', () => console.log(`폐 CT 16차 조회 http://127.0.0.1:${port}/`));
++}
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/16\354\260\250/source/server.test.mjs" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/16\354\260\250/source/server.test.mjs"
+new file mode 100644
+index 0000000..91346f7
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/16\354\260\250/source/server.test.mjs"	
+@@ -0,0 +1,26 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { createServer, readSafe } from './server.mjs';
++
++test('조회 전용 서버의 화면·상태·쓰기 거부와 비공개 경로 차단', async () => {
++  const server = createServer();
++  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
++  const base = `http://127.0.0.1:${server.address().port}`;
++  try {
++    const html = await (await fetch(base)).text();
++    assert.ok(html.includes('/astryx-tokens.css'));
++    assert.ok(html.includes('theme-toggle'));
++    const health = await (await fetch(base + '/api/health')).json();
++    assert.equal(health.read_only, true);
++    assert.equal(health.training_start_available, false);
++    assert.equal((await fetch(base + '/', { method: 'POST' })).status, 405);
++    assert.equal((await fetch(base + '/server.mjs')).status, 404);
++    assert.equal((await fetch(base + '/fonts/%2e%2e%2fserver.mjs')).status, 404);
++    assert.equal((await fetch(base + '/astryx-research.css')).status, 200);
++  } finally { await new Promise(resolve => server.close(resolve)); }
++});
++
++test('절대 경로와 상위 경로는 직접 파일 조회에서도 거부', async () => {
++  await assert.rejects(readSafe(process.cwd(), '../server.mjs'), /허용 범위/);
++  await assert.rejects(readSafe(process.cwd(), 'C:/Windows/win.ini'), /허용 범위/);
++});
+diff --git a/README.md b/README.md
+index f348938..a485dff 100644
+--- a/README.md
++++ b/README.md
+@@ -1,1298 +1,1309 @@
+-<a id="연구-2resnet50와-정량적-트레이드-오프"></a>
+-
+-<a name="폐암-영상-분류와-프라이버시-변환-실험"></a>
+-<a name="폐-ct-영상-변환과-분류-성능을-비교합니다"></a>
+-
+-<a id="-lung-ct-privacy-project"></a>
+-
+-<!-- readme-header32:start -->
+-<a name="lung-ct-privacy-project"></a>
+-<p align="center"><img src="assets/readme/icon.svg" alt="" width="72" height="72" /></p>
+-<h1 align="center" id="project-title">Lung CT Privacy Project</h1>
+-<p align="center">CT 영상 변환과 분류 · 프라이버시 비교</p>
+-<p align="center">
+-  <a href="README.md"><img src="assets/readme/language-ko-active.svg" alt="한국어 · 현재 언어" width="126" height="32" /></a>
+-  <a href="en/README.md"><img src="assets/readme/language-en-link.svg" alt="English" width="126" height="32" /></a>
+-</p>
+-<p align="center">
+-  <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md"><img src="assets/readme/level-1.svg" alt="LEVEL 1 - Beginner" width="92" height="32" /></a>
+-  <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md"><img src="assets/readme/level-2.svg" alt="LEVEL 2 - Explorer" width="92" height="32" /></a>
+-  <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md"><img src="assets/readme/level-3.svg" alt="LEVEL 3 - Practitioner" width="92" height="32" /></a>
+-  <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md"><img src="assets/readme/level-4.svg" alt="LEVEL 4 - Advanced" width="92" height="32" /></a>
+-  <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md"><img src="assets/readme/level-5.svg" alt="LEVEL 5 - Expert" width="92" height="32" /></a>
+-</p>
+-<picture>
+-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/readme/flow-ko-dark-mobile.svg" />
+-  <source media="(max-width: 600px)" srcset="assets/readme/flow-ko-light-mobile.svg" />
+-  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/flow-ko-dark.svg" />
+-  <source media="(prefers-color-scheme: light)" srcset="assets/readme/flow-ko-light.svg" />
+-  <img src="assets/readme/flow-ko-light.svg" alt="폐 CT 영상: CT 영상과 클래스 라벨 → 블러 · 블록 변환: 영상 변환 강도·적용 위치 비교 → 분류 · 프라이버시 비교: 분류 지표와 구조 유사도 비교" width="100%" />
+-</picture>
+-<!-- readme-header32:end -->
+-
+-블러·블록 변환이 폐 CT 분류 성능과 프라이버시에 미치는 영향을 비교합니다.
+-
+-<!-- reading-levels17:start -->
+-| 읽기 수준 | 안내 내용 |
+-| --- | --- |
+-| [LEVEL 1 - Beginner](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md) | 낯선 용어를 풀고 입력부터 결과까지 구체적인 예로 읽기 |
+-| [LEVEL 2 - Explorer](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md) | 핵심 개념과 처리 흐름의 관계 이해 |
+-| [LEVEL 3 - Practitioner](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md) | 실험·사용 절차와 결과 해석 따라가기 |
+-| [LEVEL 4 - Advanced](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md) | 코드 구조·설정·설계 선택과 제약 검토 |
+-| [LEVEL 5 - Expert](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md) | 논문·프로토콜·분모·누수·미검증 범위 대조 |
+-<!-- reading-levels17:end -->
+-
+-<!-- fixed-model-publication-20261120:start -->
+-
+-## Conv1 실제 실험 1~7차와 공개 코드의 대응
+-
+-기존 공개 1~5차와 실제 실험 번호는 다른 축입니다. 공개 3차는 학습 2차의 특징 그림 소프트웨어, 공개 4차는 로컬 3차의 선택 화면 수리, 공개 5차는 실제 4차의 고정 100회 코드입니다.
+-
+-기존 번호·원문은 보존하고 실제 5차 복구를 별도 이름으로 추가했습니다.
+-
+-실제 3차는 새 학습 실험이 아니라 학습 2차의 화면 수리라는 뜻입니다.
+-
+-| 실제 차수 | 핵심 변경 | 자료 · 상세 · 직전 비교 |
+-| --- | --- | --- |
+-| 실제 1차 | 35회 상한·완전 중복 분리의 첫 예비 실험 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/1%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round1.md) · [직전 비교](docs/revision-diffs/conv1-okng-round1-%EC%97%B4%EB%9E%8C.md) |
+-| 실제 2차 | 100회 상한·유사 그룹·정밀 평가 보완 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/2%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round2.md) · [직전 비교](docs/revision-diffs/conv1-okng-round2-%EC%97%B4%EB%9E%8C.md) |
+-| 실제 3차·학습 2차 화면 수리 | 학습 2차의 강도 선택 화면 수정·새 학습 없음 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/4%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round4.md) · [직전 비교](docs/revision-diffs/conv1-okng-round4-%EC%97%B4%EB%9E%8C.md) |
+-| 실제 4차 | 강도마다 100회 학습·관찰용 종료 모델 비교 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/5%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round5.md) · [직전 비교](docs/revision-diffs/conv1-okng-round5-%EC%97%B4%EB%9E%8C.md) |
+-| 실제 5차 | 과학 조건을 유지한 학습 상태 보존과 복구 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/%EC%8B%A4%EC%A0%9C5%EC%B0%A8_%ED%95%99%EC%8A%B5%EB%B3%B5%EA%B5%AC) · [상세](docs/revisions/conv1-actual-round5-recovery.md) · [직전 비교](docs/revision-diffs/conv1-actual-round5-recovery.md) |
+-| 실제 6차 | 블러 수식·적응 학습·고정 모델 차이 진단 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/6%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round6.md) · [직전 비교](docs/revision-diffs/conv1-okng-round6.md) |
+-| 실제 7차 | 새 σ0 모델 한 개 고정·열 강도 추가 학습 없이 평가 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/7%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round7.md) · [직전 비교](docs/revision-diffs/conv1-okng-round7.md) |
+-
+-실제 6차는 기존 5차 모델과 **같은 test 164장**을 읽은 탐색 진단입니다.
+-
+-실제 7차는 **새 ImageNet 초기값으로 시작한 별도 실험**입니다. 2026-11-20 공개 기록 시점에 7차는 학습 진행 중이며 최종 시험 결과는 미측정입니다. 6차 수치를 7차의 빈 결과에 채우지 않습니다.
+-
+-[이번 공개 변경 기록](docs/changes/2026-11-20-%EA%B3%A0%EC%A0%95%EB%AA%A8%EB%8D%B8%EC%8B%A4%ED%97%98%EA%B3%BC%EC%A7%84%EB%8B%A8.md) · [공개 묶음 전체 비교](docs/changes/2026-11-20-%EA%B3%A0%EC%A0%95%EB%AA%A8%EB%8D%B8%EC%8B%A4%ED%97%98%EA%B3%BC%EC%A7%84%EB%8B%A8-%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md)
+-
+-<!-- fixed-model-publication-20261120:end -->
+-
+-
+-분야: 컴퓨터 비전 › 딥러닝 영상 분류 › 입력·특징 변환과 프라이버시 평가
+-
+-`Python` `TensorFlow` `Jupyter` `논문·연구 자료`
+-
+-[빠른 시작](#quick-start) · [저장소 구성](#repository-structure) · [데이터와 평가](#data-settings) · [연구 단계](docs/RESEARCH_STAGES.md) · [작성·게재 상태](docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md) · [버전 기록](docs/VERSIONS.md)
+-
+-[핵심 구성](#input-processing-output)
+-
+-<a id="-연구-핵심"></a>
+-
+-## 연구 요약
+-
+-<a id="-연구-1--하계-efficientnetv2-s"></a>
+-
+-### 연구 1 · 하계 EfficientNetV2-S
+-
+-512×512 CT 입력에 블러와 블록 재배열을 각각 적용하고 분류 정확도·ROC-AUC·혼동행렬을 비교합니다.
+-
+-하계 3쪽 원고의 보고 정확도는 원본 92.5%, σ32 53.3%, Block32 79.2%입니다. [연구 1 상세](docs/versions/stage-1.md)
+-
+-<a id="-연구-2--resnet50와-프라이버시정확도-절충"></a>
+-
+-### 연구 2·ResNet50와 프라이버시·정확도 절충
+-
+-분류 성능과 영상 구조의 비유사도를 함께 비교합니다. 단독 20 조건과 Block →Blur 100 조합을 비교하고, 전체 1,097장의 입력 영상 MS-SSIM으로 Privacy Score를 계산한 19쪽 후속 원고입니다.
+-
+-조합 Block256 +σ0의 보고값은 정확도 98.17%·49.65점입니다. 점수는 복원 공격 성공률이 아니며 테스트 의사 라벨 사용 등 평가 조건을 함께 읽어야합니다. [연구 2 상세](docs/versions/stage-2.md)
+-
+-<a id="-후속-코드--모델-분리와-특징맵-블러"></a>
+-
+-### 후속 코드 · 모델 분리와 특징맵 블러
+-
+-입력 변환을 유지한 edge/cloud 분리 모델에서, `pool1_pool` **특징 자체**를 흐리는 Stage 1 실험으로 확장합니다. 동일 프로세스의 모델 연결이며 실제 원격 전송 구현은 아닙니다.
+-
+-특징 SSIM·cosine과 decoder 복원 PSNR/SSIM을 계산하는 코드가 있지만 큰 σ 결과 재사용, `Conv2D` import 누락, 대체 가중치·예시 결과 분기가 남아 있습니다. [후속 특징맵 상세](docs/versions/stage-3.md) · [전체 기록](docs/VERSIONS.md)
+-
+-<a name="preview"></a>
+-
+-![연구 원본 그림](assets/%EC%97%B0%EA%B5%AC%EA%B7%B8%EB%A6%BC/ResNet50_%EC%A0%95%ED%99%95%EB%8F%84_%ED%9E%88%ED%8A%B8%EB%A7%B5.png)
+-
+-**연구 원본 그림** — 2차 ResNet50 연구 원고 12쪽: 블록 크기와 블러 강도에 따른 정확도 집계 그래프입니다. 연결한 도표에는 의료 원영상이 없습니다. 셀 숫자는 원고에서 정수로 표시한 정확도이며, 아래 표의 소수점 보고값과 표시 정밀도가 다릅니다.
+-
+-[작성·게재 상태](docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md)
+-
+-![연구 원본 그림](assets/%EC%97%B0%EA%B5%AC%EA%B7%B8%EB%A6%BC/%ED%95%98%EA%B3%84_%EB%B8%94%EB%9F%AC_%EC%A0%95%ED%99%95%EB%8F%84.png)
+-
+-**연구 원본 그림** — 1차 EfficientNetV2-S 하계 연구 원고 2쪽: 블러 강도별 정확도 비교입니다. 별도로 저장한 원본 그래프입니다.
+-
+-[작성·게재 상태](docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md)
+-
+-<a name="input-processing-output"></a>
+-
+-<a id="-입력처리출력"></a>
+-
+-## 입력·처리·출력
+-
+-| 구분 | 내용 |
+-| --- | --- |
+-| 문제 | 영상 변환의 강도와 적용 위치에 따라 분류 성능과 프라이버시 지표가 어떻게 달라지는지 비교합니다. |
+-| 입력 | CT 영상·클래스 라벨 |
+-| 처리 | EfficientNetV2-S·ResNet50 분류, 블러·블록 변환, 구조 유사도 비교 |
+-| 출력 | 조건별 분류 지표·Privacy Score·그래프 |
+-
+-<a id="-논문과-최신-자료"></a>
+-
+-## 논문과 최신 자료
+-
+-| 자료 | 원문 파일 |
+-| --- | --- |
+-| 연구 1 최종 논문 · EfficientNetV2-S | [작성·게재 상태](docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md) |
+-| 연구 2 최종 논문 · ResNet50 | [작성·게재 상태](docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md) |
+-| 최종 발표 · 하계 연구 | [PDF 다운로드](%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C/%ED%95%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%20PPT.pdf) |
+-| 최종 발표 · 하계 연구 | [PPTX 다운로드](%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C/%ED%95%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%20PPT.pptx) |
+-| 완성 대본 · 하계 연구 | [PDF 다운로드](%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C/%ED%95%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%20%EB%B0%9C%ED%91%9C%20%EB%8C%80%EB%B3%B8.pdf) |
+-| 완성 대본 · 하계 연구 | [DOCX 다운로드](%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C/%ED%95%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%20%EB%B0%9C%ED%91%9C%20%EB%8C%80%EB%B3%B8.docx) |
+-
+-[자료별 설명](docs/PAPERS.md) · [코드 차수와 변경 이력](docs/REVISION_INDEX.md)
+-
+-<a id="️-차수별-프로젝트-안내"></a>
+-
+-## 전체 차수
+-
+-| 차수·단계 | 주요 내용 | 자료 · 직전 비교 |
+-| --- | --- | --- |
+-| [연구 1 · 하계 EfficientNetV2-S](docs/revisions/study-1.md) | <a id="layout18-table-4-row-1-field-1"></a>EfficientNetV2-S에서 입력 CT 영상에 Gaussian Blur와 블록 재배열을 각각 적용했을 때 분류 결과가 어떻게 달라지는지 비교한 하계 3쪽 연구입니다. | [폴더](%EB%85%BC%EB%AC%B8)<br>[전체 비교](docs/revision-diffs/study-1-%EC%97%B4%EB%9E%8C.md) |
+-| [연구 2 · ResNet50 후속 원고](docs/revisions/study-2.md) | <a id="layout18-table-4-row-2-field-1"></a>ResNet50에서 Block·Blur 단독 20 조건과 Block →Blur 조합 100 조건을 비교하고, 분류 정확도와 영상 유사도 기반 점수를 함께 읽는 19쪽 후속 원고입니다. | [폴더](%EB%85%BC%EB%AC%B8)<br>[전체 비교](docs/revision-diffs/study-2-%EC%97%B4%EB%9E%8C.md) |
+-| [1차](docs/revisions/folder-1.md) | <a id="layout18-table-4-row-3-field-1"></a>블록·블러의 rebuilt·same_settings·metric_matched 변형과 노트북 수정 보조 스크립트를 함께 읽는 코드 자료 차수입니다. | [폴더](1%EC%B0%A8)<br>[전체 비교](docs/revision-diffs/folder-1-%EC%97%B4%EB%9E%8C.md) |
+-| [폴더 2차](docs/revisions/folder-2.md) | <a id="layout18-table-4-row-4-field-1"></a>기존 Blur·Block 노트북의 학습·모니터 출력을 맞추고 Block→Blur 조합 노트북을 만드는 JavaScript 보조 도구 단계입니다. | [폴더](%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/2%EC%B0%A8)<br>[전체 비교](docs/revision-diffs/folder-2-%EC%97%B4%EB%9E%8C.md) |
+-| [폴더 3차](docs/revisions/folder-3.md) | <a id="layout18-table-4-row-5-field-1"></a>SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건의 저장 결과를 확인하는 자료 차수입니다.<br>전체 논문의 1,097장 실험과 구분합니다. | [폴더](%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/3%EC%B0%A8/tables)<br>[전체 비교](docs/revision-diffs/folder-3-%EC%97%B4%EB%9E%8C.md) |
+-| [폴더 4차](docs/revisions/folder-4.md) | <a id="layout18-table-4-row-6-field-1"></a>ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 읽는 자료 차수입니다.<br>실제 코드 폴더는 자료 차수/4차/코드에 있습니다. | [폴더](%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/4%EC%B0%A8/%EC%BD%94%EB%93%9C)<br>[전체 비교](docs/revision-diffs/folder-4-%EC%97%B4%EB%9E%8C.md) |
+-| [블러 · 2차 실험](docs/revisions/experiment-6.md) | <a id="layout18-table-4-row-7-field-1"></a>입력 영상에 PIL GaussianBlur를 적용하는 10 조건 실험입니다. σ0 은 원본 배열을 복사합니다. | [폴더](%EB%B8%94%EB%9F%AC/2%EC%B0%A8%20%EC%8B%A4%ED%97%98)<br>[전체 비교](docs/revision-diffs/experiment-6-%EC%97%B4%EB%9E%8C.md) |
+-| [블록 · 2차 실험](docs/revisions/experiment-7.md) | <a id="layout18-table-4-row-8-field-1"></a>시드로 정한 순열에 따라 입력 블록의 위치를 바꾸며 블록 내부 픽셀 배열은 유지합니다.<br>영상보다 작지 않은 블록은 원본을 복사합니다. | [폴더](%EB%B8%94%EB%A1%9D/2%EC%B0%A8%20%EC%8B%A4%ED%97%98)<br>[전체 비교](docs/revision-diffs/experiment-7-%EC%97%B4%EB%9E%8C.md) |
+-| [블록+블러 · 기본](docs/revisions/experiment-8.md) | <a id="layout18-table-4-row-9-field-1"></a>블록 10개와 블러 10개의 100 조합을 비교합니다.<br>입력 영상을 블록 재배열한 뒤 Gaussian Blur를 적용합니다. | [폴더](%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC)<br>[전체 비교](docs/revision-diffs/experiment-8-%EC%97%B4%EB%9E%8C.md) |
+-| [블러 엣지 · 기본](docs/revisions/experiment-9.md) | <a id="layout18-table-4-row-10-field-1"></a>입력 영상을 블러 처리한 뒤 ResNet50의 pool1_pool 경계에서 edge와 cloud로 나눈 모델을 연결합니다. | [폴더](%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80)<br>[전체 비교](docs/revision-diffs/experiment-9-%EC%97%B4%EB%9E%8C.md) |
+-| [블록 엣지 · 기본](docs/revisions/experiment-10.md) | <a id="layout18-table-4-row-11-field-1"></a>입력 블록을 재배열한 뒤 pool1_pool 경계에서 edge와 cloud로 나눈 모델을 학습합니다. | [폴더](%EB%B8%94%EB%A1%9D%20%EC%97%A3%EC%A7%80)<br>[전체 비교](docs/revision-diffs/experiment-10-%EC%97%B4%EB%9E%8C.md) |
+-| [블록+블러 엣지 · 기본](docs/revisions/experiment-11.md) | <a id="layout18-table-4-row-12-field-1"></a>입력 Block →Blur의 100 조합 뒤에 분리 모델을 연결합니다.<br>경계 특징에 FeatureGaussianBlur를 넣는 Stage1 실험과 변환 위치가 다릅니다. | [폴더](%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80)<br>[전체 비교](docs/revision-diffs/experiment-11-%EC%97%B4%EB%9E%8C.md) |
+-| [블러 스테이지 1 엣지 · 기본](docs/revisions/experiment-12.md) | <a id="layout18-table-4-row-13-field-1"></a>ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_conv2d로 적용합니다. | [폴더](%EB%B8%94%EB%9F%AC%20%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80%201%20%EC%97%A3%EC%A7%80)<br>[전체 비교](docs/revision-diffs/experiment-12-%EC%97%B4%EB%9E%8C.md) |
+-| [원본 실험 · 기본](docs/revisions/experiment-13.md) | <a id="layout18-table-4-row-14-field-1"></a>Streamlit 화면은 업로드 영상을 224×224로 전 처리해 Model.h5의 조직 영상 5 라벨 예측을 표시합니다.<br>함께 있는 학습 노트북은 MobileNetV2의 3 클래스 구성이어서 그대로 같은 모델로 간주하면 안 됩니다. | [폴더](%EC%9B%90%EB%B3%B8%20%EC%8B%A4%ED%97%98/Lung%20Cancer)<br>[전체 비교](docs/revision-diffs/experiment-13.diff) |
+-| [추가 학습모델과 실험 · 기본](docs/revisions/experiment-14.md) | <a id="layout18-table-4-row-15-field-1"></a>EfficientNetV2-S·MobileNetV2·ResNet50의 서로 다른 학습 셀과 SSIM/MS-SSIM·도표 코드를 모은 자료입니다. | [폴더](%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98)<br>[전체 비교](docs/revision-diffs/experiment-14-%EC%97%B4%EB%9E%8C.md) |
+-| [블러 · 1차 실험](docs/revisions/experiment-original-blur.md) | <a id="layout18-table-4-row-16-field-1"></a>입력 변환 조건별 정확도·ROC-AUC·클래스별 Recall·혼동 행렬을 보관한 결과 JSON입니다.<br>저장 결과와 그래프 입력을 대조할 수 있습니다. | [폴더](%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%9F%AC/1%EC%B0%A8%20%EC%8B%A4%ED%97%98/%EB%B8%94%EB%9F%AC%201/%EB%B8%94%EB%9F%AC%EB%A7%81%20%EA%B2%B0%EA%B3%BC)<br>[전체 비교](docs/revision-diffs/experiment-original-blur.diff) |
+-| [블록 · 1차 실험](docs/revisions/experiment-original-block.md) | <a id="layout18-table-4-row-17-field-1"></a>입력 변환 조건별 정확도·ROC-AUC·클래스별 Recall·혼동 행렬을 보관한 결과 JSON입니다.<br>저장 결과와 그래프 입력을 대조할 수 있습니다. | [폴더](%EC%9B%90%EB%B3%B8

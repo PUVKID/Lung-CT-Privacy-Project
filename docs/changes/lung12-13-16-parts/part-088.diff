@@ -1,0 +1,735 @@
+료 시 | 원본 포함 10 조건이 끝나면 180개입니다. |
+-| 패널 구성 | 평균·최댓값·개별 8 채널의 총 10 패널은 특징 반응을 보여 줍니다. |
+-
+-<a id="guide-results"></a>
+-
+-## 관측 결과와 해석
+-
+-연구 2의 원고 보고값입니다.
+-
+-| 입력 조건 | 보고 정확도 |
+-| --- | --- |
+-| 원본 | **98.17%** |
+-| Block256 +sigma0 | 98.17% |
+-
+-Block256 +sigma0의 Privacy Score는 **49.65점**입니다.
+-
+-유사도 점수는 복원 공격 성공률이 아닙니다.
+-
+-연구 1과 모델·조건이 달라 차이의 원인을 하나로 확정하지 않습니다.
+-
+-<a id="guide-architecture"></a>
+-
+-## 구현과 핵심 파일
+-
+-| 확인 대상 | 설명 |
+-| --- | --- |
+-| 연구 모델 | ResNet50·EfficientNetV2-S 연구와 Conv1 실행 묶음을 구분합니다. |
+-| 조회와 표시 | dashboard.py는 인증된 결과 조회, 웹 파일은 강도 선택과 사진·곡선 표시를 맡습니다. |
+-| 응답 범위 | 원본·가중치·영상별 목록을 응답에 노출하지 않습니다. |
+-
+-<a id="guide-paper"></a>
+-
+-## 실제 논문과 원고
+-
+-| 확인 대상 | 설명 |
+-| --- | --- |
+-| 자료의 종류 | 전체 차수에는 논문·보관 폴더·실험 노트북·Conv1 코드가 있습니다. |
+-| 번호의 의미 | 폴더 번호를 논문 연구 번호로 읽지 않습니다. |
+-| 당시 조건 | 실제 원고·자료·직전 전체 비교에서 당시 조건을 확인합니다. |
+-
+-<a id="guide-limits"></a>
+-
+-## 조건·실패·미검증 한계
+-
+-| 확인 대상 | 설명 |
+-| --- | --- |
+-| 예비실험 제약 | 영상 단위 예비실험의 한계, 조건별 학습·결과 재사용, 입력과 특징의 다른 점수 정의를 함께 읽습니다. |
+-| 준비와 완료 | 새 종료 정책 실험의 준비와 완료도 구분합니다. |
+-
+-## 전체 차수
+-
+-차수는 아래의 실제 자료 구분을 따릅니다.
+-
+-설명은 현재 선택한 수준으로 열리며, 자료 폴더와 당시 전체 비교도 함께 확인할 수 있습니다.
+-
+-| 차수·단계 | 같은 수준 설명 | 자료 폴더 | 직전 비교·구성 |
+-| --- | --- | --- | --- |
+-| 연구 1 · 하계 EfficientNetV2-S | [LEVEL 2 - Explorer](../revisions/study-1.md#user-content-reading-level-2) | [자료](../../%EB%85%BC%EB%AC%B8) | [전체 비교](../revision-diffs/study-1-%EC%97%B4%EB%9E%8C.md) |
+-| 연구 2 · ResNet50 후속 원고 | [LEVEL 2 - Explorer](../revisions/study-2.md#user-content-reading-level-2) | [자료](../../%EB%85%BC%EB%AC%B8) | [전체 비교](../revision-diffs/study-2-%EC%97%B4%EB%9E%8C.md) |
+-| 1차 | [LEVEL 2 - Explorer](../revisions/folder-1.md#user-content-reading-level-2) | [자료](../../1%EC%B0%A8) | [전체 비교](../revision-diffs/folder-1-%EC%97%B4%EB%9E%8C.md) |
+-| 폴더 2차 | [LEVEL 2 - Explorer](../revisions/folder-2.md#user-content-reading-level-2) | [자료](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/2%EC%B0%A8) | [전체 비교](../revision-diffs/folder-2-%EC%97%B4%EB%9E%8C.md) |
+-| 폴더 3차 | [LEVEL 2 - Explorer](../revisions/folder-3.md#user-content-reading-level-2) | [자료](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/3%EC%B0%A8/tables) | [전체 비교](../revision-diffs/folder-3-%EC%97%B4%EB%9E%8C.md) |
+-| 폴더 4차 | [LEVEL 2 - Explorer](../revisions/folder-4.md#user-content-reading-level-2) | [자료](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/4%EC%B0%A8/%EC%BD%94%EB%93%9C) | [전체 비교](../revision-diffs/folder-4-%EC%97%B4%EB%9E%8C.md) |
+-| 블러·2차 실험 | [LEVEL 2 - Explorer](../revisions/experiment-6.md#user-content-reading-level-2) | [자료](../../%EB%B8%94%EB%9F%AC/2%EC%B0%A8%20%EC%8B%A4%ED%97%98) | [전체 비교](../revision-diffs/experiment-6-%EC%97%B4%EB%9E%8C.md) |
+-| 블록·2차 실험 | [LEVEL 2 - Explorer](../revisions/experiment-7.md#user-content-reading-level-2) | [자료](../../%EB%B8%94%EB%A1%9D/2%EC%B0%A8%20%EC%8B%A4%ED%97%98) | [전체 비교](../revision-diffs/experiment-7-%EC%97%B4%EB%9E%8C.md) |
+-| 블록+블러 · 기본 | [LEVEL 2 - Explorer](../revisions/experiment-8.md#user-content-reading-level-2) | [자료](../../%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC) | [전체 비교](../revision-diffs/experiment-8-%EC%97%B4%EB%9E%8C.md) |
+-| 블러 엣지 · 기본 | [LEVEL 2 - Explorer](../revisions/experiment-9.md#user-content-reading-level-2) | [자료](../../%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80) | [전체 비교](../revision-diffs/experiment-9-%EC%97%B4%EB%9E%8C.md) |
+-| 블록 엣지 · 기본 | [LEVEL 2 - Explorer](../revisions/experiment-10.md#user-content-reading-level-2) | [자료](../../%EB%B8%94%EB%A1%9D%20%EC%97%A3%EC%A7%80) | [전체 비교](../revision-diffs/experiment-10-%EC%97%B4%EB%9E%8C.md) |
+-| 블록+블러 엣지 · 기본 | [LEVEL 2 - Explorer](../revisions/experiment-11.md#user-content-reading-level-2) | [자료](../../%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80) | [전체 비교](../revision-diffs/experiment-11-%EC%97%B4%EB%9E%8C.md) |
+-| 블러 스테이지 1 엣지 · 기본 | [LEVEL 2 - Explorer](../revisions/experiment-12.md#user-content-reading-level-2) | [자료](../../%EB%B8%94%EB%9F%AC%20%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80%201%20%EC%97%A3%EC%A7%80) | [전체 비교](../revision-diffs/experiment-12-%EC%97%B4%EB%9E%8C.md) |
+-| 원본 실험 · 기본 | [LEVEL 2 - Explorer](../revisions/experiment-13.md#user-content-reading-level-2) | [자료](../../%EC%9B%90%EB%B3%B8%20%EC%8B%A4%ED%97%98/Lung%20Cancer) | [전체 비교](../revision-diffs/experiment-13.diff) |
+-| 추가 학습모델과 실험 · 기본 | [LEVEL 2 - Explorer](../revisions/experiment-14.md#user-content-reading-level-2) | [자료](../../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98) | [전체 비교](../revision-diffs/experiment-14-%EC%97%B4%EB%9E%8C.md) |
+-| 블러·1차 실험 | [LEVEL 2 - Explorer](../revisions/experiment-original-blur.md#user-content-reading-level-2) | [자료](../../%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%9F%AC/1%EC%B0%A8%20%EC%8B%A4%ED%97%98/%EB%B8%94%EB%9F%AC%201/%EB%B8%94%EB%9F%AC%EB%A7%81%20%EA%B2%B0%EA%B3%BC) | [전체 비교](../revision-diffs/experiment-original-blur.diff) |
+-| 블록·1차 실험 | [LEVEL 2 - Explorer](../revisions/experiment-original-block.md#user-content-reading-level-2) | [자료](../../%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%A1%9D/1%EC%B0%A8%20%EC%8B%A4%ED%97%98/%EB%B8%94%EB%A1%9D%201/%EB%B6%88%EB%A1%9D%20%EA%B2%B0%EA%B3%BC) | [전체 비교](../revision-diffs/experiment-original-block.diff) |
+-| Conv1 블러 OK-NG 실험·1차 | [LEVEL 2 - Explorer](../revisions/conv1-okng-round1.md#user-content-reading-level-2) | [자료](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/1%EC%B0%A8) | [전체 비교](../revision-diffs/conv1-okng-round1-%EC%97%B4%EB%9E%8C.md) |
+-| Conv1 블러 OK-NG 실험·2차 | [LEVEL 2 - Explorer](../revisions/conv1-okng-round2.md#user-content-reading-level-2) | [자료](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/2%EC%B0%A8) | [전체 비교](../revision-diffs/conv1-okng-round2-%EC%97%B4%EB%9E%8C.md) |
+-| Conv1 블러 OK-NG 실험·3차 (시각화) | [LEVEL 2 - Explorer](../revisions/conv1-okng-round3.md#user-content-reading-level-2) | [자료](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/3%EC%B0%A8) | [전체 비교](../revision-diffs/conv1-okng-round3-%EC%97%B4%EB%9E%8C.md) |
+-| Conv1 블러 OK-NG 실험·4차 (강도별 결과 선택) | [LEVEL 2 - Explorer](../revisions/conv1-okng-round4.md#user-content-reading-level-2) | [자료](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/4%EC%B0%A8) | [전체 비교](../revision-diffs/conv1-okng-round4-%EC%97%B4%EB%9E%8C.md) |
+-| Conv1 블러 OK-NG 실험·5차 (실험 4차 고정 100회) | [LEVEL 2 - Explorer](../revisions/conv1-okng-round5.md#user-content-reading-level-2) | [자료](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/5%EC%B0%A8) | [전체 비교](../revision-diffs/conv1-okng-round5-%EC%97%B4%EB%9E%8C.md) |
+-
+-## 첫 화면의 모든 설명과 공통 근거
+-
+-아래는 기존 첫 화면의 실질 구성 전체입니다.
+-
+-각 항목의 개념은 이 페이지의 풀이와 연결하고, 실제 표·코드·그림·상세 조건은 원문 공통 근거에서 확인합니다.
+-
+-기존 전체 비교는 문장·주석·파일 단위의 작은 변화까지 보존하는 자료입니다.
+-
+-| 첫 화면 구성 | 이 수준의 풀이 | 원문 공통 근거 |
+-| --- | --- | --- |
+-| 연구 요약 | [프로젝트 소개](#guide-intro) | [전체 설명·표·그림](../../README.md#-%EC%97%B0%EA%B5%AC-%ED%95%B5%EC%8B%AC) |
+-| 입력·처리·출력 | [입력·처리·출력](#guide-flow) | [전체 설명·표·그림](../../README.md#-%EC%9E%85%EB%A0%A5%EC%B2%98%EB%A6%AC%EC%B6%9C%EB%A0%A5) |
+-| 논문과 최신 자료 | [실제 논문과 원고](#guide-paper) | [전체 설명·표·그림](../../README.md#-%EB%85%BC%EB%AC%B8%EA%B3%BC-%EC%B5%9C%EC%8B%A0-%EC%9E%90%EB%A3%8C) |
+-| 전체 차수 | [문제와 주요 기능](#guide-problem) | [전체 설명·표·그림](../../README.md#%EF%B8%8F-%EC%B0%A8%EC%88%98%EB%B3%84-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%95%88%EB%82%B4) |
+-| 연구 방법 | [프로젝트 소개](#guide-intro) | [전체 설명·표·그림](../../README.md#-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%86%8C%EA%B0%9C) |
+-| 연구 단계와 보고 결과 | [관측 결과와 해석](#guide-results) | [전체 설명·표·그림](../../README.md#-%EC%97%B0%EA%B5%AC-%EB%8B%A8%EA%B3%84%EC%99%80-%EB%B3%B4%EA%B3%A0-%EA%B2%B0%EA%B3%BC) |
+-| 기술과 처리 흐름 | [입력·처리·출력](#guide-flow) | [전체 설명·표·그림](../../README.md#-%EA%B8%B0%EC%88%A0%EA%B3%BC-%EC%B2%98%EB%A6%AC-%ED%9D%90%EB%A6%84) |
+-| 저장소 구성 | [구현과 핵심 파일](#guide-architecture) | [전체 설명·표·그림](../../README.md#-%EC%A0%80%EC%9E%A5%EC%86%8C-%EA%B5%AC%EC%84%B1) |
+-| 데이터·평가를 해석하는 방법 | [조건·실패·미검증 한계](#guide-limits) | [전체 설명·표·그림](../../README.md#-%EB%8D%B0%EC%9D%B4%ED%84%B0%ED%8F%89%EA%B0%80%EB%A5%BC-%ED%95%B4%EC%84%9D%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95) |
+-| 실행 조건과 권장 확인 순서 | [실험과 사용 흐름](#guide-practice) | [전체 설명·표·그림](../../README.md#-%EC%8B%A4%ED%96%89-%EC%A1%B0%EA%B1%B4%EA%B3%BC-%EA%B6%8C%EC%9E%A5-%ED%99%95%EC%9D%B8-%EC%88%9C%EC%84%9C) |
+-| 알려진 실행 문제와 점검 지점 | [실험과 사용 흐름](#guide-practice) | [전체 설명·표·그림](../../README.md#%EF%B8%8F-%EC%95%8C%EB%A0%A4%EC%A7%84-%EC%8B%A4%ED%96%89-%EB%AC%B8%EC%A0%9C%EC%99%80-%EC%A0%90%EA%B2%80-%EC%A7%80%EC%A0%90) |
+-| 자료와 후속 방향 | [프로젝트 소개](#guide-intro) | [전체 설명·표·그림](../../README.md#-%EC%9E%90%EB%A3%8C%EC%99%80-%ED%9B%84%EC%86%8D-%EB%B0%A9%ED%96%A5) |
+-| 최신 문서와 변경 이력 | [실제 논문과 원고](#guide-paper) | [전체 설명·표·그림](../../README.md#-%ED%98%84%EC%9E%AC-%EC%B2%A8%EB%B6%80-%EB%AC%B8%EC%84%9C) |
+-| 차수별 방법과 조건 | [문제와 주요 기능](#guide-problem) | [전체 설명·표·그림](../../README.md#-%EC%97%B0%EA%B5%AC%EA%B5%AC%ED%98%84%EC%9D%98-%EC%84%B8%EB%B6%80-%ED%9D%90%EB%A6%84) |
+-
+-## 이어 읽기
+-
+-같은 난이도로 다른 프로젝트를 찾으려면 [프로필의 LEVEL 2 - Explorer](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨2.md)를 엽니다.
+-
+-이 저장소 안에서는 위 전체 차수 표의 같은 수준 설명으로 이동하세요.
+-
+-단계별 선택표에서 깊이를 바꿀 수 있으며, LEVEL 5 아래에는 기존 상세 전체가 보존되어 있습니다.
+-
+-<!-- semantic-explanation17:start -->
+-
+-## LEVEL 2 · 조건과 절차를 상세히 읽기
+-
+-<a id="semantic-lung-study1-level-2"></a>
+-
+-### LEVEL 2 · 하계 연구의 입력 변환과 보고값
+-
+-EfficientNetV2-S라는 영상 분류기에 입력 변환을 각각 연결합니다.
+-
+-흐림은 경계를 지우고 위치 재배열은 조각 안 무늬를 남기므로 성능 변화의 양상이 달라집니다.
+-
+-정확도뿐 아니라 클래스별 정답 비율과 혼동 행렬을 함께 읽어 어느 범주에서 틀렸는지 확인합니다.
+-
+-| 조건·자료 | 의미와 확인 방법 |
+-| --- | --- |
+-| <a id="layout18-table-3-row-1"></a> 입력과 조건 | 512×512 CT를 Benign·Malignant·Normal로 분류합니다.<br>블러 σ0·1·2·4·8·16·32·64·128·256과 블록 512·256·128·64·32·16·8·4·2·1의 단독 조건입니다. |
+-| <a id="layout18-table-3-row-2"></a> 보고값과 자료 | 3쪽 원고는 원본 92.5%, σ32 53.3%, Block32 79.2%, Block1 52.9%를 보고합니다.<br>발표 19장·대본 9 쪽·그래프 노트북은 같은 연구의 설명 자료입니다. |
+-| <a id="layout18-table-3-row-3"></a> 실행의 구분 | Block512 저장 원비율 0.9291666666666667과 Blur σ0의 0.925는 다른 실행입니다.<br>그래프 재작성은 새 학습이 아니며 연구 2의 표본 세부를 연구 1에 소급하지 않습니다. |
+-
+-
+-<a id="semantic-lung-study2-level-2"></a>
+-
+-### LEVEL 2 · 후속 원고의 분모·조건·점수
+-
+-분류 정확도는 정답 비율이고 Privacy Score는 구조 비유사도여서 같은 의미가 아닙니다.
+-
+-Pareto 비교는 한 쪽을 높일 때 다른 쪽을 얼마나 잃는지 보는 방법입니다.
+-
+-Block256 +σ0에서 흐림을 더했을 때 점수는 조금 늘고 정확도는 크게 줄었다는 원고의 절충 해석을 아래 조건별 값과 함께 읽습니다.
+-
+-7-fold는 일곱 학습 묶음, TTA는 평가 때 입력을 변형해 예측을 모으는 절차입니다.
+-
+-| 조건·자료 | 의미와 확인 방법 |
+-| --- | --- |
+-| <a id="layout18-table-4-row-1"></a> 표본과 분할 | IQ-OTH/NCCD 는 두 병원·110명·1,097장으로 Benign120·Malignant561·Normal416입니다.<br>클래스별 원본 10%의 시험 109장(12·56·41)을 먼저 분리하고 나머지를 클래스당 1,000장으로 증강해 7-fold·20회 TTA를 적용한 원고입니다. |
+-| <a id="layout18-table-4-row-2"></a> 비교 조건 | ImageNet 사전 학습 ResNet50에서 Block10·Blur10의 단독 20 조건과 Block →Blur100 조합을 구분합니다. 100 조합 노트북 하나가 전체 120 조건을 수행하지 않습니다. |
+-| <a id="layout18-table-4-row-3"></a> 점수 정의 | Privacy Score =50×(1 −MS-SSIM)이며 전체 1,097장의 원본/변환 영상을 5개 스케일로 비교합니다.<br>단일 SSIM 기반 소규모·특징맵 점수와 다릅니다. |
+-| <a id="layout18-table-4-row-4"></a> 원고 보고값 | 원본 98.17%; 조합 Block256 +σ0는 98.17%·49.65점, +σ16은 62.39%·49.70점, +σ32는 58.72%·49.85점입니다.<br>Blur 단독 σ256은 51.38%·34.62점입니다. |
+-| <a id="layout18-table-4-row-5"></a> 다른 실행과 붕괴 | 조합 100 조건 중 53 조건의 51.38%는 시험56/109와 대응해 다수 클래스 붕괴로 해석합니다.<br>조합 Block512 +σ256의 46.8%, 단독 Block256의 97.25%와 조합 σ0의 98.17%는 서로 다른 실행입니다. |
+-| <a id="layout18-table-4-row-6"></a> 원고와 재현 | 19쪽 원고이며 RTX4090·TensorFlow·혼합 정밀 도를 보고합니다.<br>Precision·F1은 산출하지 않았고 독립 기관·환자 검증과 실제 복원 공격·사람의 지각 평가는 후속 과제입니다. |
+-
+-
+-<a id="semantic-lung-training-level-2"></a>
+-
+-### LEVEL 2 · 노트북 학습·평가의 연결과 실패 조건
+-
+-학습 증강 →분류기 →fold 모델의 예측 결합 →TTA →선택적 의사 라 벨 재학습의 관계를 봅니다.
+-
+-SWA는 학습 중 여러 가중치를 평균 내는 경로이고, TTA는 평가 입력을 바꾸는 경로입니다.
+-
+-의사 라벨은 예측을 임시 정답으로 쓰므로 같은 시험을 다시 평가하면 평가 절차의 의미가 달라집니다.
+-
+-| 조건·자료 | 의미와 확인 방법 |
+-| --- | --- |
+-| <a id="layout18-table-5-row-1"></a> 입력·헤드 | JPEG3 채널·512×512·float32의 0~255 입력입니다.<br>GAP와 GMP를 연결하고 Dense512 →BatchNorm·ReLU·Dropout0.35 →Dense256 →BatchNorm·ReLU·Dropout0.25 →softmax로 분류하는 변형이 있습니다. |
+-| <a id="layout18-table-5-row-2"></a> 학습·TTA | seed42·test0.10·StratifiedKFold7·shuffle·클래스 가중치·batch8이며 변형별 batch4도 있습니다.<br>EPOCHS_S1 =80·EPOCHS_S2 =200, 분리 모델 fit은 최대 280epoch, SWA 시작 40·TTA20입니다. |
+-| <a id="layout18-table-5-row-3"></a> 증강·손실 | 학습 좌우/상하 반전·밝기 최대 0.25×255·대비 0.75~1.25·Gaussian 잡음 표준 편차 5, TTA 좌우 반전·밝기 최대 0.15×255·대비 0.85~1.15입니다. focal gamma2·학습 label smoothing0.02·AdamW lr1e-4·weight decay1e-4를 사용하며 후속 재학습은 lr3e-5·smoothing0.05입니다. |
+-| <a id="layout18-table-5-row-4"></a> 시험 재사용 | 시험 예측 확신도 0.88 이상 영상이 10장 이상이면 예측 라벨로 15epochs 추가 학습한 뒤 같은 시험을 다시 평가하는 경로가 있습니다.<br>추가 모델이 7fold 모델과 앙상블되며 일부는 전체 증강 학습을 이용해 fold 검증도 다시 포함합니다. |
+-| <a id="layout18-table-5-row-5"></a> 누수·코드 차이 | 원본 test 선 분리와 증강 후 fold 분리는 다릅니다.<br>일부 이전 셀은 증강 후 test도 분리합니다.<br>논문의 Mixup Beta 설명과 코드 uniform 샘플링, preprocess_input 누락, 중첩 모델 미세 조정, 최적 체크포인트를 종료/SWA 가중치로 다시 저장하는 흐름을 확인합니다. |
+-| <a id="layout18-table-5-row-6"></a> 실행 준비 | Python·TensorFlow/Keras·CUDA·드라이버·AdamW API·NumPy·Pillow·scikit-learn·Matplotlib·Seaborn·추가 import를 확인합니다.<br>BASE_TRAIN과 실제 지원 BB_OUTPUT_ROOT/SB_OUTPUT_ROOT, 입력·결과 폴더·디스크·캐시를 구분합니다.<br>의존성 잠금으로 재현을 보증하지 않습니다. |
+-| <a id="layout18-table-5-row-7"></a> 실측과 예시 | _dummy _results·_dummy _histories·GPU 예시로그·하드코딩히트맵은 실측이 아닙니다.<br>결과 JSON·분할·시드·가중치·실제로 그를 함께 확인합니다. |
+-
+-
+-<a id="semantic-lung-feature-level-2"></a>
+-
+-### LEVEL 2 · 입력 변환·분리 모델·특징 블러의 차이
+-
+-원본 사진 →입력 변환 →edge →cloud의 경로와 원본 사진 →edge →특징 블러 →cloud의 경로를 비교합니다.
+-
+-채널은 서로 다른 특징 반응층이고 depthwise 연산은 각 채널을 따로 흐립니다.
+-
+-decoder는 특징에서 사진을 다시 만드는 별도 모형이므로 분류 점수와 복원 점수를 구분합니다.
+-
+-| 조건·자료 | 의미와 확인 방법 |
+-| --- | --- |
+-| <a id="layout18-table-6-row-1"></a> 입력 변환 | 블러는 PIL GaussianBlur이며 σ0은 복사합니다.<br>블록은 seed 순 열로 위치를 바꾸고 내부 픽셀을 유지하며 영상보다 작지 않은 블록은 복사합니다.<br>조합은 Block10×Blur10 =100이며 Block 뒤 Blur입니다. |
+-| <a id="layout18-table-6-row-2"></a> 분리 경계 | edge/cloud는 ResNet50 pool1_pool 경계의 모듈을 동일 TensorFlow 프로세스에서 연결한 코드입니다.<br>실제 원격 전송 구현이 아닙니다. |
+-| <a id="layout18-table-6-row-3"></a> 특징 변환 | Stage1은 edge →FeatureGaussianBlur →cloud입니다.<br>채널별 고정 Gaussian 커널을 depthwise_conv2d로 적용합니다. σ32·64·128·256은 전역 평균 분기이며 REUSE_COLLAPSED_RESULTS 기본 경로는 σ32 결과를 64·128·256에 재사용합니다. |
+-| <a id="layout18-table-6-row-4"></a> 별도 분석 | 채널 평균 특징맵을 각각 정규화한 단일 SSIM 점수·cosine·클래스 분리 도와 선택 decoder의 PSNR/SSIM을 봅니다. decoder는 AdamW lr5e-4·weight decay1e-5·MAE이며 Conv2D import/정의 확인이 필요합니다. |
+-
+-
+-<a id="semantic-lung-tools-level-2"></a>
+-
+-### LEVEL 2 · 자료 차수의 수정 도구와 소규모 계산
+-
+-같은 설정으로 맞추는 비교와 SSIM/PSNR을 맞추는 비교는 목적이 다릅니다.
+-
+-전자는 학습 조건을 맞추고 후자는 영상 유사도가 비슷한 변환 강도를 찾습니다.
+-
+-자료 2차는 이 노트북을 생성/수정하며 3차는 작은 입력으로 계산 경로를 점검하고 4차는 원고와 코드를 연결합니다.
+-
+-| 조건·자료 | 의미와 확인 방법 |
+-| --- | --- |
+-| <a id="layout18-table-7-row-1"></a> 자료 1차 | 블록·블러 각각 rebuilt·same_settings·metric_matched의 여섯 노트북입니다. metric_matched는 블록 평균 SSIM/PSNR에 맞는 sigma를 탐색하며 batch4/8·epoch·SWA가 변형별로 다릅니다.<br>보조 도구는 지정 노트북을 다시 씁니다. |
+-| <a id="layout18-table-7-row-2"></a> 자료 2차 | align_experiment_methods.mjs는 GPU 모니터 필드/그래프 호환을 맞추고 build_block_blur_notebook.mjs는 Blur 사본에서 Block →Blur100 조합을 만듭니다. replaceOrThrow는 대상 문자 열 누락 시 중단하고 rollback_original_notebooks.mjs는 보관본/지정 셀을 복원합니다.<br>Node.js와 실제 입력·출력 경로가 필요합니다. |
+-| <a id="layout18-table-7-row-3"></a> 자료 3차 | 512·seed42의 3장 입력, Block512·32/Blur σ0·2/조합 4의 8 조건입니다.<br>Privacy Score =((1 −SSIM)/2)×100이며 PSNR은 별도 참고 값입니다. long·방법 요약·조합 pivot·best_conditions의 4CSV가 있습니다.<br>항등 조건 0, Block32와 B32_S0의 35.3667978… 은 3장 계산 확인 값입니다. |
+-| <a id="layout18-table-7-row-4"></a> 자료 4차 | 자료 차수/4차/코드의 학습·MS-SSIM·도표코드를 19쪽 원고와 연결합니다. pareto_scatter.ipynb는 0바이트로 실행 내용이 없습니다.<br>소규모 SSIM 표와 원고 1,097장 MS-SSIM을 섞지 않습니다. |
+-
+-
+-<a id="semantic-lung-legacy-level-2"></a>
+-
+-### LEVEL 2 · 초기 조직영상 앱과 추가 학습 코드
+-
+-화면은 업로드→크기 조정→정규화→모델 확률→문자/원형 그래프로 이어집니다.
+-
+-학습 셀의 모델과 클래스 구성이 화면과 맞아야 출력을 올바르게 해석할 수 있습니다.
+-
+-유사도와 정확도를 뒤집은 security 표현은 계산식의 의미가 다릅니다.
+-
+-| 조건·자료 | 의미와 확인 방법 |
+-| --- | --- |
+-| <a id="layout18-table-8-row-1"></a> 초기 화면 | Streamlit이 업로드 영상을 224×224·255로 나눔·배치 차원 추가 후 Model.h5의 대장선암/대장 정상/폐선암/폐 정상/폐 편평상피암 5 라벨 확률을 텍스트와 원형 그래프로 보입니다.<br>Train.ipynb는 MobileNetV2 3 클래스·224·batch16·10epoch여서 모델 대응을 따로 확인합니다. |
+-| <a id="layout18-table-8-row-2"></a> 추가셀 | Train.ipynb 셀 0은 조직 영상 5 클래스, 셀 1·2는 EfficientNetV2-S CT 블록/블러, 셀 3~5는 MobileNetV2/풀링비교입니다.<br>코드별 입력224/512와 클래스 수를 확인합니다. |
+-| <a id="layout18-table-8-row-3"></a> 계산과 제약 | SSIM·PSNR·MS-SSIM·DSSIM 변형과 저장 분류 JSON/유사도 CSV를 그리는 코드를 구분합니다. 100 −accuracy·특징 수 비율 security는 공격 저항성 실측이 아니며 첫 학습 셀 끝의 Markdown 백틱·문법·사 본별 설정을 확인합니다. |
+-
+-
+-<a id="semantic-lung-conv1-level-2"></a>
+-
+-### LEVEL 2 · Conv1 실험의 분할·수치·공개 차수
+-
+-원본 중복/유사 그룹→학습·검증·시험 분리→학습 쪽 온라인 증강→Conv1 특징 블러→분류로 이어집니다.
+-
+-조기 종료는 검증이 개선되지 않으면 멈추는 정책이고 최저 손실 모델 선택은 어느 가중치를 쓸지 정하는 다른 판단입니다.
+-
+-두 정책을 분리해야 중단 시점과 좋은 모델을 혼동하지 않습니다.
+-
+-| 조건·자료 | 의미와 확인 방법 |
+-| --- | --- |
+-| <a id="layout18-table-9-row-1"></a> 분류와 표본 | OK =양성 + 정상, NG =악성이며 클래스당 5,000은 학습 온라인 표본 수입니다.<br>원본 환자 ID가 없어 영상 단위 예비 실험입니다.<br>원본/환자/증강 표본 수를 구분합니다. |
+-| <a id="layout18-table-9-row-2"></a> 공개 2차 변경 | 최대 35 →100회·조기 종료 7 →15회·절대 개선량 0.0001과 최저 손실 선택 분리, Adam →AdamW·lr0.00008 →0.00003·weight decay0.0001입니다.<br>검증 미개선 4회 다음 미개선에서 lr0.5 배·하한 0.000001, batch2 →8로 epoch당 갱신 5000 →1250입니다. |
+-| <a id="layout18-table-9-row-3"></a> 그룹·평가 | 완전 중복에 64px 회색조 RMSE ≤5 유사 그룹을 더합니다.<br>그룹은 환자 ID가 아닙니다.<br>FP32 평가·FP64 손실·로짓 순위 AUC/AP와 optimizer/scheduler/RNG 재개를 구분합니다. |
+-| <a id="layout18-table-9-row-4"></a> 당시 구현 검사 | 공개 1차 단위/통합 33개·reader/writer500회·BF16 512 배치 연결, 공개 2차 43개·실제 batch8 BF16 학습 20번·검증 164장 연결은 전체 학습 성능이 아닙니다.<br>당시 분할은 학습 769(84·292·393), 검증/시험 각 164(18·62·84), 원본 1097·완전 중복 그룹 1054·유사 그룹 820·최대 26장입니다. |
+-| <a id="layout18-table-9-row-5"></a> 공개 범위 | 설정 예제·코드·글꼴/라이선스는 공개하고 의료 영상·특징맵 PNG·영상별 목록·가중치·운영 로그·접속 정보·개인 계획서는 포함하지 않습니다. source_class는 원본 범주 폴더 라벨이며 병원/환자/스캐너 ID가 아닙니다. |
+-
+-
+-<a id="semantic-lung-view-level-2"></a>
+-
+-### LEVEL 2 · 단계별 특징맵과 강도 선택 화면
+-
+-완료 체크포인트 →단계별 특징 추출 →18장 묶음 검사 →인증된 화면 표시로 이어집니다.
+-
+-그림의 패널은 각기 다른 채널을 보여 주고 자체 색 범위를 쓰므로 색만으로 강도를 비교하면 안 됩니다.
+-
+-강도 선택·실행 식별자·응답 순서를 함께 관리해야 사진과 숫자가 다른 실행에서 섞이지 않습니다.
+-
+-| 조건·자료 | 의미와 확인 방법 |
+-| --- | --- |
+-| <a id="layout18-table-10-row-1"></a> 공개 3차 | 실제 학습 2차의 시각화 소프트웨어입니다.<br>원본 +σ1·2·4·8·16·32·64·128·256의 10 조건 ×3원본 범주 × 입력/Conv1 블러 직후/잔차 묶음 1~4의 6 단계 =180PNG이며 조건당 18장입니다. |
+-| <a id="layout18-table-10-row-2"></a> 패널과 조건 | 채널 평균·채널 최대·균등 선택 8 채널의 10 패널입니다.<br>Conv1은 64 채널이고 후속 단계의 공간/채널 수가 다릅니다.<br>패널별 최소/최대 정규화이므로 같은 색을 같은 수치로 비교하지 않습니다.<br>완료 최적 체크포인트·CPU FP32 추론과 학습 정밀도를 구분합니다. |
+-| <a id="layout18-table-10-row-3"></a> 도구·보안 | 생성 도구의 --experiment-root·--output-root·--reference-root·--run-id를 실제 값으로 지정합니다.<br>학습 분할의 범주별 상대 경로 정렬 첫 원본을 선택하며 대표성을 보장하지 않습니다. 180 경로·조건 18장·run/원본/체크포인트 해시·유한 텐서·이미지 크기를 대조하고 원본 경로·인증 정보는 응답에 넣지 않습니다. |
+-| <a id="layout18-table-10-row-4"></a> 공개 4차 | 학습 2차용 로컬 화면 수정 3차를 공개 4차로 보존했습니다.<br>사진·곡선·시험 수치가 같은 강도로 바뀌고 3초 갱신·테마·화면 크기 변경에도 선택을 유지합니다.<br>빠른 0 →256 →0의 늦은 응답을 버리고 run 전환 시 이전 수치를 비웁니다. |
+-| <a id="layout18-table-10-row-5"></a> API와 표시 | 읽기 전용 인증 API /api/sigma-results/<강도>는 10 강도·경계·크기·run·수치타입/유한성/범위를 검사합니다.<br>미완료/누락/타 run/오류는 대기/미측정입니다.<br>공개 4차의 백분율 소수 둘째 자리 버림 기록과 공개 5차의 첫째 자리 반올림·원비율/정답 수 조회는 시점이 다릅니다. |
+-| <a id="layout18-table-10-row-6"></a> 당시 검사 | 공개 4차 당시 전체 52개(대시보드 25개)·Node 문법·지연 응답 회귀·실제 10 강도 응답 대조 기록입니다.<br>초기 모의 DOM 누락 등 2 실패와 후속 중첩 객체 결함 검토를 보존합니다.<br>소프트웨어 검사는 임상 성능이나 학습 완료가 아닙니다. |
+-
+-
+-<a id="semantic-lung-fixed100-level-2"></a>
+-
+-### LEVEL 2·고정 100회와 관찰용 조기 종료 비교
+-
+-같은 입력·분할·초기값·학습 경로를 유지해 종료 정책 차이를 보는 비교입니다.
+-
+-검증 손실은 모델 선택에 쓰고 시험 자료는 완료 뒤 두 모델을 읽는 데 씁니다.
+-
+-기준 manifest는 어떤 원본과 분할을 썼는지 묶는 기록이며 해시로 파일 일치를 확인합니다.
+-
+-| 조건·자료 | 의미와 확인 방법 |
+-| --- | --- |
+-| <a id="layout18-table-11-row-1"></a> 차수와 정책 | 실제 실험 4차를 공개 5차로 보존합니다.<br>원본/분할·모델·seed·학습 증강·클래스당 5000·batch·AdamW·val_loss 학습률 감소는 유지하고 10 강도 각 100회까지 학습하며 실제 조기 종료는 끄고 관찰만 합니다. |
+-| <a id="layout18-table-11-row-2"></a> 선택과 재개 | 기존 정책이 멈췄을 첫 회차와 그때까지 최저 검증 모델, 전체 100회 최저 검증 모델을 같은 시험 자료로 비교합니다.<br>같은 학습 경로의 앞부분/전체에서 고른 모델이며 관찰 상태·가중치·optimizer·scheduler·RNG를 재개 시 보존합니다. |
+-| <a id="layout18-table-11-row-3"></a> 필수 입력 | expected_reference_manifest·expected_reference_manifest_sha256·expected_reference_records_sha256를 자신의 기준 manifest로 채워야 합니다.<br>예제에는 실제 식별 해시가 없어 그대로 실행할 수 없으며 원본 목록/정확한 분할이 불일치하면 중단합니다. |
+-| <a id="layout18-table-11-row-4"></a> 표시와 한계 | 기본 백분율은 첫째 자리 반올림이며 원비율·전체 백분율·정답 수를 펼쳐 100.0% 반올림과 전부 정답을 구분합니다.<br>결과 API는 혼동 행렬/정답 수/정확도 일관성도 대조합니다.<br>시험셋 재사용의 탐색 비교이며 새 독립 임상 검증·전 조건 학습 완료를 주장하지 않습니다. |
+-
+-
+-<!-- semantic-explanation17:end -->
+-
+-[프로젝트 전체 구성과 공통 설정](../../README.md)
+-
+-<a id="facts-section-0"></a><a id="facts-section-1"></a><a id="facts-section-2"></a><a id="facts-section-3"></a><a id="facts-section-4"></a><a id="layout18-table-14-row-1-field-1"></a><a id="layout18-table-14-row-2-field-1"></a><a id="layout18-table-14-row-3-field-1"></a><a id="layout18-table-14-row-4-field-1"></a><a id="layout18-table-14-row-5-field-1"></a><a id="layout18-table-14-row-6-field-1"></a><a id="layout18-table-14-row-7-field-1"></a><a id="layout18-table-14-row-8-field-1"></a><a id="layout18-table-14-row-9-field-1"></a><a id="layout18-table-14-row-10-field-1"></a><a id="layout18-table-14-row-11-field-1"></a><a id="layout18-table-14-row-12-field-1"></a><a id="layout18-table-14-row-13-field-1"></a><a id="layout18-table-14-row-14-field-1"></a><a id="layout18-table-14-row-15-field-1"></a><a id="layout18-table-14-row-16-field-1"></a><a id="layout18-table-14-row-17-field-1"></a><a id="facts-section-5"></a><a id="facts-section-6"></a><a id="layout18-table-15-row-1"></a><a id="layout18-table-15-row-2"></a><a id="layout18-table-15-row-3"></a><a id="layout18-table-15-row-4"></a><a id="layout18-table-15-row-5"></a><a id="facts-section-7"></a><a id="facts-section-8"></a><a id="layout18-table-19-row-1"></a><a id="layout18-table-19-row-2"></a><a id="layout18-table-19-row-3"></a><a id="layout18-table-19-row-4"></a><a id="layout18-table-19-row-5"></a><a id="layout18-table-19-row-6"></a><a id="facts-section-9"></a><a id="facts-section-10"></a><a id="facts-section-11"></a><a id="layout18-table-20-row-1"></a><a id="layout18-table-20-row-2"></a><a id="layout18-table-20-row-3"></a><a id="layout18-table-20-row-4"></a><a id="layout18-table-20-row-5"></a><a id="layout18-table-20-row-6"></a><a id="layout18-table-20-row-7"></a><a id="layout18-table-20-row-8"></a><a id="layout18-table-20-row-9"></a><a id="layout18-table-20-row-10"></a><a id="facts-section-12"></a><a id="facts-section-13"></a><a id="facts-section-14"></a><a id="layout18-table-28-row-1"></a><a id="layout18-table-28-row-2"></a><a id="layout18-table-28-row-3"></a><a id="layout18-table-28-row-4"></a><a id="layout18-table-31-row-1"></a><a id="layout18-table-31-row-2"></a><a id="layout18-table-31-row-3"></a><a id="layout18-table-31-row-4"></a><a id="layout18-table-34-row-1"></a><a id="layout18-table-34-row-2"></a><a id="layout18-table-34-row-3"></a><a id="layout18-table-34-row-4"></a><a id="layout18-table-37-row-1"></a><a id="layout18-table-37-row-2"></a><a id="layout18-table-37-row-3"></a><a id="layout18-table-37-row-4"></a><a id="layout18-table-40-row-1"></a><a id="layout18-table-40-row-2"></a><a id="layout18-table-40-row-3"></a><a id="layout18-table-40-row-4"></a><a id="layout18-table-40-row-5"></a><a id="layout18-table-40-row-6"></a><a id="layout18-table-40-row-7"></a><a id="layout18-table-42-row-1"></a><a id="layout18-table-42-row-2"></a><a id="layout18-table-42-row-3"></a><a id="layout18-table-42-row-4"></a><a id="layout18-table-42-row-5"></a><a id="layout18-table-42-row-6"></a><a id="layout18-table-43-row-1"></a><a id="layout18-table-43-row-2"></a><a id="layout18-table-43-row-3"></a><a id="layout18-table-43-row-4"></a><a id="layout18-table-43-row-5"></a><a id="layout18-table-43-row-6"></a><a id="layout18-table-43-row-7"></a><a id="layout18-table-45-row-1"></a><a id="layout18-table-45-row-2"></a><a id="layout18-table-45-row-3"></a><a id="layout18-table-45-row-4"></a><a id="layout18-table-45-row-5"></a><a id="layout18-table-45-row-6"></a><a id="layout18-table-45-row-7"></a><a id="layout18-table-46-row-1"></a><a id="layout18-table-46-row-2"></a><a id="layout18-table-46-row-3"></a><a id="layout18-table-46-row-4"></a><a id="layout18-table-46-row-5"></a><a id="layout18-table-46-row-6"></a><a id="layout18-table-46-row-7"></a><a id="layout18-table-48-row-1"></a><a id="layout18-table-48-row-2"></a><a id="layout18-table-48-row-3"></a><a id="layout18-table-48-row-4"></a><a id="layout18-table-48-row-5"></a><a id="layout18-table-48-row-6"></a><a id="layout18-table-49-row-1"></a><a id="layout18-table-49-row-2"></a><a id="layout18-table-49-row-3"></a><a id="layout18-table-49-row-4"></a><a id="layout18-table-49-row-5"></a><a id="layout18-table-49-row-6"></a><a id="layout18-table-49-row-7"></a><a id="layout18-table-51-row-1"></a><a id="layout18-table-51-row-2"></a><a id="layout18-table-51-row-3"></a><a id="layout18-table-51-row-4"></a><a id="layout18-table-51-row-5"></a><a id="layout18-table-51-row-6"></a><a id="layout18-table-51-row-7"></a><a id="layout18-table-51-row-8"></a><a id="layout18-table-51-row-9"></a><a id="layout18-table-52-row-1"></a><a id="layout18-table-52-row-2"></a><a id="layout18-table-52-row-3"></a><a id="layout18-table-52-row-4"></a><a id="layout18-table-52-row-5"></a><a id="layout18-table-52-row-6"></a><a id="layout18-table-52-row-7"></a><a id="layout18-table-54-row-1"></a><a id="layout18-table-54-row-2"></a><a id="layout18-table-54-row-3"></a><a id="layout18-table-54-row-4"></a><a id="layout18-table-54-row-5"></a><a id="layout18-table-54-row-6"></a><a id="layout18-table-54-row-7"></a><a id="layout18-table-54-row-8"></a><a id="layout18-table-55-row-1"></a><a id="layout18-table-55-row-2"></a><a id="layout18-table-55-row-3"></a><a id="layout18-table-55-row-4"></a><a id="layout18-table-55-row-5"></a><a id="layout18-table-55-row-6"></a><a id="layout18-table-55-row-7"></a><a id="layout18-table-57-row-1"></a><a id="layout18-table-57-row-2"></a><a id="layout18-table-57-row-3"></a><a id="layout18-table-57-row-4"></a><a id="layout18-table-57-row-5"></a><a id="layout18-table-57-row-6"></a><a id="layout18-table-57-row-7"></a><a id="layout18-table-58-row-1"></a><a id="layout18-table-58-row-2"></a><a id="layout18-table-58-row-3"></a><a id="layout18-table-58-row-4"></a><a id="layout18-table-58-row-5"></a><a id="layout18-table-58-row-6"></a><a id="layout18-table-58-row-7"></a><a id="layout18-table-58-row-8"></a><a id="layout18-table-60-row-1"></a><a id="layout18-table-60-row-2"></a><a id="layout18-table-60-row-3"></a><a id="layout18-table-60-row-4"></a><a id="layout18-table-60-row-5"></a><a id="layout18-table-60-row-6"></a><a id="layout18-table-60-row-7"></a><a id="layout18-table-60-row-8"></a><a id="layout18-table-60-row-9"></a><a id="layout18-table-61-row-1"></a><a id="layout18-table-61-row-2"></a><a id="layout18-table-61-row-3"></a><a id="layout18-table-61-row-4"></a><a id="layout18-table-64-row-1"></a><a id="layout18-table-64-row-2"></a><a id="layout18-table-64-row-3"></a><a id="layout18-table-64-row-4"></a>
+-
+-
+-<!-- independent-privacy-publication:start -->
+-
+-## LEVEL 2·실제 8차·독립 학습과 제안 점수
+-
+-학습 조건과 공격 조건을 분리해야 숫자의 의미를 읽을 수 있습니다. 8차는 열 강도에 맞춰 학습하는 실험이며 7차의 고정 모델 평가와 직접 같은 실험이라고 부르지 않습니다.
+-
+-| 차수 | 동작·현재 결과 | 자료 · 상세 · 직전 비교 |
+-| --- | --- | --- |
+-| 실제 8차 | 열 강도 각각 100회 → 분류·공격 완료 → 다음 강도. σ0 학습 중·분류 성적과 점수 미측정 | [자료](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/8%EC%B0%A8) · [상세](../../docs/revisions/conv1-okng-round8.md#user-content-reading-level-2) · [직전 비교](../../docs/revision-diffs/conv1-okng-round8.md) |
+-
+-첫 합성곱이 고정되어 있으므로 후단 분류기가 강도별로 다르게 학습해도 같은 강도의 전송 특징은 같을 수 있습니다. 분류 정확도가 달라졌다고 공격 점수도 반드시 달라지지는 않습니다. 버전은 **gallery-residual-v1**이며 표준 지표·문헌상 신규성·차등 프라이버시 보장을 검증한 상태가 아닙니다.
+-
+-점수는 **gallery-residual-v1**, 알려진 인코더·원본 후보 모음에서의 연구용 잔여 척도입니다.
+-
+-높을수록 이 공격에서 되찾기 어렵다는 뜻이며 개인 정보 보호 확률이나 표준·문헌상 신규성·임상 보장이 아닙니다.
+-
+-실측 0점은 그대로 표시하고 미완료·오류는 숫자로 채우지 않습니다.
+-
+-같은 강도의 곡선·정확도·점수·그림을 함께 읽고 원비율·정답 수·분모를 확인합니다.
+-
+-[이번 공개 변경 기록](../../docs/changes/2026-11-20-%EA%B0%95%EB%8F%84%EB%B3%84%EB%8F%85%EB%A6%BD%ED%95%99%EC%8A%B5%EA%B3%BC%EC%A0%9C%EC%95%88%EC%A0%90%EC%88%98.md) · [전체 공개 비교](../../docs/changes/2026-11-20-%EA%B0%95%EB%8F%84%EB%B3%84%EB%8F%85%EB%A6%BD%ED%95%99%EC%8A%B5%EA%B3%BC%EC%A0%9C%EC%95%88%EC%A0%90%EC%88%98-%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md)
+-
+-<!-- independent-privacy-publication:end -->
+-
+-
+-## 새 SCI 준비 구현 · 실제17차
+-
+-| 차수 | 방법 | 같은 수준 설명 |
+-|---|---|---|
+-| 17차 | 새 LUNA25 환자 분할·결절 ROI·20강도 독립학습·실제 특징 전송 | [LEVEL 2](../revisions/conv1-okng-round17.md#user-content-reading-level-2) |
+-
+-현재 코드·자료 준비 단계이며 실측 GPU 결과는 아직 없습니다. 무증강873결절 시험과 반복 생성2,000행 보조 시험을 구분합니다.
++<!-- language-choice:start -->
++
++| 차수 | 같은 수준 설명 |
++|---|---|
++| 12차 | [Read](../../Conv1%20블러%20OK-NG%20실험/12차/docs/차수설명.md#user-content-reading-level-2) |
++| 13차 | [Read](../../Conv1%20블러%20OK-NG%20실험/13차/docs/차수설명.md#user-content-reading-level-2) |
++| 16차 | [Read](../../Conv1%20블러%20OK-NG%20실험/16차/docs/차수설명.md#user-content-reading-level-2) |
++
++🔵 **한국어** · [English overview](../../en/README.md)
++<!-- language-choice:end -->
++
++# Lung-CT-Privacy-Project — LEVEL 2 - Explorer
++
++<details>
++<summary>다른 읽기 수준 선택</summary>
++
++| 읽기 수준 | 설명의 초점 |
++| --- | --- |
++| [LEVEL 1 · Beginner](%EB%A0%88%EB%B2%A81.md) | 목적과 동작부터 |
++| LEVEL 2 · Explorer 현재 | 구성과 연결 원리 |
++| [LEVEL 3 · Practitioner](%EB%A0%88%EB%B2%A83.md) | 준비·실행·결과 확인 |
++| [LEVEL 4 · Advanced](%EB%A0%88%EB%B2%A84.md) | 구현·설계·실패 처리 |
++| [LEVEL 5 · Expert](%EB%A0%88%EB%B2%A85.md) | 근거·프로토콜·한계 검토 |
++
++</details>
++
++[같은 수준 프로필](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨2.md) · [저장소 첫 화면](../../README.md)
++
++<!-- fixed-model-publication-20261120:start -->
++
++<a id="level-2실제-5차-복구6차-진단7차-고정-모델"></a>
++
++## 실제 5차 복구·6차 진단·7차 고정 모델
++
++적응 학습과 **고정 모델**의 입력 변화는 서로 다른 질문에 답합니다.
++
++강도별 학습은 남은 특징에 맞춰 분류기가 적응한 결과입니다.
++
++고정 모델 평가는 같은 학습 가중치에서 블러 강도만 바뀐 영향입니다.
++
++6차는 기존 모델을 이용한 진단,7차는 ImageNet 초기값부터 새로 통제한 실험으로 구분합니다.
++
++기존 공개 1~5차와 실제 실험 번호는 다른 축입니다.
++
++공개 3차는 학습 2차의 특징 그림 소프트웨어, 공개 4차는 로컬 3차의 선택 화면 수리, 공개 5차는 실제 4차의 고정 100회 코드입니다.
++
++기존 번호·원문은 보존하고 실제 5차 복구를 별도 이름으로 추가했습니다.
++
++실제 3차는 새 학습 실험이 아니라 학습 2차의 화면 수리라는 뜻입니다.
++
++| 실제 차수 | 핵심 변경 | 자료 · 상세 · 직전 비교 |
++| --- | --- | --- |
++| 실제 1차 | 35회 상한·완전 중복 분리의 첫 예비 실험 | [자료](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/1%EC%B0%A8) · [상세](../../docs/revisions/conv1-okng-round1.md#user-content-reading-level-2) · [직전 비교](../revision-diffs/conv1-okng-round1-%EC%97%B4%EB%9E%8C.md) |
++| 실제 2차 | 100회 상한·유사 그룹·정밀 평가 보완 | [자료](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/2%EC%B0%A8) · [상세](../../docs/revisions/conv1-okng-round2.md#user-content-reading-level-2) · [직전 비교](../revision-diffs/conv1-okng-round2-%EC%97%B4%EB%9E%8C.md) |
++| 실제 3차·학습 2차 화면 수리 | 학습 2차의 강도 선택 화면 수정·새 학습 없음 | [자료](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/4%EC%B0%A8) · [상세](../../docs/revisions/conv1-okng-round4.md#user-content-reading-level-2) · [직전 비교](../revision-diffs/conv1-okng-round4-%EC%97%B4%EB%9E%8C.md) |
++| 실제 4차 | 강도마다 100회 학습·관찰용 종료 모델 비교 | [자료](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/5%EC%B0%A8) · [상세](../../docs/revisions/conv1-okng-round5.md#user-content-reading-level-2) · [직전 비교](../revision-diffs/conv1-okng-round5-%EC%97%B4%EB%9E%8C.md) |
++| 실제 5차 | 과학 조건을 유지한 학습 상태 보존과 복구 | [자료](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/%EC%8B%A4%EC%A0%9C5%EC%B0%A8_%ED%95%99%EC%8A%B5%EB%B3%B5%EA%B5%AC) · [상세](../../docs/revisions/conv1-actual-round5-recovery.md#user-content-reading-level-2) · [직전 비교](../../docs/revision-diffs/conv1-actual-round5-recovery.md) |
++| 실제 6차 | 블러 수식·적응 학습·고정 모델 차이 진단 | [자료](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/6%EC%B0%A8) · [상세](../../docs/revisions/conv1-okng-round6.md#user-content-reading-level-2) · [직전 비교](../../docs/revision-diffs/conv1-okng-round6.md) |
++| 실제 7차 | 새 σ0 모델 한 개 고정·열 강도 추가 학습 없이 평가 | [자료](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/7%EC%B0%A8) · [상세](../../docs/revisions/conv1-okng-round7.md#user-content-reading-level-2) · [직전 비교](../../docs/revision-diffs/conv1-okng-round7.md) |
++
++실제 6차는 기존 5차 모델과 같은 test 164장을 읽은 탐색 진단이고, 실제 7차는 새 ImageNet 초기값으로 시작한 별도 실험입니다.
++
++2026-11-20 공개 기록 시점에 7차는 학습 진행 중이며 최종 시험 결과는 미측정입니다.
++
++6차 수치를 7차의 빈 결과에 채우지 않습니다.
++
++[6차의 집계 원비율](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/6%EC%B0%A8/%EA%B2%B0%EA%B3%BC/%EC%A7%91%EA%B3%84_%EC%9B%90%EA%B0%92.json)에서는 분모와 정답 수를 함께 확인합니다.
++
++백분율 요약은 소수 첫째 자리 반올림이며 원비율을 바꾸지 않습니다.
++
++원영상·영상별 목록·가중치·운영 기록은 공개하지 않습니다.
++
++<!-- fixed-model-publication-20261120:end -->
++
++<a id="guide-intro"></a>
++
++## 프로젝트 소개
++
++입력 변형 연구 1·2, 특징 블러 Stage 1, Conv1 OK/NG 예비실험을 구분합니다.
++
++블러는 무늬를 부드럽게 하고 블록 재배열은 위치를 섞습니다.
++
++분류 정확도와 유사도 기반 Privacy Score는 서로 다른 양을 측정합니다.
++
++
++<a id="guide-problem"></a>
++
++## 문제와 주요 기능
++
++이전 연구는 정상·양성·악성 3분류, Conv1은 OK/NG 이진 분류입니다.
++
++| 원본 범주 | 영상 수 |
++| --- | --- |
++| 양성 | 120장 |
++| 정상 | 416장 |
++| 악성 | 561장 |
++| 전체 | **1,097장** |
++
++클래스당 매 epoch 5,000표본은 반복·온라인 증강이며 독립 영상 5,000장이 아닙니다.
++
++<a id="guide-flow"></a>
++
++## 입력·처리·출력
++
++| 확인 대상 | 설명 |
++| --- | --- |
++| 연구 1 입력 | 연구 1은 512×512 입력에 두 변환을 각각 적용해 정확도·ROC-AUC·혼동 행렬을 봅니다. |
++| 연구 2 조합 | 연구 2는 Blur →Block·Block →Blur 조합과 입력 MS-SSIM을 비교합니다. |
++| Conv1 특징 | Conv1은 첫 합성곱 특징을 바꾼 뒤 분류합니다. |
++
++<a id="guide-practice"></a>
++
++## 실험과 사용 흐름
++
++| 확인 대상 | 설명 |
++| --- | --- |
++| 조건별 그림 | 대표 CT 3 범주와 6 단계에서 조건별 PNG 18개를 만듭니다. |
++| 10조건 완료 시 | 원본 포함 10 조건이 끝나면 180개입니다. |
++| 패널 구성 | 평균·최댓값·개별 8 채널의 총 10 패널은 특징 반응을 보여 줍니다. |
++
++<a id="guide-results"></a>
++
++## 관측 결과와 해석
++
++연구 2의 원고 보고값입니다.
++
++| 입력 조건 | 보고 정확도 |
++| --- | --- |
++| 원본 | **98.17%** |
++| Block256 +sigma0 | 98.17% |
++
++Block256 +sigma0의 Privacy Score는 **49.65점**입니다.
++
++유사도 점수는 복원 공격 성공률이 아닙니다.
++
++연구 1과 모델·조건이 달라 차이의 원인을 하나로 확정하지 않습니다.
++
++<a id="guide-architecture"></a>
++
++## 구현과 핵심 파일
++
++| 확인 대상 | 설명 |
++| --- | --- |
++| 연구 모델 | ResNet50·EfficientNetV2-S 연구와 Conv1 실행 묶음을 구분합니다. |
++| 조회와 표시 | dashboard.py는 인증된 결과 조회, 웹 파일은 강도 선택과 사진·곡선 표시를 맡습니다. |
++| 응답 범위 | 원본·가중치·영상별 목록을 응답에 노출하지 않습니다. |
++
++<a id="guide-paper"></a>
++
++## 실제 논문과 원고
++
++| 확인 대상 | 설명 |
++| --- | --- |
++| 자료의 종류 | 전체 차수에는 논문·보관 폴더·실험 노트북·Conv1 코드가 있습니다. |
++| 번호의 의미 | 폴더 번호를 논문 연구 번호로 읽지 않습니다. |
++| 당시 조건 | 실제 원고·자료·직전 전체 비교에서 당시 조건을 확인합니다. |
++
++<a id="guide-limits"></a>
++
++## 조건·실패·미검증 한계
++
++| 확인 대상 | 설명 |
++| --- | --- |
++| 예비실험 제약 | 영상 단위 예비실험의 한계, 조건별 학습·결과 재사용, 입력과 특징의 다른 점수 정의를 함께 읽습니다. |
++| 준비와 완료 | 새 종료 정책 실험의 준비와 완료도 구분합니다. |
++
++## 전체 차수
++
++차수는 아래의 실제 자료 구분을 따릅니다.
++
++설명은 현재 선택한 수준으로 열리며, 자료 폴더와 당시 전체 비교도 함께 확인할 수 있습니다.
++
++| 차수·단계 | 같은 수준 설명 | 자료 폴더 | 직전 비교·구성 |
++| --- | --- | --- | --- |
++| 연구 1 · 하계 EfficientNetV2-S | [LEVEL 2 - Explorer](../revisions/study-1.md#user-content-reading-level-2) | [자료](../../%EB%85%BC%EB%AC%B8) | [전체 비교](../revision-diffs/study-1-%EC%97%B4%EB%9E%8C.md) |
++| 연구 2 · ResNet50 후속 원고 | [LEVEL 2 - Explorer](../revisions/study-2.md#user-content-reading-level-2) | [자료](../../%EB%85%BC%EB%AC%B8) | [전체 비교](../revision-diffs/study-2-%EC%97%B4%EB%9E%8C.md) |
++| 1차 | [LEVEL 2 - Explorer](../revisions/folder-1.md#user-content-reading-level-2) | [자료](../../1%EC%B0%A8) | [전체 비교](../revision-diffs/folder-1-%EC%97%B4%EB%9E%8C.md) |
++| 폴더 2차 | [LEVEL 2 - Explorer](../revisions/folder-2.md#user-content-reading-level-2) | [자료](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/2%EC%B0%A8) | [전체 비교](../revision-diffs/folder-2-%EC%97%B4%EB%9E%8C.md) |
++| 폴더 3차 | [LEVEL 2 - Explorer](../revisions/folder-3.md#user-content-reading-level-2) | [자료](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/3%EC%B0%A8/tables) | [전체 비교](../revision-diffs/folder-3-%EC%97%B4%EB%9E%8C.md) |
++| 폴더 4차 | [LEVEL 2 - Explorer](../revisions/folder-4.md#user-content-reading-level-2) | [자료](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/4%EC%B0%A8/%EC%BD%94%EB%93%9C) | [전체 비교](../revision-diffs/folder-4-%EC%97%B4%EB%9E%8C.md) |
++| 블러·2차 실험 | [LEVEL 2 - Explorer](../revisions/experiment-6.md#user-content-reading-level-2) | [자료](../../%EB%B8%94%EB%9F%AC/2%EC%B0%A8%20%EC%8B%A4%ED%97%98) | [전체 비교](../revision-diffs/experiment-6-%EC%97%B4%EB%9E%8C.md) |
++| 블록·2차 실험 | [LEVEL 2 - Explorer](../revisions/experiment-7.md#user-content-reading-level-2) | [자료](../../%EB%B8%94%EB%A1%9D/2%EC%B0%A8%20%EC%8B%A4%ED%97%98) | [전체 비교](../revision-diffs/experiment-7-%EC%97%B4%EB%9E%8C.md) |
++| 블록+블러 · 기본 | [LEVEL 2 - Explorer](../revisions/experiment-8.md#user-content-reading-level-2) | [자료](../../%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC) | [전체 비교](../revision-diffs/experiment-8-%EC%97%B4%EB%9E%8C.md) |
++| 블러 엣지 · 기본 | [LEVEL 2 - Explorer](../revisions/experiment-9.md#user-content-reading-level-2) | [자료](../../%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80) | [전체 비교](../revision-diffs/experiment-9-%EC%97%B4%EB%9E%8C.md) |
++| 블록 엣지 · 기본 | [LEVEL 2 - Explorer](../revisions/experiment-10.md#user-content-reading-level-2) | [자료](../../%EB%B8%94%EB%A1%9D%20%EC%97%A3%EC%A7%80) | [전체 비교](../revision-diffs/experiment-10-%EC%97%B4%EB%9E%8C.md) |
++| 블록+블러 엣지 · 기본 | [LEVEL 2 - Explorer](../revisions/experiment-11.md#user-content-reading-level-2) | [자료](../../%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80) | [전체 비교](../revision-diffs/experiment-11-%EC%97%B4%EB%9E%8C.md) |
++| 블러 스테이지 1 엣지 · 기본 | [LEVEL 2 - Explorer](../revisions/experiment-12.md#user-content-reading-level-2) | [자료](../../%EB%B8%94%EB%9F%AC%20%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80%201%20%EC%97%A3%EC%A7%80) | [전체 비교](../revision-diffs/experiment-12-%EC%97%B4%EB%9E%8C.md) |
++| 원본 실험 · 기본 | [LEVEL 2 - Explorer](../revisions/experiment-13.md#user-content-reading-level-2) | [자료](../../%EC%9B%90%EB%B3%B8%20%EC%8B%A4%ED%97%98/Lung%20Cancer) | [전체 비교](../revision-diffs/experiment-13.diff) |
++| 추가 학습모델과 실험 · 기본 | [LEVEL 2 - Explorer](../revisions/experiment-14.md#user-content-reading-level-2) | [자료](../../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98) | [전체 비교](../revision-diffs/experiment-14-%EC%97%B4%EB%9E%8C.md) |
++| 블러·1차 실험 | [LEVEL 2 - Explorer](../revisions/experiment-original-blur.md#user-content-reading-level-2) | [자료](../../%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%9F%AC/1%EC%B0%A8%20%EC%8B%A4%ED%97%98/%EB%B8%94%EB%9F%AC%201/%EB%B8%94%EB%9F%AC%EB%A7%81%20%EA%B2%B0%EA%B3%BC) | [전체 비교](../revision-diffs/experiment-original-blur.diff) |
++| 블록·1차 실험 | [LEVEL 2 - Explorer](../revisions/experiment-original-block.md#user-content-reading-level-2) | [자료](../../%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%A1%9D/1%EC%B0%A8%20%EC%8B%A4%ED%97%98/%EB%B8%94%EB%A1%9D%201/%EB%B6%88%EB%A1%9D%20%EA%B2%B0%EA%B3%BC) | [전체 비교](../revision-diffs/experiment-original-block.diff) |
++| Conv1 블러 OK-NG 실험·1차 | [LEVEL 2 - Explorer](../revisions/conv1-okng-round1.md#user-content-reading-level-2) | [자료](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/1%EC%B0%A8) | [전체 비교](../revision-diffs/conv1-okng-round1-%EC%97%B4%EB%9E%8C.md) |
++| Conv1 블러 OK-NG 실험·2차 | [LEVEL 2 - Explorer](../revisions/conv1-okng-round2.md#user-content-reading-level-2) | [자료](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/2%EC%B0%A8) | [전체 비교](../revision-diffs/conv1-okng-round2-%EC%97%B4%EB%9E%8C.md) |
++| Conv1 블러 OK-NG 실험·3차 (시각화) | [LEVEL 2 - Explorer](../revisions/conv1-okng-round3.md#user-content-reading-level-2) | [자료](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/3%EC%B0%A8) | [전체 비교](../revision-diffs/conv1-okng-round3-%EC%97%B4%EB%9E%8C.md) |
++| Conv1 블러 OK-NG 실험·4차 (강도별 결과 선택) | [LEVEL 2 - Explorer](../revisions/conv1-okng-round4.md#user-content-reading-level-2) | [자료](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/4%EC%B0%A8) | [전체 비교](../revision-diffs/conv1-okng-round4-%EC%97%B4%EB%9E%8C.md) |
++| Conv1 블러 OK-NG 실험·5차 (실험 4차 고정 100회) | [LEVEL 2 - Explorer](../revisions/conv1-okng-round5.md#user-content-reading-level-2) | [자료](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/5%EC%B0%A8) | [전체 비교](../revision-diffs/conv1-okng-round5-%EC%97%B4%EB%9E%8C.md) |
++
++## 첫 화면의 모든 설명과 공통 근거
++
++아래는 기존 첫 화면의 실질 구성 전체입니다.
++
++각 항목의 개념은 이 페이지의 풀이와 연결하고, 실제 표·코드·그림·상세 조건은 원문 공통 근거에서 확인합니다.
++
++기존 전체 비교는 문장·주석·파일 단위의 작은 변화까지 보존하는 자료입니다.
++
++| 첫 화면 구성 | 이 수준의 풀이 | 원문 공통 근거 |
++| --- | --- | --- |
++| 연구 요약 | [프로젝트 소개](#guide-intro) | [전체 설명·표·그림](../../README.md#-%EC%97%B0%EA%B5%AC-%ED%95%B5%EC%8B%AC) |
++| 입력·처리·출력 | [입력·처리·출력](#guide-flow) | [전체 설명·표·그림](../../README.md#-%EC%9E%85%EB%A0%A5%EC%B2%98%EB%A6%AC%EC%B6%9C%EB%A0%A5) |
++| 논문과 최신 자료 | [실제 논문과 원고](#guide-paper) | [전체 설명·표·그림](../../README.md#-%EB%85%BC%EB%AC%B8%EA%B3%BC-%EC%B5%9C%EC%8B%A0-%EC%9E%90%EB%A3%8C) |
++| 전체 차수 | [문제와 주요 기능](#guide-problem) | [전체 설명·표·그림](../../README.md#%EF%B8%8F-%EC%B0%A8%EC%88%98%EB%B3%84-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%95%88%EB%82%B4) |
++| 연구 방법 | [프로젝트 소개](#guide-intro) | [전체 설명·표·그림](../../README.md#-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%86%8C%EA%B0%9C) |
++| 연구 단계와 보고 결과 | [관측 결과와 해석](#guide-results) | [전체 설명·표·그림](../../README.md#-%EC%97%B0%EA%B5%AC-%EB%8B%A8%EA%B3%84%EC%99%80-%EB%B3%B4%EA%B3%A0-%EA%B2%B0%EA%B3%BC) |
++| 기술과 처리 흐름 | [입력·처리·출력](#guide-flow) | [전체 설명·표·그림](../../README.md#-%EA%B8%B0%EC%88%A0%EA%B3%BC-%EC%B2%98%EB%A6%AC-%ED%9D%90%EB%A6%84) |
++| 저장소 구성 | [구현과 핵심 파일](#guide-architecture) | [전체 설명·표·그림](../../README.md#-%EC%A0%80%EC%9E%A5%EC%86%8C-%EA%B5%AC%EC%84%B1) |
++| 데이터·평가를 해석하는 방법 | [조건·실패·미검증 한계](#guide-limits) | [전체 설명·표·그림](../../README.md#-%EB%8D%B0%EC%9D%B4%ED%84%B0%ED%8F%89%EA%B0%80%EB%A5%BC-%ED%95%B4%EC%84%9D%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95) |
++| 실행 조건과 권장 확인 순서 | [실험과 사용 흐름](#guide-practice) | [전체 설명·표·그림](../../README.md#-%EC%8B%A4%ED%96%89-%EC%A1%B0%EA%B1%B4%EA%B3%BC-%EA%B6%8C%EC%9E%A5-%ED%99%95%EC%9D%B8-%EC%88%9C%EC%84%9C) |
++| 알려진 실행 문제와 점검 지점 | [실험과 사용 흐름](#guide-practice) | [전체 설명·표·그림](../../README.md#%EF%B8%8F-%EC%95%8C%EB%A0%A4%EC%A7%84-%EC%8B%A4%ED%96%89-%EB%AC%B8%EC%A0%9C%EC%99%80-%EC%A0%90%EA%B2%80-%EC%A7%80%EC%A0%90) |
++| 자료와 후속 방향 | [프로젝트 소개](#guide-intro) | [전체 설명·표·그림](../../README.md#-%EC%9E%90%EB%A3%8C%EC%99%80-%ED%9B%84%EC%86%8D-%EB%B0%A9%ED%96%A5) |
++| 최신 문서와 변경 이력 | [실제 논문과 원고](#guide-paper) | [전체 설명·표·그림](../../README.md#-%ED%98%84%EC%9E%AC-%EC%B2%A8%EB%B6%80-%EB%AC%B8%EC%84%9C) |
++| 차수별 방법과 조건 | [문제와 주요 기능](#guide-problem) | [전체 설명·표·그림](../../README.md#-%EC%97%B0%EA%B5%AC%EA%B5%AC%ED%98%84%EC%9D%98-%EC%84%B8%EB%B6%80-%ED%9D%90%EB%A6%84) |
++
++## 이어 읽기
++
++같은 난이도로 다른 프로젝트를 찾으려면 [프로필의 LEVEL 2 - Explorer](https://github.com/PUVKID/PUVKID/blob/main/docs/읽기안내/레벨2.md)를 엽니다.
++
++이 저장소 안에서는 위 전체 차수 표의 같은 수준 설명으로 이동하세요.
++
++단계별 선택표에서 깊이를 바꿀 수 있으며, LEVEL 5 아래에는 기존 상세 전체가 보존되어 있습니다.
++
++<!-- semantic-explanation17:start -->
++
++## LEVEL 2 · 조건과 절차를 상세히 읽기
++
++<a id="semantic-lung-study1-level-2"></a>
++
++### LEVEL 2 · 하계 연구의 입력 변환과 보고값
++
++EfficientNetV2-S라는 영상 분류기에 입력 변환을 각각 연결합니다.
++
++흐림은 경계를 지우고 위치 재배열은 조각 안 무늬를 남기므로 성능 변화의 양상이 달라집니다.
++
++정확도뿐 아니라 클래스별 정답 비율과 혼동 행렬을 함께 읽어 어느 범주에서 틀렸는지 확인합니다.
++
++| 조건·자료 | 의미와 확인 방법 |
++| --- | --- |
++| <a id="layout18-table-3-row-1"></a> 입력과 조건 | 512×512 CT를 Benign·Malignant·Normal로 분류합니다.<br>블러 σ0·1·2·4·8·16·32·64·128·256과 블록 512·256·128·64·32·16·8·4·2·1의 단독 조건입니다. |
++| <a id="layout18-table-3-row-2"></a> 보고값과 자료 | 3쪽 원고는 원본 92.5%, σ32 53.3%, Block32 79.2%, Block1 52.9%를 보고합니다.<br>발표 19장·대본 9 쪽·그래프 노트북은 같은 연구의 설명 자료입니다. |
++| <a id="layout18-table-3-row-3"></a> 실행의 구분 | Block512 저장 원비율 0.9291666666666667과 Blur σ0의 0.925는 다른 실행입니다.<br>그래프 재작성은 새 학습이 아니며 연구 2의 표본 세부를 연구 1에 소급하지 않습니다. |
++
++
++<a id="semantic-lung-study2-level-2"></a>
++
++### LEVEL 2 · 후속 원고의 분모·조건·점수
++
++분류 정확도는 정답 비율이고 Privacy Score는 구조 비유사도여서 같은 의미가 아닙니다.
++
++Pareto 비교는 한 쪽을 높일 때 다른 쪽을 얼마나 잃는지 보는 방법입니다.
++
++Block256 +σ0에서 흐림을 더했을 때 점수는 조금 늘고 정확도는 크게 줄었다는 원고의 절충 해석을 아래 조건별 값과 함께 읽습니다.
++
++7-fold는 일곱 학습 묶음, TTA는 평가 때 입력을 변형해 예측을 모으는 절차입니다.
++
++| 조건·자료 | 의미와 확인 방법 |
++| --- | --- |
++| <a id="layout18-table-4-row-1"></a> 표본과 분할 | IQ-OTH/NCCD 는 두 병원·110명·1,097장으로 Benign120·Malignant561·Normal416입니다.<br>클래스별 원본 10%의 시험 109장(12·56·41)을 먼저 분리하고 나머지를 클래스당 1,000장으로 증강해 7-fold·20회 TTA를 적용한 원고입니다. |
++| <a id="layout18-table-4-row-2"></a> 비교 조건 | ImageNet 사전 학습 ResNet50에서 Block10·Blur10의 단독 20 조건과 Block →Blur100 조합을 구분합니다. 100 조합 노트북 하나가 전체 120 조건을 수행하지 않습니다. |
++| <a id="layout18-table-4-row-3"></a> 점수 정의 | Privacy Score =50×(1 −MS-SSIM)이며 전체 1,097장의 원본/변환 영상을 5개 스케일로 비교합니다.<br>단일 SSIM 기반 소규모·특징맵 점수와 다릅니다. |
++| <a id="layout18-table-4-row-4"></a> 원고 보고값 | 원본 98.17%; 조합 Block256 +σ0는 98.17%·49.65점, +σ16은 62.39%·49.70점, +σ32는 58.72%·49.85점입니다.<br>Blur 단독 σ256은 51.38%·34.62점입니다. |
++| <a id="layout18-table-4-row-5"></a> 다른 실행과 붕괴 | 조합 100 조건 중 53 조건의 51.38%는 시험56/109와 대응해 다수 클래스 붕괴로 해석합니다.<br>조합 Block512 +σ256의 46.8%, 단독 Block256의 97.25%와 조합 σ0의 98.17%는 서로 다른 실행입니다. |
++| <a id="layout18-table-4-row-6"></a> 원고와 재현 | 19쪽 원고이며 RTX4090·TensorFlow·혼합 정밀 도를 보고합니다.<br>Precision·F1은 산출하지 않았고 독립 기관·환자 검증과 실제 복원 공격·사람의 지각 평가는 후속 과제입니다. |
++
++
++<a id="semantic-lung-training-level-2"></a>
++
++### LEVEL 2 · 노트북 학습·평가의 연결과 실패 조건
++
++학습 증강 →분류기 →fold 모델의 예측 결합 →TTA →선택적 의사 라 벨 재학습의 관계를 봅니다.
++
++SWA는 학습 중 여러 가중치를 평균 내는 경로이고, TTA는 평가 입력을 바꾸는 경로입니다.
++
++의사 라벨은 예측을 임시 정답으로 쓰므로 같은 시험을 다시 평가하면 평가 절차의 의미가 달라집니다.
++
++| 조건·자료 | 의미와 확인 방법 |
++| --- | --- |
++| <a id="layout18-table-5-row-1"></a> 입력·헤드 | JPEG3 채널·512×512·float32의 0~255 입력입니다.<br>GAP와 GMP를 연결하고 Dense512 →BatchNorm·ReLU·Dropout0.35 →Dense256 →BatchNorm·ReLU·Dropout0.25 →softmax로 분류하는 변형이 있습니다. |
++| <a id="layout18-table-5-row-2"></a> 학습·TTA | seed42·test0.10·StratifiedKFold7·shuffle·클래스 가중치·batch8이며 변형별 batch4도 있습니다.<br>EPOCHS_S1 =80·EPOCHS_S2 =200, 분리 모델 fit은 최대 280epoch, SWA 시작 40·TTA20입니다. |
++| <a id="layout18-table-5-row-3"></a> 증강·손실 | 학습 좌우/상하 반전·밝기 최대 0.25×255·대비 0.75~1.25·Gaussian 잡음 표준 편차 5, TTA 좌우 반전·밝기 최대 0.15×255·대비 0.85~1.15입니다. focal gamma2·학습 label smoothing0.02·AdamW lr1e-4·weight decay1e-4를 사용하며 후속 재학습은 lr3e-5·smoothing0.05입니다. |
++| <a id="layout18-table-5-row-4"></a> 시험 재사용 | 시험 예측 확신도 0.88 이상 영상이 10장 이상이면 예측 라벨로 15epochs 추가 학습한 뒤 같은 시험을 다시 평가하는 경로가 있습니다.<br>추가 모델이 7fold 모델과 앙상블되며 일부는 전체 증강 학습을 이용해 fold 검증도 다시 포함합니다. |
++| <a id="layout18-table-5-row-5"></a> 누수·코드 차이 | 원본 test 선 분리와 증강 후 fold 분리는 다릅니다.<br>일부 이전 셀은 증강 후 test도 분리합니다.<br>논문의 Mixup Beta 설명과 코드 uniform 샘플링, preprocess_input 누락, 중첩 모델 미세 조정, 최적 체크포인트를 종료/SWA 가중치로 다시 저장하는 흐름을 확인합니다. |
++| <a id="layout18-table-5-row-6"></a> 실행 준비 | Python·TensorFlow/Keras·CUDA·드라이버·AdamW API·NumPy·Pillow·scikit-learn·Matplotlib·Seaborn·추가 import를 확인합니다.<br>BASE_TRAIN과 실제 지원 BB_OUTPUT_ROOT/SB_OUTPUT_ROOT, 입력·결과 폴더·디스크·캐시를 구분합니다.<br>의존성 잠금으로 재현을 보증하지 않습니다. |
++| <a id="layout18-table-5-row-7"></a> 실측과 예시 | _dummy _results·_dummy _histories·GPU 예시로그·하드코딩히트맵은 실측이 아닙니다.<br>결과 JSON·분할·시드·가중치·실제로 그를 함께 확인합니다. |
++
++
++<a id="semantic-lung-feature-level-2"></a>
++
++### LEVEL 2 · 입력 변환·분리 모델·특징 블러의 차이
++
++원본 사진 →입력 변환 →edge →cloud의 경로와 원본 사진 →edge →특징 블러 →cloud의 경로를 비교합니다.
++
++채널은 서로 다른 특징 반응층이고 depthwise 연산은 각 채널을 따로 흐립니다.
++
++decoder는 특징에서 사진을 다시 만드는 별도 모형이므로 분류 점수와 복원 점수를 구분합니다.
++
++| 조건·자료 | 의미와 확인 방법 |
++| --- | --- |
++| <a id="layout18-table-6-row-1"></a> 입력 변환 | 블러는 PIL GaussianBlur이며 σ0은 복사합니다.<br>블록은 seed 순 열로 위치를 바꾸고 내부 픽셀을 유지하며 영상보다 작지 않은 블록은 복사합니다.<br>조합은 Block10×Blur10 =100이며 Block 뒤 Blur입니다. |
++| <a id="layout18-table-6-row-2"></a> 분리 경계 | edge/cloud는 ResNet50 pool1_pool 경계의 모듈을 동일 TensorFlow 프로세스에서 연결한 코드입니다.<br>실제 원격 전송 구현이 아닙니다. |
++| <a id="layout18-table-6-row-3"></a> 특징 변환 | Stage1은 edge →FeatureGaussianBlur →cloud입니다.<br>채널별 고정 Gaussian 커널을 depthwise_conv2d로 적용합니다. σ32·64·128·256은 전역 평균 분기이며 REUSE_COLLAPSED_RESULTS 기본 경로는 σ32 결과를 64·128·256에 재사용합니다. |
++| <a id="layout18-table-6-row-4"></a> 별도 분석 | 채널 평균 특징맵을 각각 정규화한 단일 SSIM 점수·cosine·클래스 분리 도와 선택 decoder의 PSNR/SSIM을 봅니다. decoder는 AdamW lr5e-4·weight decay1e-5·MAE이며 Conv2D import/정의 확인이 필요합니다. |
++
++
++<a id="semantic-lung-tools-level-2"></a>
++
++### LEVEL 2 · 자료 차수의 수정 도구와 소규모 계산
++
++같은 설정으로 맞추는 비교와 SSIM/PSNR을 맞추는 비교는 목적이 다릅니다.
++
++전자는 학습 조건을 맞추고 후자는 영상 유사도가 비슷한 변환 강도를 찾습니다.
++
++자료 2차는 이 노트북을 생성/수정하며 3차는 작은 입력으로 계산 경로를 점검하고 4차는 원고와 코드를 연결합니다.
++
++| 조건·자료 | 의미와 확인 방법 |
++| --- | --- |
++| <a id="layout18-table-7-row-1"></a> 자료 1차 | 블록·블러 각각 rebuilt·same_settings·metric_matched의 여섯 노트북입니다. metric_matched는 블록 평균 SSIM/PSNR에 맞는 sigma를 탐색하며 batch4/8·epoch·SWA가 변형별로 다릅니다.<br>보조 도구는 지정 노트북을 다시 씁니다. |
++| <a id="layout18-table-7-row-2"></a> 자료 2차 | align_experiment_methods.mjs는 GPU 모니터 필드/그래프 호환을 맞추고 build_block_blur_notebook.mjs는 Blur 사본에서 Block →Blur100 조합을 만듭니다. replaceOrThrow는 대상 문자 열 누락 시 중단하고 rollback_original_notebooks.mjs는 보관본/지정 셀을 복원합니다.<br>Node.js와 실제 입력·출력 경로가 필요합니다. |
++| <a id="layout18-table-7-row-3"></a> 자료 3차 | 512·seed42의 3장 입력, Block512·32/Blur σ0·2/조합 4의 8 조건입니다.<br>Privacy Score =((1 −SSIM)/2)×100이며 PSNR은 별도 참고 값입니다. long·방법 요약·조합 pivot·best_conditions의 4CSV가 있습니다.<br>항등 조건 0, Block32와 B32_S0의 35.3667978… 은 3장 계산 확인 값입니다. |
++| <a id="layout18-table-7-row-4"></a> 자료 4차 | 자료 차수/4차/코드의 학습·MS-SSIM·도표코드를 19쪽 원고와 연결합니다. pareto_scatter.ipynb는 0바이트로 실행 내용이 없습니다.<br>소규모 SSIM 표와 원고 1,097장 MS-SSIM을 섞지 않습니다. |
++
++
++<a id="semantic-lung-legacy-level-2"></a>
++
++### LEVEL 2 · 초기 조직영상 앱과 추가 학습 코드
++
++화면은 업로드→크기 조정→정규화→모델 확률→문자/원형 그래프로 이어집니다.
++
++학습 셀의 모델과 클래스 구성이 화면과 맞아야 출력을 올바르게 해석할 수 있습니다.
++
++유사도와 정확도를 뒤집은 security 표현은 계산식의 의미가 다릅니다.
++
++| 조건·자료 | 의미와 확인 방법 |
++| --- | --- |
++| <a id="layout18-table-8-row-1"></a> 초기 화면 | Streamlit이 업로드 영상을 224×224·255로 나눔·배치 차원 추가 후 Model.h5의 대장선암/대장 정상/폐선암/폐 정상/폐 편평상피암 5 라벨 확률을 텍스트와 원형 그래프로 보입니다.<br>Train.ipynb는 MobileNetV2 3 클래스·224·batch16·10epoch여서 모델 대응을 따로 확인합니다. |
++| <a id="layout18-table-8-row-2"></a> 추가셀 | Train.ipynb 셀 0은 조직 영상 5 클래스, 셀 1·2는 EfficientNetV2-S CT 블록/블러, 셀 3~5는 MobileNetV2/풀링비교입니다.<br>코드별 입력224/512와 클래스 수를 확인합니다. |
++| <a id="layout18-table-8-row-3"></a> 계산과 제약 | SSIM·PSNR·MS-SSIM·DSSIM 변형과 저장 분류 JSON/유사도 CSV를 그리는 코드를 구분합니다. 100 −accuracy·특징 수 비율 security는 공격 저항성 실측이 아니며 첫 학습 셀 끝의 Markdown 백틱·문법·사 본별 설정을 확인합니다. |
++
++
++<a id="semantic-lung-conv1-level-2"></a>
++
++### LEVEL 2 · Conv1 실험의 분할·수치·공개 차수
++
++원본 중복/유사 그룹→학습·검증·시험 분리→학습 쪽 온라인 증강→Conv1 특징 블러→분류로 이어집니다.
++
++조기 종료는 검증이 개선되지 않으면 멈추는 정책이고 최저 손실 모델 선택은 어느 가중치를 쓸지 정하는 다른 판단입니다.
++
++두 정책을 분리해야 중단 시점과 좋은 모델을 혼동하지 않습니다.
++
++| 조건·자료 | 의미와 확인 방법 |
++| --- | --- |
++| <a id="layout18-table-9-row-1"></a> 분류와 표본 | OK =양성 + 정상, NG =악성이며 클래스당 5,000은 학습 온라인 표본 수입니다.<br>원본 환자 ID가 없어 영상 단위 예비 실험입니다.<br>원본/환자/증강 표본 수를 구분합니다. |
++| <a id="layout18-table-9-row-2"></a> 공개 2차 변경 | 최대 35 →100회·조기 종료 7 →15회·절대 개선량 0.0001과 최저 손실 선택 분리, Adam →AdamW·lr0.00008 →0.00003·weight decay0.0001입니다.<br>검증 미개선 4회 다음 미개선에서 lr0.5 배·하한 0.000001, batch2 →8로 epoch당 갱신 5000 →1250입니다. |
++| <a id="layout18-table-9-row-3"></a> 그룹·평가 | 완전 중복에 64px 회색조 RMSE ≤5 유사 그룹을 더합니다.<br>그룹은 환자 ID가 아닙니다.<br>FP32 평가·FP64 손실·로짓 순위 AUC/AP와 optimizer/scheduler/RNG 재개를 구분합니다. |
++| <a id="layout18-table-9-row-4"></a> 당시 구현 검사 | 공개 1차 단위/통합 33개·reader/writer500회·BF16 512 배치 연결, 공개 2차 43개·실제 batch8 BF16 학습 20번·검증 164장 연결은 전체 학습 성능이 아닙니다.<br>당시 분할은 학습 769(84·292·393), 검증/시험 각 164(18·62·84), 원본 1097·완전 중복 그룹 1054·유사 그룹 820·최대 26장입니다. |
++| <a id="layout18-table-9-row-5"></a> 공개 범위 | 설정 예제·코드·글꼴/라이선스는 공개하고 의료 영상·특징맵 PNG·영상별 목록·가중치·운영 로그·접속 정보·개인 계획서는 포함하지 않습니다. source_class는 원본 범주 폴더 라벨이며 병원/환자/스캐너 ID가 아닙니다. |
++
++
++<a id="semantic-lung-view-level-2"></a>
++
++### LEVEL 2 · 단계별 특징맵과 강도 선택 화면
++
++완료 체크포인트 →단계별 특징 추출 →18장 묶음 검사 →인증된 화면 표시로 이어집니다.
++
++그림의 패널은 각기 다른 채널을 보여 주고 자체 색 범위를 쓰므로 색만으로 강도를 비교하면 안 됩니다.
++
++강도 선택·실행 식별자·응답 순서를 함께 관리해야 사진과 숫자가 다른 실행에서 섞이지 않습니다.
++
++| 조건·자료 | 의미와 확인 방법 |
++| --- | --- |
++| <a id="layout18-table-10-row-1"></a> 공개 3차 | 실제 학습 2차의 시각화 소프트웨어입니다.<br>원본 +σ1·2·4·8·16·32·64·128·256의 10 조건 ×3원본 범주 × 입력/Conv1 블러 직후/잔차 묶음 1~4의 6 단계 =180PNG이며 조건당 18장입니다. |
++| <a id="layout18-table-10-row-2"></a> 패널과 조건 | 채널 평균·채널 최대·균등 선택 8 채널의 10 패널입니다.<br>Conv1은 64 채널이고 후속 단계의 공간/채널 수가 다릅니다.<br>패널별 최소/최대 정규화이므로 같은 색을 같은 수치로 비교하지 않습니다.<br>완료 최적 체크포인트·CPU FP32 추론과 학습 정밀도를 구분합니다. |
++| <a id="layout18-table-10-row-3"></a> 도구·보안 | 생성 도구의 --experiment-root·--output-root·--reference-root·--run-id를 실제 값으로 지정합니다.<br>학습 분할의 범주별 상대 경로 정렬 첫 원본을 선택하며 대표성을 보장하지 않습니다. 180 경로·조건 18장·run/원본/체크포인트 해시·유한 텐서·이미지 크기를 대조하고 원본 경로·인증 정보는 응답에 넣지 않습니다. |
++| <a id="layout18-table-10-row-4"></a> 공개 4차 | 학습 2차용 로컬 화면 수정 3차를 공개 4차로 보존했습니다.<br>사진·곡선·시험 수치가 같은 강도로 바뀌고 3초 갱신·테마·화면 크기 변경에도 선택을 유지합니다.<br>빠른 0 →256 →0의 늦은 응답을 버리고 run 전환 시 이전 수치를 비웁니다. |
++| <a id="layout18-table-10-row-5"></a> API와 표시 | 읽기 전용 인증 API /api/sigma-results/<강도>는 10 강도·경계·크기·run·수치타입/유한성/범위를 검사합니다.<br>미완료/누락/타 run/오류는 대기/미측정입니다.<br>공개 4차의 백분율 소수 둘째 자리 버림 기록과 공개 5차의 첫째 자리 반올림·원비율/정답 수 조회는 시점이 다릅니다. |
++| <a id="layout18-table-10-row-6"></a> 당시 검사 | 공개 4차 당시 전체 52개(대시보드 25개)·Node 문법·지연 응답 회귀·실제 10 강도 응답 대조 기록입니다.<br>초기 모의 DOM 누락 등 2 실패와 후속 중첩 객체 결함 검토를 보존합니다.<br>소프트웨어 검사는 임상 성능이나 학습 완료가 아닙니다. |
++
++
++<a id="semantic-lung-fixed100-level-2"></a>
++
++### LEVEL 2·고정 100회와 관찰용 조기 종료 비교
++
++같은 입력·분할·초기값·학습 경로를 유지해 종료 정책 차이를 보는 비교입니다.
++
++검증 손실은 모델 선택에 쓰고 시험 자료는 완료 뒤 두 모델을 읽는 데 씁니다.
++
++기준 manifest는 어떤 원본과 분할을 썼는지 묶는 기록이며 해시로 파일 일치를 확인합니다.
++
++| 조건·자료 | 의미와 확인 방법 |
++| --- | --- |
++| <a id="layout18-table-11-row-1"></a> 차수와 정책 | 실제 실험 4차를 공개 5차로 보존합니다.<br>원본/분할·모델·seed·학습 증강·클래스당 5000·batch·AdamW·val_loss 학습률 감소는 유지하고 10 강도 각 100회까지 학습하며 실제 조기 종료는 끄고 관찰만 합니다. |
++| <a id="layout18-table-11-row-2"></a> 선택과 재개 | 기존 정책이 멈췄을 첫 회차와 그때까지 최저 검증 모델, 전체 100회 최저 검증 모델을 같은 시험 자료로 비교합니다.<br>같은 학습 경로의 앞부분/전체에서 고른 모델이며 관찰 상태·가중치·optimizer·scheduler·RNG를 재개 시 보존합니다. |
++| <a id="layout18-table-11-row-3"></a> 필수 입력 | expected_reference_manifest·expected_reference_manifest_sha256·expected_reference_records_sha256를 자신의 기준 manifest로 채워야 합니다.<br>예제에는 실제 식별 해시가 없어 그대로 실행할 수 없으며 원본 목록/정확한 분할이 불일치하면 중단합니다. |
++| <a id="layout18-table-11-row-4"></a> 표시와 한계 | 기본 백분율은 첫째 자리 반올림이며 원비율·전체 백분율·정답 수를 펼쳐 100.0% 반올림과 전부 정답을 구분합니다.<br>결과 API는 혼동 행렬/정답 수/정확도 일관성도 대조합니다.<br>시험셋 재사용의 탐색 비교이며 새 독립 임상 검증·전 조건 학습 완료를 주장하지 않습니다. |
++
++
++<!-- semantic-explanation17:end -->
++
++[프로젝트 전체 구성과 공통 설정](../../README.md)
++
++<a id="facts-section-0"></a><a id="facts-section-1"></a><a id="facts-section-2"></a><a id="facts-section-3"></a><a id="facts-section-4"></a><a id="layout18-table-14-row-1-field-1"></a><a id="layout18-table-14-row-2-field-1"></a><a id="layout18-table-14-row-3-field-1"></a><a id="layout18-table-14-row-4-field-1"></a><a id="layout18-table-14-row-5-field-1"></a><a id="layout18-table-14-row-6-field-1"></a><a id="layout18-table-14-row-7-field-1"></a><a id="layout18-table-14-row-8-field-1"></a><a id="layout18-table-14-row-9-field-1"></a><a id="layout18-table-14-row-10-field-1"></a><a id="layout18-table-14-row-11-field-1"></a><a id="layout18-table-14-row-12-field-1"></a><a id="layout18-table-14-row-13-field-1"></a><a id="layout18-table-14-row-14-field-1"></a><a id="layout18-table-14-row-15-field-1"></a><a id="layout18-table-14-row-16-field-1"></a><a id="layout18-table-14-row-17-field-1"></a><a id="facts-section-5"></a><a id="facts-section-6"></a><a id="layout18-table-15-row-1"></a><a id="layout18-table-15-row-2"></a><a id="layout18-table-15-row-3"></a><a id="layout18-table-15-row-4"></a><a id="layout18-table-15-row-5"></a><a id="facts-section-7"></a><a id="facts-section-8"></a><a id="layout18-table-19-row-1"></a><a id="layout18-table-19-row-2"></a><a id="layout18-table-19-row-3"></a><a id="layout18-table-19-row-4"></a><a id="layout18-table-19-row-5"></a><a id="layout18-table-19-row-6"></a><a id="facts-section-9"></a><a id="facts-section-10"></a><a id="facts-section-11"></a><a id="layout18-table-20-row-1"></a><a id="layout18-table-20-row-2"></a><a id="layout18-table-20-row-3"></a><a id="layout18-table-20-row-4"></a><a id="layout18-table-20-row-5"></a><a id="layout18-table-20-row-6"></a><a id="layout18-table-20-row-7"></a><a id="layout18-table-20-row-8"></a><a id="layout18-table-20-row-9"></a><a id="layout18-table-20-row-10"></a><a id="facts-section-12"></a><a id="facts-section-13"></a><a id="facts-section-14"></a><a id="layout18-table-28-row-1"></a><a id="layout18-table-

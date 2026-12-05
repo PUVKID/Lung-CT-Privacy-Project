@@ -1,0 +1,1357 @@
+px;line-height:1.7}b{color:#087b82}a{color:#087b82}</style><title>대표 사진과 피처맵</title>'''
++    content += '<h1>'+html.escape(headline)+'</h1><p>대표 사진은 각 클래스의 고정 학습 원본 1장입니다. 그림을 클릭하면 전체 해상도로 열립니다. 채널별 대비 조절 그림은 보기용이며 실제 학습 값은 별도 NPZ 파일에 FP32로 저장합니다.</p><main>'+figures+'</main></html>'
++    (folder/'index.html').write_text(content, encoding='utf-8')
++
++
++def _save_bundle(model, train_records, root, run_id, sigma, selection=None):
++    root = Path(root).resolve()
++    from .reconstruction import tensor_digest
++    current_model_sha256 = tensor_digest(model.state_dict())
++    phase = 'best_model' if selection else 'before_training'
++    directory = safe_path(root, f'대표이미지/블러_{int(sigma):03d}/{model.regime}/{phase}')
++    representatives = _representatives(train_records)
++    if selection:
++        if selection.get('model_state_sha256') != current_model_sha256:
++            raise ValueError('대표 피처맵 모델이 검증 최적 모델의 가중치와 다릅니다.')
++        if (selection.get('run_id') != run_id or selection.get('sigma') != sigma
++                or selection.get('regime') != model.regime):
++            raise ValueError('대표 피처맵 실행 조건과 선정 모델 조건이 다릅니다.')
++        verify_artifact(root, {'relative_path': selection['selected_checkpoint'], 'sha256': selection['checkpoint_sha256']})
++    for row in representatives.values():
++        for key, hash_key in (('path','byte_sha256'), ('unblurred_path','unblurred_sha256')):
++            if file_sha256(safe_path(root,row[key])) != row[hash_key]:
++                raise ValueError('대표 사진 입력이 저장된 파일 SHA와 다릅니다.')
++    binding = {'run_id': run_id, 'sigma': sigma, 'regime': model.regime, 'phase': phase,
++               'model_state_sha256': current_model_sha256,
++               'selection': selection, 'representatives': {name: {key: row[key] for key in
++                    ('id', 'source_id', 'source_group', 'byte_sha256', 'unblurred_sha256')} for name,row in representatives.items()}}
++    manifest_path = directory/'manifest.json'
++    if manifest_path.exists():
++        old = json.loads(manifest_path.read_text(encoding='utf-8'))
++        if old.get('binding') != binding or not old.get('complete'):
++            raise ValueError('기존 대표 사진의 실행/입력/선정 모델 기록이 다릅니다.')
++        for item in old['artifacts']:
++            verify_artifact(root, item)
++        return {**old, 'artifact': artifact(root, manifest_path)}
++    directory.mkdir(parents=True, exist_ok=True)
++    files, records, entries = [], {}, []
++    device = next(model.parameters()).device
++    with preserve_classifier(model) as before, torch.no_grad(), torch.autocast(device_type=device.type, enabled=False):
++        if selection and selection.get('model_state_sha256') != before:
++            raise ValueError('대표 피처맵을 만드는 모델이 검증 최적 모델과 다릅니다.')
++        for category, row in representatives.items():
++            check_stop_requested(root)
++            folder = directory/category
++            folder.mkdir(parents=True, exist_ok=True)
++            actual = _load_gray(row, 'path', 'byte_sha256', root, device)
++            original = _load_gray(row, 'unblurred_path', 'unblurred_sha256', root, device)
++            levels, proof = _capture(model, actual, bool(selection))
++            reference, _ = _capture(model, original, False)
++            shutil.copyfile(row['unblurred_path'], folder/'00_original_512.png')
++            shutil.copyfile(row['path'], folder/'01_actual_blurred_512.png')
++            stats = {}
++            stats['conv1'] = _feature_grid(levels['conv1'][0], folder/'02_conv1_all64.png', label=f'{category} sigma={sigma} Conv1 FP32')
++            stats['conv1_fixed_scale'] = _feature_grid(levels['conv1'][0], folder/'03_conv1_fixed_scale.png', label=f'{category} Conv1 common range', reference=reference['conv1'][0])
++            for index, name in enumerate(LEVELS[1:], 4):
++                if name in levels:
++                    stats[name] = _feature_grid(levels[name][0], folder/f'{index:02d}_{name}.png', label=f'{category} {name}')
++            # All channels at each saved level, not just the channels shown in the PNG.
++            arrays = {name: tensor[0].numpy() for name,tensor in levels.items()}
++            arrays['normalized_saved_png'] = ((actual-model.rgb_mean)/model.rgb_std)[0].cpu().numpy()
++            np.savez_compressed(folder/'actual_feature_tensors_fp32.npz', **arrays)
++            captions = []
++            for stem, text in CAPTIONS.items():
++                path = folder/(stem+'.png')
++                if not path.exists():
++                    continue
++                title = f'{category} · σ={sigma} · '+stem
++                explanation = text + f' 표본 ID: {row["id"]}. 원본 분류: {row["source_class"]}.'
++                presentation = folder/(stem+'_설명포함.png')
++                caption_info = captioned_image(path, presentation, title, explanation)
++                entries.append({'file': path.relative_to(directory).as_posix(), 'title':title, 'caption':explanation})
++                files.extend([artifact(root, path), artifact(root, presentation)])
++                captions.append({'image': path.name, 'captioned_image': presentation.name, **caption_info})
++            atomic_json(folder/'설명과수치.json', {'input':row,'pipeline_proof':proof,'layers':stats,'captions':captions,
++                        'classifier_state_sha256':before,'selection':selection,
++                        'NPZ_note':'FP32 full tensors for all saved channels; PNG contrast is display only'})
++            files.extend([artifact(root, folder/'actual_feature_tensors_fp32.npz'), artifact(root, folder/'설명과수치.json')])
++            records[category] = {'source_id':row['source_id'],'sample_id':row['id'],'pipeline_proof':proof,'layers':stats}
++        # Include the predeclared canonical test reconstruction examples with captions.
++        if selection:
++            recon_dir = root/f'work/reconstruction/run_{run_id}/{model.regime}/sigma_{int(sigma)}'
++            labels = {'original_target':'복원 정답인 블러 없는 원본', 'actual_blurred_input':'공개된 실제 블러 사진',
++                      'mean_prior':'학습 원본 평균 영상만 이용한 기준 복원', 'copy_blurred':'블러 사진 그대로의 복원 기준',
++                      'learned_decoder':'학습 세트로 훈련한 신경망 공격기의 원본 복원',
++                      'whitebox_inverse':'Conv1/블러 연산을 알고 수행한 수학적 역복원'}
++            for exposure in ('blurred_image','split_feature'):
++                for category in ('OK','NG'):
++                    source_folder = recon_dir/exposure/'examples'/category
++                    if not source_folder.exists():
++                        continue
++                    destination = directory/'복원대표'/exposure/category
++                    destination.mkdir(parents=True,exist_ok=True)
++                    for source in sorted(source_folder.glob('*.png')):
++                        path = destination/source.name
++                        shutil.copyfile(source,path)
++                        title = f'{category} · '+('블러 사진 공격' if exposure=='blurred_image' else 'Conv1 피처맵 공격')+' · '+labels.get(source.stem,source.stem)
++                        caption = labels.get(source.stem,source.stem)+'. 고정한 시험 대표 1장의 결과이며, 검증 세트로 선택한 공격의 전체 시험 점수는 결과 JSON/CSV에서 확인합니다.'
++                        presentation = destination/(source.stem+'_설명포함.png')
++                        captioned_image(path,presentation,title,caption)
++                        entries.append({'file':path.relative_to(directory).as_posix(),'title':title,'caption':caption})
++                        files.extend([artifact(root,path),artifact(root,presentation)])
++        _write_gallery(directory, entries, f'11차 · σ={sigma} · {model.regime} · '+('검증 최적 모델' if selection else '학습 전 초기 모델'))
++        files.append(artifact(root,directory/'index.html'))
++        manifest = {'binding':binding,'complete':True,'created_at':now_kst(),'representatives':records,
++                    'classifier_state_sha256':before,'artifacts':files}
++        atomic_json(manifest_path,manifest)
++    return {**manifest,'artifact':artifact(root,manifest_path)}
++
++
++def save_initial_preview(model, train_records, root, run_id, sigma):
++    return _save_bundle(model,train_records,root,run_id,sigma)
++
++
++def save_final_featuremaps(model, train_records, root, run_id, sigma, selection):
++    return _save_bundle(model,train_records,root,run_id,sigma,selection)
++
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_fixed_data.py" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_fixed_data.py"
+new file mode 100644
+index 0000000..93f8860
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_fixed_data.py"	
+@@ -0,0 +1,281 @@
++"""Actual PNG fixtures: fixed counts, independent blur, lineage and recovery."""
++from collections import Counter
++import json
++from pathlib import Path
++import shutil
++import sys
++import tempfile
++import unittest
++from unittest import mock
++
++import numpy as np
++from PIL import Image
++from scipy.fft import dctn, idctn
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from src import fixed_data as data
++
++
++class InterruptedForTest(Exception):
++    pass
++
++
++class FixedDataTests(unittest.TestCase):
++    def setUp(self):
++        self.temporary = tempfile.TemporaryDirectory()
++        self.addCleanup(self.temporary.cleanup)
++        self.base = Path(self.temporary.name)
++        self.original = self.base / "원본"
++        self.root = self.base / "11차"
++        self.root.mkdir()
++        rng = np.random.default_rng(2019)
++        # Distinct low/high frequency detail, and unequal OK source class sizes.
++        self.source_counts = {"Normal cases": 5, "Bengin cases": 3, "Malignant cases": 8}
++        for folder, count in self.source_counts.items():
++            target = self.original / folder
++            target.mkdir(parents=True)
++            for index in range(count):
++                pixels = rng.integers(0, 256, (27, 35), dtype=np.uint8)
++                pixels[8:19, 8:19] = (index * 31 + len(folder)) % 256
++                Image.fromarray(pixels).save(target / f"source-{index}.png")
++        self.before = {str(p.relative_to(self.original)): (data.file_sha256(p), p.stat().st_mtime_ns)
++                       for p in self.original.rglob("*.png")}
++        self.config = {"dataset_root": str(self.original), "image_size": 32,
++                       "samples_per_class": 24, "seed": 42,
++                       "validation_ratio": .15, "test_ratio": .15,
++                       "expected_source_counts": self.source_counts.copy(),
++                       "similarity_rmse_threshold": 0.}
++        data._SOURCE_CACHE.clear()
++        data._resized_source.cache_clear()
++
++    def rows(self, manifest):
++        return [row for split in data.SPLITS for row in manifest["splits"][split]]
++
++    def assert_original_unchanged(self):
++        after = {str(p.relative_to(self.original)): (data.file_sha256(p), p.stat().st_mtime_ns)
++                 for p in self.original.rglob("*.png")}
++        self.assertEqual(after, self.before)
++
++    def read_pixels(self, path):
++        with Image.open(path) as image:
++            return np.asarray(image).copy()
++
++    def test_real_fixed_files_counts_unaugmented_canonical_and_original_untouched(self):
++        summary = data.prepare_source(self.config, self.root)
++        self.assertEqual(summary["source_counts"], self.source_counts)
++        self.assertEqual(summary["original_total"], 16)
++        self.assertEqual(summary["source_inventory"], summary["records"])
++        self.assertFalse(summary["patient_id_used"])
++        self.assertEqual(summary["counts"], {"OK": 24, "NG": 24, "total": 48})
++        for source in summary["records"]:
++            copied = Path(source["copied_path"])
++            self.assertEqual(copied.parent.name, data.LABELS[source["label"]])
++            self.assertEqual(data.file_sha256(copied), source["byte_sha256"])
++        zero = data.prepare_condition(self.config, self.root, 0)
++        rows = self.rows(zero)
++        self.assertEqual(len(list((self.root / "학습데이터").rglob("*.png"))), 48)
++        self.assertEqual(zero["counts"], {"OK": 24, "NG": 24, "total": 48})
++        self.assertTrue(zero["input_audit"]["sigma0_pixel_identity"])
++        self.assertEqual(zero["input_audit"]["changed_images_vs_sigma0"], 0)
++        canonical = [row for row in rows if row["canonical"]]
++        self.assertEqual(len(canonical), 16)
++        by_source = {row["source_id"]: row for row in summary["records"]}
++        for row in canonical:
++            source = by_source[row["source_id"]]
++            with Image.open(source["original_path"]) as image:
++                expected = np.asarray(image.convert("L").resize((32, 32), Image.Resampling.BILINEAR))
++            np.testing.assert_array_equal(self.read_pixels(row["path"]), expected)
++            self.assertEqual(row["unblurred_sha256"], row["byte_sha256"])
++        self.assertNotEqual(Counter(row["source_class"] for row in rows)["Normal cases"],
++                            Counter(row["source_class"] for row in rows)["Bengin cases"])
++        for key in ("source_id", "source_group"):
++            owner = {}
++            for row in rows:
++                self.assertEqual(owner.setdefault(row[key], row["split"]), row["split"])
++        self.assertEqual(summary["split_sha256"], zero["split_sha256"])
++        self.assert_original_unchanged()
++
++    def test_each_sigma_reads_actual_sigma0_png_not_source_or_previous_blur(self):
++        zero = data.prepare_condition(self.config, self.root, 0)
++        with mock.patch.object(data, "sample_pixels", side_effect=AssertionError("Nonzero blur must read sigma0 PNG, not oversample again")):
++            one = data.prepare_condition(self.config, self.root, 1)
++            two = data.prepare_condition(self.config, self.root, 2)
++        stages = [{row["id"]: row for row in self.rows(stage)} for stage in (zero, one, two)]
++        self.assertEqual({stage["plan_sha256"] for stage in (zero, one, two)}, {zero["plan_sha256"]})
++        noncumulative_difference = 0
++        for sample_id, base_row in stages[0].items():
++            first, second = stages[1][sample_id], stages[2][sample_id]
++            for field in ("source_id", "source_group", "split", "canonical", "label"):
++                self.assertEqual(base_row[field], first[field])
++                self.assertEqual(first[field], second[field])
++            raw = self.read_pixels(base_row["path"])
++            # Independent mathematical reference, without calling the generation blur helper.
++            k = np.arange(32, dtype=np.float64) * np.pi / 32
++            transfer = np.exp(-.5 * 2. ** 2 * (k[:, None] ** 2 + k[None, :] ** 2))
++            expected = np.rint(np.clip(idctn(dctn(raw / 255., type=2, norm="ortho") * transfer,
++                                            type=2, norm="ortho"), 0, 1) * 255).astype(np.uint8)
++            actual = self.read_pixels(second["path"])
++            np.testing.assert_array_equal(actual, expected)
++            cumulative_wrong = data.gaussian_blur_pixels(self.read_pixels(first["path"]), 2)
++            noncumulative_difference += int(not np.array_equal(actual, cumulative_wrong))
++            self.assertEqual(second["unblurred_sha256"], base_row["byte_sha256"])
++        self.assertGreater(noncumulative_difference, 0)
++        self.assertEqual(two["input_audit"]["changed_images_vs_sigma0"], 48)
++        self.assertTrue(two["input_audit"]["base_png_used"])
++        self.assertTrue(two["input_audit"]["base_png_byte_and_pixel_hashes_verified"])
++        self.assertGreater(two["input_audit"]["representatives"]["OK"]["raw_to_blur_rmse_8bit"], 0)
++        self.assert_original_unchanged()
++
++    def test_stop_then_resume_preserves_completed_pngs_and_plan(self):
++        data.prepare_source(self.config, self.root)
++
++        def stop_after_nine_files():
++            if len(list((self.root / "학습데이터").rglob("*.png"))) >= 9:
++                raise InterruptedForTest()
++
++        with self.assertRaises(InterruptedForTest):
++            data.prepare_condition(self.config, self.root, 0, stop_check=stop_after_nine_files)
++        saved = {p: (data.file_sha256(p), p.stat().st_mtime_ns)
++                 for p in (self.root / "학습데이터").rglob("*.png")}
++        self.assertEqual(len(saved), 9)
++        self.assertFalse((self.root / "work/data/condition_sigma_000.json").exists())
++        partial = json.loads((self.root / "work/data/progress_sigma_000.json").read_text())
++        self.assertEqual(len(partial["rows"]), 9)
++        ready = data.prepare_condition(self.config, self.root, 0)
++        self.assertTrue(ready["ready"])
++        for path, before in saved.items():
++            self.assertEqual((data.file_sha256(path), path.stat().st_mtime_ns), before)
++        self.assertFalse((self.root / "work/data/progress_sigma_000.json").exists())
++        self.assertEqual(ready["manifest_sha256"], data.prepare_condition(self.config, self.root, 0)["manifest_sha256"])
++        self.assert_original_unchanged()
++
++    def test_corrupt_completed_stage_is_rejected_not_overwritten(self):
++        stage = data.prepare_condition(self.config, self.root, 0)
++        target = Path(self.rows(stage)[0]["path"])
++        target.write_bytes(b"corrupted PNG for test")
++        with self.assertRaisesRegex(ValueError, "변경"):
++            data.load_condition(self.root, 0)
++        with self.assertRaises(ValueError):
++            data.prepare_condition(self.config, self.root, 0)
++        self.assertEqual(target.read_bytes(), b"corrupted PNG for test")
++
++    def test_unblurred_reconstruction_target_corruption_is_detected(self):
++        stage = data.prepare_condition(self.config, self.root, 2)
++        raw = Path(self.rows(stage)[0]["unblurred_path"])
++        raw.write_bytes(b"corrupted reconstruction target")
++        with self.assertRaisesRegex(ValueError, "블러0"):
++            data.load_condition(self.root, 2)
++
++    def test_corrupt_source_copy_rejected_and_originals_not_reloaded(self):
++        summary = data.prepare_source(self.config, self.root)
++        self.original.rename(self.base / "original-now-offline")
++        stage = data.prepare_condition(self.config, self.root, 1)
++        self.assertEqual(stage["total"], 48)
++        data._resized_source.cache_clear()
++        Path(summary["records"][0]["copied_path"]).write_bytes(b"corrupt source copy")
++        # Later blur levels use the saved sigma0 corpus, never reread this copy.
++        self.assertTrue(data.prepare_condition(self.config, self.root, 4)["ready"])
++        with self.assertRaisesRegex(ValueError, "원본"):
++            data.prepare_source(self.config, self.root)
++
++    def test_exact_duplicates_share_group_and_never_cross_split(self):
++        source = next((self.original / "Normal cases").glob("*.png"))
++        shutil.copyfile(source, self.original / "Bengin cases" / "same-image.png")
++        self.config["expected_source_counts"]["Bengin cases"] += 1
++        stage = data.prepare_condition(self.config, self.root, 0)
++        summary = data.prepare_source(self.config, self.root)
++        paired_sources = [row for row in summary["records"] if row["byte_sha256"] == data.file_sha256(source)]
++        self.assertEqual(len(paired_sources), 2)
++        self.assertEqual(len({row["source_group"] for row in paired_sources}), 1)
++        group = paired_sources[0]["source_group"]
++        generated = [row for row in self.rows(stage) if row["source_group"] == group]
++        self.assertEqual(len({row["split"] for row in generated}), 1)
++
++    def test_conflicting_duplicate_labels_fail_before_source_copy(self):
++        source = next((self.original / "Normal cases").glob("*.png"))
++        shutil.copyfile(source, self.original / "Malignant cases" / "conflict.png")
++        with self.assertRaisesRegex(ValueError, "라벨 충돌"):
++            data.prepare_source(self.config, self.root)
++        self.assertFalse((self.root / "work/data/source_inventory.json").exists())
++
++    def test_orphan_png_from_interrupted_write_is_verified(self):
++        data.prepare_source(self.config, self.root)
++        inventory, plan = data._SOURCE_CACHE[str(self.root)]
++        sample = plan["samples"][0]
++        source = next(row for row in inventory["records"] if row["source_id"] == sample["source_id"])
++        path = data._image_path(self.root, 0, sample)
++        pixels = data.sample_pixels(source, sample, 32)
++        data._save_png(path, pixels)
++        before = path.stat().st_mtime_ns
++        ready = data.prepare_condition(self.config, self.root, 0)
++        self.assertTrue(ready["ready"])
++        self.assertEqual(path.stat().st_mtime_ns, before)
++
++    def test_corrupt_orphan_png_is_rejected(self):
++        data.prepare_source(self.config, self.root)
++        _, plan = data._SOURCE_CACHE[str(self.root)]
++        path = data._image_path(self.root, 0, plan["samples"][0])
++        path.parent.mkdir(parents=True)
++        path.write_bytes(b"bad orphan")
++        with self.assertRaisesRegex(ValueError, "고정 생성 계획"):
++            data.prepare_condition(self.config, self.root, 0)
++        self.assertEqual(path.read_bytes(), b"bad orphan")
++
++    def test_unlisted_extra_png_and_manifest_tamper_fail(self):
++        stage = data.prepare_condition(self.config, self.root, 0)
++        extra = Path(stage["folder"]) / "train/OK/EXTRA.PNG"
++        Image.new("L", (32, 32)).save(extra)
++        with self.assertRaisesRegex(ValueError, "목록"):
++            data.load_condition(self.root, 0)
++        extra.unlink()
++        manifest_path = self.root / "work/data/condition_sigma_000.json"
++        stored = json.loads(manifest_path.read_text())
++        stored["sigma"] = 99
++        manifest_path.write_text(json.dumps(stored))
++        with self.assertRaisesRegex(ValueError, "해시"):
++            data.load_condition(self.root, 0)
++
++    def test_report_pngs_under_stage_do_not_change_dataset_cardinality(self):
++        stage = data.prepare_condition(self.config, self.root, 0)
++        report = Path(stage["folder"]) / "그래프/split_trainable/정확도.png"
++        report.parent.mkdir(parents=True)
++        Image.new("RGB", (96, 64), "white").save(report)
++        restored = data.load_condition(self.root, 0)
++        self.assertEqual(restored["total"], 48)
++        self.assertEqual(restored["manifest_sha256"], stage["manifest_sha256"])
++        self.assertEqual(data.prepare_condition(self.config, self.root, 0)["total"], 48)
++        # Graphs do not weaken the strict check within the six actual input dirs.
++        extra = Path(stage["folder"]) / "test/NG/not-in-manifest.png"
++        Image.new("L", (32, 32)).save(extra)
++        with self.assertRaisesRegex(ValueError, "목록"):
++            data.load_condition(self.root, 0)
++
++    def test_reference_legacy_sha_alias_matches_actual_source_bytes(self):
++        summary = data.prepare_source(self.config, self.root)
++        reference = self.root / "work/reference/original.json"
++        reference.parent.mkdir(parents=True)
++        records = [{key: row[key] for key in ("relative_path", "source_class", "label", "pixel_sha256", "width", "height")}
++                   | {"sha256": row["byte_sha256"]} for row in summary["records"]]
++        records_sha = data.hashlib.sha256(json.dumps(records, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
++        reference.write_text(json.dumps({"records": records, "manifest_sha256": records_sha}))
++        self.config.update(expected_reference_manifest="work/reference/original.json",
++                           expected_reference_manifest_sha256=data.file_sha256(reference),
++                           expected_reference_records_sha256=records_sha)
++        self.assertEqual(data.prepare_source(self.config, self.root)["original_total"], 16)
++
++    def test_zero_identity_and_large_sigma_are_well_defined(self):
++        impulse = np.zeros((32, 32), dtype=np.uint8)
++        impulse[16, 16] = 255
++        np.testing.assert_array_equal(data.gaussian_blur_pixels(impulse, 0), impulse)
++        strong = data.gaussian_blur_pixels(impulse, 256)
++        self.assertEqual(strong.dtype, np.uint8)
++        self.assertEqual(strong.shape, impulse.shape)
++        self.assertLess(float(strong.std()), float(impulse.std()))
++        constant = np.full((32, 32), 128, dtype=np.uint8)
++        np.testing.assert_array_equal(data.gaussian_blur_pixels(constant, 256), constant)
++        with self.assertRaises(ValueError):
++            data.gaussian_blur_pixels(impulse, float("nan"))
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_fixed_training.py" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_fixed_training.py"
+new file mode 100644
+index 0000000..9704277
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_fixed_training.py"	
+@@ -0,0 +1,238 @@
++"""Actual Torch CPU checks: stored PNG input, split gradients, early stopping and restart."""
++from __future__ import annotations
++import copy
++import hashlib
++import json
++from pathlib import Path
++import tempfile
++import unittest
++from unittest.mock import patch
++import numpy as np
++from PIL import Image
++import torch
++from torch import nn
++from src import training as T
++from src.identity import DEFAULTS, validate_config, PROTOCOL, file_sha256
++from src.input_pipeline import FixedPNGDataset, EpochSampler, make_loader
++from src.model import SplitResNet50, audit_materialized_forward
++from src.state import PauseRequested
++
++
++class TinySplit(nn.Module):
++    def __init__(self, regime='split_trainable'):
++        super().__init__()
++        self.regime = regime
++        self.front = nn.Conv2d(3, 4, 3, padding=1)
++        self.tail = nn.Sequential(nn.AdaptiveAvgPool2d(1), nn.Flatten(), nn.Dropout(.3), nn.Linear(4, 1))
++    def encode(self, x):
++        with torch.autocast(x.device.type, enabled=False):
++            return torch.relu(self.front(x.float()))
++    def forward_from_blurred(self, x):
++        return self.tail(self.encode(x)).squeeze(1)
++    def split_forward_from_blurred(self, x):
++        packet = self.encode(x)
++        wire = packet.detach().requires_grad_(torch.is_grad_enabled())
++        return self.tail(wire).squeeze(1), packet, wire
++
++
++def tiny_config():
++    return {**DEFAULTS, 'image_size':16, 'batch_size':2, 'num_workers':0,
++            'eval_num_workers':0, 'epochs':3, 'early_stopping_min_epochs':1,
++            'early_stopping_patience':10, 'learning_rate':.01, 'cpu_threads':1}
++
++
++def make_rows(base, count=8):
++    rows = []
++    for n in range(count):
++        label = n % 2
++        values = np.full((16,16), 30+label*180+n, np.uint8)
++        values[::2,::2] = 50+label*160
++        path = base/f'image_{n}.png'
++        Image.fromarray(values).save(path)
++        rows.append({'path':str(path),'byte_sha256':file_sha256(path),'label':label,
++                     'id':str(n),'source_id':str(n%4),'source_group':str(n%2),
++                     'source_class':'malignant' if label else 'normal','canonical':n<4})
++    return rows
++
++
++class FixedTrainingTests(unittest.TestCase):
++    def setUp(self):
++        self.temp = tempfile.TemporaryDirectory()
++        self.root = Path(self.temp.name)
++        self.config = tiny_config()
++        (self.root/'config.json').write_text(json.dumps(self.config), encoding='utf-8')
++        self.rows = make_rows(self.root)
++        self.device = torch.device('cpu')
++        self.binding = {'protocol':PROTOCOL,'run_id':'test_run','sigma':4,'regime':'split_trainable',
++                        'data_manifest_sha256':'test_data_hash'}
++        T.seed_everything(42,1)
++    def tearDown(self):
++        self.temp.cleanup()
++    def loaders(self):
++        return {name:make_loader(self.rows,self.config,self.device,training=name=='train')
++                for name in ['train','validation','test']}
++    def fresh_model(self):
++        T.seed_everything(42,1)
++        return TinySplit()
++    def fit(self, model, directory, state=None):
++        loaders = self.loaders()
++        return T.fit_classifier(model,loaders['train'],loaders['validation'],self.config,directory,
++                                self.binding,self.device,state=state)
++
++    def test_png_is_read_exactly_once_without_transform_and_hash_checked(self):
++        ds=FixedPNGDataset(self.rows,16)
++        image,label=ds[1]
++        expected=torch.from_numpy(np.asarray(Image.open(self.rows[1]['path'])).copy()).float()/255
++        self.assertTrue(torch.equal(image[0],expected))
++        self.assertTrue(torch.equal(image[0],image[2]))
++        self.assertEqual(label.item(),1)
++        path=Path(self.rows[1]['path'])
++        Image.fromarray(np.zeros((16,16),np.uint8)).save(path)
++        with self.assertRaisesRegex(ValueError,'변경'):
++            ds[1]
++
++    def test_epoch_sampler_all_once_and_same_condition_order(self):
++        a,b=EpochSampler(10000,42),EpochSampler(10000,42)
++        for epoch in range(3):
++            a.set_epoch(epoch); b.set_epoch(epoch)
++            order=list(a)
++            self.assertEqual(order,list(b))
++            self.assertEqual(sorted(order),list(range(10000)))
++
++    def test_hard_metrics_and_stable_label_smoothing(self):
++        m=T.binary_metrics([0,0,1,1],[-4,3,-2,1])
++        self.assertEqual(m['confusion_matrix'],[[1,1],[1,1]])
++        self.assertEqual(m['accuracy'],.5)
++        self.assertEqual(m['sensitivity'],.5)
++        self.assertEqual(m['specificity'],.5)
++        self.assertEqual(m['f1'],.5)
++        x=torch.tensor([1000.,-1000.]); y=torch.tensor([1.,0.])
++        self.assertEqual(T.stable_binary_loss(x,y,dtype=torch.float64).item(),0.)
++        self.assertAlmostEqual(T.stable_binary_loss(x,y,smoothing=.02).item(),10.)
++
++    def test_full_and_split_gradients_match_and_front_trains(self):
++        model=TinySplit().eval()
++        x=torch.randn(2,3,16,16); labels=torch.tensor([0.,1.])
++        ordinary=T.stable_binary_loss(model.forward_from_blurred(x),labels)
++        ordinary.backward()
++        expected={k:p.grad.clone() for k,p in model.named_parameters()}
++        model.zero_grad(set_to_none=True)
++        logits,boundary=T.training_forward(model,x)
++        T.backward_loss(T.stable_binary_loss(logits,labels),torch.amp.GradScaler('cuda',enabled=False),boundary)
++        for name,param in model.named_parameters():
++            self.assertTrue(torch.equal(param.grad,expected[name]),name)
++        self.assertGreater(model.front.weight.grad.abs().sum().item(),0)
++
++    def test_actual_three_epochs_and_final_prediction_counts(self):
++        model=self.fresh_model(); initial=T.tensor_state_digest(model.state_dict())
++        fit=self.fit(model,self.root/'weights')
++        self.assertEqual(fit['epochs_ran'],3)
++        self.assertNotEqual(initial,T.tensor_state_digest(model.state_dict()))
++        for row in fit['history']:
++            self.assertEqual(row['seen_per_class'],{'OK':4,'NG':4})
++        result,artifact=T.classify(model,self.loaders(),{n:self.rows for n in ['train','validation','test']},
++                                   self.root,self.root/'results',self.binding,fit)
++        self.assertEqual(result['test']['generated']['n_images'],8)
++        self.assertEqual(result['test']['canonical_source']['n_images'],4)
++        self.assertEqual(result['test']['canonical_group']['n_images'],2)
++        self.assertFalse(result['test_selection_used'])
++        with patch.object(T,'evaluate',side_effect=AssertionError('completed test must not rerun')):
++            reused,reused_artifact=T.classify(model,self.loaders(),{'test':self.rows},self.root,self.root/'results',
++                                              self.binding,fit)
++        self.assertEqual(reused_artifact,artifact)
++        self.assertEqual(reused['model_state_sha256'],result['model_state_sha256'])
++
++    def test_pause_mid_second_epoch_rolls_back_and_reproduces_full_training(self):
++        baseline_model=self.fresh_model()
++        baseline=self.fit(baseline_model,self.root/'baseline')
++        baseline_last=torch.load(self.root/'baseline/last.pt',weights_only=True)
++        class PauseDuringSecond:
++            def __init__(self): self.data={}
++            def update(self,**kw):
++                self.data.update(kw)
++                if self.data.get('phase')=='training' and self.data.get('epoch')==2 and kw.get('batch')==1:
++                    raise PauseRequested('test mid-epoch pause')
++        with self.assertRaises(PauseRequested):
++            self.fit(self.fresh_model(),self.root/'resumed',PauseDuringSecond())
++        saved=torch.load(self.root/'resumed/last.pt',weights_only=True)
++        self.assertEqual(saved['epoch'],1)
++        resumed_model=self.fresh_model()
++        resumed=self.fit(resumed_model,self.root/'resumed')
++        resumed_last=torch.load(self.root/'resumed/last.pt',weights_only=True)
++        self.assertEqual(resumed['epochs_ran'],3)
++        self.assertEqual(T.tensor_state_digest(baseline_model.state_dict()),T.tensor_state_digest(resumed_model.state_dict()))
++        self.assertEqual(T.tensor_state_digest(baseline_last['model']),T.tensor_state_digest(resumed_last['model']))
++        self.assertEqual(baseline['best_epoch'],resumed['best_epoch'])
++
++    def test_early_stop_committed_then_resume_does_not_train_again(self):
++        self.config.update(epochs=5,early_stopping_patience=1,early_stopping_min_epochs=1)
++        results=iter([.4,.6])
++        def controlled(*args,**kwargs):
++            return {'loss':next(results),'accuracy':.5,'auc':.5},[0,1],[-1.,1.]
++        with patch.object(T,'evaluate',side_effect=controlled):
++            fitted=self.fit(self.fresh_model(),self.root/'early')
++        self.assertEqual(fitted['epochs_ran'],2)
++        self.assertEqual(fitted['best_epoch'],1)
++        self.assertEqual(fitted['stop_reason'],'early_stopping_validation_loss')
++        digest=file_sha256(self.root/'early/best.pt')
++        with patch.object(T,'evaluate',side_effect=AssertionError('must not evaluate/train again')):
++            resumed=self.fit(self.fresh_model(),self.root/'early')
++        self.assertEqual(resumed['epochs_ran'],2)
++        self.assertEqual(file_sha256(self.root/'early/best.pt'),digest)
++
++    def test_resume_refuses_other_data_or_policy(self):
++        self.fit(self.fresh_model(),self.root/'binding')
++        self.binding['data_manifest_sha256']='changed'
++        with self.assertRaisesRegex(ValueError,'체크포인트'):
++            self.fit(self.fresh_model(),self.root/'binding')
++        self.binding['data_manifest_sha256']='test_data_hash'
++        self.config['label_smoothing']=.1
++        with self.assertRaisesRegex(ValueError,'학습 정책'):
++            self.fit(self.fresh_model(),self.root/'binding')
++
++    def test_study_config_cannot_disable_early_stopping(self):
++        config={**DEFAULTS,'experiment_instance_id':'0'*32,'dataset_root':'dataset',
++                'initial_weights_path':'initial.pth','initial_weights_sha256':'a'*64}
++        validate_config(config)
++        config['early_stopping_enabled']=False
++        with self.assertRaises(ValueError): validate_config(config)
++
++    def test_recursive_artifacts_include_children_of_manifest_artifact(self):
++        one=self.root/'one'; two=self.root/'two'; one.write_text('1'); two.write_text('2')
++        root_artifact={'relative_path':'one','sha256':file_sha256(one),
++                       'artifacts':[{'relative_path':'two','sha256':file_sha256(two)}]}
++        self.assertEqual(len(T._find_artifacts(self.root,root_artifact)),2)
++
++    def test_new_condition_clears_previous_training_and_privacy_values(self):
++        previous={'privacy_photo':83.,'privacy_feature':91.,'train_accuracy':1.,'val_accuracy':1.,
++                  'val_loss':.001,'reconstruction_photo':{'test_metrics':{'ssim':.9}},
++                  'reconstruction_feature':{'test_metrics':{'ssim':.8}},'epoch':100,'best_epoch':86,
++                  'reconstruction_epoch':30,'batch':999,'batches':1250,'stale_epochs':14,'history':[{'epoch':100}]}
++        previous.update(T.empty_condition_progress())
++        for key in ['privacy_photo','privacy_feature','train_accuracy','val_accuracy','val_loss',
++                    'reconstruction_photo','reconstruction_feature']:
++            self.assertIsNone(previous[key],key)
++        for key in ['epoch','best_epoch','reconstruction_epoch','batch','batches','stale_epochs']:
++            self.assertEqual(previous[key],0,key)
++        self.assertEqual(previous['history'],[])
++
++
++class RealResNetSavedPNGTest(unittest.TestCase):
++    def test_conv1_uses_exact_saved_blur_and_split_gradient_matches_continuous(self):
++        T.seed_everything(44,2)
++        model=SplitResNet50(sigma=256,pretrained=False).eval()
++        images=torch.rand(1,3,64,64)
++        audit=audit_materialized_forward(model,images)
++        self.assertFalse(audit['blurred_again'])
++        self.assertEqual(audit['packet_shape'],[1,64,32,32])
++        labels=torch.tensor([1.])
++        T.stable_binary_loss(model.forward_from_blurred(images),labels).backward()
++        expected={name:p.grad.clone() for name,p in model.named_parameters()}
++        model.zero_grad(set_to_none=True)
++        logits,boundary=T.training_forward(model,images)
++        T.backward_loss(T.stable_binary_loss(logits,labels),torch.amp.GradScaler('cuda',enabled=False),boundary)
++        for name,param in model.named_parameters():
++            self.assertTrue(torch.equal(param.grad,expected[name]),name)
++
++
++if __name__=='__main__': unittest.main()
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_pipeline_integration.py" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_pipeline_integration.py"
+new file mode 100644
+index 0000000..b070337
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_pipeline_integration.py"	
+@@ -0,0 +1,125 @@
++"""Synthetic CPU end-to-end integration. Reduced settings exist ONLY in this test.
++
++Uses random, locally saved ResNet50 weights and synthetic grayscale originals;
++none of the resulting accuracy values are study results or pretrained baselines.
++"""
++from __future__ import annotations
++import json
++from pathlib import Path
++import shutil
++import tempfile
++import unittest
++from unittest.mock import patch
++import numpy as np
++from PIL import Image
++import torch
++from torchvision.models import resnet50
++from src import identity as I
++from src import training as T
++from src import fixed_data as D
++from src.state import StatusWriter
++
++
++class FullPipelineCPUIntegration(unittest.TestCase):
++    def test_one_real_condition_complete_and_cached_restart(self):
++        with tempfile.TemporaryDirectory(prefix='synthetic_pipeline_only_') as folder:
++            base=Path(folder); root=base/'experiment'; original=base/'synthetic_originals'
++            root.mkdir()
++            project=Path(__file__).resolve().parents[1]
++            for name in ['run_training.py']:
++                shutil.copy2(project/name,root/name)
++            for name in ['src','tools']:
++                shutil.copytree(project/name,root/name,ignore=shutil.ignore_patterns('__pycache__'))
++            counts={'Normal cases':4,'Bengin cases':4,'Malignant cases':8}
++            rng=np.random.default_rng(845)
++            for name,count in counts.items():
++                directory=original/name; directory.mkdir(parents=True)
++                for n in range(count):
++                    pixels=rng.integers(0,256,(51,59),dtype=np.uint8)
++                    pixels[13:39,13:39]=rng.integers(0,256,(26,26),dtype=np.uint8)
++                    Image.fromarray(pixels).save(directory/f'{n}.png')
++            original_before={str(p.relative_to(original)):(I.file_sha256(p),p.stat().st_mtime_ns)
++                             for p in original.rglob('*.png')}
++            weights=root/'work/weights/synthetic_random_resnet50.pth'; weights.parent.mkdir(parents=True)
++            torch.manual_seed(42); torch.set_num_threads(2)
++            torch.save(resnet50(weights=None).state_dict(),weights)
++            config={**I.DEFAULTS,'experiment_instance_id':'e'*32,'dataset_root':str(original),
++                    'initial_weights_path':weights.relative_to(root).as_posix(),'initial_weights_sha256':I.file_sha256(weights),
++                    'image_size':64,'samples_per_class':12,'expected_source_counts':counts,
++                    'epochs':1,'early_stopping_min_epochs':1,'early_stopping_patience':1,
++                    'batch_size':4,'num_workers':0,'eval_num_workers':0,'cpu_threads':2,
++                    'sigmas':[0],'regimes':['split_trainable'],'similarity_rmse_threshold':0.,
++                    'data_generation_reserve_gib':0.,'retain_completed_last_checkpoints':False,
++                    'synthetic_test_only':True,
++                    'reconstruction':{'decoder_epochs':1,'decoder_min_epochs':1,'decoder_patience':1,
++                         'batch_size':2,'conv_inverse_iterations':4,'deblur_alphas':[.001,.1]}}
++            (root/'config.json').write_text(json.dumps(config,ensure_ascii=False),encoding='utf-8')
++            files=[root/'run_training.py',root/'config.json',*sorted((root/'src').glob('*.py')),*sorted((root/'tools').glob('*.py'))]
++            marker={'protocol':I.PROTOCOL,'experiment_instance_id':config['experiment_instance_id'],
++                    'code_sha256':{p.relative_to(root).as_posix():I.file_sha256(p) for p in files}}
++            (root/'installation.json').write_text(json.dumps(marker),encoding='utf-8')
++            D._SOURCE_CACHE.clear(); D._resized_source.cache_clear()
++            # The only production boundary relaxed is strict scientific CONFIG values.
++            # Data generation, ResNet, training, metrics, reconstruction and reports are real.
++            with patch.object(I,'validate_config',side_effect=lambda value:value), \
++                 patch.object(T,'validate_config',side_effect=lambda value:value):
++                I.read_config(root,verify=True)
++                run_id=I.get_run_id(root,config)
++                state=StatusWriter(root,config)
++                state.update(privacy_photo=99.,privacy_feature=98.,val_accuracy=.99,val_loss=.0001,
++                             sigma=256,regime='full_finetune',best_epoch=88,epoch=100)
++                initializing=[]
++                actual_update=state.update
++                def record_update(**values):
++                    if values.get('phase')=='initializing': initializing.append(dict(values))
++                    return actual_update(**values)
++                state.update=record_update
++                actual=T.run_training(config,root,state,device_name='cpu')
++                self.assertEqual(len(initializing),1)
++                self.assertIsNone(initializing[0]['privacy_photo'])
++                self.assertIsNone(initializing[0]['privacy_feature'])
++                self.assertIsNone(initializing[0]['val_accuracy'])
++                self.assertEqual(initializing[0]['best_epoch'],0)
++                self.assertEqual(actual['status'],'completed')
++                self.assertEqual(actual['completed_conditions'],1)
++                condition=root/f'work/results/run_{run_id}/split_trainable/sigma_0'
++                completion=json.loads((condition/'completion.json').read_text(encoding='utf-8'))
++                result=json.loads((condition/'classification.json').read_text(encoding='utf-8'))
++                self.assertEqual(result['epochs_ran'],1)
++                self.assertEqual(result['best_epoch'],1)
++                self.assertFalse(result['test_selection_used'])
++                self.assertTrue(completion['classification_complete'])
++                self.assertTrue(completion['reconstruction_complete'])
++                self.assertTrue(completion['evidence_complete'])
++                self.assertTrue(all(T._artifact_valid(root,a) for a in completion['artifacts']))
++                checkpoint=root/f'work/checkpoints/run_{run_id}/split_trainable/sigma_0'
++                self.assertTrue((checkpoint/'best.pt').is_file())
++                self.assertFalse((checkpoint/'last.pt').exists())
++                graphs=root/'학습데이터/블러_000/그래프/split_trainable'
++                self.assertGreater(len(list(graphs.glob('*.png'))),0)
++                # Reports are not accidentally counted as training PNGs after restart.
++                manifest=D.load_condition(root,0)
++                self.assertEqual(manifest['counts'],{'OK':12,'NG':12,'total':24})
++                self.assertEqual(result['test']['generated']['n_images'],len(manifest['splits']['test']))
++                protected={a['relative_path']:(a['sha256'],(root/a['relative_path']).stat().st_mtime_ns)
++                           for a in completion['artifacts']}
++                with patch.object(T,'fit_classifier',side_effect=AssertionError('completed condition must not train again')):
++                    resumed=T.run_training(config,root,StatusWriter(root,config),device_name='cpu')
++                self.assertEqual(resumed['status'],'completed')
++                self.assertEqual(resumed['completed_conditions'],1)
++                self.assertEqual(resumed['sigma'],0)
++                self.assertEqual(resumed['regime'],'split_trainable')
++                self.assertEqual(resumed['privacy_photo'],0.)
++                self.assertEqual(resumed['val_loss'],result['validation']['generated']['loss'])
++                for path,(sha,mtime) in protected.items():
++                    self.assertEqual(I.file_sha256(root/path),sha)
++                    self.assertEqual((root/path).stat().st_mtime_ns,mtime)
++                summary=json.loads((root/'결과그래프/actual_summary.json').read_text(encoding='utf-8'))
++                self.assertEqual(len(summary['rows']),1)
++                self.assertEqual(summary['pending_conditions'],0)
++            original_after={str(p.relative_to(original)):(I.file_sha256(p),p.stat().st_mtime_ns)
++                            for p in original.rglob('*.png')}
++            self.assertEqual(original_before,original_after)
++
++
++if __name__=='__main__': unittest.main()
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_reconstruction_evidence.py" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_reconstruction_evidence.py"
+new file mode 100644
+index 0000000..7303bbf
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_reconstruction_evidence.py"	
+@@ -0,0 +1,226 @@
++"""Actual CPU reconstruction/evidence integration using tiny PNG pairs and real ResNet."""
++from __future__ import annotations
++import copy
++import json
++from pathlib import Path
++import random
++import tempfile
++import unittest
++from unittest.mock import patch
++import numpy as np
++from PIL import Image
++import torch
++from torch import nn
++from src.fixed_data import gaussian_blur_pixels
++from src.identity import file_sha256
++from src.model import SplitResNet50
++from src import reconstruction as R
++from src import visualization as V
++from src.state import PauseRequested
++
++
++class ForbiddenBlur(nn.Module):
++    def forward(self, _):
++        raise AssertionError('A stored blurred PNG must never be blurred a second time')
++
++
++class TinyConvPacket(nn.Module):
++    def __init__(self,sigma):
++        super().__init__()
++        self.sigma=sigma
++        self.regime='split_trainable'
++        self.split_boundary='conv1'
++        self.front=nn.Module()
++        self.front.conv1=nn.Conv2d(3,64,7,stride=2,padding=3,bias=False)
++        self.blur=ForbiddenBlur()
++        self.register_buffer('rgb_mean',torch.tensor([.485,.456,.406]).view(1,3,1,1))
++        self.register_buffer('rgb_std',torch.tensor([.229,.224,.225]).view(1,3,1,1))
++    @property
++    def edge(self): return self.front.conv1
++    def transmitted_features_from_blurred(self,images):
++        return self.front.conv1((images.float()-self.rgb_mean)/self.rgb_std)
++
++
++def make_pairs(root,sigma,size=32):
++    data=root/'pngs'; data.mkdir(exist_ok=True)
++    splits={}
++    for split_number,split in enumerate(['train','validation','test']):
++        records=[]
++        for label in (0,1):
++            key=f'{split}_{label}'
++            rng=np.random.default_rng(100+split_number*2+label)
++            pixels=rng.integers(0,256,(size,size),dtype=np.uint8)
++            target=data/(key+'_sigma0.png'); actual=data/(key+f'_sigma{sigma}.png')
++            Image.fromarray(pixels).save(target)
++            Image.fromarray(gaussian_blur_pixels(pixels,sigma)).save(actual)
++            records.append({'id':key,'source_id':key,'source_group':key,'source_class':'malignant' if label else 'normal',
++                            'label':label,'canonical':True,'path':str(actual),'byte_sha256':file_sha256(actual),
++                            'unblurred_path':str(target),'unblurred_sha256':file_sha256(target),'split':split})
++        records.append({**records[0],'canonical':False,'id':split+'_augmented_copy'})
++        splits[split]=records
++    return splits
++
++
++def selection_for(model,root,sigma,run_id='synthetic_reconstruction'):
++    checkpoint=root/'best.pt'
++    torch.save({'model':model.state_dict()},checkpoint)
++    return {'run_id':run_id,'sigma':sigma,'regime':model.regime,'split_boundary':'conv1',
++            'selected_checkpoint':'best.pt','checkpoint_sha256':file_sha256(checkpoint),
++            'model_state_sha256':R.tensor_digest(model.state_dict()),'best_epoch':1,
++            'data_manifest_sha256':'synthetic_png_pairs_only'}
++
++
++class ReconstructionEvidenceTests(unittest.TestCase):
++    def setUp(self):
++        self.temp=tempfile.TemporaryDirectory()
++        self.root=Path(self.temp.name)
++        self.config={'image_size':32,'reconstruction':{'decoder_epochs':1,'decoder_min_epochs':1,'decoder_patience':1,
++            'batch_size':2,'conv_inverse_iterations':8,'deblur_alphas':[.001,.1]}}
++        (self.root/'config.json').write_text(json.dumps(self.config),encoding='utf-8')
++        torch.manual_seed(42); torch.set_num_threads(2)
++    def tearDown(self): self.temp.cleanup()
++
++    def execute(self,sigma):
++        model=TinyConvPacket(sigma).train()
++        model.front.conv1.eval()  # Deliberately mixed modes must be restored.
++        splits=make_pairs(self.root,sigma)
++        selection=selection_for(model,self.root,sigma)
++        before=R.tensor_digest(model.state_dict())
++        modes=[m.training for m in model.modules()]
++        requires=[p.requires_grad for p in model.parameters()]
++        random_before=random.getstate(); np_before=np.random.get_state(); torch_before=torch.get_rng_state().clone()
++        result=R.run_reconstruction_suite(model,splits,self.config,self.root,selection['run_id'],selection)
++        self.assertTrue(result['complete'])
++        self.assertEqual(result['canonical_counts'],{'train':2,'validation':2,'test':2})
++        self.assertEqual(R.tensor_digest(model.state_dict()),before)
++        self.assertEqual([m.training for m in model.modules()],modes)
++        self.assertEqual([p.requires_grad for p in model.parameters()],requires)
++        self.assertEqual(random.getstate(),random_before)
++        self.assertTrue(np.array_equal(np.random.get_state()[1],np_before[1]))
++        self.assertTrue(torch.equal(torch.get_rng_state(),torch_before))
++        for exposure,value in result['exposures'].items():
++            self.assertEqual(value['test_metrics']['n_images'],2)
++            self.assertEqual(value['n_source_images'],2)
++            self.assertEqual(value['decoder']['epochs_ran'],1)
++            self.assertIsInstance(value['privacy_score'],float)
++            self.assertIn(value['selected_attack'],value['validation_metrics'])
++        for artifact in result['artifacts']:
++            R.verify_artifact(self.root,artifact)
++        return model,splits,selection,result
++
++    def test_sigma0_photo_identity_and_cached_integrity(self):
++        model,splits,selection,result=self.execute(0)
++        photo=result['exposures']['blurred_image']
++        self.assertEqual(photo['selected_attack'],'copy_blurred')
++        self.assertEqual(photo['test_metrics']['mse'],0.)
++        self.assertEqual(photo['privacy_score'],0.)
++        self.assertTrue(photo['test_metrics']['psnr_is_infinite'])
++        self.assertAlmostEqual(photo['test_metrics']['ssim'],1.,places=5)
++        reused=R.run_reconstruction_suite(model,splits,self.config,self.root,selection['run_id'],selection)
++        self.assertEqual(result['artifact'],reused['artifact'])
++        original=copy.deepcopy(model.state_dict())
++        with torch.no_grad(): model.front.conv1.weight.add_(.01)
++        with self.assertRaises(ValueError):
++            R.run_reconstruction_suite(model,splits,self.config,self.root,selection['run_id'],selection)
++        model.load_state_dict(original)
++        item=result['artifacts'][0]
++        path=self.root/item['relative_path']
++        path.write_bytes(path.read_bytes()+b'changed')
++        with self.assertRaisesRegex(ValueError,'변경'):
++            R.run_reconstruction_suite(model,splits,self.config,self.root,selection['run_id'],selection)
++
++    def test_sigma2_uses_actual_blur_and_original_target_for_both_exposures(self):
++        model,splits,selection,result=self.execute(2)
++        photo=result['exposures']['blurred_image']
++        canonical=[row for row in splits['test'] if row['canonical']]
++        exact=[]
++        for row in canonical:
++            original=np.asarray(Image.open(row['unblurred_path']),np.float32)/255
++            observed=np.asarray(Image.open(row['path']),np.float32)/255
++            self.assertFalse(np.array_equal(original,observed))
++            exact.append(float(np.mean((original.astype(np.float64)-observed.astype(np.float64))**2)))
++        self.assertAlmostEqual(photo['test_all_attacks']['copy_blurred']['mse'],float(np.mean(exact)),places=12)
++        self.assertGreater(photo['test_all_attacks']['copy_blurred']['mse'],0)
++        self.assertNotIn('copy_blurred',result['exposures']['split_feature']['test_all_attacks'])
++        self.assertEqual(result['binding']['target'],'unaugmented_sigma0_png8_per_source')
++
++    def test_paired_input_or_selection_tamper_rejected(self):
++        model=TinyConvPacket(1)
++        splits=make_pairs(self.root,1)
++        selection=selection_for(model,self.root,1)
++        wrong={**selection,'checkpoint_sha256':'0'*64}
++        with self.assertRaises(ValueError):
++            R.run_reconstruction_suite(model,splits,self.config,self.root,selection['run_id'],wrong)
++        first=splits['test'][0]
++        Image.fromarray(np.zeros((32,32),np.uint8)).save(first['unblurred_path'])
++        with self.assertRaisesRegex(ValueError,'목표 PNG'):
++            R.run_reconstruction_suite(model,splits,self.config,self.root,selection['run_id'],selection)
++
++    def test_decoder_pause_mid_epoch_replays_from_complete_commit(self):
++        model=TinyConvPacket(2)
++        splits=make_pairs(self.root,2)
++        rows={name:[row for row in values if row['canonical']] for name,values in splits.items()}
++        datasets={name:R.PairedPNGs(self.root,records,32) for name,records in rows.items()}
++        budget={**R.DEFAULT_BUDGET,'decoder_epochs':3,'decoder_min_epochs':3,'decoder_patience':99,'batch_size':1}
++        baseline_dir=self.root/'decoder_baseline'; baseline_dir.mkdir()
++        replay_dir=self.root/'decoder_replayed'; replay_dir.mkdir()
++        binding={'synthetic':True,'exposure':'split_feature','seed':budget['seed']}
++        class PauseSecondEpoch:
++            def update(self,**values):
++                if values.get('reconstruction_epoch')==2 and values.get('reconstruction_batch')==1:
++                    raise PauseRequested('synthetic interruption after first epoch2 batch')
++        with R.preserve_classifier(model), patch.object(R,'check_stop_requested',return_value=None):
++            baseline,_=R.fit_decoder(model,datasets['train'],datasets['validation'],'split_feature',budget,
++                                     self.root,baseline_dir,binding)
++            with self.assertRaises(PauseRequested):
++                R.fit_decoder(model,datasets['train'],datasets['validation'],'split_feature',budget,
++                              self.root,replay_dir,binding,PauseSecondEpoch())
++            saved=torch.load(replay_dir/'decoder_last.pt',map_location='cpu',weights_only=True)
++            self.assertEqual(saved['epoch'],1)
++            replayed,info=R.fit_decoder(model,datasets['train'],datasets['validation'],'split_feature',budget,
++                                        self.root,replay_dir,binding)
++        self.assertEqual(info['epochs_ran'],3)
++        self.assertEqual(R.tensor_digest(baseline.state_dict()),R.tensor_digest(replayed.state_dict()))
++        baseline_last=torch.load(baseline_dir/'decoder_last.pt',map_location='cpu',weights_only=True)
++        replayed_last=torch.load(replay_dir/'decoder_last.pt',map_location='cpu',weights_only=True)
++        self.assertEqual(R.tensor_digest(baseline_last['decoder']),R.tensor_digest(replayed_last['decoder']))
++
++    def test_real_resnet_all_levels_npz_and_normalized_conv1_proof(self):
++        model=SplitResNet50(sigma=2,pretrained=False).eval()
++        splits=make_pairs(self.root,2)
++        selection=selection_for(model,self.root,2,'synthetic_visualization')
++        before=R.tensor_digest(model.state_dict())
++        model.blur=ForbiddenBlurWithSigma(2)
++        # Replacing the parameterless blur changes no selected model tensor.
++        initial=V.save_initial_preview(model,splits['train'],self.root,selection['run_id'],2)
++        result=V.save_final_featuremaps(model,splits['train'],self.root,selection['run_id'],2,selection)
++        self.assertTrue(initial['complete']); self.assertTrue(result['complete'])
++        self.assertEqual(before,R.tensor_digest(model.state_dict()))
++        for label in ('OK','NG'):
++            folder=self.root/'대표이미지/블러_002/split_trainable/best_model'/label
++            note=json.loads((folder/'설명과수치.json').read_text(encoding='utf-8'))
++            self.assertEqual(note['pipeline_proof']['model_blur_calls'],0)
++            self.assertTrue(note['pipeline_proof']['conv1_input_equals_saved_png_normalized'])
++            with np.load(folder/'actual_feature_tensors_fp32.npz',allow_pickle=False) as saved:
++                self.assertEqual(set(saved.files),set(V.LEVELS)|{'normalized_saved_png'})
++                self.assertEqual(saved['conv1'].shape,(64,16,16))
++                self.assertTrue(all(saved[name].dtype==np.float32 for name in saved.files))
++            for caption in note['captions']:
++                with Image.open(folder/caption['image']) as raw, Image.open(folder/caption['captioned_image']) as annotated:
++                    self.assertGreater(annotated.height,raw.height)
++                self.assertTrue(caption['caption'])
++        for artifact in result['artifacts']: R.verify_artifact(self.root,artifact)
++        wrong={**selection,'model_state_sha256':'0'*64}
++        with self.assertRaises(ValueError):
++            V.save_final_featuremaps(model,splits['train'],self.root,selection['run_id'],2,wrong)
++        with torch.no_grad(): model.front.conv1.weight.add_(.01)
++        with self.assertRaises(ValueError):
++            V.save_final_featuremaps(model,splits['train'],self.root,selection['run_id'],2,selection)
++
++
++class ForbiddenBlurWithSigma(ForbiddenBlur):
++    def __init__(self,sigma):
++        super().__init__(); self.sigma=sigma
++
++
++if __name__=='__main__': unittest.main()
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_reporting.py" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_reporting.py"
+new file mode 100644
+index 0000000..0a35529
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_reporting.py"	
+@@ -0,0 +1,100 @@
++"""Synthetic fixture data validates plots; none is used as an experiment result."""
++import csv
++import hashlib
++import os
++from pathlib import Path
++import sys
++import tempfile
++import unittest
++
++PROJECT=Path(__file__).resolve().parents[1]
++sys.path.insert(0,str(PROJECT))
++from src.identity import DEFAULTS,PROTOCOL,get_run_id,file_sha256
++from src.state import atomic_json
++from src.reporting import generate_condition_reports,generate_summary_reports,STYLE
++
++
++class ReportingTests(unittest.TestCase):
++    def setUp(self):
++        self.tmp=tempfile.TemporaryDirectory(prefix='cxr11-plot-fixture-'); self.root=Path(self.tmp.name)
++        for name in ['src/state.py','src/identity.py','src/reporting.py','tools/export_graphs.py']:
++            destination=self.root/name;destination.parent.mkdir(parents=True,exist_ok=True)
++            destination.write_bytes((PROJECT/name).read_bytes())
++        (self.root/'run_training.py').write_text('# synthetic fixture only\n')
++        config={**DEFAULTS,'experiment_instance_id':'d'*32,'dataset_root':str(self.root/'original'),
++                'initial_weights_path':'weights.bin','initial_weights_sha256':'a'*64}
++        atomic_json(self.root/'config.json',config)
++        files=[p for p in self.root.rglob('*') if p.is_file()]
++        atomic_json(self.root/'installation.json',{'protocol':PROTOCOL,'experiment_instance_id':'d'*32,
++                    'code_sha256':{p.relative_to(self.root).as_posix():file_sha256(p) for p in files}})
++        self.run=get_run_id(self.root,config)
++
++    def tearDown(self):self.tmp.cleanup()
++
++    def fixture(self):
++        directory=self.root/f'work/results/run_{self.run}/split_trainable/sigma_4'; directory.mkdir(parents=True)
++        prediction=directory/'test_predictions.csv'
++        fields=['id','label','logit','ng_probability','run_id','sigma','regime','data_manifest_sha256']
++        import math
++        with prediction.open('w',newline='',encoding='utf-8') as stream:
++            writer=csv.DictWriter(stream,fieldnames=fields);writer.writeheader()
++            for index,(label,score) in enumerate([(0,-2),(0,.5),(1,1),(1,3)]):
++                writer.writerow({'id':str(index),'label':label,'logit':score,'ng_probability':1/(1+math.exp(-score)),
++                                 'run_id':self.run,'sigma':4,'regime':'split_trainable','data_manifest_sha256':'e'*64})
++        metrics={'accuracy':.75,'auc':1.,'pr_auc':1.,'n_images':4,'confusion_matrix':[[1,1],[0,2]],
++                 'sensitivity':1.,'specificity':.5,'precision':2/3,'negative_predictive_value':1.,'f1':.8,'balanced_accuracy':.75}
++        result={'protocol':PROTOCOL,'experiment_instance_id':'d'*32,'run_id':self.run,'sigma':4,'regime':'split_trainable',
++                'data_manifest_sha256':'e'*64,'test':{'generated':metrics,'canonical_source':metrics},
++                'epochs_ran':3,'best_epoch':2,'prediction_files':[{'relative_path':prediction.relative_to(self.root).as_posix(),'sha256':file_sha256(prediction)}]}
++        atomic_json(directory/'classification.json',result)
++        history=self.root/f'work/checkpoints/run_{self.run}/split_trainable/sigma_4/history.json'
++        atomic_json(history,[{'epoch':i,'train_loss':.7-.1*i,'val_loss':.7-.08*i,'train_accuracy':.6+.1*i,'val_accuracy':.6+.05*i} for i in range(1,4)])
++        reconstruction={'binding':{'run_id':self.run,'sigma':4,'regime':'split_trainable'},'complete':True,
++                        'exposures':{'blurred_image':{'privacy_score':5.,'test_metrics':{'ssim':.95,'psnr_db':20.,'mse':.01}},
++                                     'split_feature':{'privacy_score':40.,'test_metrics':{'ssim':.75,'psnr_db':13.01,'mse':.05}}}}
++        recon=directory.parent/'sigma_4_reconstruction.json';atomic_json(recon,reconstruction)
++        return [directory/'classification.json',prediction,history,recon]
++
++    def test_all_three_formats_use_actual_sources_without_changing_them(self):
++        sources=self.fixture(); before={str(p):file_sha256(p) for p in sources}
++        manifest=generate_condition_reports(self.root,self.run,4,'split_trainable')
++        self.assertEqual(len(manifest['artifacts']),39)
++        for artifact in manifest['artifacts']:
++            path=self.root/artifact['relative_path'];self.assertGreater(path.stat().st_size,500)
++            self.assertEqual(file_sha256(path),artifact['sha256'])
++        self.assertEqual(before,{str(p):file_sha256(p) for p in sources})
++        self.assertEqual(manifest['style']['axis_label_size'],25)
++        self.assertEqual(manifest['style']['privacy_label_size'],25)
++        cached=generate_condition_reports(self.root,self.run,4,'split_trainable')
++        self.assertEqual(cached['manifest'],manifest['manifest'])
++        immutable=self.root/manifest['artifacts'][0]['relative_path']; original=immutable.read_bytes()
++        immutable.write_bytes(b'changed graph')
++        with self.assertRaises(ValueError):generate_condition_reports(self.root,self.run,4,'split_trainable')
++        immutable.write_bytes(original)
++        summary=generate_summary_reports(self.root,self.run)
++        self.assertEqual(summary['measured_conditions'],1)
++        self.assertEqual(summary['expected_conditions'],40)
++        self.assertEqual(len(summary['artifacts']),25)
++        keep=os.environ.get('CXR_KEEP_REPORT_QA')
++        if keep:
++            import shutil
++            out=Path(keep);out.mkdir(parents=True,exist_ok=True)
++            for artifact in manifest['artifacts']:
++                if artifact['relative_path'].endswith('01_loss.png') or artifact['relative_path'].endswith('12_reconstruction_privacy_score.png'):
++                    shutil.copy2(self.root/artifact['relative_path'],out/Path(artifact['relative_path']).name)
++
++    def test_no_results_does_not_fabricate_graphs(self):
++        result=generate_summary_reports(self.root,self.run)
++        self.assertEqual(result['measured_conditions'],0)
++        self.assertFalse(list((self.root/'결과그래프').glob('*.png')))
++        with self.assertRaises(FileNotFoundError):generate_condition_reports(self.root,self.run,4,'split_trainable')
++
++    def test_changed_csv_and_foreign_run_are_refused(self):
++        sources=self.fixture()
++        with sources[1].open('a') as stream:stream.write('\nchanged')
++        with self.assertRaises(ValueError):generate_condition_reports(self.root,self.run,4,'split_trainable')
++        with self.assertRaises(ValueError):generate_summary_reports(self.root,'f'*16)
++        self.assertFalse(list(self.root.rglob('*.png')))
++
++
++if __name__=='__main__':unittest.main()
+diff --git "a/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_runtime.py" "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_runtime.py"
+new file mode 100644
+index 0000000..8bbfd1e
+--- /dev/null
++++ "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/12\354\260\250/source/tests/test_runtime.py"	
+@@ -0,0 +1,262 @@
++"""Real OS process fixtures for pause, OOM latching and detached ownership."""
++import contextlib
++import hashlib
++import json
++import os
++from pathlib import Path
++import signal
++import subprocess
++import sys
++import tempfile
++import time
++import unittest
++
++PROJECT=Path(__file__).resolve().parents[1]
++sys.path.insert(0,str(PROJECT))
++from src.identity import DEFAULTS, PROTOCOL, get_run_id
++from src.state import atomic_json, binding, lock_free, process_info, read_json
++from tools import control, dashboard
++
++WORKER=r'''
++import os,time
++from pathlib import Path
++from src.identity import read_config,get_run_id
++from src.state import StatusWriter,worker_context,check_stop_requested,PauseRequested,read_json
++root=Path(__file__).resolve().parent
++config=read_config(root)
++state=StatusWriter(root,config)
++code=0
++behavior=read_json(root/'fixture_behavior.json',{})
++try:
++    with worker_context(root,config,get_run_id(root,config)):
++        with (root/'fixture_starts.jsonl').open('a') as output:
++            output.write(str(os.getpid())+'\n'); output.flush()
++        state.update(status='running',phase='training',pid=os.getpid(),epoch=1,batch=1,batches=20,error=None,error_kind=None)
++        if behavior.get('mode')=='oom':
++            state.update(status='failed',error_kind='oom',error='CUDA out of memory',message='fixture OOM')
++            code=21
++        elif behavior.get('mode')=='abrupt':
++            time.sleep(.3)
++            os._exit(17)
++        else:
++            while True:
++                check_stop_requested(root,state)
++                time.sleep(.05)
++except PauseRequested:
++    state.update(status='stopped',phase='paused',message='fixture paused')
++    code=20
++if code==20:
++    (root/'fixture_released').write_text('lock released')
++    time.sleep(behavior.get('pause_tail',0))
++raise SystemExit(code)
++'''
++
++
++def wait_for(predicate, timeout=8):
++    deadline=time.monotonic()+timeout
++    while time.monotonic()<deadline:
++        value=predicate()
++        if value: return value
++        time.sleep(.05)
++    raise AssertionError('Timed out waiting for real process fixture')
++
++
++class RuntimeTests(unittest.TestCase):
++    def setUp(self):
++        self.temp=tempfile.TemporaryDirectory(prefix='cxr11-runtime-')
++        self.root=Path(self.temp.name)
++        for name in ['src/state.py','src/identity.py','src/checkpoint_io.py','tools/control.py','tools/dashboard.py']:
++            target=self.root/name; target.parent.mkdir(parents=True,exist_ok=True)
++            target.write_bytes((PROJECT/name).read_bytes())
++        (self.root/'run_training.py').write_text(WORKER)
++        self.config={**DEFAULTS,'experiment_instance_id':'a'*32,'initial_weights_path':'weights.bin',
++                     'initial_weights_sha256':'b'*64,'dataset_root':str(self.root/'source')}
++        atomic_json(self.root/'config.json',self.config)
++        files=[p for p in self.root.rglob('*') if p.is_file()]
++        atomic_json(self.root/'installation.json',{'protocol':PROTOCOL,'experiment_instance_id':'a'*32,
++                    'code_sha256':{p.relative_to(self.root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in files}})
++        self.identity=binding(self.root,self.config,get_run_id(self.root,self.config))
++        self.commands=[]
++
++    def tearDown(self):
++        # Only fixture-owned records are used, with OS creation time checked.
++        records=[read_json(self.root/'work/runtime'/name,{}) for name in ['supervisor.json','owner.json','launch.json']]
++        for record in records:
++            if record.get('root') != str(self.root): continue
++            probe=process_info(record.get('pid'),record.get('created'),record.get('started_at'))
++            if probe.get('alive') and probe.get('verified'):
++                with contextlib.suppress(ProcessLookupError): os.kill(record['pid'],signal.SIGTERM)
++        for process in self.commands:
++            with contextlib.suppress(subprocess.TimeoutExpired): process.wait(timeout=3)
++        time.sleep(.1)
++        self.temp.cleanup()
++
++    def action(self,action,**kwargs):
++        return control.request(self.root,self.identity,action,**kwargs)
++
++    def view(self):
++        return control.snapshot(self.root,self.identity)
++
++    def starts(self):
++        path=self.root/'fixture_starts.jsonl'
++        return path.read_text().splitlines() if path.exists() else []
++
++    def start_running(self):
++        self.action('start')
++        return wait_for(lambda:self.view() if self.view()['status']=='running' and self.starts() else None)
++
++    def test_queued_pause_prevents_first_worker(self):
++        self.action('pause')
++        wait_for(lambda:self.view()['supervisor_probe'].get('verified'))
++        time.sleep(.5)
++        self.assertEqual(self.starts(),[])
++        self.assertTrue(self.view()['gpu_release_confirmed'])
++        self.assertEqual(self.view()['control']['desired'],'paused')
++
++    def test_older_queued_resume_cannot_override_newer_pause(self):
++        self.action('pause',requested_at_ns=200)
++        self.action('resume',requested_at_ns=100)
++        wait_for(lambda:self.view()['supervisor_probe'].get('verified'))
++        time.sleep(.3)
++        self.assertEqual(self.starts(),[])
++        self.assertEqual(self.view()['control']['desired'],'paused')
++
++    def test_pause_waits_for_actual_pid_exit_and_resume_does_not_race(self):
++        atomic_json(self.root/'fixture_behavior.json',{'pause_tail':1.4})
++        before=self.start_running()
++        self.action('pause')
++        wait_for(lambda:(self.root/'fixture_released').exists())
++        self.assertTrue(lock_free(self.root))
++        self.assertFalse(read_json(self.root/'work/runtime/owner.json')['active'])
++        self.assertFalse(self.view()['gpu_release_confirmed'])
++        rejected=self.action('resume')
++        self.assertEqual(rejected['control']['desired'],'paused')
++        self.assertEqual(len(self.starts()),1)
++        wait_for(lambda:self.view()['gpu_release_confirmed'])
++        self.action('resume')
++        wait_for(lambda:len(self.starts())==2)
++        self.assertNotEqual(self.starts()[0],self.starts()[1])
++
++    def test_oom_latches_and_auto_toggle_does_not_unpause(self):
++        atomic_json(self.root/'fixture_behavior.json',{'mode':'oom'})
++        self.action('start')
++        wait_for(lambda:self.view()['status']=='oom_paused')
++        self.assertFalse(self.view()['control']['auto_recovery'])
++        self.action('toggle-auto')
++        time.sleep(.7)
++        self.assertEqual(len(self.starts()),1)
++        self.assertEqual(self.view()['control']['desired'],'paused')
++        atomic_json(self.root/'fixture_behavior.json',{})
++        self.action('resume')
++        wait_for(lambda:len(self.starts())==2 and self.view()['status']=='running')
++
++    def test_foreign_and_corrupt_records_fail_closed(self):
++        self.action('pause',ensure=False)
++        path=self.root/'work/runtime/control.json'
++        value=read_json(path); value['experiment_instance_id']='f'*32; atomic_json(path,value)
++        with self.assertRaises(ValueError): self.action('resume',ensure=False)
++        path.write_text('{bad',encoding='utf-8')
++        with self.assertRaises(ValueError): self.action('start',ensure=False)
++        self.assertEqual(self.starts(),[])
++
++    def test_unresolved_launch_gap_blocks_new_launch(self):
++        atomic_json(self.root/'work/runtime/launch.json',{**self.identity,'in_flight':True,'reaped':False,
++                    'pid':None,'launch_id':'launch-gap'})
++        self.assertFalse(self.view()['gpu_release_confirmed'])
++        with self.assertRaises(RuntimeError):self.action('resume',ensure=False)
++        self.assertEqual(self.starts(),[])
++
++    def test_detached_supervisor_survives_cli_and_q_is_screen_only(self):
++        result=subprocess.run([sys.executable,str(self.root/'tools/control.py'),'--root',str(self.root),'--action','start'],
++                              capture_output=True,text=True,timeout=5)
++        self.assertEqual(result.returncode,0,result.stderr+result.stdout)
++        wait_for(lambda:self.view()['status']=='running')
++        pid=self.view()['worker']['pid']
++        result=subprocess.run([sys.executable,str(self.root/'tools/dashboard.py'),'--root',str(self.root),'--no-color'],
++                              input='q',capture_output=True,text=True,timeout=5)
++        self.assertEqual(result.returncode,0,result.stderr)
++        self.assertIn('모니터만 종료',result.stdout)
++        self.assertEqual(self.view()['worker']['pid'],pid)
++        self.assertEqual(self.view()['status'],'running')
++        self.assertEqual(self.view()['control']['desired'],'running')
++
++    def test_abrupt_worker_exit_is_not_retried_by_default(self):
++        atomic_json(self.root/'fixture_behavior.json',{'mode':'abrupt'})
++        self.action('start')
++        wait_for(lambda:self.starts())
++        wait_for(lambda:self.view()['control']['reason']=='error')
++        time.sleep(.5)
++        self.assertEqual(len(self.starts()),1)
++        self.assertTrue(self.view()['gpu_release_confirmed'])
++
++    def test_actual_training_lock_prevents_second_owner(self):
++        self.start_running()
++        self.assertFalse(lock_free(self.root))
++        result=subprocess.run([sys.executable,str(self.root/'run_training.py'),'train'],capture_output=True,text=True,timeout=5)
++        self.assertNotEqual(result.returncode,0)
++        self.assertEqual(len(self.starts()),1)
++
++    def test_user_pause_remains_while_toggling_auto(self):
++        self.start_running(); self.action('pause')
++        wait_for(lambda:self.view()['gpu_release_confirmed'])
++        self.action('toggle-auto'); time.sleep(.5)
++        self.assertEqual(self.view()['control']['desired'],'paused')
++        self.assertEqual(len(self.starts()),1)
++
++
++class DashboardTests(unittest.TestCase):
++    def test_width_and_unknown_scores(self):
++        cfg={**DEFAULTS}
++        view={'run_id':'a'*16,'status':'paused','message':'일시정지 완료','state':{},'control':{'auto_recovery':False}}
++        for width in [60,80,112,124,150]:
++            for color in [True,False]:
++                result=dashboard.render(view,cfg,width=width,height=48,color=color)
++                self.assertTrue(all(dashboard.display_width(line)==width for line in result.splitlines()),(width,result))
++                self.assertIn('S 일시정지',result)
++                self.assertIn('--',result)
++                self.assertNotIn('100.00%',result)
++
++    def test_true_earlystop_does_not_claim_max_epochs(self):
++        view={'run_id':'b'*16,'status':'completed','message':'완료',
++              'state':{'conditions':[{'sigma':0,'regime':'split_trainable','status':'completed','epochs_ran':35,
++                                      'test_accuracy':.931,'canonical_accuracy':.8,'auc':.912,'privacy_feature':27.2}]},'control':{}}
++        text=dashboard.render(view,DEFAULTS,width=124,height=60,color=False)
++        self.assertIn('저장 35 epoch',text)
++        self.assertIn('93.1',text); self.assertIn('80.0',text)
++        self.assertIn('27.2',text)
++
++    def test_reconstruction_uses_its_own_progress_and_attack(self):
++        state={'phase':'reconstruction','sigma':8,'regime':'split_trainable',
++               'epoch':100,'batch':1250,'batches':1250,
++               'reconstruction_epoch':7,'reconstruction_epochs':40,
++               'reconstruction_batch':3,'reconstruction_batches':21,
++               'reconstruction_exposure':'split_feature','reconstruction_attack':'learned_decoder'}
++        view={'run_id':'c'*16,'status':'running','message':'복원 진행','state':state,'control':{}}
++        text=dashboard.render(view,DEFAU

@@ -1,0 +1,11 @@
+{
+  "published": {
+    "lung12-13-16-records": {
+      "published_at": "2026-12-05T05:52:28.135624+00:00",
+      "allocated_date": "2026-12-05",
+      "payload_commit": "6cbfdd4a2e68db1eab2f0765d477596d98800a89",
+      "files": 297,
+      "source_parent": "c24c7f3b69883238719a85a9647a9e578b98e2d8"
+    }
+  }
+}
