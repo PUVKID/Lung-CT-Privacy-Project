@@ -1,3 +1,13 @@
+<!-- ky-reader:start -->
+<p align="center"><img src="../assets/ky/mark.svg" alt="" width="54"/></p>
+
+<h1 align="center" id="project-title">Lung CT Privacy Project</h1>
+<p align="center">Compare CT classification and privacy under blur and block rearrangement.</p>
+<p align="center"><a href="../README.md">한국어</a> &nbsp; · &nbsp; <a href="README.md">English</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Lung-CT-Privacy-Project"><strong>Open explorer ↗</strong></a></p>
+<p align="center"><a href="docs/levels/level1.md"><img src="../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="docs/levels/level2.md"><img src="../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="docs/levels/level3.md"><img src="../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="docs/levels/level4.md"><img src="../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="docs/levels/level5.md"><img src="../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
+<p align="center"><img src="../assets/ky/rule.svg" alt="" width="560"/></p>
+<!-- ky-reader:end -->
+
 <a id="연구-2resnet50와-정량적-트레이드-오프"></a>
 <a name="폐암-영상-분류와-프라이버시-변환-실험"></a>
 <a name="폐-ct-영상-변환과-분류-성능을-비교합니다"></a>
@@ -5,30 +15,7 @@
 <a id="-lung-ct-privacy-project"></a>
 
 <a id="lung-ct-privacy-project"></a>
-<!-- readme-header32:start -->
-<p align="center"><img src="../assets/readme/icon.svg" alt="" width="72" height="72" /></p>
-<h1 align="center" id="project-title">Lung CT Privacy Project</h1>
-<p align="center">CT transformations, classification, and privacy comparisons</p>
-<p align="center">
-  <a href="../README.md"><img src="../assets/readme/language-ko-link.svg" alt="한국어" width="126" height="32" /></a>
-  <a href="README.md"><img src="../assets/readme/language-en-active.svg" alt="English · current language" width="126" height="32" /></a>
-</p>
-<p align="center">
-  <a href="docs/levels/level1.md"><img src="../assets/readme/level-1.svg" alt="LEVEL 1 - Beginner" width="92" height="32" /></a>
-  <a href="docs/levels/level2.md"><img src="../assets/readme/level-2.svg" alt="LEVEL 2 - Explorer" width="92" height="32" /></a>
-  <a href="docs/levels/level3.md"><img src="../assets/readme/level-3.svg" alt="LEVEL 3 - Practitioner" width="92" height="32" /></a>
-  <a href="docs/levels/level4.md"><img src="../assets/readme/level-4.svg" alt="LEVEL 4 - Advanced" width="92" height="32" /></a>
-  <a href="docs/levels/level5.md"><img src="../assets/readme/level-5.svg" alt="LEVEL 5 - Expert" width="92" height="32" /></a>
-</p>
-<p align="center"><small>LEVEL links open the English guide at the same reading level. Earlier Korean research records remain linked from each guide.</small></p>
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../assets/readme/flow-en-dark-mobile.svg" />
-  <source media="(max-width: 600px)" srcset="../assets/readme/flow-en-light-mobile.svg" />
-  <source media="(prefers-color-scheme: dark)" srcset="../assets/readme/flow-en-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="../assets/readme/flow-en-light.svg" />
-  <img src="../assets/readme/flow-en-light.svg" alt="Lung CT images: CT images and class labels → Blur · block transforms: Compare transform strengths and locations → Classification · privacy: Classification and similarity metrics" width="100%" />
-</picture>
-<!-- readme-header32:end -->
+
 
 ## Added experiment and development records
 
