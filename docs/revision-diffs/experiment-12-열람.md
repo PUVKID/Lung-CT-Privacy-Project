@@ -1,7 +1,10 @@
 # 차수 전체 비교
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
+
 | 부분 | 시작 자료 | 읽기 |
-| --- | --- | --- |
+| ---: | :--- | :---: |
 | 1 / 5 | 원본자료/블러 스테이지 1 엣지/stage1_feature_blur_resnet50_outputs/results/all_stage1_feature_blur_results_resnet50_stage1_feature_blur_resnet50_v1.json | [비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/experiment-12-%EC%97%B4%EB%9E%8C_bc8edd6f/%EB%B9%84%EA%B5%90_001.md) |
 | 2 / 5 | 원본자료/블러 스테이지 1 엣지/stage1_edge_feature_blur_resnet50.ipynb | [비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/experiment-12-%EC%97%B4%EB%9E%8C_bc8edd6f/%EB%B9%84%EA%B5%90_002.md) |
 | 3 / 5 | 블러 스테이지 1 엣지/stage1_edge_feature_blur_resnet50.ipynb | [비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/experiment-12-%EC%97%B4%EB%9E%8C_bc8edd6f/%EB%B9%84%EA%B5%90_003.md) |

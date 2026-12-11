@@ -1,7 +1,10 @@
 # 차수 전체 비교
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
+
 | 부분 | 시작 자료 | 읽기 |
-| --- | --- | --- |
+| ---: | :--- | :---: |
 | 1 / 5 | 원본자료/블러/2차 실험/all_blur_results_resnet50_unified_v1.json | [비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/experiment-6-%EC%97%B4%EB%9E%8C_bc76bf90/%EB%B9%84%EA%B5%90_001.md) |
 | 2 / 5 | 원본자료/블러/2차 실험/blur_resnet50_rebuilt2_KO.ipynb | [비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/experiment-6-%EC%97%B4%EB%9E%8C_bc76bf90/%EB%B9%84%EA%B5%90_002.md) |
 | 3 / 5 | 블러/2차 실험/blur_resnet50_rebuilt2_KO.ipynb | [비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/experiment-6-%EC%97%B4%EB%9E%8C_bc76bf90/%EB%B9%84%EA%B5%90_003.md) |

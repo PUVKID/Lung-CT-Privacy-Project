@@ -12,21 +12,23 @@
 읽기 수준 · [LEVEL 1](#user-content-reading-level-1) · [LEVEL 2](#user-content-reading-level-2) · [LEVEL 3](#user-content-reading-level-3) · [LEVEL 4](#user-content-reading-level-4) · [LEVEL 5](#user-content-reading-level-5)
 
 <details open>
-<summary>LEVEL 1 · Beginner — 목적과 동작부터</summary>
+<summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
 
 <a id="reading-level-1"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner
 
 <a id="semantic-lung-study2-level-1"></a>
 
 | 항목 | 이 차수의 내용 |
-| --- | --- |
-| 목적 | ResNet50에서 Block·Blur 단독 20 조건과 Block →Blur 조합 100 조건을 비교하고, 분류 정확도와 영상 유사도 기반 점수를 함께 읽는 19쪽 후속 원고입니다. |
-| 변경 | 연구 1의 입력 변환 질문에서 ResNet50·조합·영상 유사도 절충 분석으로 확장한 별도 후속 논문입니다. |
-| 조건 | 입력 사진에 블러·블록을 적용하는 경로와 모델이 뽑은 특징에 블러를 적용하는 경로를 나눕니다.<br>특징은 사진에서 찾은 선·무늬의 반응입니다.<br>그 색이 병변 위치나 악성 확률을 뜻하지 않습니다. |
-| 동작 | 1.<br>원고의 데이터·분할·모델 조건을 연구 1과 별도로 확인합니다. |
-| 결과 | 원고는 원본 정확도 98.17%와 Block256 +σ0의 98.17%·Privacy Score49.65점 등을 보고합니다. |
+| :---: | :--- |
+| **목적** | ResNet50에서 Block·Blur 단독 20 조건과 Block →Blur 조합 100 조건을 비교하고, 분류 정확도와 영상 유사도 기반 점수를 함께 읽는 19쪽 후속 원고입니다. |
+| **변경** | 연구 1의 입력 변환 질문에서 ResNet50·조합·영상 유사도 절충 분석으로 확장한 별도 후속 논문입니다. |
+| **조건** | 입력 사진에 블러·블록을 적용하는 경로와 모델이 뽑은 특징에 블러를 적용하는 경로를 나눕니다.<br>특징은 사진에서 찾은 선·무늬의 반응입니다.<br>그 색이 병변 위치나 악성 확률을 뜻하지 않습니다. |
+| **동작** | 1.<br>원고의 데이터·분할·모델 조건을 연구 1과 별도로 확인합니다. |
+| **결과** | 원고는 원본 정확도 98.17%와 Block256 +σ0의 98.17%·Privacy Score49.65점 등을 보고합니다. |
 
 ### LEVEL 1 · 후속 원고의 분모·조건·점수
 
@@ -43,7 +45,7 @@ MS-SSIM은 사진의 구조가 얼마나 비슷한지 여러 크기에서 비교
 두 변환을 차례로 적용한 100가지와 각각 적용한 20가지를 나누어 읽습니다.
 
 | 조건·자료 | 의미와 확인 방법 |
-| --- | --- |
+| :---: | :--- |
 | <a id="layout18-table-1-row-1"></a> 표본과 분할 | IQ-OTH/NCCD 는 두 병원·110명·1,097장으로 Benign120·Malignant561·Normal416입니다.<br>클래스별 원본 10%의 시험 109장(12·56·41)을 먼저 분리하고 나머지를 클래스당 1,000장으로 증강해 7-fold·20회 TTA를 적용한 원고입니다. |
 | <a id="layout18-table-1-row-2"></a> 비교 조건 | ImageNet 사전 학습 ResNet50에서 Block10·Blur10의 단독 20 조건과 Block →Blur100 조합을 구분합니다. 100 조합 노트북 하나가 전체 120 조건을 수행하지 않습니다. |
 | <a id="layout18-table-1-row-3"></a> 점수 정의 | Privacy Score =50×(1 −MS-SSIM)이며 전체 1,097장의 원본/변환 영상을 5개 스케일로 비교합니다.<br>단일 SSIM 기반 소규모·특징맵 점수와 다릅니다. |
@@ -57,21 +59,23 @@ MS-SSIM은 사진의 구조가 얼마나 비슷한지 여러 크기에서 비교
 </details>
 
 <details>
-<summary>LEVEL 2 · Explorer — 구성과 연결 원리</summary>
+<summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
 
 <a id="reading-level-2"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 2 - Explorer
 
 <a id="semantic-lung-study2-level-2"></a>
 
 | 항목 | 이 차수의 내용 |
-| --- | --- |
-| 목적 | ResNet50에서 Block·Blur 단독 20 조건과 Block →Blur 조합 100 조건을 비교하고, 분류 정확도와 영상 유사도 기반 점수를 함께 읽는 19쪽 후속 원고입니다. |
-| 변경 | 연구 1의 입력 변환 질문에서 ResNet50·조합·영상 유사도 절충 분석으로 확장한 별도 후속 논문입니다. |
-| 조건 | 연구 1은 512×512 입력에 두 변환을 각각 적용해 정확도·ROC-AUC·혼 동 행렬을 봅니다.<br>연구 2는 Blur →Block·Block →Blur 조합과 입력 MS-SSIM을 비교합니다.<br>Conv1은 첫 합성곱 특징을 바꾼 뒤 분류합니다. |
-| 동작 | 1.<br>원고의 데이터·분할·모델 조건을 연구 1과 별도로 확인합니다. |
-| 결과 | 원고는 원본 정확도 98.17%와 Block256 +σ0의 98.17%·Privacy Score49.65점 등을 보고합니다. |
+| :---: | :--- |
+| **목적** | ResNet50에서 Block·Blur 단독 20 조건과 Block →Blur 조합 100 조건을 비교하고, 분류 정확도와 영상 유사도 기반 점수를 함께 읽는 19쪽 후속 원고입니다. |
+| **변경** | 연구 1의 입력 변환 질문에서 ResNet50·조합·영상 유사도 절충 분석으로 확장한 별도 후속 논문입니다. |
+| **조건** | 연구 1은 512×512 입력에 두 변환을 각각 적용해 정확도·ROC-AUC·혼 동 행렬을 봅니다.<br>연구 2는 Blur →Block·Block →Blur 조합과 입력 MS-SSIM을 비교합니다.<br>Conv1은 첫 합성곱 특징을 바꾼 뒤 분류합니다. |
+| **동작** | 1.<br>원고의 데이터·분할·모델 조건을 연구 1과 별도로 확인합니다. |
+| **결과** | 원고는 원본 정확도 98.17%와 Block256 +σ0의 98.17%·Privacy Score49.65점 등을 보고합니다. |
 
 ### LEVEL 2 · 후속 원고의 분모·조건·점수
 
@@ -82,7 +86,7 @@ Pareto 비교는 한 쪽을 높일 때 다른 쪽을 얼마나 잃는지 보는 
 Block256 +σ0에서 흐림을 더했을 때 점수는 조금 늘고 정확도는 크게 줄었다는 원고의 절충 해석을 아래 조건별 값과 함께 읽습니다. 7-fold는 일곱 학습 묶음, TTA는 평가 때 입력을 변형해 예측을 모으는 절차입니다.
 
 | 조건·자료 | 의미와 확인 방법 |
-| --- | --- |
+| :---: | :--- |
 | <a id="layout18-table-6-row-1"></a> 표본과 분할 | IQ-OTH/NCCD 는 두 병원·110명·1,097장으로 Benign120·Malignant561·Normal416입니다.<br>클래스별 원본 10%의 시험 109장(12·56·41)을 먼저 분리하고 나머지를 클래스당 1,000장으로 증강해 7-fold·20회 TTA를 적용한 원고입니다. |
 | <a id="layout18-table-6-row-2"></a> 비교 조건 | ImageNet 사전 학습 ResNet50에서 Block10·Blur10의 단독 20 조건과 Block →Blur100 조합을 구분합니다. 100 조합 노트북 하나가 전체 120 조건을 수행하지 않습니다. |
 | <a id="layout18-table-6-row-3"></a> 점수 정의 | Privacy Score =50×(1 −MS-SSIM)이며 전체 1,097장의 원본/변환 영상을 5개 스케일로 비교합니다.<br>단일 SSIM 기반 소규모·특징맵 점수와 다릅니다. |
@@ -96,21 +100,23 @@ Block256 +σ0에서 흐림을 더했을 때 점수는 조금 늘고 정확도는
 </details>
 
 <details>
-<summary>LEVEL 3 · Practitioner — 준비·실행·결과 확인</summary>
+<summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
 
 <a id="reading-level-3"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 3 - Practitioner
 
 <a id="semantic-lung-study2-level-3"></a>
 
 | 항목 | 이 차수의 내용 |
-| --- | --- |
-| 목적 | ResNet50에서 Block·Blur 단독 20 조건과 Block →Blur 조합 100 조건을 비교하고, 분류 정확도와 영상 유사도 기반 점수를 함께 읽는 19쪽 후속 원고입니다. |
-| 변경 | 연구 1의 입력 변환 질문에서 ResNet50·조합·영상 유사도 절충 분석으로 확장한 별도 후속 논문입니다. |
-| 조건 | 입력·변환 순서·분할·초기값·학습 예산을 차수별로 확인합니다.<br>Stage 1의 pool1_pool 특징 SSIM은 입력 MS-SSIM과 직접 비교하지 않습니다.<br>원본 test 선 분리와 학습 증강, 큰 sigma 결과 재사용도 확인합니다. |
-| 동작 | 1.<br>원고의 데이터·분할·모델 조건을 연구 1과 별도로 확인합니다. |
-| 결과 | 원고는 원본 정확도 98.17%와 Block256 +σ0의 98.17%·Privacy Score49.65점 등을 보고합니다. |
+| :---: | :--- |
+| **목적** | ResNet50에서 Block·Blur 단독 20 조건과 Block →Blur 조합 100 조건을 비교하고, 분류 정확도와 영상 유사도 기반 점수를 함께 읽는 19쪽 후속 원고입니다. |
+| **변경** | 연구 1의 입력 변환 질문에서 ResNet50·조합·영상 유사도 절충 분석으로 확장한 별도 후속 논문입니다. |
+| **조건** | 입력·변환 순서·분할·초기값·학습 예산을 차수별로 확인합니다.<br>Stage 1의 pool1_pool 특징 SSIM은 입력 MS-SSIM과 직접 비교하지 않습니다.<br>원본 test 선 분리와 학습 증강, 큰 sigma 결과 재사용도 확인합니다. |
+| **동작** | 1.<br>원고의 데이터·분할·모델 조건을 연구 1과 별도로 확인합니다. |
+| **결과** | 원고는 원본 정확도 98.17%와 Block256 +σ0의 98.17%·Privacy Score49.65점 등을 보고합니다. |
 
 ### LEVEL 3 · 후속 원고의 분모·조건·점수
 
@@ -121,7 +127,7 @@ Block256 +σ0에서 흐림을 더했을 때 점수는 조금 늘고 정확도는
 영상 1,097장의 유사도 분모와 분류 시험 109장의 분모를 섞지 않으며 아래 숫자를 새 측정값으로 재계산해 바꾸지 않습니다.
 
 | 조건·자료 | 의미와 확인 방법 |
-| --- | --- |
+| :---: | :--- |
 | <a id="layout18-table-11-row-1"></a> 표본과 분할 | IQ-OTH/NCCD 는 두 병원·110명·1,097장으로 Benign120·Malignant561·Normal416입니다.<br>클래스별 원본 10%의 시험 109장(12·56·41)을 먼저 분리하고 나머지를 클래스당 1,000장으로 증강해 7-fold·20회 TTA를 적용한 원고입니다. |
 | <a id="layout18-table-11-row-2"></a> 비교 조건 | ImageNet 사전 학습 ResNet50에서 Block10·Blur10의 단독 20 조건과 Block →Blur100 조합을 구분합니다. 100 조합 노트북 하나가 전체 120 조건을 수행하지 않습니다. |
 | <a id="layout18-table-11-row-3"></a> 점수 정의 | Privacy Score =50×(1 −MS-SSIM)이며 전체 1,097장의 원본/변환 영상을 5개 스케일로 비교합니다.<br>단일 SSIM 기반 소규모·특징맵 점수와 다릅니다. |
@@ -135,28 +141,32 @@ Block256 +σ0에서 흐림을 더했을 때 점수는 조금 늘고 정확도는
 </details>
 
 <details>
-<summary>LEVEL 4 · Advanced — 구현·설계·실패 처리</summary>
+<summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
 
 <a id="reading-level-4"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 4 - Advanced
 
 <a id="semantic-lung-study2-level-4"></a>
 
 | 항목 | 이 차수의 내용 |
-| --- | --- |
-| 목적 | ResNet50에서 Block·Blur 단독 20 조건과 Block →Blur 조합 100 조건을 비교하고, 분류 정확도와 영상 유사도 기반 점수를 함께 읽는 19쪽 후속 원고입니다. |
-| 변경 | 연구 1의 입력 변환 질문에서 ResNet50·조합·영상 유사도 절충 분석으로 확장한 별도 후속 논문입니다. |
-| 조건 | Stage 1은 같은 프로세스의 Edge·Cloud 연결이며 실제 원격 전송이 아닙니다.<br>큰 sigma의 전역 평균 대체, sigma32 결과의 64/128/256 재사용과 Conv2D import 누락 같은 실행 제약을 구분합니다. |
-| 동작 | 1.<br>원고의 데이터·분할·모델 조건을 연구 1과 별도로 확인합니다. |
-| 결과 | 원고는 원본 정확도 98.17%와 Block256 +σ0의 98.17%·Privacy Score49.65점 등을 보고합니다. |
+| :---: | :--- |
+| **목적** | ResNet50에서 Block·Blur 단독 20 조건과 Block →Blur 조합 100 조건을 비교하고, 분류 정확도와 영상 유사도 기반 점수를 함께 읽는 19쪽 후속 원고입니다. |
+| **변경** | 연구 1의 입력 변환 질문에서 ResNet50·조합·영상 유사도 절충 분석으로 확장한 별도 후속 논문입니다. |
+| **조건** | Stage 1은 같은 프로세스의 Edge·Cloud 연결이며 실제 원격 전송이 아닙니다.<br>큰 sigma의 전역 평균 대체, sigma32 결과의 64/128/256 재사용과 Conv2D import 누락 같은 실행 제약을 구분합니다. |
+| **동작** | 1.<br>원고의 데이터·분할·모델 조건을 연구 1과 별도로 확인합니다. |
+| **결과** | 원고는 원본 정확도 98.17%와 Block256 +σ0의 98.17%·Privacy Score49.65점 등을 보고합니다. |
 
 ### LEVEL 4 · 후속 원고의 분모·조건·점수
 
-입력 Block →PIL GaussianBlur, ResNet50 평가, 5 스케일 MS-SSIM 집계, Pareto 분석을 별도 처리로 봅니다. 53 조건의 다수 클래스 붕괴는 각 혼동 행렬을 확인해야하며 보편적인 정확도 하한이 아닙니다. 단독·조합은 별도 학습이므로 동일 변환 명이라고 저장 결과를 합치지 않습니다.
+**입력 Block →PIL GaussianBlur, ResNet50 평가, 5 스케일 MS-SSIM 집계, Pareto 분석을 별도 처리로 봅니다. 53 조건의 다수 클래스 붕괴는 각 혼동 행렬을 확인해야하며 보편적인 정확도 하한이 아닙니다.**
+
+단독·조합은 별도 학습이므로 동일 변환 명이라고 저장 결과를 합치지 않습니다.
 
 | 조건·자료 | 의미와 확인 방법 |
-| --- | --- |
+| :---: | :--- |
 | <a id="layout18-table-16-row-1"></a> 표본과 분할 | IQ-OTH/NCCD 는 두 병원·110명·1,097장으로 Benign120·Malignant561·Normal416입니다.<br>클래스별 원본 10%의 시험 109장(12·56·41)을 먼저 분리하고 나머지를 클래스당 1,000장으로 증강해 7-fold·20회 TTA를 적용한 원고입니다. |
 | <a id="layout18-table-16-row-2"></a> 비교 조건 | ImageNet 사전 학습 ResNet50에서 Block10·Blur10의 단독 20 조건과 Block →Blur100 조합을 구분합니다. 100 조합 노트북 하나가 전체 120 조건을 수행하지 않습니다. |
 | <a id="layout18-table-16-row-3"></a> 점수 정의 | Privacy Score =50×(1 −MS-SSIM)이며 전체 1,097장의 원본/변환 영상을 5개 스케일로 비교합니다.<br>단일 SSIM 기반 소규모·특징맵 점수와 다릅니다. |
@@ -170,9 +180,11 @@ Block256 +σ0에서 흐림을 더했을 때 점수는 조금 늘고 정확도는
 </details>
 
 <details>
-<summary>LEVEL 5 · Expert — 근거·프로토콜·한계 검토</summary>
+<summary><strong>LEVEL 5 · Expert — 근거·프로토콜·한계 검토</strong></summary>
 
 <a id="reading-level-5"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 5 - Expert
 
@@ -189,7 +201,7 @@ Block256 +σ0에서 흐림을 더했을 때 점수는 조금 늘고 정확도는
 구조 점수는 공격 성공률·재식별 확률·암호 학적 안전성·차등 프라이버시 보장이 아닙니다.
 
 | 조건·자료 | 의미와 확인 방법 |
-| --- | --- |
+| :---: | :--- |
 | <a id="layout18-table-21-row-1"></a> 표본과 분할 | IQ-OTH/NCCD 는 두 병원·110명·1,097장으로 Benign120·Malignant561·Normal416입니다.<br>클래스별 원본 10%의 시험 109장(12·56·41)을 먼저 분리하고 나머지를 클래스당 1,000장으로 증강해 7-fold·20회 TTA를 적용한 원고입니다. |
 | <a id="layout18-table-21-row-2"></a> 비교 조건 | ImageNet 사전 학습 ResNet50에서 Block10·Blur10의 단독 20 조건과 Block →Blur100 조합을 구분합니다. 100 조합 노트북 하나가 전체 120 조건을 수행하지 않습니다. |
 | <a id="layout18-table-21-row-3"></a> 점수 정의 | Privacy Score =50×(1 −MS-SSIM)이며 전체 1,097장의 원본/변환 영상을 5개 스케일로 비교합니다.<br>단일 SSIM 기반 소규모·특징맵 점수와 다릅니다. |
@@ -211,43 +223,53 @@ ResNet50에서 Block·Blur 단독 20 조건과 Block →Blur 조합 100 조건�
 
 <a id="-이-단계에서-하는-일"></a>
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 연구 목적
 
-정확도를 가장 높게 유지하는 조건과 원본 영상의 구조를 더 많이 바꾸는 조건을 한 지표로 섞지 않고 Pareto 관점에서 비교합니다. 영상 입력 변환과 특징맵 변환의 후속 코드도 구분합니다.
+**정확도를 가장 높게 유지하는 조건과 원본 영상의 구조를 더 많이 바꾸는 조건을 한 지표로 섞지 않고 Pareto 관점에서 비교합니다.**
+
+영상 입력 변환과 특징맵 변환의 후속 코드도 구분합니다.
 
 <a name="features"></a>
 
 <a id="-주요-기능과-처리-방식"></a>
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 방법과 구현
 
 | 구성 | 실제 역할 |
-| --- | --- |
-| 단독·조합 | 블록 10개·블러 10개와 Block →Blur100 조합을 비교합니다. |
-| 분류 평가 | 정확도·macro OvR ROC-AUC·클래스별 Recall·혼동행렬을 봅니다. |
-| 영상 유사도 | 입력 1,097장에 대한 MS-SSIM과 Privacy Score를 정리합니다. |
-| 절충 분석 | 정확도와 구조 변화의 두 축에서 조건을 선택하는 Pareto 결과를 읽습니다. |
+| :---: | :--- |
+| **단독·조합** | 블록 10개·블러 10개와 Block →Blur100 조합을 비교합니다. |
+| **분류 평가** | 정확도·macro OvR ROC-AUC·클래스별 Recall·혼동행렬을 봅니다. |
+| **영상 유사도** | 입력 1,097장에 대한 MS-SSIM과 Privacy Score를 정리합니다. |
+| **절충 분석** | 정확도와 구조 변화의 두 축에서 조건을 선택하는 Pareto 결과를 읽습니다. |
 
 <a name="flow"></a>
 
 <a id="-입력--처리--출력"></a>
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 입력·처리·출력
 
 | 입력 | 처리 | 출력 |
-| --- | --- | --- |
-| CT와 변환 조건 | Block →Blur 입력 생성 | 조건별 영상 |
-| 조건별 영상 | ResNet50 분류와 원본/변환 유사도 계산 | 정확도·MS-SSIM |
-| 두 지표 | Privacy Score·Pareto 비교 | 조건 선택의 장단점 |
+| :---: | :--- | :--- |
+| **CT와 변환 조건** | Block →Blur 입력 생성 | 조건별 영상 |
+| **조건별 영상** | ResNet50 분류와 원본/변환 유사도 계산 | 정확도·MS-SSIM |
+| **두 지표** | Privacy Score·Pareto 비교 | 조건 선택의 장단점 |
 
 <a name="files"></a>
 
 <a id="-파일과-핵심-처리"></a>
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 파일별 역할
 
 | 파일 | 이용 방법 |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-24-row-1"></a> [작성·게재 상태](../%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md) | **원고 비공개** · 작성·게재 상태 확인 |
 | <a id="layout18-table-24-row-2"></a> [작성·게재 상태](../%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md) | **편집 원본 비공개** · 작성·게재 상태 확인 |
 | <a id="layout18-table-24-row-3"></a> [자료차수/4차/코드/privacy_score_ssim_psnr_updated.ipynb](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/4%EC%B0%A8/%EC%BD%94%EB%93%9C/privacy_score_ssim_psnr_updated.ipynb) | 설정·함수·실행 셀 |
@@ -257,10 +279,12 @@ ResNet50에서 Block·Blur 단독 20 조건과 Block →Blur 조합 100 조건�
 
 ### 관련 함수와 셀
 
-관련 함수와 셀을 파일별로 정리했습니다. 실행 전 설정과 호출 순서, 출력 경로를 확인하세요.
+**관련 함수와 셀을 파일별로 정리했습니다.**
+
+실행 전 설정과 호출 순서, 출력 경로를 확인하세요.
 
 | 파일 | 핵심 정의 |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-25-row-1"></a> [자료차수/4차/코드/privacy_score_ssim_psnr_updated.ipynb](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/4%EC%B0%A8/%EC%BD%94%EB%93%9C/privacy_score_ssim_psnr_updated.ipynb) | 셀 9: `save_condition_sample`<br>셀 11: `block_scramble` · `apply_gaussian_blur`<br>셀 13: `_is_image_file` · `_is_ignored_path` · `collect_image_files` · `load_original_images`<br>셀 15: `_to_gray` · `_downsample_avg2x2` · `_ssim_l_cs` · `compute_ms_ssim` · `compute_ssim_psnr_msssim` · `privacy_score_from_ms_ssim` · `evaluate_condition`<br>셀 21: `combo_fn`<br>셀 25: `_save` · `_annotate_bars`<br>셀 38: `_combo_transform` |
 
 
@@ -268,22 +292,28 @@ ResNet50에서 Block·Blur 단독 20 조건과 Block →Blur 조합 100 조건�
 
 <a id="️-환경과-설정"></a>
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 실행 환경과 설정
 
 | 항목 | 조건·기본값 |
-| --- | --- |
-| 원고 | 19쪽 최종 PDF/HWP |
-| 조건 | 단독 20·조합 100 |
-| 유사도 입력 | 원고의 전체 1,097장 |
-| 점수식 | Privacy Score=((1−MS-SSIM)/2)×100 |
+| :---: | :--- |
+| **원고** | 19쪽 최종 PDF/HWP |
+| **조건** | 단독 20·조합 100 |
+| **유사도 입력** | 원고의 전체 1,097장 |
+| **점수식** | Privacy Score=((1−MS-SSIM)/2)×100 |
 
 <a name="usage"></a>
 
 <a id="-읽고-활용하는-순서"></a>
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 원고 읽기
 
-1. 원고의 데이터·분할·모델 조건을 연구 1과 별도로 확인합니다.
+1.
+
+원고의 데이터·분할·모델 조건을 연구 1과 별도로 확인합니다.
 2. 단독·조합 결과표에서 조건명과 분류 지표를 읽습니다.
 3. MS-SSIM 계산과 Privacy Score 변환식을 확인합니다.
 4. 정확도·점수의 산점도와 Pareto 조건을 함께 보며 선택 근거를 읽습니다.
@@ -291,6 +321,8 @@ ResNet50에서 Block·Blur 단독 20 조건과 Block →Blur 조합 100 조건�
 <a name="results"></a>
 
 <a id="-결과를-읽는-방법"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 결과와 해석
 
@@ -304,17 +336,21 @@ Privacy Score는 원본과 변환 영상의 구조적 차이에서 만든 상대
 
 <a id="️-알려진-제약과-확인-지점"></a>
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 제약과 확인 사항
 
 | 상황 | 확인할 내용 |
-| --- | --- |
-| 점수 정의 | SSIM 기반 소규모 점검 자료와 최종 MS-SSIM 점수식을 구분합니다. |
-| 기준 영상 | 의료 원영상은 별도로 준비해야 하며 공개 첨부에 포함하지 않습니다. |
-| 후속 코드 | pool1_pool 특징 블러·복원 코드를 원고의 입력 변환 실험 결과와 섞지 않습니다. |
+| :---: | :--- |
+| **점수 정의** | SSIM 기반 소규모 점검 자료와 최종 MS-SSIM 점수식을 구분합니다. |
+| **기준 영상** | 의료 원영상은 별도로 준비해야 하며 공개 첨부에 포함하지 않습니다. |
+| **후속 코드** | pool1_pool 특징 블러·복원 코드를 원고의 입력 변환 실험 결과와 섞지 않습니다. |
 
 <a name="changes"></a>
 
 <a id="-이전-단계와의-변화"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 직전 단계와 비교
 
@@ -323,12 +359,12 @@ Privacy Score는 원본과 변환 영상의 구조적 차이에서 만든 상대
 [직전 단계 전체 비교·구성](../revision-diffs/study-2-%EC%97%B4%EB%9E%8C.md) · [전체 파일 크기·해시](../revision-manifests/study-2.json)
 
 <details>
-<summary>이 단계의 파일 기록과 전체 해시</summary>
+<summary><strong>이 단계의 파일 기록과 전체 해시</strong></summary>
 
 아래 내용는 해당 단계가 기록될 당시의 파일 정보입니다. 현재 첨부는 [프로젝트 자료 안내](../PAPERS.md)에서 확인할 수 있습니다.
 
 | 파일 | 종류 | 바이트 | SHA-256 |
-| --- | --- | --- | --- |
+| :--- | :--- | ---: | :--- |
 | <a id="layout18-table-28-row-1"></a> `논문/2차_ResNet50_최종.pdf` | .pdf | 2827829 | `b64645277f78ac2b2c87a1dcc15216ec9ad6c41a5a20f795465748ac0d2f76c7` |
 | <a id="layout18-table-28-row-2"></a> [폐암 2차 논문/코드/block_blur_resnet50_v4_KO.ipynb](../../%ED%8F%90%EC%95%94%202%EC%B0%A8%20%EB%85%BC%EB%AC%B8/%EC%BD%94%EB%93%9C/block_blur_resnet50_v4_KO.ipynb) | .ipynb | 136449 | `efdb4bc4e54aef87ca99b2acca4bd36c4f49093351d613ca254c6ddf90de46fc` |
 | <a id="layout18-table-28-row-3"></a> [폐암 2차 논문/코드/block_encryption_resnet50_rebuilt_KO.ipynb](../../%ED%8F%90%EC%95%94%202%EC%B0%A8%20%EB%85%BC%EB%AC%B8/%EC%BD%94%EB%93%9C/block_encryption_resnet50_rebuilt_KO.ipynb) | .ipynb | 108653 | `3daed3071f6399ccc1edff47b8925bf31d39ee9a74fc9478f3ec6bee773393af` |

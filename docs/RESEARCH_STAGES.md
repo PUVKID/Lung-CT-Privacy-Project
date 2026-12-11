@@ -6,18 +6,20 @@
 
 <!-- reading-levels17:start -->
 <details>
-<summary>읽기 수준 선택</summary>
+<summary><strong>읽기 수준 선택</strong></summary>
 
 | 레벨 | 읽는 목적 |
-| --- | --- |
-| [LEVEL 1 - Beginner](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md) | 목적과 입력·출력을 쉬운 말로 이해하기 |
-| [LEVEL 2 - Explorer](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md) | 주요 기능과 전체 처리 흐름 살펴보기 |
-| [LEVEL 3 - Practitioner](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md) | 설정·실행 순서와 결과 확인하기 |
-| [LEVEL 4 - Advanced](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md) | 구현 선택과 조건·한계 비교하기 |
-| [LEVEL 5 - Expert](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md) | 세부 근거와 재현 조건 검토하기 |
+| :---: | :--- |
+| **[LEVEL 1 - Beginner](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md)** | 목적과 입력·출력을 쉬운 말로 이해하기 |
+| **[LEVEL 2 - Explorer](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md)** | 주요 기능과 전체 처리 흐름 살펴보기 |
+| **[LEVEL 3 - Practitioner](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md)** | 설정·실행 순서와 결과 확인하기 |
+| **[LEVEL 4 - Advanced](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md)** | 구현 선택과 조건·한계 비교하기 |
+| **[LEVEL 5 - Expert](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)** | 세부 근거와 재현 조건 검토하기 |
 
 </details>
 <!-- reading-levels17:end -->
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 연구 1 — EfficientNetV2-S 하계 연구
 
@@ -28,6 +30,8 @@
 - **평가·보고:** 정확도·ROC-AUC·혼동행렬. 원본 92.5%, σ32 53.3%, Block32 79.2%, Block1 52.9%는 원고 보고값입니다.
 - **코드 연결:** [하계 그래프](../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EA%B7%B8%EB%9E%98%ED%94%84/Blur_Block_1%EC%B0%A8_%EA%B7%B8%EB%9E%98%ED%94%84_white.ipynb), [추가 학습 모음](../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/Train.ipynb)의 EfficientNetV2-S 셀. 그래프 입력 JSON과 해당 셀의 학습 설정이 최종 원고 결과를 완전히 재현하는지는 검증하지 않았습니다.
 - **한계·다음 단계:** 정확도 감소를 프라이버시 보호율로 대체할 수 없습니다. 원고는 ResNet50 비교 및 엣지 기반 처리로의 확장을 제안합니다.
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 연구 2 — ResNet50 프라이버시·정확도 비교
 
@@ -46,6 +50,8 @@
   MS-SSIM 점수는 실제 복원·재식별 공격이나 사람의 인식 여부를 직접 측정하지 않습니다.  
   분류 결과표를 다시 그리는 것은 학습 재현이 아닙니다.
 
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 후속 추가 실험 — edge/cloud 분리와 특징맵 블러
 
 [입력 변환 분리 모델](../%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80/block_blur_resnet50_edge.ipynb)과 [Stage 1 특징맵 블러](../%EB%B8%94%EB%9F%AC%20%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80%201%20%EC%97%A3%EC%A7%80/stage1_edge_feature_blur_resnet50.ipynb)를 구분합니다.
@@ -56,7 +62,9 @@
 
 실제 원격 서버 통신·배포·기기 간 전송량 검증은 확인하지 않았습니다.
 
-Stage 1은 σ0·1·2·4·8·16·32·64·128·256을 지정하지만 큰 σ에서는 채널별 전역 평균으로 대체하고 기본 값으로 σ32 결과를 더 큰 세 조건에 재사용합니다. 따라서 열 조건의 독립 학습 비교와 다릅니다.
+Stage 1은 σ0·1·2·4·8·16·32·64·128·256을 지정하지만 큰 σ에서는 채널별 전역 평균으로 대체하고 기본 값으로 σ32 결과를 더 큰 세 조건에 재사용합니다.
+
+따라서 열 조건의 독립 학습 비교와 다릅니다.
 
 단일 SSIM 특징 점수와 GAP 특 징 cosine 유사도를 사용하며, 논문 2의 입력 영상 MS-SSIM 점수와 평가 대상이 다릅니다.
 
@@ -65,6 +73,8 @@ Stage 1은 σ0·1·2·4·8·16·32·64·128·256을 지정하지만 큰 σ에서
 현재 코드에는 `Conv2D` import/정의가 필요하며, 공격 평가는 논문 2의 후속 과제입니다.
 
 가중치 누락 시 ImageNet 대체, 체크포인트 저장 순서와 예시 데이터 대체 경로도 검토해야 합니다.
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 초기 코드와 그래프 자료의 경계
 
@@ -79,11 +89,15 @@ Stage 1은 σ0·1·2·4·8·16·32·64·128·256을 지정하지만 큰 σ에서
 일부 학습 노트북의 그래프 경로에는 결과·이력·GPU 기록이 없을 때 예시 데이터를 만드는 분기가 있습니다.  
 도표 출처와 실제 결과 파일을 확인한 뒤 논문 수치와 연결해야 합니다.
 
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 공개본과 재현 상태
 
 3쪽·19쪽의 연구 원고와 단계별 코드를 함께 정리했습니다.  
 문법·import·경로 문제와 필요한 환경은 [실행 안내](../README.md)에 설명합니다.  
 재현 실험에는 데이터·가중치·학습 로그를 준비하고 분할·평가·공격 조건을 고정해야 합니다.
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 현재 원문과 원본 폴더 차수
 

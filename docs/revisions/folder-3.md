@@ -12,28 +12,32 @@
 읽기 수준 · [LEVEL 1](#user-content-reading-level-1) · [LEVEL 2](#user-content-reading-level-2) · [LEVEL 3](#user-content-reading-level-3) · [LEVEL 4](#user-content-reading-level-4) · [LEVEL 5](#user-content-reading-level-5)
 
 <details open>
-<summary>LEVEL 1 · Beginner — 목적과 동작부터</summary>
+<summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
 
 <a id="reading-level-1"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner
 
 <a id="semantic-lung-tools-level-1"></a>
 
 | 항목 | 이 차수의 내용 |
-| --- | --- |
-| 목적 | SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건의 저장 결과를 확인하는 자료 차수입니다.<br>전체 논문의 1,097장 실험과 구분합니다. |
-| 변경 | 자료 2차의 실험 노트북 구성 이후 유사도 기반 점수 계산과 소규모 결과 읽기를 정리했습니다. |
-| 조건 | **입력 수**: 각 조건 3장<br>**조건 수**: 블록 2·블러 2·조합 4<br>**크기·시드**: 512·42<br>**지표**: SSIM·PSNR·DSSIM 기반점수 |
-| 동작 | 1. long CSV 의 condition·method·n_images·ssim_mean·privacy_score 열을 확인합니다. |
-| 결과 | 저장 표에서 Block32와 B32 +σ0는 같은 점수 35.3667978… 이 고 항등 조건은 0입니다.<br>이는 3장 입력에 대한 계산 확인 값입니다. |
+| :---: | :--- |
+| **목적** | SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건의 저장 결과를 확인하는 자료 차수입니다.<br>전체 논문의 1,097장 실험과 구분합니다. |
+| **변경** | 자료 2차의 실험 노트북 구성 이후 유사도 기반 점수 계산과 소규모 결과 읽기를 정리했습니다. |
+| **조건** | **입력 수**: 각 조건 3장<br>**조건 수**: 블록 2·블러 2·조합 4<br>**크기·시드**: 512·42<br>**지표**: SSIM·PSNR·DSSIM 기반점수 |
+| **동작** | 1. long CSV 의 condition·method·n_images·ssim_mean·privacy_score 열을 확인합니다. |
+| **결과** | 저장 표에서 Block32와 B32 +σ0는 같은 점수 35.3667978… 이 고 항등 조건은 0입니다.<br>이는 3장 입력에 대한 계산 확인 값입니다. |
 
 ### LEVEL 1 · 자료 차수의 수정 도구와 소규모 계산
 
-자료 3차·Privacy Score의 소규모 계산 확인의 범위에서 설명합니다. 먼저 이 자료가 무엇을 바꾸고 무엇을 보여 주는지 살펴봅니다. 아래 조건은 이 문서에 연결된 파일의 내용이며 다른 차수의 결과를 함께 센 값이 아닙니다.
+**자료 3차·Privacy Score의 소규모 계산 확인의 범위에서 설명합니다.**
+
+먼저 이 자료가 무엇을 바꾸고 무엇을 보여 주는지 살펴봅니다. 아래 조건은 이 문서에 연결된 파일의 내용이며 다른 차수의 결과를 함께 센 값이 아닙니다.
 
 | 항목 | 이 차수의 내용 |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-1-row-1"></a> **목적** | 블록 2 조건·블러 2 조건·조합 4 조건을 대상으로 계산한 CSV·통합 표·비의료 도표를 읽습니다. 의료 원영상의 비교 그림은 첨부하지 않습니다. |
 | <a id="layout18-table-1-row-2"></a> **구현** | **점수 식**: Privacy Score =((1 −SSIM)/2)×100을 사용하며 PSNR은 참고 값으로 따로 저장합니다.<br>**작은 조건 집합**: 블록 512·32, 블러 σ0·2와 네 조합을 사용합니다.<br>**집계**: long·방법별 요약·조합 pivot·best_conditions의 4CSV를 제공합니다.<br>**점검 결과**: 각 조건 n_images =3이며 동일 변환과 항등 조건의 값 대응을 읽습니다. |
 | <a id="layout18-table-1-row-3"></a> **조건** | **입력 수**: 각 조건 3장<br>**조건 수**: 블록 2·블러 2·조합 4<br>**크기·시드**: 512·42<br>**지표**: SSIM·PSNR·DSSIM 기반점수 |
@@ -46,28 +50,32 @@
 </details>
 
 <details>
-<summary>LEVEL 2 · Explorer — 구성과 연결 원리</summary>
+<summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
 
 <a id="reading-level-2"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 2 - Explorer
 
 <a id="semantic-lung-tools-level-2"></a>
 
 | 항목 | 이 차수의 내용 |
-| --- | --- |
-| 목적 | SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건의 저장 결과를 확인하는 자료 차수입니다.<br>전체 논문의 1,097장 실험과 구분합니다. |
-| 변경 | 자료 2차의 실험 노트북 구성 이후 유사도 기반 점수 계산과 소규모 결과 읽기를 정리했습니다. |
-| 조건 | **입력 수**: 각 조건 3장<br>**조건 수**: 블록 2·블러 2·조합 4<br>**크기·시드**: 512·42<br>**지표**: SSIM·PSNR·DSSIM 기반점수 |
-| 동작 | 1. long CSV 의 condition·method·n_images·ssim_mean·privacy_score 열을 확인합니다. |
-| 결과 | 저장 표에서 Block32와 B32 +σ0는 같은 점수 35.3667978… 이 고 항등 조건은 0입니다.<br>이는 3장 입력에 대한 계산 확인 값입니다. |
+| :---: | :--- |
+| **목적** | SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건의 저장 결과를 확인하는 자료 차수입니다.<br>전체 논문의 1,097장 실험과 구분합니다. |
+| **변경** | 자료 2차의 실험 노트북 구성 이후 유사도 기반 점수 계산과 소규모 결과 읽기를 정리했습니다. |
+| **조건** | **입력 수**: 각 조건 3장<br>**조건 수**: 블록 2·블러 2·조합 4<br>**크기·시드**: 512·42<br>**지표**: SSIM·PSNR·DSSIM 기반점수 |
+| **동작** | 1. long CSV 의 condition·method·n_images·ssim_mean·privacy_score 열을 확인합니다. |
+| **결과** | 저장 표에서 Block32와 B32 +σ0는 같은 점수 35.3667978… 이 고 항등 조건은 0입니다.<br>이는 3장 입력에 대한 계산 확인 값입니다. |
 
 ### LEVEL 2 · 자료 차수의 수정 도구와 소규모 계산
 
-자료 3차·Privacy Score의 소규모 계산 확인의 범위에서 설명합니다. 입력 → 처리 → 출력의 순서로 읽습니다. 설정을 준비한 것과 실제 실행에서 얻은 결과를 구분하고, 관측값은 같은 입력·설정의 기록과 연결합니다.
+**자료 3차·Privacy Score의 소규모 계산 확인의 범위에서 설명합니다.**
+
+입력 → 처리 → 출력의 순서로 읽습니다. 설정을 준비한 것과 실제 실행에서 얻은 결과를 구분하고, 관측값은 같은 입력·설정의 기록과 연결합니다.
 
 | 항목 | 이 차수의 내용 |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-6-row-1"></a> **목적** | 블록 2 조건·블러 2 조건·조합 4 조건을 대상으로 계산한 CSV·통합 표·비의료 도표를 읽습니다. 의료 원영상의 비교 그림은 첨부하지 않습니다. |
 | <a id="layout18-table-6-row-2"></a> **구현** | **점수 식**: Privacy Score =((1 −SSIM)/2)×100을 사용하며 PSNR은 참고 값으로 따로 저장합니다.<br>**작은 조건 집합**: 블록 512·32, 블러 σ0·2와 네 조합을 사용합니다.<br>**집계**: long·방법별 요약·조합 pivot·best_conditions의 4CSV를 제공합니다.<br>**점검 결과**: 각 조건 n_images =3이며 동일 변환과 항등 조건의 값 대응을 읽습니다. |
 | <a id="layout18-table-6-row-3"></a> **조건** | **입력 수**: 각 조건 3장<br>**조건 수**: 블록 2·블러 2·조합 4<br>**크기·시드**: 512·42<br>**지표**: SSIM·PSNR·DSSIM 기반점수 |
@@ -80,28 +88,32 @@
 </details>
 
 <details>
-<summary>LEVEL 3 · Practitioner — 준비·실행·결과 확인</summary>
+<summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
 
 <a id="reading-level-3"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 3 - Practitioner
 
 <a id="semantic-lung-tools-level-3"></a>
 
 | 항목 | 이 차수의 내용 |
-| --- | --- |
-| 목적 | SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건의 저장 결과를 확인하는 자료 차수입니다.<br>전체 논문의 1,097장 실험과 구분합니다. |
-| 변경 | 자료 2차의 실험 노트북 구성 이후 유사도 기반 점수 계산과 소규모 결과 읽기를 정리했습니다. |
-| 조건 | **입력 수**: 각 조건 3장<br>**조건 수**: 블록 2·블러 2·조합 4<br>**크기·시드**: 512·42<br>**지표**: SSIM·PSNR·DSSIM 기반점수 |
-| 동작 | 1. long CSV 의 condition·method·n_images·ssim_mean·privacy_score 열을 확인합니다. |
-| 결과 | 저장 표에서 Block32와 B32 +σ0는 같은 점수 35.3667978… 이 고 항등 조건은 0입니다.<br>이는 3장 입력에 대한 계산 확인 값입니다. |
+| :---: | :--- |
+| **목적** | SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건의 저장 결과를 확인하는 자료 차수입니다.<br>전체 논문의 1,097장 실험과 구분합니다. |
+| **변경** | 자료 2차의 실험 노트북 구성 이후 유사도 기반 점수 계산과 소규모 결과 읽기를 정리했습니다. |
+| **조건** | **입력 수**: 각 조건 3장<br>**조건 수**: 블록 2·블러 2·조합 4<br>**크기·시드**: 512·42<br>**지표**: SSIM·PSNR·DSSIM 기반점수 |
+| **동작** | 1. long CSV 의 condition·method·n_images·ssim_mean·privacy_score 열을 확인합니다. |
+| **결과** | 저장 표에서 Block32와 B32 +σ0는 같은 점수 35.3667978… 이 고 항등 조건은 0입니다.<br>이는 3장 입력에 대한 계산 확인 값입니다. |
 
 ### LEVEL 3 · 자료 차수의 수정 도구와 소규모 계산
 
-자료 3차·Privacy Score의 소규모 계산 확인의 범위에서 설명합니다. 실행할 파일을 먼저 고르고 아래 전체 상세의 경로·설정·호출 순서를 확인합니다. 표의 구성과 조건을 해당 파일에 맞춰 읽으며 문서 정리 자체가 새 실행을 뜻하지는 않습니다.
+**자료 3차·Privacy Score의 소규모 계산 확인의 범위에서 설명합니다.**
+
+실행할 파일을 먼저 고르고 아래 전체 상세의 경로·설정·호출 순서를 확인합니다. 표의 구성과 조건을 해당 파일에 맞춰 읽으며 문서 정리 자체가 새 실행을 뜻하지는 않습니다.
 
 | 항목 | 이 차수의 내용 |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-11-row-1"></a> **목적** | 블록 2 조건·블러 2 조건·조합 4 조건을 대상으로 계산한 CSV·통합 표·비의료 도표를 읽습니다. 의료 원영상의 비교 그림은 첨부하지 않습니다. |
 | <a id="layout18-table-11-row-2"></a> **구현** | **점수 식**: Privacy Score =((1 −SSIM)/2)×100을 사용하며 PSNR은 참고 값으로 따로 저장합니다.<br>**작은 조건 집합**: 블록 512·32, 블러 σ0·2와 네 조합을 사용합니다.<br>**집계**: long·방법별 요약·조합 pivot·best_conditions의 4CSV를 제공합니다.<br>**점검 결과**: 각 조건 n_images =3이며 동일 변환과 항등 조건의 값 대응을 읽습니다. |
 | <a id="layout18-table-11-row-3"></a> **조건** | **입력 수**: 각 조건 3장<br>**조건 수**: 블록 2·블러 2·조합 4<br>**크기·시드**: 512·42<br>**지표**: SSIM·PSNR·DSSIM 기반점수 |
@@ -114,28 +126,32 @@
 </details>
 
 <details>
-<summary>LEVEL 4 · Advanced — 구현·설계·실패 처리</summary>
+<summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
 
 <a id="reading-level-4"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 4 - Advanced
 
 <a id="semantic-lung-tools-level-4"></a>
 
 | 항목 | 이 차수의 내용 |
-| --- | --- |
-| 목적 | SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건의 저장 결과를 확인하는 자료 차수입니다.<br>전체 논문의 1,097장 실험과 구분합니다. |
-| 변경 | 자료 2차의 실험 노트북 구성 이후 유사도 기반 점수 계산과 소규모 결과 읽기를 정리했습니다. |
-| 조건 | **입력 수**: 각 조건 3장<br>**조건 수**: 블록 2·블러 2·조합 4<br>**크기·시드**: 512·42<br>**지표**: SSIM·PSNR·DSSIM 기반점수 |
-| 동작 | 1. long CSV 의 condition·method·n_images·ssim_mean·privacy_score 열을 확인합니다. |
-| 결과 | 저장 표에서 Block32와 B32 +σ0는 같은 점수 35.3667978… 이 고 항등 조건은 0입니다.<br>이는 3장 입력에 대한 계산 확인 값입니다. |
+| :---: | :--- |
+| **목적** | SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건의 저장 결과를 확인하는 자료 차수입니다.<br>전체 논문의 1,097장 실험과 구분합니다. |
+| **변경** | 자료 2차의 실험 노트북 구성 이후 유사도 기반 점수 계산과 소규모 결과 읽기를 정리했습니다. |
+| **조건** | **입력 수**: 각 조건 3장<br>**조건 수**: 블록 2·블러 2·조합 4<br>**크기·시드**: 512·42<br>**지표**: SSIM·PSNR·DSSIM 기반점수 |
+| **동작** | 1. long CSV 의 condition·method·n_images·ssim_mean·privacy_score 열을 확인합니다. |
+| **결과** | 저장 표에서 Block32와 B32 +σ0는 같은 점수 35.3667978… 이 고 항등 조건은 0입니다.<br>이는 3장 입력에 대한 계산 확인 값입니다. |
 
 ### LEVEL 4 · 자료 차수의 수정 도구와 소규모 계산
 
-자료 3차·Privacy Score의 소규모 계산 확인의 범위에서 설명합니다. 입력 준비·변환 또는 셀 수정·계산·저장의 경계를 나누어 읽습니다. 각 설정과 출력의 대응은 이 차수 자료를 기준으로 확인하고 다른 차수의 구현은 관련 링크에서 별도로 살펴봅니다.
+**자료 3차·Privacy Score의 소규모 계산 확인의 범위에서 설명합니다.**
+
+입력 준비·변환 또는 셀 수정·계산·저장의 경계를 나누어 읽습니다. 각 설정과 출력의 대응은 이 차수 자료를 기준으로 확인하고 다른 차수의 구현은 관련 링크에서 별도로 살펴봅니다.
 
 | 항목 | 이 차수의 내용 |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-16-row-1"></a> **목적** | 블록 2 조건·블러 2 조건·조합 4 조건을 대상으로 계산한 CSV·통합 표·비의료 도표를 읽습니다. 의료 원영상의 비교 그림은 첨부하지 않습니다. |
 | <a id="layout18-table-16-row-2"></a> **구현** | **점수 식**: Privacy Score =((1 −SSIM)/2)×100을 사용하며 PSNR은 참고 값으로 따로 저장합니다.<br>**작은 조건 집합**: 블록 512·32, 블러 σ0·2와 네 조합을 사용합니다.<br>**집계**: long·방법별 요약·조합 pivot·best_conditions의 4CSV를 제공합니다.<br>**점검 결과**: 각 조건 n_images =3이며 동일 변환과 항등 조건의 값 대응을 읽습니다. |
 | <a id="layout18-table-16-row-3"></a> **조건** | **입력 수**: 각 조건 3장<br>**조건 수**: 블록 2·블러 2·조합 4<br>**크기·시드**: 512·42<br>**지표**: SSIM·PSNR·DSSIM 기반점수 |
@@ -148,9 +164,11 @@
 </details>
 
 <details>
-<summary>LEVEL 5 · Expert — 근거·프로토콜·한계 검토</summary>
+<summary><strong>LEVEL 5 · Expert — 근거·프로토콜·한계 검토</strong></summary>
 
 <a id="reading-level-5"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 5 - Expert
 
@@ -158,10 +176,12 @@
 
 ### LEVEL 5 · 자료 차수의 수정 도구와 소규모 계산
 
-자료 3차·Privacy Score의 소규모 계산 확인의 범위에서 설명합니다. 코드에 정의된 동작·설정, 저장된 관측값, 재현에 필요한 입력을 구분합니다. 분모·변환 위치·모델 대응과 알려진 한계를 유지하며 다른 차수나 원고의 결과를 이 자료의 실측으로 합치지 않습니다.
+**자료 3차·Privacy Score의 소규모 계산 확인의 범위에서 설명합니다.**
+
+코드에 정의된 동작·설정, 저장된 관측값, 재현에 필요한 입력을 구분합니다. 분모·변환 위치·모델 대응과 알려진 한계를 유지하며 다른 차수나 원고의 결과를 이 자료의 실측으로 합치지 않습니다.
 
 | 항목 | 이 차수의 내용 |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-21-row-1"></a> **목적** | 블록 2 조건·블러 2 조건·조합 4 조건을 대상으로 계산한 CSV·통합 표·비의료 도표를 읽습니다. 의료 원영상의 비교 그림은 첨부하지 않습니다. |
 | <a id="layout18-table-21-row-2"></a> **구현** | **점수 식**: Privacy Score =((1 −SSIM)/2)×100을 사용하며 PSNR은 참고 값으로 따로 저장합니다.<br>**작은 조건 집합**: 블록 512·32, 블러 σ0·2와 네 조합을 사용합니다.<br>**집계**: long·방법별 요약·조합 pivot·best_conditions의 4CSV를 제공합니다.<br>**점검 결과**: 각 조건 n_images =3이며 동일 변환과 항등 조건의 값 대응을 읽습니다. |
 | <a id="layout18-table-21-row-3"></a> **조건** | **입력 수**: 각 조건 3장<br>**조건 수**: 블록 2·블러 2·조합 4<br>**크기·시드**: 512·42<br>**지표**: SSIM·PSNR·DSSIM 기반점수 |
@@ -182,18 +202,24 @@ SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건�
 
 <a id="-이-단계에서-하는-일"></a>
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 연구 목적
 
-블록 2 조건·블러 2 조건·조합 4 조건을 대상으로 계산한 CSV·통합 표·비의료 도표를 읽습니다. 의료 원영상의 비교 그림은 첨부하지 않습니다.
+**블록 2 조건·블러 2 조건·조합 4 조건을 대상으로 계산한 CSV·통합 표·비의료 도표를 읽습니다.**
+
+의료 원영상의 비교 그림은 첨부하지 않습니다.
 
 <a name="features"></a>
 
 <a id="-주요-기능과-처리-방식"></a>
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 방법과 구현
 
 | 구성 | 실제 역할 |
-| --- | --- |
+| :---: | :--- |
 | <a id="layout18-table-22-row-1"></a> 점수 식 | Privacy Score =((1 −SSIM)/2)×100을 사용하며 PSNR은 참고 값으로 따로 저장합니다. |
 | <a id="layout18-table-22-row-2"></a> 작은 조건 집합 | 블록 512·32, 블러 σ0·2와 네 조합을 사용합니다. |
 | <a id="layout18-table-22-row-3"></a> 집계 | long·방법별 요약·조합 pivot·best_conditions의 4CSV를 제공합니다. |
@@ -204,22 +230,26 @@ SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건�
 
 <a id="-입력--처리--출력"></a>
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 입력·처리·출력
 
 | 입력 | 처리 | 출력 |
-| --- | --- | --- |
-| 3장과 8개 조건 | 원본/변환 SSIM·PSNR 계산 | 조건별 지표 |
-| SSIM | DSSIM×100 변환 | Privacy Score |
-| 조건별 값 | 요약·pivot·최대 조건 정리 | CSV·통합표·도표 |
+| :---: | :--- | :--- |
+| **3장과 8개 조건** | 원본/변환 SSIM·PSNR 계산 | 조건별 지표 |
+| **SSIM** | DSSIM×100 변환 | Privacy Score |
+| **조건별 값** | 요약·pivot·최대 조건 정리 | CSV·통합표·도표 |
 
 <a name="files"></a>
 
 <a id="-파일과-핵심-처리"></a>
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 파일별 역할
 
 | 파일 | 이용 방법 |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-24-row-1"></a> [자료차수/3차/_smoke_privacy_score.ipynb](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/3%EC%B0%A8/_smoke_privacy_score.ipynb) | 설정·함수·실행 셀 |
 | <a id="layout18-table-24-row-2"></a> [자료차수/3차/tables/privacy_scores_long.csv](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/3%EC%B0%A8/tables/privacy_scores_long.csv) | 원정밀도 표 |
 | <a id="layout18-table-24-row-3"></a> [자료차수/3차/tables/privacy_scores_summary_by_method.csv](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/3%EC%B0%A8/tables/privacy_scores_summary_by_method.csv) | 원정밀도 표 |
@@ -231,10 +261,12 @@ SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건�
 
 ### 관련 함수와 셀
 
-관련 함수와 셀을 파일별로 정리했습니다. 실행 전 설정과 호출 순서, 출력 경로를 확인하세요.
+**관련 함수와 셀을 파일별로 정리했습니다.**
+
+실행 전 설정과 호출 순서, 출력 경로를 확인하세요.
 
 | 파일 | 핵심 정의 |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-25-row-1"></a> [자료차수/3차/_smoke_privacy_score.ipynb](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/3%EC%B0%A8/_smoke_privacy_score.ipynb) | 셀 6: `path_exists` · `candidate_train_dirs` · `should_ignore` · `count_images_under`<br>셀 8: `collect_image_table`<br>셀 10: `setup_matplotlib_font` · `load_rgb_image` · `block_scramble` · `apply_gaussian_blur` · `apply_transform`<br>셀 12: `compute_pair_metrics` · `load_image_records` · `iter_records` · `evaluate_condition` · `condition_name` · `format_sigma`<br>셀 18: `save_fig`<br>셀 20: `save_table_png`<br>셀 22: `parse_condition` |
 
 
@@ -242,18 +274,22 @@ SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건�
 
 <a id="️-환경과-설정"></a>
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 실행 환경과 설정
 
 | 항목 | 조건·기본값 |
-| --- | --- |
-| 입력 수 | 각 조건 3장 |
-| 조건 수 | 블록 2·블러 2·조합 4 |
-| 크기·시드 | 512·42 |
-| 지표 | SSIM·PSNR·DSSIM 기반점수 |
+| :---: | :--- |
+| **입력 수** | 각 조건 3장 |
+| **조건 수** | 블록 2·블러 2·조합 4 |
+| **크기·시드** | 512·42 |
+| **지표** | SSIM·PSNR·DSSIM 기반점수 |
 
 <a name="usage"></a>
 
 <a id="-준비와-사용-순서"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 실행 순서
 
@@ -266,9 +302,13 @@ SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건�
 
 <a id="-결과를-읽는-방법"></a>
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 결과와 해석
 
-저장 표에서 Block32와 B32 +σ0는 같은 점수 35.3667978… 이 고 항등 조건은 0입니다. 이는 3장 입력에 대한 계산 확인 값입니다.
+**저장 표에서 Block32와 B32 +σ0는 같은 점수 35.3667978… 이 고 항등 조건은 0입니다.**
+
+이는 3장 입력에 대한 계산 확인 값입니다.
 
 계산 경로를 확인한 소규모 자료이지 임상·공격 저항성 평가나 전체 1,097장 논문 결과를 대신하지 않습니다.
 
@@ -276,17 +316,21 @@ SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건�
 
 <a id="️-알려진-제약과-확인-지점"></a>
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 제약과 확인 사항
 
 | 상황 | 확인할 내용 |
-| --- | --- |
-| 표본 | 3장 결과를 전체 논문 수치로 일반화하지 않습니다. |
-| 점수 식 | 이 자료는 SSIM이며 최종 MS-SSIM 기반 점수와 구분합니다. |
-| 원영상 | 의료 원본·비교 이미지 자체는 포함하지 않습니다. |
+| :---: | :--- |
+| **표본** | 3장 결과를 전체 논문 수치로 일반화하지 않습니다. |
+| **점수 식** | 이 자료는 SSIM이며 최종 MS-SSIM 기반 점수와 구분합니다. |
+| **원영상** | 의료 원본·비교 이미지 자체는 포함하지 않습니다. |
 
 <a name="changes"></a>
 
 <a id="-이전-단계와의-변화"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 직전 단계와 비교
 
@@ -295,12 +339,12 @@ SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건�
 [직전 단계 전체 비교·구성](../revision-diffs/folder-3-%EC%97%B4%EB%9E%8C.md) · [전체 파일 크기·해시](../revision-manifests/folder-3.json)
 
 <details>
-<summary>이 단계의 파일 기록과 전체 해시</summary>
+<summary><strong>이 단계의 파일 기록과 전체 해시</strong></summary>
 
 아래 내용는 해당 단계가 기록될 당시의 파일 정보입니다. 현재 첨부는 [프로젝트 자료 안내](../PAPERS.md)에서 확인할 수 있습니다.
 
 | 파일 | 종류 | 바이트 | SHA-256 |
-| --- | --- | --- | --- |
+| :--- | :--- | ---: | :--- |
 | <a id="layout18-table-28-row-1"></a> [자료차수/3차/tables/privacy_scores_best_conditions.csv](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/3%EC%B0%A8/tables/privacy_scores_best_conditions.csv) | .csv | 858 | `f8e160d380f0c0f41f33a8913e7739c7fe9a9f2e42081e77c16c302f5de9a529` |
 | <a id="layout18-table-28-row-2"></a> [자료차수/3차/tables/privacy_scores_combo_pivot.csv](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/3%EC%B0%A8/tables/privacy_scores_combo_pivot.csv) | .csv | 92 | `7a31a1ae5238c3369ad5461b7806948a61eda358dae86dc87b177181df11b034` |
 | <a id="layout18-table-28-row-3"></a> [자료차수/3차/tables/privacy_scores_long.csv](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/3%EC%B0%A8/tables/privacy_scores_long.csv) | .csv | 1507 | `edcecf8fe6c892b0640ffe9d7d7341c9ee094ab4624cfb5d65a3d52974caff22` |

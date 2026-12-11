@@ -1,7 +1,10 @@
 # 차수 전체 비교
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
+
 | 부분 | 시작 자료 | 읽기 |
-| --- | --- | --- |
+| ---: | :--- | :---: |
 | 1 / 57 | 원본자료/추가 학습모델과 실험/Blur_Block_1차_그래프_white.ipynb | [비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/experiment-14-%EC%97%B4%EB%9E%8C_f4613441/%EB%B9%84%EA%B5%90_001.md) |
 | 2 / 57 | 원본자료/추가 학습모델과 실험/Train.ipynb | [비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/experiment-14-%EC%97%B4%EB%9E%8C_f4613441/%EB%B9%84%EA%B5%90_002.md) |
 | 3 / 57 | 이전 부분에 이어지는 비교 | [비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/experiment-14-%EC%97%B4%EB%9E%8C_f4613441/%EB%B9%84%EA%B5%90_003.md) |

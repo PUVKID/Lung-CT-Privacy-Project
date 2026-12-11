@@ -6,15 +6,20 @@
 
 # 실제 6차 블러 진단
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
+
 [LEVEL 1 - Beginner](../../docs/revisions/conv1-okng-round6.md#reading-level-1) · [LEVEL 2 - Explorer](../../docs/revisions/conv1-okng-round6.md#reading-level-2) · [LEVEL 3 - Practitioner](../../docs/revisions/conv1-okng-round6.md#reading-level-3) · [LEVEL 4 - Advanced](../../docs/revisions/conv1-okng-round6.md#reading-level-4) · [LEVEL 5 - Expert](../../docs/revisions/conv1-okng-round6.md#reading-level-5)
 
-기존 5차 결과와 같은 test 164장을 재사용한 탐색적 진단입니다. 강도별 재학습과 같은 σ0 모델에 블러만 추가한 평가를 구분합니다. 원영상·영상별 예측·가중치 없이 집계 결과와 원비율만 공개합니다.
+**기존 5차 결과와 같은 test 164장을 재사용한 탐색적 진단입니다.**
+
+강도별 재학습과 같은 σ0 모델에 블러만 추가한 평가를 구분합니다. 원영상·영상별 예측·가중치 없이 집계 결과와 원비율만 공개합니다.
 
 | 자료 | 역할 | 사용 조건 |
-| --- | --- | --- |
-| 코드 | 실제 공개 소스 | 자신의 자료·환경과 기준 필요 |
-| 입력 계약 | 보존한 외부 실험 root·run ID·baseline | CT_AUDIT_SOURCE_ROOT·CT_AUDIT_RUN_ID로 자신의 입력 지정 |
-| 상세 설명 | 절차·조건·검증·한계 | 위에서 같은 수준 선택 |
+| :---: | :--- | :--- |
+| **코드** | 실제 공개 소스 | 자신의 자료·환경과 기준 필요 |
+| **입력 계약** | 보존한 외부 실험 root·run ID·baseline | CT_AUDIT_SOURCE_ROOT·CT_AUDIT_RUN_ID로 자신의 입력 지정 |
+| **상세 설명** | 절차·조건·검증·한계 | 위에서 같은 수준 선택 |
 
 [집계 설명](%EA%B2%B0%EA%B3%BC/%EB%B8%94%EB%9F%AC_%EA%B2%B0%EA%B3%BC%EA%B0%80_%EB%86%92%EC%95%98%EB%8D%98_%EC%9D%B4%EC%9C%A0.md) · [전체 원비율](%EA%B2%B0%EA%B3%BC/%EC%A7%91%EA%B3%84_%EC%9B%90%EA%B0%92.json)
 

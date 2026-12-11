@@ -1,14 +1,18 @@
 # 실제 7차 → 실제 8차 공개 파일 전체 비교
 
-텍스트는 모든 행·주석·공백을 포함한 unified diff입니다. 비교 표시의 CRLF만 LF로 정규화하고 실제 바이트 크기·SHA는 각 파일에 별도로 기록합니다. 바이너리는 내용을 추정하지 않고 크기·SHA로 비교합니다.
+**텍스트는 모든 행·주석·공백을 포함한 unified diff입니다.**
+
+비교 표시의 CRLF만 LF로 정규화하고 실제 바이트 크기·SHA는 각 파일에 별도로 기록합니다. 바이너리는 내용을 추정하지 않고 크기·SHA로 비교합니다.
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## README.md
 
 | 구분 | 이전 | 이후 |
-| --- | --- | --- |
-| 상태 | 수정 | 수정 |
-| 바이트 | 2131 | 4135 |
-| SHA-256 | 99683f10a27bcf075982d603e9ed90e2a4eb7485cd78b93b1e8cc7d2606843fd | e3ec07b2e5cdb72c050f14f19d1b06c9733f444426e99fc1ecc19f781608fad1 |
+| :---: | :--- | :--- |
+| **상태** | 수정 | 수정 |
+| **바이트** | 2131 | 4135 |
+| **SHA-256** | 99683f10a27bcf075982d603e9ed90e2a4eb7485cd78b93b1e8cc7d2606843fd | e3ec07b2e5cdb72c050f14f19d1b06c9733f444426e99fc1ecc19f781608fad1 |
 
 ````diff
 --- a/README.md
@@ -56,13 +60,15 @@
 +화면의 **프라이버시 제안 점수 · 100점 만점**은 gallery-residual-v1입니다. 알려진 인코더와 원본 후보 gallery에서 실제 특징 바이트 사전 공격을 포함해 측정하는 조건부 연구용 잔여 점수입니다. 높을수록 이 공격에서 원본을 되찾기 어렵다는 뜻이며 보호 확률·세계 최초·표준·DP·환자 재식별 방어를 뜻하지 않습니다. 실측0점은0.0으로 표시하고 미완료·오류는 미측정으로 남깁니다. 상세의 같은 읽기 수준에서 산식·분모·정밀도·한계를 확인하세요.
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## config.example.json
 
 | 구분 | 이전 | 이후 |
-| --- | --- | --- |
-| 상태 | 수정 | 수정 |
-| 바이트 | 3365 | 2519 |
-| SHA-256 | 43733866552f2ffedaa1fdd8bd2d689fc9a684116c2eec2d81009ded203eb8bd | 6a17701369315b25bafdf6d4d45cae3b08e1e05a3dc91a9fd72134dab49ac991 |
+| :---: | :--- | :--- |
+| **상태** | 수정 | 수정 |
+| **바이트** | 3365 | 2519 |
+| **SHA-256** | 43733866552f2ffedaa1fdd8bd2d689fc9a684116c2eec2d81009ded203eb8bd | 6a17701369315b25bafdf6d4d45cae3b08e1e05a3dc91a9fd72134dab49ac991 |
 
 ````diff
 --- a/config.example.json
@@ -102,13 +108,15 @@
  }
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## dashboard.py
 
 | 구분 | 이전 | 이후 |
-| --- | --- | --- |
-| 상태 | 수정 | 수정 |
-| 바이트 | 35599 | 39310 |
-| SHA-256 | c41637ea358c241d8c8b6050c3011c4c0a5b75975874f92c667640f180d92d69 | 57a326ded68d7d10d796a5fced2be3f77cb3f8607cdab574a483b124c49d9403 |
+| :---: | :--- | :--- |
+| **상태** | 수정 | 수정 |
+| **바이트** | 35599 | 39310 |
+| **SHA-256** | c41637ea358c241d8c8b6050c3011c4c0a5b75975874f92c667640f180d92d69 | 57a326ded68d7d10d796a5fced2be3f77cb3f8607cdab574a483b124c49d9403 |
 
 ````diff
 --- a/dashboard.py
@@ -407,13 +415,15 @@
  
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## docs/UI_화면_계약.md
 
 | 구분 | 이전 | 이후 |
-| --- | --- | --- |
-| 상태 | 추가 | 추가 |
-| 바이트 | 0 | 4117 |
-| SHA-256 | 없음 | 7dbe19130d17a71f6614480a44eede250d5f044658af88511a14eae1607c19ce |
+| :---: | :--- | :--- |
+| **상태** | 추가 | 추가 |
+| **바이트** | 0 | 4117 |
+| **SHA-256** | 없음 | 7dbe19130d17a71f6614480a44eede250d5f044658af88511a14eae1607c19ce |
 
 ````diff
 --- a/docs/UI_화면_계약.md
@@ -456,13 +466,15 @@
 +실제 브라우저 화면·hover/focus·작은 화면 렌더링은 미검증이며 Node/API 검사로 정상이라고 확대하지 않습니다. 합성 검사는 실제 CT 공격 결과나 학습 완료가 아닙니다.
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## run_training.py
 
 | 구분 | 이전 | 이후 |
-| --- | --- | --- |
-| 상태 | 수정 | 수정 |
-| 바이트 | 7255 | 7302 |
-| SHA-256 | 1a2d94b5d575e2798ba1b98f66bfaa117f4a0de31b3dea7d734f7a68b40f186f | 92603ec8501f2737e4e96028c61022affb911b21aa77497fe91321930872780f |
+| :---: | :--- | :--- |
+| **상태** | 수정 | 수정 |
+| **바이트** | 7255 | 7302 |
+| **SHA-256** | 1a2d94b5d575e2798ba1b98f66bfaa117f4a0de31b3dea7d734f7a68b40f186f | 92603ec8501f2737e4e96028c61022affb911b21aa77497fe91321930872780f |
 
 ````diff
 --- a/run_training.py
@@ -511,13 +523,15 @@
  
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## src/identity.py
 
 | 구분 | 이전 | 이후 |
-| --- | --- | --- |
-| 상태 | 수정 | 수정 |
-| 바이트 | 8048 | 15545 |
-| SHA-256 | ed56829031ab0050271bb50ac1411185af5e661d8a9795e1035470171251cdab | 43ad87867bd08d93363da9d45b06f6f2e37e384693f2d1964cc159129e146e74 |
+| :---: | :--- | :--- |
+| **상태** | 수정 | 수정 |
+| **바이트** | 8048 | 15545 |
+| **SHA-256** | ed56829031ab0050271bb50ac1411185af5e661d8a9795e1035470171251cdab | 43ad87867bd08d93363da9d45b06f6f2e37e384693f2d1964cc159129e146e74 |
 
 ````diff
 --- a/src/identity.py
@@ -728,13 +742,15 @@
 +    return result
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## src/model.py
 
 | 구분 | 이전 | 이후 |
-| --- | --- | --- |
-| 상태 | 수정 | 수정 |
-| 바이트 | 5840 | 6009 |
-| SHA-256 | 24ceaa031eb79f87157bc50c2a05c1121f7d51d2356cc848f23e0c0d01c08972 | 668ea4afbcbdff767f328bdd490ffd6d3ebbff0352ffa07cf25972dfc1ae396b |
+| :---: | :--- | :--- |
+| **상태** | 수정 | 수정 |
+| **바이트** | 5840 | 6009 |
+| **SHA-256** | 24ceaa031eb79f87157bc50c2a05c1121f7d51d2356cc848f23e0c0d01c08972 | 668ea4afbcbdff767f328bdd490ffd6d3ebbff0352ffa07cf25972dfc1ae396b |
 
 ````diff
 --- a/src/model.py
@@ -766,13 +782,15 @@
 +        return self.cloud(self.transmitted_features(images))
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## src/privacy.py
 
 | 구분 | 이전 | 이후 |
-| --- | --- | --- |
-| 상태 | 추가 | 추가 |
-| 바이트 | 0 | 12234 |
-| SHA-256 | 없음 | ef1b98ed5d9638dea0db526e5c750a5fd5d2d9883b0daf5ae9fcb34f20f124e0 |
+| :---: | :--- | :--- |
+| **상태** | 추가 | 추가 |
+| **바이트** | 0 | 12234 |
+| **SHA-256** | 없음 | ef1b98ed5d9638dea0db526e5c750a5fd5d2d9883b0daf5ae9fcb34f20f124e0 |
 
 ````diff
 --- a/src/privacy.py
@@ -973,13 +991,15 @@
 +    return value
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## src/state.py
 
 | 구분 | 이전 | 이후 |
-| --- | --- | --- |
-| 상태 | 수정 | 수정 |
-| 바이트 | 4883 | 5206 |
-| SHA-256 | 0208dfa6c77737cd55996acec78eedf5fa80b9f65a82c9c36251af78a44c9da3 | edf688087b4cf48f8b87ce294918f5f99cc10e9b23fa1afa4266b51d10217c9b |
+| :---: | :--- | :--- |
+| **상태** | 수정 | 수정 |
+| **바이트** | 4883 | 5206 |
+| **SHA-256** | 0208dfa6c77737cd55996acec78eedf5fa80b9f65a82c9c36251af78a44c9da3 | edf688087b4cf48f8b87ce294918f5f99cc10e9b23fa1afa4266b51d10217c9b |
 
 ````diff
 --- a/src/state.py
@@ -1012,13 +1032,15 @@
          self.data.update(values)
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## src/training.py
 
 | 구분 | 이전 | 이후 |
-| --- | --- | --- |
-| 상태 | 수정 | 수정 |
-| 바이트 | 31770 | 32324 |
-| SHA-256 | e62914465b0d8d83c2c4c38bbf2823d199e07bdaac54596d7b177702118d8af2 | 9edd197760ecab7fc0906374443c372eb612c3ebd741b9f62ee9b1b49c5e423d |
+| :---: | :--- | :--- |
+| **상태** | 수정 | 수정 |
+| **바이트** | 31770 | 32324 |
+| **SHA-256** | e62914465b0d8d83c2c4c38bbf2823d199e07bdaac54596d7b177702118d8af2 | 9edd197760ecab7fc0906374443c372eb612c3ebd741b9f62ee9b1b49c5e423d |
 
 ````diff
 --- a/src/training.py
@@ -1527,13 +1549,15 @@
 +
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## tests/test_dashboard.py
 
 | 구분 | 이전 | 이후 |
-| --- | --- | --- |
-| 상태 | 수정 | 수정 |
-| 바이트 | 35072 | 46820 |
-| SHA-256 | 4631495a4e95d59b6821cbb85fc996280c779e8585dc3e907c7b5baf80cfa6cc | 02f0de9f8b64ee2154b42a1130d4221e6536817bccc2fee7a23be258992ad9f8 |
+| :---: | :--- | :--- |
+| **상태** | 수정 | 수정 |
+| **바이트** | 35072 | 46820 |
+| **SHA-256** | 4631495a4e95d59b6821cbb85fc996280c779e8585dc3e907c7b5baf80cfa6cc | 02f0de9f8b64ee2154b42a1130d4221e6536817bccc2fee7a23be258992ad9f8 |
 
 ````diff
 --- a/tests/test_dashboard.py
@@ -1907,13 +1931,15 @@
  })().catch(error=>{console.error(error);process.exitCode=1;});
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## tests/test_fixed_protocol.py
 
 | 구분 | 이전 | 이후 |
-| --- | --- | --- |
-| 상태 | 삭제 | 삭제 |
-| 바이트 | 15038 | 0 |
-| SHA-256 | 1c8cdefd44d470eab119ac8c9b79c1b56f60bcdd7b18803b8869166336e071c6 | 없음 |
+| :---: | :--- | :--- |
+| **상태** | 삭제 | 삭제 |
+| **바이트** | 15038 | 0 |
+| **SHA-256** | 1c8cdefd44d470eab119ac8c9b79c1b56f60bcdd7b18803b8869166336e071c6 | 없음 |
 
 ````diff
 --- a/tests/test_fixed_protocol.py
@@ -2177,13 +2203,15 @@
 -    unittest.main()
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## tests/test_independent_privacy.py
 
 | 구분 | 이전 | 이후 |
-| --- | --- | --- |
-| 상태 | 추가 | 추가 |
-| 바이트 | 0 | 26115 |
-| SHA-256 | 없음 | e5fb17719c0374a39ee02eff8a529092a85fb35315514a3a1cc67dff40917ad9 |
+| :---: | :--- | :--- |
+| **상태** | 추가 | 추가 |
+| **바이트** | 0 | 26115 |
+| **SHA-256** | 없음 | e5fb17719c0374a39ee02eff8a529092a85fb35315514a3a1cc67dff40917ad9 |
 
 ````diff
 --- a/tests/test_independent_privacy.py
@@ -2610,13 +2638,15 @@
 +    unittest.main()
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## tools/feature_generator.py
 
 | 구분 | 이전 | 이후 |
-| --- | --- | --- |
-| 상태 | 수정 | 수정 |
-| 바이트 | 15841 | 16386 |
-| SHA-256 | de8706f8137121224216a7995a8fe7ce90bbc164e3af5528efc9c2046d4dea1a | 1d85c3172da23c25c3ddb7adc67a81f291abdeffc23ad928bc53255d40888e13 |
+| :---: | :--- | :--- |
+| **상태** | 수정 | 수정 |
+| **바이트** | 15841 | 16386 |
+| **SHA-256** | de8706f8137121224216a7995a8fe7ce90bbc164e3af5528efc9c2046d4dea1a | 1d85c3172da23c25c3ddb7adc67a81f291abdeffc23ad928bc53255d40888e13 |
 
 ````diff
 --- a/tools/feature_generator.py
@@ -2758,13 +2788,15 @@
      try:
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## tools/inputs.py
 
 | 구분 | 이전 | 이후 |
-| --- | --- | --- |
-| 상태 | 수정 | 수정 |
-| 바이트 | 3485 | 3511 |
-| SHA-256 | 9a12efd7d0b1a544b40c3ccb691356d49cfb77ffb68b625596e832c1c11277dc | b223c1f8710f3b0873ffc438ab52bad27314eefb1bafc2b37a783d8f15056404 |
+| :---: | :--- | :--- |
+| **상태** | 수정 | 수정 |
+| **바이트** | 3485 | 3511 |
+| **SHA-256** | 9a12efd7d0b1a544b40c3ccb691356d49cfb77ffb68b625596e832c1c11277dc | b223c1f8710f3b0873ffc438ab52bad27314eefb1bafc2b37a783d8f15056404 |
 
 ````diff
 --- a/tools/inputs.py
@@ -2798,13 +2830,15 @@
      data_root = Path(config["dataset_root"]).resolve()
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## tools/safe_training.py
 
 | 구분 | 이전 | 이후 |
-| --- | --- | --- |
-| 상태 | 수정 | 수정 |
-| 바이트 | 17811 | 18436 |
-| SHA-256 | 4eeecf9f2f97018757a8857442dd7d64e6ba12ef606937a5636b83b5b8acfd56 | 109208e3fd8eb51d761438cb716e2366f16039ae3c121e2f37b88d28ee0d8e3c |
+| :---: | :--- | :--- |
+| **상태** | 수정 | 수정 |
+| **바이트** | 17811 | 18436 |
+| **SHA-256** | 4eeecf9f2f97018757a8857442dd7d64e6ba12ef606937a5636b83b5b8acfd56 | 109208e3fd8eb51d761438cb716e2366f16039ae3c121e2f37b88d28ee0d8e3c |
 
 ````diff
 --- a/tools/safe_training.py
@@ -2857,13 +2891,15 @@
      parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## web/app.js
 
 | 구분 | 이전 | 이후 |
-| --- | --- | --- |
-| 상태 | 수정 | 수정 |
-| 바이트 | 23077 | 23319 |
-| SHA-256 | 7f600a32681459c22fb4246e302b99322211acff831a9e3eac6e1fff9328db79 | 2e44b62f56e3497a0d272cca8b2416cd6720ce7a501df3375236a127f7f595a9 |
+| :---: | :--- | :--- |
+| **상태** | 수정 | 수정 |
+| **바이트** | 23077 | 23319 |
+| **SHA-256** | 7f600a32681459c22fb4246e302b99322211acff831a9e3eac6e1fff9328db79 | 2e44b62f56e3497a0d272cca8b2416cd6720ce7a501df3375236a127f7f595a9 |
 
 ````diff
 --- a/web/app.js
@@ -3037,13 +3073,15 @@
    $('batch').textContent=`배치 ${shown(s.batch)} / ${shown(s.batches)}`;
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## web/index.html
 
 | 구분 | 이전 | 이후 |
-| --- | --- | --- |
-| 상태 | 수정 | 수정 |
-| 바이트 | 9820 | 12403 |
-| SHA-256 | 110fe162e421c40bfa5b62a3dc85886fff097438c2f3c30b7d108ca774bac4ce | 7756cc6aa4a91813c791b581e0d70242922d38397738355a4779adb500a1f30a |
+| :---: | :--- | :--- |
+| **상태** | 수정 | 수정 |
+| **바이트** | 9820 | 12403 |
+| **SHA-256** | 110fe162e421c40bfa5b62a3dc85886fff097438c2f3c30b7d108ca774bac4ce | 7756cc6aa4a91813c791b581e0d70242922d38397738355a4779adb500a1f30a |
 
 ````diff
 --- a/web/index.html
@@ -3070,13 +3108,15 @@
  <footer><strong>영상 단위 예비실험</strong><span>환자 단위 독립성은 확인되지 않았습니다.</span><small>읽기 전용 · 3초마다 갱신</small></footer></main><script type="module" src="/app.js"></script></body></html>
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## web/scene.js
 
 | 구분 | 이전 | 이후 |
-| --- | --- | --- |
-| 상태 | 수정 | 수정 |
-| 바이트 | 45631 | 45296 |
-| SHA-256 | e43b84e493169610e2dfd0de886b2c322ec70a0dd10e752c00a12468699bbd02 | 3c7c9f2ea8688a87e6026343504dd3e1c10f17a7747a0119c9070b10d1387f18 |
+| :---: | :--- | :--- |
+| **상태** | 수정 | 수정 |
+| **바이트** | 45631 | 45296 |
+| **SHA-256** | e43b84e493169610e2dfd0de886b2c322ec70a0dd10e752c00a12468699bbd02 | 3c7c9f2ea8688a87e6026343504dd3e1c10f17a7747a0119c9070b10d1387f18 |
 
 ````diff
 --- a/web/scene.js
@@ -3144,13 +3184,15 @@
    function setTheme(theme){dark=theme==='dark';for(const {m,type} of themed)m.color.setHex(colors[type][dark?1:0]);ambient.intensity=dark?1.1:1.3;key.intensity=dark?2.1:2.6;fill.intensity=dark?1.5:1.2;floorMaterial.opacity=dark?.25:.14;repaintLabels();updateState();}
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## web/style.css
 
 | 구분 | 이전 | 이후 |
-| --- | --- | --- |
-| 상태 | 수정 | 수정 |
-| 바이트 | 39533 | 39979 |
-| SHA-256 | fab23d7ab7221a32f0cf21ad06946ffe61fd06e70184b042f6a9848f460da1c6 | f2b81d0a0377c2ee1afd9df245324e5ac309bba33438f64c64907eaa6706b303 |
+| :---: | :--- | :--- |
+| **상태** | 수정 | 수정 |
+| **바이트** | 39533 | 39979 |
+| **SHA-256** | fab23d7ab7221a32f0cf21ad06946ffe61fd06e70184b042f6a9848f460da1c6 | f2b81d0a0377c2ee1afd9df245324e5ac309bba33438f64c64907eaa6706b303 |
 
 ````diff
 --- a/web/style.css
@@ -3164,13 +3206,15 @@
 +.bottom-grid>.record-section{grid-column:1/-1}.privacy-evaluation{min-width:0}.privacy-evaluation>.section-heading{align-items:flex-start;flex-wrap:wrap;gap:8px}.privacy-evaluation h2{font-size:22px}.privacy-evaluation>p{font-size:12px;color:var(--muted);line-height:1.9;margin-top:12px}.privacy-evaluation .metrics{padding-left:0}.queue>button.error{color:var(--error);border-color:var(--error)}
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 결과/측정상태.json
 
 | 구분 | 이전 | 이후 |
-| --- | --- | --- |
-| 상태 | 추가 | 추가 |
-| 바이트 | 0 | 1569 |
-| SHA-256 | 없음 | a3f027b01451b0ab42774ca4b88ada223bb378b385f54179dafaf53af4fa0ac6 |
+| :---: | :--- | :--- |
+| **상태** | 추가 | 추가 |
+| **바이트** | 0 | 1569 |
+| **SHA-256** | 없음 | a3f027b01451b0ab42774ca4b88ada223bb378b385f54179dafaf53af4fa0ac6 |
 
 ````diff
 --- a/결과/측정상태.json
@@ -3249,13 +3293,15 @@
 +}
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 안전_학습.py
 
 | 구분 | 이전 | 이후 |
-| --- | --- | --- |
-| 상태 | 수정 | 수정 |
-| 바이트 | 198 | 197 |
-| SHA-256 | b741bffe8b712bcd28c6856cf32eb916e055390ab4f7d26f9ac5381eef460416 | 42178d0526c418910b52535fb2a2f4eff505898d70806813d5a09a8e02189758 |
+| :---: | :--- | :--- |
+| **상태** | 수정 | 수정 |
+| **바이트** | 198 | 197 |
+| **SHA-256** | b741bffe8b712bcd28c6856cf32eb916e055390ab4f7d26f9ac5381eef460416 | 42178d0526c418910b52535fb2a2f4eff505898d70806813d5a09a8e02189758 |
 
 ````diff
 --- a/안전_학습.py

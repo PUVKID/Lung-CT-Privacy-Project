@@ -1,7 +1,10 @@
 # 차수 전체 비교
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
+
 | 부분 | 시작 자료 | 읽기 |
-| --- | --- | --- |
+| ---: | :--- | :---: |
 | 1 / 6 | 자료차수/2차/align_experiment_methods.mjs | [비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/folder-2-%EC%97%B4%EB%9E%8C_7fb76fd7/%EB%B9%84%EA%B5%90_001.md) |
 | 2 / 6 | /dev/null | [비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/folder-2-%EC%97%B4%EB%9E%8C_7fb76fd7/%EB%B9%84%EA%B5%90_002.md) |
 | 3 / 6 | /dev/null | [비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/folder-2-%EC%97%B4%EB%9E%8C_7fb76fd7/%EB%B9%84%EA%B5%90_003.md) |

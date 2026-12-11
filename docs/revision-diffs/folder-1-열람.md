@@ -1,7 +1,10 @@
 # 차수 전체 비교
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
+
 | 부분 | 시작 자료 | 읽기 |
-| --- | --- | --- |
+| ---: | :--- | :---: |
 | 1 / 5 | 자료차수/1차/block_encryption_resnet50_metric_matched_seq.ipynb | [비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/folder-1-%EC%97%B4%EB%9E%8C_f4ab63cd/%EB%B9%84%EA%B5%90_001.md) |
 | 2 / 5 | 자료차수/1차/blur_resnet50_metric_matched_seq.ipynb | [비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/folder-1-%EC%97%B4%EB%9E%8C_f4ab63cd/%EB%B9%84%EA%B5%90_002.md) |
 | 3 / 5 | 자료차수/1차/blur_resnet50_same_settings_seq.ipynb | [비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/folder-1-%EC%97%B4%EB%9E%8C_f4ab63cd/%EB%B9%84%EA%B5%90_003.md) |

@@ -17,13 +17,15 @@
 
 
 
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 추가된 실험·개발 이력
 
 | 차수 | 범위 | 설명 | 직전 비교 |
-|---|---|---|---|
-| [12차](Conv1%20블러%20OK-NG%20실험/12차/) | 40조건 저장 실행 완료 | [상세](Conv1%20블러%20OK-NG%20실험/12차/docs/차수설명.md) | [비교](Conv1%20블러%20OK-NG%20실험/12차/docs/차수비교.md) |
-| [13차](Conv1%20블러%20OK-NG%20실험/13차/) | 감사 방법·변경 기록 | [상세](Conv1%20블러%20OK-NG%20실험/13차/docs/차수설명.md) | [비교](Conv1%20블러%20OK-NG%20실험/13차/docs/차수비교.md) |
-| [16차](Conv1%20블러%20OK-NG%20실험/16차/) | 조회 화면 소스 | [상세](Conv1%20블러%20OK-NG%20실험/16차/docs/차수설명.md) | [비교](Conv1%20블러%20OK-NG%20실험/16차/docs/차수비교.md) |
+| :---: | :--- | :---: | :---: |
+| **[12차](Conv1%20블러%20OK-NG%20실험/12차/)** | 40조건 저장 실행 완료 | [상세](Conv1%20블러%20OK-NG%20실험/12차/docs/차수설명.md) | [비교](Conv1%20블러%20OK-NG%20실험/12차/docs/차수비교.md) |
+| **[13차](Conv1%20블러%20OK-NG%20실험/13차/)** | 감사 방법·변경 기록 | [상세](Conv1%20블러%20OK-NG%20실험/13차/docs/차수설명.md) | [비교](Conv1%20블러%20OK-NG%20실험/13차/docs/차수비교.md) |
+| **[16차](Conv1%20블러%20OK-NG%20실험/16차/)** | 조회 화면 소스 | [상세](Conv1%20블러%20OK-NG%20실험/16차/docs/차수설명.md) | [비교](Conv1%20블러%20OK-NG%20실험/16차/docs/차수비교.md) |
 
 12차는 이미지·유사 계보 단위 비교이며 환자 단위 임상 검증이 아닙니다. 13차는 전달 코드 대신 감사 방법을 설명하고,16차는 새학습 성과와 구분한 화면 개발입니다.
 
@@ -31,34 +33,40 @@
 블러·블록 변환이 폐 CT 분류 성능과 프라이버시에 미치는 영향을 비교합니다.
 
 <!-- reading-levels17:start -->
+
 | 읽기 수준 | 안내 내용 |
-| --- | --- |
-| [LEVEL 1 - Beginner](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md) | 낯선 용어를 풀고 입력부터 결과까지 구체적인 예로 읽기 |
-| [LEVEL 2 - Explorer](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md) | 핵심 개념과 처리 흐름의 관계 이해 |
-| [LEVEL 3 - Practitioner](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md) | 실험·사용 절차와 결과 해석 따라가기 |
-| [LEVEL 4 - Advanced](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md) | 코드 구조·설정·설계 선택과 제약 검토 |
-| [LEVEL 5 - Expert](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md) | 논문·프로토콜·분모·누수·미검증 범위 대조 |
+| :--- | :--- |
+| **[LEVEL 1 - Beginner](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md)** | 낯선 용어를 풀고 입력부터 결과까지 구체적인 예로 읽기 |
+| **[LEVEL 2 - Explorer](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md)** | 핵심 개념과 처리 흐름의 관계 이해 |
+| **[LEVEL 3 - Practitioner](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md)** | 실험·사용 절차와 결과 해석 따라가기 |
+| **[LEVEL 4 - Advanced](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md)** | 코드 구조·설정·설계 선택과 제약 검토 |
+| **[LEVEL 5 - Expert](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)** | 논문·프로토콜·분모·누수·미검증 범위 대조 |
+
 <!-- reading-levels17:end -->
 
 <!-- fixed-model-publication-20261120:start -->
 
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## Conv1 실제 실험 1~7차와 공개 코드의 대응
 
-기존 공개 1~5차와 실제 실험 번호는 다른 축입니다. 공개 3차는 학습 2차의 특징 그림 소프트웨어, 공개 4차는 로컬 3차의 선택 화면 수리, 공개 5차는 실제 4차의 고정 100회 코드입니다.
+**기존 공개 1~5차와 실제 실험 번호는 다른 축입니다.**
+
+공개 3차는 학습 2차의 특징 그림 소프트웨어, 공개 4차는 로컬 3차의 선택 화면 수리, 공개 5차는 실제 4차의 고정 100회 코드입니다.
 
 기존 번호·원문은 보존하고 실제 5차 복구를 별도 이름으로 추가했습니다.
 
 실제 3차는 새 학습 실험이 아니라 학습 2차의 화면 수리라는 뜻입니다.
 
 | 실제 차수 | 핵심 변경 | 자료 · 상세 · 직전 비교 |
-| --- | --- | --- |
-| 실제 1차 | 35회 상한·완전 중복 분리의 첫 예비 실험 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/1%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round1.md) · [직전 비교](docs/revision-diffs/conv1-okng-round1-%EC%97%B4%EB%9E%8C.md) |
-| 실제 2차 | 100회 상한·유사 그룹·정밀 평가 보완 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/2%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round2.md) · [직전 비교](docs/revision-diffs/conv1-okng-round2-%EC%97%B4%EB%9E%8C.md) |
-| 실제 3차·학습 2차 화면 수리 | 학습 2차의 강도 선택 화면 수정·새 학습 없음 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/4%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round4.md) · [직전 비교](docs/revision-diffs/conv1-okng-round4-%EC%97%B4%EB%9E%8C.md) |
-| 실제 4차 | 강도마다 100회 학습·관찰용 종료 모델 비교 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/5%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round5.md) · [직전 비교](docs/revision-diffs/conv1-okng-round5-%EC%97%B4%EB%9E%8C.md) |
-| 실제 5차 | 과학 조건을 유지한 학습 상태 보존과 복구 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/%EC%8B%A4%EC%A0%9C5%EC%B0%A8_%ED%95%99%EC%8A%B5%EB%B3%B5%EA%B5%AC) · [상세](docs/revisions/conv1-actual-round5-recovery.md) · [직전 비교](docs/revision-diffs/conv1-actual-round5-recovery.md) |
-| 실제 6차 | 블러 수식·적응 학습·고정 모델 차이 진단 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/6%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round6.md) · [직전 비교](docs/revision-diffs/conv1-okng-round6.md) |
-| 실제 7차 | 새 σ0 모델 한 개 고정·열 강도 추가 학습 없이 평가 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/7%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round7.md) · [직전 비교](docs/revision-diffs/conv1-okng-round7.md) |
+| :--- | :--- | :--- |
+| **실제 1차** | 35회 상한·완전 중복 분리의 첫 예비 실험 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/1%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round1.md) · [직전 비교](docs/revision-diffs/conv1-okng-round1-%EC%97%B4%EB%9E%8C.md) |
+| **실제 2차** | 100회 상한·유사 그룹·정밀 평가 보완 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/2%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round2.md) · [직전 비교](docs/revision-diffs/conv1-okng-round2-%EC%97%B4%EB%9E%8C.md) |
+| **실제 3차·학습 2차 화면 수리** | 학습 2차의 강도 선택 화면 수정·새 학습 없음 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/4%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round4.md) · [직전 비교](docs/revision-diffs/conv1-okng-round4-%EC%97%B4%EB%9E%8C.md) |
+| **실제 4차** | 강도마다 100회 학습·관찰용 종료 모델 비교 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/5%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round5.md) · [직전 비교](docs/revision-diffs/conv1-okng-round5-%EC%97%B4%EB%9E%8C.md) |
+| **실제 5차** | 과학 조건을 유지한 학습 상태 보존과 복구 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/%EC%8B%A4%EC%A0%9C5%EC%B0%A8_%ED%95%99%EC%8A%B5%EB%B3%B5%EA%B5%AC) · [상세](docs/revisions/conv1-actual-round5-recovery.md) · [직전 비교](docs/revision-diffs/conv1-actual-round5-recovery.md) |
+| **실제 6차** | 블러 수식·적응 학습·고정 모델 차이 진단 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/6%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round6.md) · [직전 비교](docs/revision-diffs/conv1-okng-round6.md) |
+| **실제 7차** | 새 σ0 모델 한 개 고정·열 강도 추가 학습 없이 평가 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/7%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round7.md) · [직전 비교](docs/revision-diffs/conv1-okng-round7.md) |
 
 실제 6차는 기존 5차 모델과 **같은 test 164장**을 읽은 탐색 진단입니다.
 
@@ -79,6 +87,8 @@
 
 <a id="-연구-핵심"></a>
 
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 연구 요약
 
 <a id="-연구-1--하계-efficientnetv2-s"></a>
@@ -93,7 +103,9 @@
 
 ### 연구 2·ResNet50와 프라이버시·정확도 절충
 
-분류 성능과 영상 구조의 비유사도를 함께 비교합니다. 단독 20 조건과 Block →Blur 100 조합을 비교하고, 전체 1,097장의 입력 영상 MS-SSIM으로 Privacy Score를 계산한 19쪽 후속 원고입니다.
+**분류 성능과 영상 구조의 비유사도를 함께 비교합니다.**
+
+단독 20 조건과 Block →Blur 100 조합을 비교하고, 전체 1,097장의 입력 영상 MS-SSIM으로 Privacy Score를 계산한 19쪽 후속 원고입니다.
 
 조합 Block256 +σ0의 보고값은 정확도 98.17%·49.65점입니다. 점수는 복원 공격 성공률이 아니며 테스트 의사 라벨 사용 등 평가 조건을 함께 읽어야합니다. [연구 2 상세](docs/versions/stage-2.md)
 
@@ -123,61 +135,69 @@
 
 <a id="-입력처리출력"></a>
 
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 입력·처리·출력
 
 | 구분 | 내용 |
-| --- | --- |
-| 문제 | 영상 변환의 강도와 적용 위치에 따라 분류 성능과 프라이버시 지표가 어떻게 달라지는지 비교합니다. |
-| 입력 | CT 영상·클래스 라벨 |
-| 처리 | EfficientNetV2-S·ResNet50 분류, 블러·블록 변환, 구조 유사도 비교 |
-| 출력 | 조건별 분류 지표·Privacy Score·그래프 |
+| :---: | :--- |
+| **문제** | 영상 변환의 강도와 적용 위치에 따라 분류 성능과 프라이버시 지표가 어떻게 달라지는지 비교합니다. |
+| **입력** | CT 영상·클래스 라벨 |
+| **처리** | EfficientNetV2-S·ResNet50 분류, 블러·블록 변환, 구조 유사도 비교 |
+| **출력** | 조건별 분류 지표·Privacy Score·그래프 |
 
 <a id="-논문과-최신-자료"></a>
+
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 논문과 최신 자료
 
 | 자료 | 원문 파일 |
-| --- | --- |
-| 연구 1 최종 논문 · EfficientNetV2-S | [작성·게재 상태](docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md) |
-| 연구 2 최종 논문 · ResNet50 | [작성·게재 상태](docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md) |
-| 최종 발표 · 하계 연구 | [PDF 다운로드](%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C/%ED%95%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%20PPT.pdf) |
-| 최종 발표 · 하계 연구 | [PPTX 다운로드](%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C/%ED%95%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%20PPT.pptx) |
-| 완성 대본 · 하계 연구 | [PDF 다운로드](%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C/%ED%95%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%20%EB%B0%9C%ED%91%9C%20%EB%8C%80%EB%B3%B8.pdf) |
-| 완성 대본 · 하계 연구 | [DOCX 다운로드](%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C/%ED%95%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%20%EB%B0%9C%ED%91%9C%20%EB%8C%80%EB%B3%B8.docx) |
+| :--- | :---: |
+| **연구 1 최종 논문 · EfficientNetV2-S** | [작성·게재 상태](docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md) |
+| **연구 2 최종 논문 · ResNet50** | [작성·게재 상태](docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md) |
+| **최종 발표 · 하계 연구** | [PDF 다운로드](%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C/%ED%95%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%20PPT.pdf) |
+| **최종 발표 · 하계 연구** | [PPTX 다운로드](%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C/%ED%95%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%20PPT.pptx) |
+| **완성 대본 · 하계 연구** | [PDF 다운로드](%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C/%ED%95%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%20%EB%B0%9C%ED%91%9C%20%EB%8C%80%EB%B3%B8.pdf) |
+| **완성 대본 · 하계 연구** | [DOCX 다운로드](%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C/%ED%95%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%20%EB%B0%9C%ED%91%9C%20%EB%8C%80%EB%B3%B8.docx) |
 
 [자료별 설명](docs/PAPERS.md) · [코드 차수와 변경 이력](docs/REVISION_INDEX.md)
 
 <a id="️-차수별-프로젝트-안내"></a>
 
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 전체 차수
 
 | 차수·단계 | 주요 내용 | 자료 · 직전 비교 |
-| --- | --- | --- |
-| [연구 1 · 하계 EfficientNetV2-S](docs/revisions/study-1.md) | <a id="layout18-table-4-row-1-field-1"></a>EfficientNetV2-S에서 입력 CT 영상에 Gaussian Blur와 블록 재배열을 각각 적용했을 때 분류 결과가 어떻게 달라지는지 비교한 하계 3쪽 연구입니다. | [폴더](%EB%85%BC%EB%AC%B8)<br>[전체 비교](docs/revision-diffs/study-1-%EC%97%B4%EB%9E%8C.md) |
-| [연구 2 · ResNet50 후속 원고](docs/revisions/study-2.md) | <a id="layout18-table-4-row-2-field-1"></a>ResNet50에서 Block·Blur 단독 20 조건과 Block →Blur 조합 100 조건을 비교하고, 분류 정확도와 영상 유사도 기반 점수를 함께 읽는 19쪽 후속 원고입니다. | [폴더](%EB%85%BC%EB%AC%B8)<br>[전체 비교](docs/revision-diffs/study-2-%EC%97%B4%EB%9E%8C.md) |
-| [1차](docs/revisions/folder-1.md) | <a id="layout18-table-4-row-3-field-1"></a>블록·블러의 rebuilt·same_settings·metric_matched 변형과 노트북 수정 보조 스크립트를 함께 읽는 코드 자료 차수입니다. | [폴더](1%EC%B0%A8)<br>[전체 비교](docs/revision-diffs/folder-1-%EC%97%B4%EB%9E%8C.md) |
-| [폴더 2차](docs/revisions/folder-2.md) | <a id="layout18-table-4-row-4-field-1"></a>기존 Blur·Block 노트북의 학습·모니터 출력을 맞추고 Block→Blur 조합 노트북을 만드는 JavaScript 보조 도구 단계입니다. | [폴더](%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/2%EC%B0%A8)<br>[전체 비교](docs/revision-diffs/folder-2-%EC%97%B4%EB%9E%8C.md) |
-| [폴더 3차](docs/revisions/folder-3.md) | <a id="layout18-table-4-row-5-field-1"></a>SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건의 저장 결과를 확인하는 자료 차수입니다.<br>전체 논문의 1,097장 실험과 구분합니다. | [폴더](%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/3%EC%B0%A8/tables)<br>[전체 비교](docs/revision-diffs/folder-3-%EC%97%B4%EB%9E%8C.md) |
-| [폴더 4차](docs/revisions/folder-4.md) | <a id="layout18-table-4-row-6-field-1"></a>ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 읽는 자료 차수입니다.<br>실제 코드 폴더는 자료 차수/4차/코드에 있습니다. | [폴더](%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/4%EC%B0%A8/%EC%BD%94%EB%93%9C)<br>[전체 비교](docs/revision-diffs/folder-4-%EC%97%B4%EB%9E%8C.md) |
-| [블러 · 2차 실험](docs/revisions/experiment-6.md) | <a id="layout18-table-4-row-7-field-1"></a>입력 영상에 PIL GaussianBlur를 적용하는 10 조건 실험입니다. σ0 은 원본 배열을 복사합니다. | [폴더](%EB%B8%94%EB%9F%AC/2%EC%B0%A8%20%EC%8B%A4%ED%97%98)<br>[전체 비교](docs/revision-diffs/experiment-6-%EC%97%B4%EB%9E%8C.md) |
-| [블록 · 2차 실험](docs/revisions/experiment-7.md) | <a id="layout18-table-4-row-8-field-1"></a>시드로 정한 순열에 따라 입력 블록의 위치를 바꾸며 블록 내부 픽셀 배열은 유지합니다.<br>영상보다 작지 않은 블록은 원본을 복사합니다. | [폴더](%EB%B8%94%EB%A1%9D/2%EC%B0%A8%20%EC%8B%A4%ED%97%98)<br>[전체 비교](docs/revision-diffs/experiment-7-%EC%97%B4%EB%9E%8C.md) |
-| [블록+블러 · 기본](docs/revisions/experiment-8.md) | <a id="layout18-table-4-row-9-field-1"></a>블록 10개와 블러 10개의 100 조합을 비교합니다.<br>입력 영상을 블록 재배열한 뒤 Gaussian Blur를 적용합니다. | [폴더](%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC)<br>[전체 비교](docs/revision-diffs/experiment-8-%EC%97%B4%EB%9E%8C.md) |
-| [블러 엣지 · 기본](docs/revisions/experiment-9.md) | <a id="layout18-table-4-row-10-field-1"></a>입력 영상을 블러 처리한 뒤 ResNet50의 pool1_pool 경계에서 edge와 cloud로 나눈 모델을 연결합니다. | [폴더](%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80)<br>[전체 비교](docs/revision-diffs/experiment-9-%EC%97%B4%EB%9E%8C.md) |
-| [블록 엣지 · 기본](docs/revisions/experiment-10.md) | <a id="layout18-table-4-row-11-field-1"></a>입력 블록을 재배열한 뒤 pool1_pool 경계에서 edge와 cloud로 나눈 모델을 학습합니다. | [폴더](%EB%B8%94%EB%A1%9D%20%EC%97%A3%EC%A7%80)<br>[전체 비교](docs/revision-diffs/experiment-10-%EC%97%B4%EB%9E%8C.md) |
-| [블록+블러 엣지 · 기본](docs/revisions/experiment-11.md) | <a id="layout18-table-4-row-12-field-1"></a>입력 Block →Blur의 100 조합 뒤에 분리 모델을 연결합니다.<br>경계 특징에 FeatureGaussianBlur를 넣는 Stage1 실험과 변환 위치가 다릅니다. | [폴더](%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80)<br>[전체 비교](docs/revision-diffs/experiment-11-%EC%97%B4%EB%9E%8C.md) |
-| [블러 스테이지 1 엣지 · 기본](docs/revisions/experiment-12.md) | <a id="layout18-table-4-row-13-field-1"></a>ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_conv2d로 적용합니다. | [폴더](%EB%B8%94%EB%9F%AC%20%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80%201%20%EC%97%A3%EC%A7%80)<br>[전체 비교](docs/revision-diffs/experiment-12-%EC%97%B4%EB%9E%8C.md) |
-| [원본 실험 · 기본](docs/revisions/experiment-13.md) | <a id="layout18-table-4-row-14-field-1"></a>Streamlit 화면은 업로드 영상을 224×224로 전 처리해 Model.h5의 조직 영상 5 라벨 예측을 표시합니다.<br>함께 있는 학습 노트북은 MobileNetV2의 3 클래스 구성이어서 그대로 같은 모델로 간주하면 안 됩니다. | [폴더](%EC%9B%90%EB%B3%B8%20%EC%8B%A4%ED%97%98/Lung%20Cancer)<br>[전체 비교](docs/revision-diffs/experiment-13.diff) |
-| [추가 학습모델과 실험 · 기본](docs/revisions/experiment-14.md) | <a id="layout18-table-4-row-15-field-1"></a>EfficientNetV2-S·MobileNetV2·ResNet50의 서로 다른 학습 셀과 SSIM/MS-SSIM·도표 코드를 모은 자료입니다. | [폴더](%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98)<br>[전체 비교](docs/revision-diffs/experiment-14-%EC%97%B4%EB%9E%8C.md) |
-| [블러 · 1차 실험](docs/revisions/experiment-original-blur.md) | <a id="layout18-table-4-row-16-field-1"></a>입력 변환 조건별 정확도·ROC-AUC·클래스별 Recall·혼동 행렬을 보관한 결과 JSON입니다.<br>저장 결과와 그래프 입력을 대조할 수 있습니다. | [폴더](%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%9F%AC/1%EC%B0%A8%20%EC%8B%A4%ED%97%98/%EB%B8%94%EB%9F%AC%201/%EB%B8%94%EB%9F%AC%EB%A7%81%20%EA%B2%B0%EA%B3%BC)<br>[전체 비교](docs/revision-diffs/experiment-original-blur.diff) |
-| [블록 · 1차 실험](docs/revisions/experiment-original-block.md) | <a id="layout18-table-4-row-17-field-1"></a>입력 변환 조건별 정확도·ROC-AUC·클래스별 Recall·혼동 행렬을 보관한 결과 JSON입니다.<br>저장 결과와 그래프 입력을 대조할 수 있습니다. | [폴더](%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%A1%9D/1%EC%B0%A8%20%EC%8B%A4%ED%97%98/%EB%B8%94%EB%A1%9D%201/%EB%B6%88%EB%A1%9D%20%EA%B2%B0%EA%B3%BC)<br>[전체 비교](docs/revision-diffs/experiment-original-block.diff) |
-| Conv1 블러 OK-NG 실험·1차 | [폴더](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/1%EC%B0%A8) | [설명](docs/revisions/conv1-okng-round1.md)<br>[전체 비교](docs/revision-diffs/conv1-okng-round1-%EC%97%B4%EB%9E%8C.md) |
-| Conv1 블러 OK-NG 실험·2차 | [폴더](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/2%EC%B0%A8) | [설명](docs/revisions/conv1-okng-round2.md)<br>[전체 비교](docs/revision-diffs/conv1-okng-round2-%EC%97%B4%EB%9E%8C.md) |
-| Conv1 블러 OK-NG 실험·3차 (시각화) | [폴더](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/3%EC%B0%A8) | [설명](docs/revisions/conv1-okng-round3.md)<br>[전체 비교](docs/revision-diffs/conv1-okng-round3-%EC%97%B4%EB%9E%8C.md) |
-| Conv1 블러 OK-NG 실험·4차 (강도별 결과 선택) | [폴더](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/4%EC%B0%A8) | [설명](docs/revisions/conv1-okng-round4.md)<br>[전체 비교](docs/revision-diffs/conv1-okng-round4-%EC%97%B4%EB%9E%8C.md) |
-| Conv1 블러 OK-NG 실험·5차 (실험 4차 고정 100회) | [폴더](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/5%EC%B0%A8) | [설명](docs/revisions/conv1-okng-round5.md)<br>[전체 비교](docs/revision-diffs/conv1-okng-round5-%EC%97%B4%EB%9E%8C.md) |
+| :--- | :--- | :---: |
+| **[연구 1 · 하계 EfficientNetV2-S](docs/revisions/study-1.md)** | <a id="layout18-table-4-row-1-field-1"></a>EfficientNetV2-S에서 입력 CT 영상에 Gaussian Blur와 블록 재배열을 각각 적용했을 때 분류 결과가 어떻게 달라지는지 비교한 하계 3쪽 연구입니다. | [폴더](%EB%85%BC%EB%AC%B8)<br>[전체 비교](docs/revision-diffs/study-1-%EC%97%B4%EB%9E%8C.md) |
+| **[연구 2 · ResNet50 후속 원고](docs/revisions/study-2.md)** | <a id="layout18-table-4-row-2-field-1"></a>ResNet50에서 Block·Blur 단독 20 조건과 Block →Blur 조합 100 조건을 비교하고, 분류 정확도와 영상 유사도 기반 점수를 함께 읽는 19쪽 후속 원고입니다. | [폴더](%EB%85%BC%EB%AC%B8)<br>[전체 비교](docs/revision-diffs/study-2-%EC%97%B4%EB%9E%8C.md) |
+| **[1차](docs/revisions/folder-1.md)** | <a id="layout18-table-4-row-3-field-1"></a>블록·블러의 rebuilt·same_settings·metric_matched 변형과 노트북 수정 보조 스크립트를 함께 읽는 코드 자료 차수입니다. | [폴더](1%EC%B0%A8)<br>[전체 비교](docs/revision-diffs/folder-1-%EC%97%B4%EB%9E%8C.md) |
+| **[폴더 2차](docs/revisions/folder-2.md)** | <a id="layout18-table-4-row-4-field-1"></a>기존 Blur·Block 노트북의 학습·모니터 출력을 맞추고 Block→Blur 조합 노트북을 만드는 JavaScript 보조 도구 단계입니다. | [폴더](%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/2%EC%B0%A8)<br>[전체 비교](docs/revision-diffs/folder-2-%EC%97%B4%EB%9E%8C.md) |
+| **[폴더 3차](docs/revisions/folder-3.md)** | <a id="layout18-table-4-row-5-field-1"></a>SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건의 저장 결과를 확인하는 자료 차수입니다.<br>전체 논문의 1,097장 실험과 구분합니다. | [폴더](%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/3%EC%B0%A8/tables)<br>[전체 비교](docs/revision-diffs/folder-3-%EC%97%B4%EB%9E%8C.md) |
+| **[폴더 4차](docs/revisions/folder-4.md)** | <a id="layout18-table-4-row-6-field-1"></a>ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 읽는 자료 차수입니다.<br>실제 코드 폴더는 자료 차수/4차/코드에 있습니다. | [폴더](%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/4%EC%B0%A8/%EC%BD%94%EB%93%9C)<br>[전체 비교](docs/revision-diffs/folder-4-%EC%97%B4%EB%9E%8C.md) |
+| **[블러 · 2차 실험](docs/revisions/experiment-6.md)** | <a id="layout18-table-4-row-7-field-1"></a>입력 영상에 PIL GaussianBlur를 적용하는 10 조건 실험입니다. σ0 은 원본 배열을 복사합니다. | [폴더](%EB%B8%94%EB%9F%AC/2%EC%B0%A8%20%EC%8B%A4%ED%97%98)<br>[전체 비교](docs/revision-diffs/experiment-6-%EC%97%B4%EB%9E%8C.md) |
+| **[블록 · 2차 실험](docs/revisions/experiment-7.md)** | <a id="layout18-table-4-row-8-field-1"></a>시드로 정한 순열에 따라 입력 블록의 위치를 바꾸며 블록 내부 픽셀 배열은 유지합니다.<br>영상보다 작지 않은 블록은 원본을 복사합니다. | [폴더](%EB%B8%94%EB%A1%9D/2%EC%B0%A8%20%EC%8B%A4%ED%97%98)<br>[전체 비교](docs/revision-diffs/experiment-7-%EC%97%B4%EB%9E%8C.md) |
+| **[블록+블러 · 기본](docs/revisions/experiment-8.md)** | <a id="layout18-table-4-row-9-field-1"></a>블록 10개와 블러 10개의 100 조합을 비교합니다.<br>입력 영상을 블록 재배열한 뒤 Gaussian Blur를 적용합니다. | [폴더](%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC)<br>[전체 비교](docs/revision-diffs/experiment-8-%EC%97%B4%EB%9E%8C.md) |
+| **[블러 엣지 · 기본](docs/revisions/experiment-9.md)** | <a id="layout18-table-4-row-10-field-1"></a>입력 영상을 블러 처리한 뒤 ResNet50의 pool1_pool 경계에서 edge와 cloud로 나눈 모델을 연결합니다. | [폴더](%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80)<br>[전체 비교](docs/revision-diffs/experiment-9-%EC%97%B4%EB%9E%8C.md) |
+| **[블록 엣지 · 기본](docs/revisions/experiment-10.md)** | <a id="layout18-table-4-row-11-field-1"></a>입력 블록을 재배열한 뒤 pool1_pool 경계에서 edge와 cloud로 나눈 모델을 학습합니다. | [폴더](%EB%B8%94%EB%A1%9D%20%EC%97%A3%EC%A7%80)<br>[전체 비교](docs/revision-diffs/experiment-10-%EC%97%B4%EB%9E%8C.md) |
+| **[블록+블러 엣지 · 기본](docs/revisions/experiment-11.md)** | <a id="layout18-table-4-row-12-field-1"></a>입력 Block →Blur의 100 조합 뒤에 분리 모델을 연결합니다.<br>경계 특징에 FeatureGaussianBlur를 넣는 Stage1 실험과 변환 위치가 다릅니다. | [폴더](%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80)<br>[전체 비교](docs/revision-diffs/experiment-11-%EC%97%B4%EB%9E%8C.md) |
+| **[블러 스테이지 1 엣지 · 기본](docs/revisions/experiment-12.md)** | <a id="layout18-table-4-row-13-field-1"></a>ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_conv2d로 적용합니다. | [폴더](%EB%B8%94%EB%9F%AC%20%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80%201%20%EC%97%A3%EC%A7%80)<br>[전체 비교](docs/revision-diffs/experiment-12-%EC%97%B4%EB%9E%8C.md) |
+| **[원본 실험 · 기본](docs/revisions/experiment-13.md)** | <a id="layout18-table-4-row-14-field-1"></a>Streamlit 화면은 업로드 영상을 224×224로 전 처리해 Model.h5의 조직 영상 5 라벨 예측을 표시합니다.<br>함께 있는 학습 노트북은 MobileNetV2의 3 클래스 구성이어서 그대로 같은 모델로 간주하면 안 됩니다. | [폴더](%EC%9B%90%EB%B3%B8%20%EC%8B%A4%ED%97%98/Lung%20Cancer)<br>[전체 비교](docs/revision-diffs/experiment-13.diff) |
+| **[추가 학습모델과 실험 · 기본](docs/revisions/experiment-14.md)** | <a id="layout18-table-4-row-15-field-1"></a>EfficientNetV2-S·MobileNetV2·ResNet50의 서로 다른 학습 셀과 SSIM/MS-SSIM·도표 코드를 모은 자료입니다. | [폴더](%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98)<br>[전체 비교](docs/revision-diffs/experiment-14-%EC%97%B4%EB%9E%8C.md) |
+| **[블러 · 1차 실험](docs/revisions/experiment-original-blur.md)** | <a id="layout18-table-4-row-16-field-1"></a>입력 변환 조건별 정확도·ROC-AUC·클래스별 Recall·혼동 행렬을 보관한 결과 JSON입니다.<br>저장 결과와 그래프 입력을 대조할 수 있습니다. | [폴더](%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%9F%AC/1%EC%B0%A8%20%EC%8B%A4%ED%97%98/%EB%B8%94%EB%9F%AC%201/%EB%B8%94%EB%9F%AC%EB%A7%81%20%EA%B2%B0%EA%B3%BC)<br>[전체 비교](docs/revision-diffs/experiment-original-blur.diff) |
+| **[블록 · 1차 실험](docs/revisions/experiment-original-block.md)** | <a id="layout18-table-4-row-17-field-1"></a>입력 변환 조건별 정확도·ROC-AUC·클래스별 Recall·혼동 행렬을 보관한 결과 JSON입니다.<br>저장 결과와 그래프 입력을 대조할 수 있습니다. | [폴더](%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%A1%9D/1%EC%B0%A8%20%EC%8B%A4%ED%97%98/%EB%B8%94%EB%A1%9D%201/%EB%B6%88%EB%A1%9D%20%EA%B2%B0%EA%B3%BC)<br>[전체 비교](docs/revision-diffs/experiment-original-block.diff) |
+| **Conv1 블러 OK-NG 실험·1차** | [폴더](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/1%EC%B0%A8) | [설명](docs/revisions/conv1-okng-round1.md)<br>[전체 비교](docs/revision-diffs/conv1-okng-round1-%EC%97%B4%EB%9E%8C.md) |
+| **Conv1 블러 OK-NG 실험·2차** | [폴더](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/2%EC%B0%A8) | [설명](docs/revisions/conv1-okng-round2.md)<br>[전체 비교](docs/revision-diffs/conv1-okng-round2-%EC%97%B4%EB%9E%8C.md) |
+| **Conv1 블러 OK-NG 실험·3차 (시각화)** | [폴더](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/3%EC%B0%A8) | [설명](docs/revisions/conv1-okng-round3.md)<br>[전체 비교](docs/revision-diffs/conv1-okng-round3-%EC%97%B4%EB%9E%8C.md) |
+| **Conv1 블러 OK-NG 실험·4차 (강도별 결과 선택)** | [폴더](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/4%EC%B0%A8) | [설명](docs/revisions/conv1-okng-round4.md)<br>[전체 비교](docs/revision-diffs/conv1-okng-round4-%EC%97%B4%EB%9E%8C.md) |
+| **Conv1 블러 OK-NG 실험·5차 (실험 4차 고정 100회)** | [폴더](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/5%EC%B0%A8) | [설명](docs/revisions/conv1-okng-round5.md)<br>[전체 비교](docs/revision-diffs/conv1-okng-round5-%EC%97%B4%EB%9E%8C.md) |
 
 
 <a id="-프로젝트-소개"></a>
+
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 연구 방법
 
@@ -187,16 +207,20 @@
 
 첫 연구의 EfficientNetV2-S 비교를 ResNet50, 두 변환의 조합, 구조 유사도 기반 Privacy Score 분석으로 확장했습니다.
 
-한국컴퓨터교육학회 **제 58회 2026 하계 학술 대회** 연구를 연구 1로 함께 수록했습니다. 연구 2는 **한국정보기술학회 논문 양식**으로 작성한 원고입니다. 논문 두 편, 연구 코드, 그래프 생성 코드, 초기 분류 앱을 연구 단계별로 정리했습니다.
+한국컴퓨터교육학회 **제 58회 2026 하계 학술 대회** 연구를 연구 1로 함께 수록했습니다. 연구 2는 **한국정보기술학회 논문 양식**으로 작성한 원고입니다.
+
+논문 두 편, 연구 코드, 그래프 생성 코드, 초기 분류 앱을 연구 단계별로 정리했습니다.
 
 아래 성능은 **원고에 보고된 값**입니다. 노트북 실행에는 데이터와 모델 가중치가 필요합니다.
 
 <a id="-연구-단계와-보고-결과"></a>
 
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 연구 단계와 보고 결과
 
 | 구분 | 연구 1: 하계 연구 | 연구 2: ResNet50 연구 | 후속 추가 실험 |
-| --- | --- | --- | --- |
+| :---: | :--- | :--- | :--- |
 | <a id="layout18-table-5-row-1"></a> 질문 | Blur와 Block 중 어떤 변환이 분류 성능을 더 유지하는가? | 정확도와 구조 유사도 기반 프라이버시 점수를 함께 고려하면 어떤 조건이 유리한가? | 입력 영상 대신 중간 특징을 변환하면 분류·복원 가능성이 어떻게 달라지는가? |
 | <a id="layout18-table-5-row-2"></a> 모델 | EfficientNetV2-S | ImageNet 사전 학습 ResNet50 | ResNet50의 `pool1_pool` 경계 분리 |
 | <a id="layout18-table-5-row-3"></a> 변환 | 입력 영상 Blur·Block 각각 비교 | Block 10 조건, Blur 10 조건, Block →Blur 100 조합 | 입력 변환을 사용하는 분리 모델 및 Stage 1 특징맵 Gaussian Blur |
@@ -215,11 +239,11 @@
 Gaussian Blur와 시드 기반 블록 재배열을 각각 적용하여 형태 변화에 따른 분류 성능을 비교합니다.
 
 | 원고의 조건 | 보고 정확도 |
-| --- | --- |
-| 원본 | 92.5% |
-| Gaussian Blur σ=32 | 53.3% |
-| Block 32×32 | 79.2% |
-| Block 1×1 | 52.9% |
+| :--- | ---: |
+| **원본** | 92.5% |
+| **Gaussian Blur σ=32** | 53.3% |
+| **Block 32×32** | 79.2% |
+| **Block 1×1** | 52.9% |
 
 이 결과는 해당 실험에서 블록 내부의 국소 정보를 남기는 변환이 강한 블러보다 정확도를 더 유지했음을 보여줍니다.
 
@@ -235,15 +259,17 @@ Gaussian Blur와 시드 기반 블록 재배열을 각각 적용하여 형태 �
 
 [작성·게재 상태](docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md)은 단독 20 조건과 조합 100 조건을 비교합니다.
 
-100 조합 노트북 하나가 120 조건 전체를 수행하는 구조는 아닙니다. 블록 변환은 고정 시드 순열로 블록의 위치를 바꾸며, 조합에서는 그 뒤 PIL GaussianBlur를 적용합니다.
+**100 조합 노트북 하나가 120 조건 전체를 수행하는 구조는 아닙니다.**
+
+블록 변환은 고정 시드 순열로 블록의 위치를 바꾸며, 조합에서는 그 뒤 PIL GaussianBlur를 적용합니다.
 
 | 원고의 실험·조건 | 정확도 | Privacy Score | 해석 |
-| --- | --- | --- | --- |
-| 원본 | 98.17% | 기준 조건 | 논문 평가 절차의 기준 성능 |
-| 조합 실험 Block256 + σ0 | 98.17% | 49.65 | 원고가 실질적인 절충점으로 제시한 조건 |
-| 조합 실험 Block256 + σ16 | 62.39% | 49.70 | 점수 0.05 상승에 큰 정확도 손실 |
-| 조합 실험 Block256 + σ32 | 58.72% | 49.85 | 점수 0.20 상승에 큰 정확도 손실 |
-| Blur 단독 σ256 | 51.38% | 34.62 | 강한 정보 손실 조건 |
+| :--- | ---: | ---: | :--- |
+| **원본** | 98.17% | 기준 조건 | 논문 평가 절차의 기준 성능 |
+| **조합 실험 Block256 + σ0** | 98.17% | 49.65 | 원고가 실질적인 절충점으로 제시한 조건 |
+| **조합 실험 Block256 + σ16** | 62.39% | 49.70 | 점수 0.05 상승에 큰 정확도 손실 |
+| **조합 실험 Block256 + σ32** | 58.72% | 49.85 | 점수 0.20 상승에 큰 정확도 손실 |
+| **Blur 단독 σ256** | 51.38% | 34.62 | 강한 정보 손실 조건 |
 
 100 조합 중 53 조건에서 51.38%가 보고됩니다. 테스트 109장 중 Malignant 56장에 해당하는 `56/109`와 같아, 원고는 혼동행렬과 함께 다수 클래스 붕괴로 해석합니다. 모든 조건의 보편적인 하한은 아닙니다.
 
@@ -253,17 +279,19 @@ Privacy Score는 `50 × (1 − MS-SSIM)`입니다. 원고에서는 전체 1,097�
 
 <a id="-기술과-처리-흐름"></a>
 
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 기술과 처리 흐름
 
 | 기술 | 역할과 구현 범위 |
-| --- | --- |
-| Python·Jupyter | 조건별 실험, 결과 정리, 시각화 |
-| TensorFlow/Keras | EfficientNetV2-S·ResNet50·MobileNetV2 학습 및 모델 구성 |
-| Pillow·NumPy | 블록 재배열과 입력 영상 Gaussian Blur |
-| scikit-learn | 층화 분할, 혼동행렬, ROC-AUC 등 |
-| Matplotlib·Seaborn | 학습 곡선, 조건별 그래프, 히트맵 |
-| SSIM·MS-SSIM·PSNR | 원본과 변환·복원 결과 사이의 영상 유사도 |
-| Streamlit | 초기 5 클래스 조직 영상 분류 화면 |
+| :--- | :--- |
+| **Python·Jupyter** | 조건별 실험, 결과 정리, 시각화 |
+| **TensorFlow/Keras** | EfficientNetV2-S·ResNet50·MobileNetV2 학습 및 모델 구성 |
+| **Pillow·NumPy** | 블록 재배열과 입력 영상 Gaussian Blur |
+| **scikit-learn** | 층화 분할, 혼동행렬, ROC-AUC 등 |
+| **Matplotlib·Seaborn** | 학습 곡선, 조건별 그래프, 히트맵 |
+| **SSIM·MS-SSIM·PSNR** | 원본과 변환·복원 결과 사이의 영상 유사도 |
+| **Streamlit** | 초기 5 클래스 조직 영상 분류 화면 |
 
 ```mermaid
 flowchart TD
@@ -298,6 +326,8 @@ Stage 1 실험은 이 특징에 블러를 적용한 뒤 나머지 ResNet50을 �
 
 <a id="-저장소-구성"></a>
 
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 저장소 구성
 
 주요 실험 경로와 하계 연구 자료의 구성은 다음과 같습니다.
@@ -328,7 +358,7 @@ Stage 1 실험은 이 특징에 블러를 적용한 뒤 나머지 ResNet50을 �
 ```
 
 | 읽을 자료 | 목적 |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-9-row-1"></a> [블록 단독](%EB%B8%94%EB%A1%9D/2%EC%B0%A8%20%EC%8B%A4%ED%97%98/block_encryption_resnet50_rebuilt_KO.ipynb) · [블러 단독](%EB%B8%94%EB%9F%AC/2%EC%B0%A8%20%EC%8B%A4%ED%97%98/blur_resnet50_rebuilt2_KO.ipynb) · [100조합](%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC/block_blur_resnet50_v4_KO.ipynb) | 입력 변환별 학습 흐름 |
 | <a id="layout18-table-9-row-2"></a> [입력 변환과 모델 분리](%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80/block_blur_resnet50_edge.ipynb) | edge/cloud 부분 구성과 저장 |
 | <a id="layout18-table-9-row-3"></a> [Stage 1 특징맵 블러](%EB%B8%94%EB%9F%AC%20%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80%201%20%EC%97%A3%EC%A7%80/stage1_edge_feature_blur_resnet50.ipynb) | 중간 특징 변환과 복원 공격 추가 코드 |
@@ -357,11 +387,17 @@ CT의 Benign·Malignant·Normal 3 클래스와 데이터 의미·출력 차원�
 
 <a id="-데이터평가를-해석하는-방법"></a>
 
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 데이터·평가를 해석하는 방법
 
-연구 2 원고의 IQ-OTH/NCCD 데이터는 두 병원에서 수집한 110명의 영상 1,097장(Benign 120, Malignant 561, Normal 416)입니다. 환자 수와 영상 수는 서로 다른 단위입니다.
+**연구 2 원고의 IQ-OTH/NCCD 데이터는 두 병원에서 수집한 110명의 영상 1,097장(Benign 120, Malignant 561, Normal 416)입니다.**
 
-원고는 클래스별 원본 10%를 먼저 분리하여 테스트 109장(12·56·41)을 만들고, 나머지를 클래스당 1,000장으로 증강한 뒤 7-fold·20회 TTA를 적용했다고 설명합니다. 연구 1의 3쪽 원고는 이 세부 표본 구성을 별도로 기술하지 않습니다.
+환자 수와 영상 수는 서로 다른 단위입니다.
+
+원고는 클래스별 원본 10%를 먼저 분리하여 테스트 109장(12·56·41)을 만들고, 나머지를 클래스당 1,000장으로 증강한 뒤 7-fold·20회 TTA를 적용했다고 설명합니다.
+
+연구 1의 3쪽 원고는 이 세부 표본 구성을 별도로 기술하지 않습니다.
 
 1.
 
@@ -397,6 +433,8 @@ Stage 1의 Privacy Score는 채널 평균 특징맵을 각각 정규화한 뒤 �
 
 <a id="-실행-조건과-권장-확인-순서"></a>
 
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 실행 조건과 권장 확인 순서
 
 논문 2는 RTX 4090 한 대, TensorFlow, 혼합 정밀도 학습 환경을 보고합니다.
@@ -421,12 +459,16 @@ python -m jupyter lab "블록+블러/block_blur_resnet50_v4_KO.ipynb"
 
 <a id="️-알려진-실행-문제와-점검-지점"></a>
 
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 알려진 실행 문제와 점검 지점
 
-실험 코드는 당시 상태로 보관되어 있습니다. 실행할 노트북을 고를 때 다음 문제와 입력 조건을 먼저 확인하세요.
+**실험 코드는 당시 상태로 보관되어 있습니다.**
+
+실행할 노트북을 고를 때 다음 문제와 입력 조건을 먼저 확인하세요.
 
 | 증상·위험 | 해당 위치와 확인할 내용 |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-10-row-1"></a> `unterminated f-string literal` | `블러 엣지/blur_resnet50_edge_v6.ipynb`의 0부터 세는 셀 20, 셀 내부 263 행에서 정적 파싱 오류가 확인되었습니다.<br>문자열 안의 실제 개 행 문제입니다. |
 | <a id="layout18-table-10-row-2"></a> `Conv2D` 이름을 찾지 못함 | 두 Stage 1 특징맵 블러 사본의 복원 decoder가 `Conv2D`를 사용하지만 해당 import/정의가 없습니다.<br>깨끗한 커널에서 공격 단계 실행이 막힐 수 있습니다. |
 | <a id="layout18-table-10-row-3"></a> 추가 Train 첫 셀 문법 오류 | `추가 학습모델과 실험/Train.ipynb` 첫 코드 셀 끝에 Markdown용 백틱 세 개가 남아 있습니다. |
@@ -441,15 +483,21 @@ python -m jupyter lab "블록+블러/block_blur_resnet50_v4_KO.ipynb"
 
 <a id="-자료와-후속-방향"></a>
 
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 자료와 후속 방향
 
 [연구 단계 상세](docs/RESEARCH_STAGES.md)에는 원고와 코드의 대응, 원고에서 주장하는 범위, 후속 실험을 따로 정리했습니다.
 
-기존 PDF와 연구 2의 연락처·저자 사진을 포함한 전체 원문 PDF/HWP는 로컬에 보존합니다. 현재 논문 항목에서는 작성·게재 상태와 연구 설명을 안내하며 미게재 원고 본문과 편집 원본은 공개하지 않습니다.
+**기존 PDF와 연구 2의 연락처·저자 사진을 포함한 전체 원문 PDF/HWP는 로컬에 보존합니다.**
+
+현재 논문 항목에서는 작성·게재 상태와 연구 설명을 안내하며 미게재 원고 본문과 편집 원본은 공개하지 않습니다.
 
 기존 하계 저장소는 [Lung CT Study 1 Archive](https://github.com/PUVKID/Lung-CT-Study-1-Archive)에서 통합 위치를 안내합니다.
 
-후속 검증에는 환자 단위 분할, 증강 원본별 fold 분리, 테스트 의사 라벨 사용 여부의 분리 비교, 조건별 다중 시드 반복, 외부 기관 데이터 검증과 실제 복원·재식별 공격 평가가 필요합니다. 특징맵 decoder 구현을 포함했다는 사실만으로 이러한 검증이 끝났다고 판단하지 않습니다.
+후속 검증에는 환자 단위 분할, 증강 원본별 fold 분리, 테스트 의사 라벨 사용 여부의 분리 비교, 조건별 다중 시드 반복, 외부 기관 데이터 검증과 실제 복원·재식별 공격 평가가 필요합니다.
+
+특징맵 decoder 구현을 포함했다는 사실만으로 이러한 검증이 끝났다고 판단하지 않습니다.
 
 ---
 
@@ -458,22 +506,28 @@ python -m jupyter lab "블록+블러/block_blur_resnet50_v4_KO.ipynb"
 
 <a id="-현재-첨부-문서"></a>
 
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 최신 문서와 변경 이력
 
-현재 공개 자료와 직전 공개본의 비교입니다. 이전 원고·발표·코드의 단계별 설명은 전체 차수 표에서 확인할 수 있으며, 미게재 원고 본문과 편집 원본은 로컬에 보존하고 공개하지 않습니다.
+**현재 공개 자료와 직전 공개본의 비교입니다.**
+
+이전 원고·발표·코드의 단계별 설명은 전체 차수 표에서 확인할 수 있으며, 미게재 원고 본문과 편집 원본은 로컬에 보존하고 공개하지 않습니다.
 
 | 문서 | 자료 폴더 | 상세 · 직전 공개본 전체 비교 |
-| --- | --- | --- |
-| 연구 1 최종 논문 · EfficientNetV2-S | [폴더](%EB%85%BC%EB%AC%B8) | [설명](docs/latest/lung-study1-efficientnet.md)<br>[전체 비교](docs/changes/2026-11-02-%EC%B5%9C%EC%8B%A0%EB%AC%B8%EC%84%9C-%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) |
-| 연구 2 최종 논문 · ResNet50 | [폴더](%EB%85%BC%EB%AC%B8) | [설명](docs/latest/lung-study2-resnet.md)<br>[전체 비교](docs/changes/2026-11-02-%EC%B5%9C%EC%8B%A0%EB%AC%B8%EC%84%9C-%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) |
-| 최종 발표 · 하계 연구 | [폴더](%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C) | [설명](docs/latest/lung-study1-presentation.md)<br>[전체 비교](docs/changes/2026-11-02-%EC%B5%9C%EC%8B%A0%EB%AC%B8%EC%84%9C-%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) |
-| 완성 대본 · 하계 연구 | [폴더](%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C) | [설명](docs/latest/lung-complete-talk-script.md)<br>[전체 비교](docs/changes/2026-11-02-%EC%B5%9C%EC%8B%A0%EB%AC%B8%EC%84%9C-%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) |
+| :--- | :---: | :---: |
+| **연구 1 최종 논문 · EfficientNetV2-S** | [폴더](%EB%85%BC%EB%AC%B8) | [설명](docs/latest/lung-study1-efficientnet.md)<br>[전체 비교](docs/changes/2026-11-02-%EC%B5%9C%EC%8B%A0%EB%AC%B8%EC%84%9C-%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) |
+| **연구 2 최종 논문 · ResNet50** | [폴더](%EB%85%BC%EB%AC%B8) | [설명](docs/latest/lung-study2-resnet.md)<br>[전체 비교](docs/changes/2026-11-02-%EC%B5%9C%EC%8B%A0%EB%AC%B8%EC%84%9C-%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) |
+| **최종 발표 · 하계 연구** | [폴더](%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C) | [설명](docs/latest/lung-study1-presentation.md)<br>[전체 비교](docs/changes/2026-11-02-%EC%B5%9C%EC%8B%A0%EB%AC%B8%EC%84%9C-%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) |
+| **완성 대본 · 하계 연구** | [폴더](%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C) | [설명](docs/latest/lung-complete-talk-script.md)<br>[전체 비교](docs/changes/2026-11-02-%EC%B5%9C%EC%8B%A0%EB%AC%B8%EC%84%9C-%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) |
 
 [최신 문서 구성 변경](docs/changes/2026-11-02-%EC%B5%9C%EC%8B%A0%EB%AC%B8%EC%84%9C.md)
 
 <a name="research-details"></a>
 
 <a id="-연구구현의-세부-흐름"></a>
+
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 차수별 방법과 조건
 
@@ -482,25 +536,25 @@ python -m jupyter lab "블록+블러/block_blur_resnet50_v4_KO.ipynb"
 <a id="-연구-1--efficientnetv2-s와-입력-비식별화"></a>
 
 <details>
-<summary>연구 1·EfficientNetV2-S와 입력 비식별화</summary>
+<summary><strong>연구 1·EfficientNetV2-S와 입력 비식별화</strong></summary>
 
 <a id="연구-1efficientnetv2-s와-입력-비식별화"></a>
 
 EfficientNetV2-S에서 입력 CT 영상에 Gaussian Blur와 블록 재배열을 각각 적용했을 때 분류 결과가 어떻게 달라지는지 비교한 하계 3쪽 연구입니다.
 
 | 구성 | 처리 내용 |
-| --- | --- |
-| 블러 비교 | σ0·1·2·4·8·16·32·64·128·256의 입력 블러를 비교합니다. |
-| 블록 비교 | 512에서 1까지 10개 블록 크기로 재배열한 입력을 비교합니다. |
-| 지표 읽기 | 정확도·ROC-AUC·클래스별 Recall과 혼동 행렬을 함께 봅니다. |
-| 발표 연결 | 완성 발표 19장·전체 대본 9 쪽·그래프 노트북을 같은 연구의 설명 자료로 연결합니다. |
+| :---: | :--- |
+| **블러 비교** | σ0·1·2·4·8·16·32·64·128·256의 입력 블러를 비교합니다. |
+| **블록 비교** | 512에서 1까지 10개 블록 크기로 재배열한 입력을 비교합니다. |
+| **지표 읽기** | 정확도·ROC-AUC·클래스별 Recall과 혼동 행렬을 함께 봅니다. |
+| **발표 연결** | 완성 발표 19장·전체 대본 9 쪽·그래프 노트북을 같은 연구의 설명 자료로 연결합니다. |
 
 | 입력·실행 조건 | 내용 |
-| --- | --- |
-| 원고 | 하계 최종 3쪽 PDF/HWP |
-| 입력 | 512×512 CT3 분류 |
-| 조건 | Blur10·Block10 단독 비교 |
-| 결과 자료 | 조건별 JSON·그래프 노트북·발표/대본 |
+| :---: | :--- |
+| **원고** | 하계 최종 3쪽 PDF/HWP |
+| **입력** | 512×512 CT3 분류 |
+| **조건** | Blur10·Block10 단독 비교 |
+| **결과 자료** | 조건별 JSON·그래프 노트북·발표/대본 |
 
 원고는 원본 92.5%, Blurσ32 53.3%, Block32 79.2%, Block1 52.9% 등을 보고합니다.
 
@@ -509,10 +563,10 @@ EfficientNetV2-S에서 입력 CT 영상에 Gaussian Blur와 블록 재배열을 
 저장된 Block512의 정확도 0.929166…와 Blur σ0의 0.925는 서로 다른 실행의 기준 값입니다. 같은 원본 조건이라는 이유로 합치지 않고 실행과 지표를 구분해 읽습니다.
 
 | 제약 | 확인할 내용 |
-| --- | --- |
-| 연구 간 조건 | 연구 2의 1,097장·ResNet50 설정을 이 하계 연구에 소급하지 않습니다. |
-| 프라이버시 해석 | 입력 변환의 분류 유용성 분석이며 실제 개인정보 공격 저항성의 입증과 구분합니다. |
-| 자료 범위 | 의료 원영상·환자 기록은 포함하지 않습니다. |
+| :---: | :--- |
+| **연구 간 조건** | 연구 2의 1,097장·ResNet50 설정을 이 하계 연구에 소급하지 않습니다. |
+| **프라이버시 해석** | 입력 변환의 분류 유용성 분석이며 실제 개인정보 공격 저항성의 입증과 구분합니다. |
+| **자료 범위** | 의료 원영상·환자 기록은 포함하지 않습니다. |
 
 [파일 구성·핵심 정의·사용 순서](docs/revisions/study-1.md) · [이 단계 전체 비교](docs/revision-diffs/study-1-%EC%97%B4%EB%9E%8C.md)
 
@@ -521,25 +575,25 @@ EfficientNetV2-S에서 입력 CT 영상에 Gaussian Blur와 블록 재배열을 
 </details>
 
 <details>
-<summary>연구 2·ResNet50의 프라이버시·정확도 절충</summary>
+<summary><strong>연구 2·ResNet50의 프라이버시·정확도 절충</strong></summary>
 
 <a id="연구-2resnet50의-프라이버시정확도-절충"></a>
 
 ResNet50에서 Block·Blur 단독 20 조건과 Block →Blur 조합 100 조건을 비교하고, 분류 정확도와 영상 유사도 기반 점수를 함께 읽는 19쪽 후속 원고입니다.
 
 | 구성 | 처리 내용 |
-| --- | --- |
-| 단독·조합 | 블록 10개·블러 10개와 Block →Blur100 조합을 비교합니다. |
-| 분류 평가 | 정확도·macro OvR ROC-AUC·클래스별 Recall·혼동행렬을 봅니다. |
-| 영상 유사도 | 입력 1,097장에 대한 MS-SSIM과 Privacy Score를 정리합니다. |
-| 절충 분석 | 정확도와 구조 변화의 두 축에서 조건을 선택하는 Pareto 결과를 읽습니다. |
+| :---: | :--- |
+| **단독·조합** | 블록 10개·블러 10개와 Block →Blur100 조합을 비교합니다. |
+| **분류 평가** | 정확도·macro OvR ROC-AUC·클래스별 Recall·혼동행렬을 봅니다. |
+| **영상 유사도** | 입력 1,097장에 대한 MS-SSIM과 Privacy Score를 정리합니다. |
+| **절충 분석** | 정확도와 구조 변화의 두 축에서 조건을 선택하는 Pareto 결과를 읽습니다. |
 
 | 입력·실행 조건 | 내용 |
-| --- | --- |
-| 원고 | 19쪽 최종 PDF/HWP |
-| 조건 | 단독 20·조합 100 |
-| 유사도 입력 | 원고의 전체 1,097장 |
-| 점수식 | Privacy Score=((1−MS-SSIM)/2)×100 |
+| :---: | :--- |
+| **원고** | 19쪽 최종 PDF/HWP |
+| **조건** | 단독 20·조합 100 |
+| **유사도 입력** | 원고의 전체 1,097장 |
+| **점수식** | Privacy Score=((1−MS-SSIM)/2)×100 |
 
 원고는 원본 정확도 98.17%와 Block256 +σ0의 98.17%·Privacy Score49.65점 등을 보고합니다.
 
@@ -548,10 +602,10 @@ ResNet50에서 Block·Blur 단독 20 조건과 Block →Blur 조합 100 조건�
 Privacy Score는 원본과 변환 영상의 구조적 차이에서 만든 상대 지표입니다. 복원 공격·신원 재식별·암호 학적 안전성을 직접 측정한 값과 구분합니다.
 
 | 제약 | 확인할 내용 |
-| --- | --- |
-| 점수 정의 | SSIM 기반 소규모 점검 자료와 최종 MS-SSIM 점수식을 구분합니다. |
-| 기준 영상 | 의료 원영상은 별도로 준비해야 하며 공개 첨부에 포함하지 않습니다. |
-| 후속 코드 | pool1_pool 특징 블러·복원 코드를 원고의 입력 변환 실험 결과와 섞지 않습니다. |
+| :---: | :--- |
+| **점수 정의** | SSIM 기반 소규모 점검 자료와 최종 MS-SSIM 점수식을 구분합니다. |
+| **기준 영상** | 의료 원영상은 별도로 준비해야 하며 공개 첨부에 포함하지 않습니다. |
+| **후속 코드** | pool1_pool 특징 블러·복원 코드를 원고의 입력 변환 실험 결과와 섞지 않습니다. |
 
 [파일 구성·핵심 정의·사용 순서](docs/revisions/study-2.md) · [이 단계 전체 비교](docs/revision-diffs/study-2-%EC%97%B4%EB%9E%8C.md)
 
@@ -560,14 +614,14 @@ Privacy Score는 원본과 변환 영상의 구조적 차이에서 만든 상대
 </details>
 
 <details>
-<summary>자료 1차·ResNet50 비교 노트북의 설정 정리</summary>
+<summary><strong>자료 1차·ResNet50 비교 노트북의 설정 정리</strong></summary>
 
 <a id="자료-1차resnet50-비교-노트북의-설정-정리"></a>
 
 블록·블러의 rebuilt·same_settings·metric_matched 변형과 노트북 수정 보조 스크립트를 함께 읽는 코드 자료 차수입니다.
 
 | 구성 | 처리 내용 |
-| --- | --- |
+| :---: | :--- |
 | <a id="layout18-table-18-row-1"></a> 여섯 노트북 | 블록·블러 각각 rebuilt·same_settings·metric_matched로 나누어 보관합니다. |
 | <a id="layout18-table-18-row-2"></a> 강도 매칭 | metric_matched 블러는 블록 변환의 평균 SSIM/PSNR에 맞는 sigma를 보정하는 함수를 포함합니다. |
 | <a id="layout18-table-18-row-3"></a> 학습 설정 | 변형별 batch4/8과 단계별 epoch·SWA 시작 값이 다르므로 설정 셀을 확인합니다. |
@@ -575,21 +629,21 @@ Privacy Score는 원본과 변환 영상의 구조적 차이에서 만든 상대
 
 
 | 입력·실행 조건 | 내용 |
-| --- | --- |
-| 입력 크기 | 512 |
-| 변환 | 블록 512~1·블러 조건별 sigma |
-| 비교 목적 | same_settings와 metric_matched 구분 |
-| 수정 도구 | Python 및 Node.js·실제 notebook 경로 |
+| :---: | :--- |
+| **입력 크기** | 512 |
+| **변환** | 블록 512~1·블러 조건별 sigma |
+| **비교 목적** | same_settings와 metric_matched 구분 |
+| **수정 도구** | Python 및 Node.js·실제 notebook 경로 |
 
 노트북 변형은 실험 조건을 정리한 코드입니다. 설정이 달라졌다고 새 성능 결과가 이미 확보된 것으로 보지 않습니다.
 
 영상 유사도를 맞추는 보정은 분류 성능이나 프라이버시가 동등하다는 보장이 아닙니다. 보정에 사용하는 자료와 시험 자료의 관계도 확인해야 합니다.
 
 | 제약 | 확인할 내용 |
-| --- | --- |
-| 이름과 역할 | rebuilt·same_settings·metric_matched가 같은 실행이라는 뜻은 아닙니다. |
-| 파일 쓰기 | 보조 도구는 지정 노트북을 덮어쓸 수 있으므로 사본과 경로를 준비합니다. |
-| 평가 기준 | 유사도 매칭과 독립 분류 시험을 구분합니다. |
+| :---: | :--- |
+| **이름과 역할** | rebuilt·same_settings·metric_matched가 같은 실행이라는 뜻은 아닙니다. |
+| **파일 쓰기** | 보조 도구는 지정 노트북을 덮어쓸 수 있으므로 사본과 경로를 준비합니다. |
+| **평가 기준** | 유사도 매칭과 독립 분류 시험을 구분합니다. |
 
 [파일 구성·핵심 정의·사용 순서](docs/revisions/folder-1.md) · [이 단계 전체 비교](docs/revision-diffs/folder-1-%EC%97%B4%EB%9E%8C.md)
 
@@ -598,14 +652,14 @@ Privacy Score는 원본과 변환 영상의 구조적 차이에서 만든 상대
 </details>
 
 <details>
-<summary>자료 2차·실험 방식 정렬과 조합 노트북 생성</summary>
+<summary><strong>자료 2차·실험 방식 정렬과 조합 노트북 생성</strong></summary>
 
 <a id="자료-2차실험-방식-정렬과-조합-노트북-생성"></a>
 
 기존 Blur·Block 노트북의 학습·모니터 출력을 맞추고 Block→Blur 조합 노트북을 만드는 JavaScript 보조 도구 단계입니다.
 
 | 구성 | 처리 내용 |
-| --- | --- |
+| :---: | :--- |
 | <a id="layout18-table-21-row-1"></a> 방식 정렬 | align_experiment_methods.mjs가 Blur 설계를 유지하며 GPU 모니터 필드·그래프의 호환 처리를 맞춥니다. |
 | <a id="layout18-table-21-row-2"></a> 조합 생성 | build_block_blur_notebook.mjs가 Blur 노트북을 바탕으로 Block →Blur100 조합의 설정·함수를 구성합니다. |
 | <a id="layout18-table-21-row-3"></a> 입력 확인 | replaceOrThrow가 대상 문자열이 없으면 중단하도록 구성돼 있습니다. |
@@ -613,21 +667,21 @@ Privacy Score는 원본과 변환 영상의 구조적 차이에서 만든 상대
 
 
 | 입력·실행 조건 | 내용 |
-| --- | --- |
-| 실행기 | Node.js |
-| 입력 | 스크립트에 지정된 원본·보관 노트북 |
-| 출력 | 수정·생성된 ipynb |
-| 주의 | 입력 경로·셀 번호·치환 문자열을 먼저 확인 |
+| :---: | :--- |
+| **실행기** | Node.js |
+| **입력** | 스크립트에 지정된 원본·보관 노트북 |
+| **출력** | 수정·생성된 ipynb |
+| **주의** | 입력 경로·셀 번호·치환 문자열을 먼저 확인 |
 
 도구의 실행 결과는 노트북 코드의 변경입니다. 학습이나 새 성능 평가의 완료를 의미하지 않습니다.
 
 공통 모니터 필드와 그래프의 호환성, 변환 순서와 원본 복원 범위를 구별해 읽습니다.
 
 | 제약 | 확인할 내용 |
-| --- | --- |
-| 경로 | 도구에 지정된 경로와 실행 위치를 확인합니다. |
-| 원문 변경 | 노트북을 직접 다시 쓰므로 원본과 작업 사본을 구분합니다. |
-| 정확한 치환 | 예상 셀이 다른 버전이면 치환 전 조건부터 확인합니다. |
+| :---: | :--- |
+| **경로** | 도구에 지정된 경로와 실행 위치를 확인합니다. |
+| **원문 변경** | 노트북을 직접 다시 쓰므로 원본과 작업 사본을 구분합니다. |
+| **정확한 치환** | 예상 셀이 다른 버전이면 치환 전 조건부터 확인합니다. |
 
 [파일 구성·핵심 정의·사용 순서](docs/revisions/folder-2.md) · [이 단계 전체 비교](docs/revision-diffs/folder-2-%EC%97%B4%EB%9E%8C.md)
 
@@ -636,14 +690,14 @@ Privacy Score는 원본과 변환 영상의 구조적 차이에서 만든 상대
 </details>
 
 <details>
-<summary>자료 3차·Privacy Score의 소규모 계산 확인</summary>
+<summary><strong>자료 3차·Privacy Score의 소규모 계산 확인</strong></summary>
 
 <a id="자료-3차privacy-score의-소규모-계산-확인"></a>
 
 SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건의 저장 결과를 확인하는 자료 차수입니다. 전체 논문의 1,097장 실험과 구분합니다.
 
 | 구성 | 처리 내용 |
-| --- | --- |
+| :---: | :--- |
 | <a id="layout18-table-24-row-1"></a> 점수 식 | Privacy Score =((1 −SSIM)/2)×100을 사용하며 PSNR은 참고 값으로 따로 저장합니다. |
 | <a id="layout18-table-24-row-2"></a> 작은 조건 집합 | 블록 512·32, 블러 σ0·2와 네 조합을 사용합니다. |
 | <a id="layout18-table-24-row-3"></a> 집계 | long·방법별 요약·조합 pivot·best_conditions의 4CSV를 제공합니다. |
@@ -651,21 +705,21 @@ SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건�
 
 
 | 입력·실행 조건 | 내용 |
-| --- | --- |
-| 입력 수 | 각 조건 3장 |
-| 조건 수 | 블록 2·블러 2·조합 4 |
-| 크기·시드 | 512·42 |
-| 지표 | SSIM·PSNR·DSSIM 기반점수 |
+| :---: | :--- |
+| **입력 수** | 각 조건 3장 |
+| **조건 수** | 블록 2·블러 2·조합 4 |
+| **크기·시드** | 512·42 |
+| **지표** | SSIM·PSNR·DSSIM 기반점수 |
 
 저장 표에서 Block32와 B32 +σ0는 같은 점수 35.3667978… 이 고 항등 조건은 0입니다. 이는 3장 입력에 대한 계산 확인 값입니다.
 
 계산 경로를 확인한 소규모 자료이지 임상·공격 저항성 평가나 전체 1,097장 논문 결과를 대신하지 않습니다.
 
 | 제약 | 확인할 내용 |
-| --- | --- |
-| 표본 | 3장 결과를 전체 논문 수치로 일반화하지 않습니다. |
-| 점수 식 | 이 자료는 SSIM이며 최종 MS-SSIM 기반 점수와 구분합니다. |
-| 원영상 | 의료 원본·비교 이미지 자체는 포함하지 않습니다. |
+| :---: | :--- |
+| **표본** | 3장 결과를 전체 논문 수치로 일반화하지 않습니다. |
+| **점수 식** | 이 자료는 SSIM이며 최종 MS-SSIM 기반 점수와 구분합니다. |
+| **원영상** | 의료 원본·비교 이미지 자체는 포함하지 않습니다. |
 
 [파일 구성·핵심 정의·사용 순서](docs/revisions/folder-3.md) · [이 단계 전체 비교](docs/revision-diffs/folder-3-%EC%97%B4%EB%9E%8C.md)
 
@@ -674,14 +728,14 @@ SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건�
 </details>
 
 <details>
-<summary>자료 4차·후속 원고와 지표·도표 코드</summary>
+<summary><strong>자료 4차·후속 원고와 지표·도표 코드</strong></summary>
 
 <a id="자료-4차후속-원고와-지표도표-코드"></a>
 
 ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 읽는 자료 차수입니다. 실제 코드 폴더는 자료 차수/4차/코드에 있습니다.
 
 | 구성 | 처리 내용 |
-| --- | --- |
+| :---: | :--- |
 | <a id="layout18-table-27-row-1"></a> 학습 코드 | Blur·Block·조합 노트북이 조건별 입력과 ResNet50 평가를 구성합니다. |
 | <a id="layout18-table-27-row-2"></a> 지표 계산 | privacy_score_ssim_psnr_updated가 MS-SSIM과 점 수식을 계산합니다. |
 | <a id="layout18-table-27-row-3"></a> 그림 코드 | heatmaps_windows·paper_figures_resnet50·plot_privacy_metrics_split 등이 표와 그림을 구성합니다. |
@@ -689,21 +743,21 @@ ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 
 
 
 | 입력·실행 조건 | 내용 |
-| --- | --- |
-| 코드 위치 | 자료 차수/4차/코드 |
-| 원고 | 연구 2 최종 19쪽 |
-| 입력 | 의료 원영상·가중치는 별도 준비 |
-| 빈 파일 | pareto_scatter.ipynb는 0바이트 |
+| :---: | :--- |
+| **코드 위치** | 자료 차수/4차/코드 |
+| **원고** | 연구 2 최종 19쪽 |
+| **입력** | 의료 원영상·가중치는 별도 준비 |
+| **빈 파일** | pareto_scatter.ipynb는 0바이트 |
 
 원고의 보고값과 코드의 설정·저장 결과를 대조하는 자료입니다. 도표 파일명만으로 새로운 실험 결과를 추정하지 않습니다.
 
 0바이트 pareto_scatter.ipynb는 내용 없는 원본 파일입니다. 실제 산점도·지표 계산 기능은 내용이 있는 대응 노트북을 확인해야 합니다.
 
 | 제약 | 확인할 내용 |
-| --- | --- |
-| 빈 노트북 | 0바이트 파일에는 실행 가능한 분석 내용이 없습니다. |
-| 자료 범위 | 개인 실행기록과 의료 원영상은 포함하지 않습니다. |
-| 번호 구분 | 자료 4차는 코드·자료 보관 구분이며 네 번째 연구 논문을 뜻하지 않습니다. |
+| :---: | :--- |
+| **빈 노트북** | 0바이트 파일에는 실행 가능한 분석 내용이 없습니다. |
+| **자료 범위** | 개인 실행기록과 의료 원영상은 포함하지 않습니다. |
+| **번호 구분** | 자료 4차는 코드·자료 보관 구분이며 네 번째 연구 논문을 뜻하지 않습니다. |
 
 [파일 구성·핵심 정의·사용 순서](docs/revisions/folder-4.md) · [이 단계 전체 비교](docs/revision-diffs/folder-4-%EC%97%B4%EB%9E%8C.md)
 
@@ -712,14 +766,14 @@ ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 
 </details>
 
 <details>
-<summary>블러 2차·입력 영상과 ResNet50</summary>
+<summary><strong>블러 2차·입력 영상과 ResNet50</strong></summary>
 
 <a id="블러-2차입력-영상과-resnet50"></a>
 
 입력 영상에 PIL GaussianBlur를 적용하는 10 조건 실험입니다. σ0 은 원본 배열을 복사합니다.
 
 | 구성 | 처리 내용 |
-| --- | --- |
+| :---: | :--- |
 | <a id="layout18-table-30-row-1"></a> 변환 위치 | 입력 영상에 PIL GaussianBlur를 적용하는 10 조건 실험입니다. σ0 은 원본 배열을 복사합니다. |
 | <a id="layout18-table-30-row-2"></a> 모델 연결 | 일반 ResNet50 분류 모델을 사용합니다. |
 | <a id="layout18-table-30-row-3"></a> 분할·증강 | 원본 train/test를 먼저 나누고 학습 쪽을 증강합니다. |
@@ -730,27 +784,27 @@ ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 
 
 
 | 입력·실행 조건 | 내용 |
-| --- | --- |
-| 이미지·배치 | 512×512·batch8 |
-| 재현 설정 | seed42·7fold·test 비율 0.10 |
-| 학습 설정 | 설정 셀의 단계별 epoch·SWA 시작 40·TTA20 |
-| 입력 | 별도 CT 데이터와 클래스 폴더 |
-| 변환 조건 | 입력 10 조건 |
-| 최대 epoch | EPOCHS_S1=80·EPOCHS_S2=200 |
-| 학습 증강 | 밝기 최대 0.25×255·대비 0.75~1.25·Gaussian 잡음 표준편차 5 |
-| TTA 증강 | 좌우 반전·밝기 최대 0.15×255·대비 0.85~1.15 |
-| fold | StratifiedKFold·shuffle·seed42·클래스 가중치 |
-| 손실 | focal_loss: gamma2·학습 label smoothing0.02 |
-| 최적화 | AdamW·weight decay1e-4·학습률 1e-3→1e-4 |
-| 후속 재학습 | 학습률 3e-5·label smoothing0.05 |
-| 중단·체크포인트 | val_loss 조기 중단·최선 가중치·과적합 제어·SWA/TTA 경로 |
+| :---: | :--- |
+| **이미지·배치** | 512×512·batch8 |
+| **재현 설정** | seed42·7fold·test 비율 0.10 |
+| **학습 설정** | 설정 셀의 단계별 epoch·SWA 시작 40·TTA20 |
+| **입력** | 별도 CT 데이터와 클래스 폴더 |
+| **변환 조건** | 입력 10 조건 |
+| **최대 epoch** | EPOCHS_S1=80·EPOCHS_S2=200 |
+| **학습 증강** | 밝기 최대 0.25×255·대비 0.75~1.25·Gaussian 잡음 표준편차 5 |
+| **TTA 증강** | 좌우 반전·밝기 최대 0.15×255·대비 0.85~1.15 |
+| **fold** | StratifiedKFold·shuffle·seed42·클래스 가중치 |
+| **손실** | focal_loss: gamma2·학습 label smoothing0.02 |
+| **최적화** | AdamW·weight decay1e-4·학습률 1e-3→1e-4 |
+| **후속 재학습** | 학습률 3e-5·label smoothing0.05 |
+| **중단·체크포인트** | val_loss 조기 중단·최선 가중치·과적합 제어·SWA/TTA 경로 |
 
 입력 σ0~256에 따른 분류 결과를 읽습니다.
 
 원고 보고값과 이 코드의 조건별 저장 결과를 구분합니다. 변환 위치·분할·시드와 실제 결과 파일이 같은지 확인합니다.
 
 | 제약 | 확인할 내용 |
-| --- | --- |
+| :---: | :--- |
 | <a id="layout18-table-32-row-1"></a> 변환의 의미 | 블록 재배열·블러 강도만으로 환자 재식별 저항성이나 암호학적 안전성을 보증하지 않습니다. |
 | <a id="layout18-table-32-row-2"></a> 결과 재사용 | 조건별 데이터·가중치·결과를 만들거나 재사용하므로 입력·출력 폴더와 기존 결과를 구분합니다. |
 | <a id="layout18-table-32-row-3"></a> 분할 | 원본 train/test를 먼저 나누고 학습 쪽을 증강합니다. |
@@ -766,14 +820,14 @@ ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 
 </details>
 
 <details>
-<summary>블록 2차·위치 재배열과 ResNet50</summary>
+<summary><strong>블록 2차·위치 재배열과 ResNet50</strong></summary>
 
 <a id="블록-2차위치-재배열과-resnet50"></a>
 
 시드로 정한 순열에 따라 입력 블록의 위치를 바꾸며 블록 내부 픽셀 배열은 유지합니다. 영상보다 작지 않은 블록은 원본을 복사합니다.
 
 | 구성 | 처리 내용 |
-| --- | --- |
+| :---: | :--- |
 | <a id="layout18-table-33-row-1"></a> 변환 위치 | 시드로 정한 순열에 따라 입력 블록의 위치를 바꾸며 블록 내부 픽셀 배열은 유지합니다.<br>영상보다 작지 않은 블록은 원본을 복사합니다. |
 | <a id="layout18-table-33-row-2"></a> 모델 연결 | 일반 ResNet50 분류 모델을 사용합니다. |
 | <a id="layout18-table-33-row-3"></a> 분할·증강 | 이 사본은 oversample_dir 뒤 prepare_split을 호출해 증강 후 train/test를 나눕니다. |
@@ -784,27 +838,27 @@ ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 
 
 
 | 입력·실행 조건 | 내용 |
-| --- | --- |
-| 이미지·배치 | 512×512·batch8 |
-| 재현 설정 | seed42·7fold·test 비율 0.10 |
-| 학습 설정 | 설정 셀의 단계별 epoch·SWA 시작 40·TTA20 |
-| 입력 | 별도 CT 데이터와 클래스 폴더 |
-| 변환 조건 | 입력 10 조건 |
-| 최대 epoch | EPOCHS_S1=80·EPOCHS_S2=200 |
-| 학습 증강 | 밝기 최대 0.25×255·대비 0.75~1.25·Gaussian 잡음 표준편차 5 |
-| TTA 증강 | 좌우 반전·밝기 최대 0.15×255·대비 0.85~1.15 |
-| fold | StratifiedKFold·shuffle·seed42·클래스 가중치 |
-| 손실 | focal_loss: gamma2·학습 label smoothing0.02 |
-| 최적화 | AdamW·weight decay1e-4·학습률 1e-3→1e-4 |
-| 후속 재학습 | 학습률 3e-5·label smoothing0.05 |
-| 중단·체크포인트 | val_loss 조기 중단·최선 가중치·과적합 제어·SWA/TTA 경로 |
+| :---: | :--- |
+| **이미지·배치** | 512×512·batch8 |
+| **재현 설정** | seed42·7fold·test 비율 0.10 |
+| **학습 설정** | 설정 셀의 단계별 epoch·SWA 시작 40·TTA20 |
+| **입력** | 별도 CT 데이터와 클래스 폴더 |
+| **변환 조건** | 입력 10 조건 |
+| **최대 epoch** | EPOCHS_S1=80·EPOCHS_S2=200 |
+| **학습 증강** | 밝기 최대 0.25×255·대비 0.75~1.25·Gaussian 잡음 표준편차 5 |
+| **TTA 증강** | 좌우 반전·밝기 최대 0.15×255·대비 0.85~1.15 |
+| **fold** | StratifiedKFold·shuffle·seed42·클래스 가중치 |
+| **손실** | focal_loss: gamma2·학습 label smoothing0.02 |
+| **최적화** | AdamW·weight decay1e-4·학습률 1e-3→1e-4 |
+| **후속 재학습** | 학습률 3e-5·label smoothing0.05 |
+| **중단·체크포인트** | val_loss 조기 중단·최선 가중치·과적합 제어·SWA/TTA 경로 |
 
 블록 크기 512~1의 분류 결과를 비교합니다.
 
 원고 보고값과 이 코드의 조건별 저장 결과를 구분합니다. 변환 위치·분할·시드와 실제 결과 파일이 같은지 확인합니다.
 
 | 제약 | 확인할 내용 |
-| --- | --- |
+| :---: | :--- |
 | <a id="layout18-table-35-row-1"></a> 변환의 의미 | 블록 재배열·블러 강도만으로 환자 재식별 저항성이나 암호학적 안전성을 보증하지 않습니다. |
 | <a id="layout18-table-35-row-2"></a> 결과 재사용 | 조건별 데이터·가중치·결과를 만들거나 재사용하므로 입력·출력 폴더와 기존 결과를 구분합니다. |
 | <a id="layout18-table-35-row-3"></a> 분할 | 이 사본은 oversample_dir 뒤 prepare_split을 호출해 증강 후 train/test를 나눕니다. |
@@ -821,14 +875,14 @@ ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 
 </details>
 
 <details>
-<summary>조합 기본·입력 Block →Blur100 조건</summary>
+<summary><strong>조합 기본·입력 Block →Blur100 조건</strong></summary>
 
 <a id="조합-기본입력-block-blur100-조건"></a>
 
 블록 10개와 블러 10개의 100 조합을 비교합니다. 입력 영상을 블록 재배열한 뒤 Gaussian Blur를 적용합니다.
 
 | 구성 | 처리 내용 |
-| --- | --- |
+| :---: | :--- |
 | <a id="layout18-table-36-row-1"></a> 변환 위치 | 블록 10개와 블러 10개의 100 조합을 비교합니다.<br>입력 영상을 블록 재배열한 뒤 Gaussian Blur를 적용합니다. |
 | <a id="layout18-table-36-row-2"></a> 모델 연결 | 일반 ResNet50 분류 모델을 사용합니다. |
 | <a id="layout18-table-36-row-3"></a> 분할·증강 | 변환 원본에서 train/test를 먼저 나누고 학습 쪽을 증강합니다. |
@@ -839,27 +893,27 @@ ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 
 
 
 | 입력·실행 조건 | 내용 |
-| --- | --- |
-| 이미지·배치 | 512×512·batch8 |
-| 재현 설정 | seed42·7fold·test 비율 0.10 |
-| 학습 설정 | 설정 셀의 단계별 epoch·SWA 시작 40·TTA20 |
-| 입력 | 별도 CT 데이터와 클래스 폴더 |
-| 변환 조건 | 입력 100 조합 |
-| 최대 epoch | EPOCHS_S1=80·EPOCHS_S2=200 |
-| 학습 증강 | 밝기 최대 0.25×255·대비 0.75~1.25·Gaussian 잡음 표준편차 5 |
-| TTA 증강 | 좌우 반전·밝기 최대 0.15×255·대비 0.85~1.15 |
-| fold | StratifiedKFold·shuffle·seed42·클래스 가중치 |
-| 손실 | focal_loss: gamma2·학습 label smoothing0.02 |
-| 최적화 | AdamW·weight decay1e-4·학습률 1e-3→1e-4 |
-| 후속 재학습 | 학습률 3e-5·label smoothing0.05 |
-| 중단·체크포인트 | val_loss 조기 중단·최선 가중치·과적합 제어·SWA/TTA 경로 |
+| :---: | :--- |
+| **이미지·배치** | 512×512·batch8 |
+| **재현 설정** | seed42·7fold·test 비율 0.10 |
+| **학습 설정** | 설정 셀의 단계별 epoch·SWA 시작 40·TTA20 |
+| **입력** | 별도 CT 데이터와 클래스 폴더 |
+| **변환 조건** | 입력 100 조합 |
+| **최대 epoch** | EPOCHS_S1=80·EPOCHS_S2=200 |
+| **학습 증강** | 밝기 최대 0.25×255·대비 0.75~1.25·Gaussian 잡음 표준편차 5 |
+| **TTA 증강** | 좌우 반전·밝기 최대 0.15×255·대비 0.85~1.15 |
+| **fold** | StratifiedKFold·shuffle·seed42·클래스 가중치 |
+| **손실** | focal_loss: gamma2·학습 label smoothing0.02 |
+| **최적화** | AdamW·weight decay1e-4·학습률 1e-3→1e-4 |
+| **후속 재학습** | 학습률 3e-5·label smoothing0.05 |
+| **중단·체크포인트** | val_loss 조기 중단·최선 가중치·과적합 제어·SWA/TTA 경로 |
 
 같은 블러 강도에서 블록 크기를 바꾸거나 같은 블록 크기에서 블러 강도를 바꿔 읽습니다.
 
 원고 보고값과 이 코드의 조건별 저장 결과를 구분합니다. 변환 위치·분할·시드와 실제 결과 파일이 같은지 확인합니다.
 
 | 제약 | 확인할 내용 |
-| --- | --- |
+| :---: | :--- |
 | <a id="layout18-table-38-row-1"></a> 변환의 의미 | 블록 재배열·블러 강도만으로 환자 재식별 저항성이나 암호학적 안전성을 보증하지 않습니다. |
 | <a id="layout18-table-38-row-2"></a> 결과 재사용 | 조건별 데이터·가중치·결과를 만들거나 재사용하므로 입력·출력 폴더와 기존 결과를 구분합니다. |
 | <a id="layout18-table-38-row-3"></a> 분할 | 변환 원본에서 train/test를 먼저 나누고 학습 쪽을 증강합니다. |
@@ -875,14 +929,14 @@ ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 
 </details>
 
 <details>
-<summary>블러엣지 · 입력 블러와 분리 모델</summary>
+<summary><strong>블러엣지 · 입력 블러와 분리 모델</strong></summary>
 
 <a id="블러엣지--입력-블러와-분리-모델"></a>
 
 입력 영상을 블러 처리한 뒤 ResNet50의 pool1_pool 경계에서 edge와 cloud로 나눈 모델을 연결합니다.
 
 | 구성 | 처리 내용 |
-| --- | --- |
+| :---: | :--- |
 | <a id="layout18-table-39-row-1"></a> 변환 위치 | 입력 영상을 블러 처리한 뒤 ResNet50의 pool1_pool 경계에서 edge와 cloud로 나눈 모델을 연결합니다. |
 | <a id="layout18-table-39-row-2"></a> 모델 연결 | edge와 cloud를 같은 TensorFlow 프로세스에서 연결합니다. |
 | <a id="layout18-table-39-row-3"></a> 분할·증강 | 이 사본은 증강 후 train/test를 나누는 경로입니다. |
@@ -893,28 +947,28 @@ ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 
 
 
 | 입력·실행 조건 | 내용 |
-| --- | --- |
-| 이미지·배치 | 512×512·batch8 |
-| 재현 설정 | seed42·7fold·test 비율 0.10 |
-| 학습 설정 | 설정 셀의 단계별 epoch·SWA 시작 40·TTA20 |
-| 입력 | 별도 CT 데이터와 클래스 폴더 |
-| 변환 조건 | 입력 10 조건 |
-| 최대 epoch | EPOCHS_S1=80·EPOCHS_S2=200 |
-| 학습 증강 | 밝기 최대 0.25×255·대비 0.75~1.25·Gaussian 잡음 표준편차 5 |
-| TTA 증강 | 좌우 반전·밝기 최대 0.15×255·대비 0.85~1.15 |
-| fold | StratifiedKFold·shuffle·seed42·클래스 가중치 |
-| 손실 | focal_loss: gamma2·학습 label smoothing0.02 |
-| 최적화 | AdamW·weight decay1e-4·학습률 1e-4 |
-| 후속 재학습 | 학습률 3e-5·label smoothing0.05 |
-| 중단·체크포인트 | val_loss 조기 중단·최선 가중치·과적합 제어·SWA/TTA 경로 |
-| 분리 모델의 fit | 최대 EPOCHS_S1 +EPOCHS_S2 =280epoch로 연결 학습 |
+| :---: | :--- |
+| **이미지·배치** | 512×512·batch8 |
+| **재현 설정** | seed42·7fold·test 비율 0.10 |
+| **학습 설정** | 설정 셀의 단계별 epoch·SWA 시작 40·TTA20 |
+| **입력** | 별도 CT 데이터와 클래스 폴더 |
+| **변환 조건** | 입력 10 조건 |
+| **최대 epoch** | EPOCHS_S1=80·EPOCHS_S2=200 |
+| **학습 증강** | 밝기 최대 0.25×255·대비 0.75~1.25·Gaussian 잡음 표준편차 5 |
+| **TTA 증강** | 좌우 반전·밝기 최대 0.15×255·대비 0.85~1.15 |
+| **fold** | StratifiedKFold·shuffle·seed42·클래스 가중치 |
+| **손실** | focal_loss: gamma2·학습 label smoothing0.02 |
+| **최적화** | AdamW·weight decay1e-4·학습률 1e-4 |
+| **후속 재학습** | 학습률 3e-5·label smoothing0.05 |
+| **중단·체크포인트** | val_loss 조기 중단·최선 가중치·과적합 제어·SWA/TTA 경로 |
+| **분리 모델의 fit** | 최대 EPOCHS_S1 +EPOCHS_S2 =280epoch로 연결 학습 |
 
 셀 20에는 닫히지 않은 다중 행 f-string이 있습니다. 실행 전에 이 문자열 구문을 확인해야 합니다.
 
 원고 보고값과 이 코드의 조건별 저장 결과를 구분합니다. 변환 위치·분할·시드와 실제 결과 파일이 같은지 확인합니다.
 
 | 제약 | 확인할 내용 |
-| --- | --- |
+| :---: | :--- |
 | <a id="layout18-table-41-row-1"></a> 변환의 의미 | 블록 재배열·블러 강도만으로 환자 재식별 저항성이나 암호학적 안전성을 보증하지 않습니다. |
 | <a id="layout18-table-41-row-2"></a> 결과 재사용 | 조건별 데이터·가중치·결과를 만들거나 재사용하므로 입력·출력 폴더와 기존 결과를 구분합니다. |
 | <a id="layout18-table-41-row-3"></a> 분할 | 이 사본은 증강 후 train/test를 나누는 경로입니다. |
@@ -933,14 +987,14 @@ ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 
 </details>
 
 <details>
-<summary>블록엣지 · 입력 재배열과 분리 모델</summary>
+<summary><strong>블록엣지 · 입력 재배열과 분리 모델</strong></summary>
 
 <a id="블록엣지--입력-재배열과-분리-모델"></a>
 
 입력 블록을 재배열한 뒤 pool1_pool 경계에서 edge와 cloud로 나눈 모델을 학습합니다.
 
 | 구성 | 처리 내용 |
-| --- | --- |
+| :---: | :--- |
 | <a id="layout18-table-42-row-1"></a> 변환 위치 | 입력 블록을 재배열한 뒤 pool1_pool 경계에서 edge와 cloud로 나눈 모델을 학습합니다. |
 | <a id="layout18-table-42-row-2"></a> 모델 연결 | edge와 cloud를 같은 TensorFlow 프로세스에서 연결합니다. |
 | <a id="layout18-table-42-row-3"></a> 분할·증강 | 이 사본은 증강 후 train/test를 나누는 경로입니다. |
@@ -951,28 +1005,28 @@ ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 
 
 
 | 입력·실행 조건 | 내용 |
-| --- | --- |
-| 이미지·배치 | 512×512·batch8 |
-| 재현 설정 | seed42·7fold·test 비율 0.10 |
-| 학습 설정 | 설정 셀의 단계별 epoch·SWA 시작 40·TTA20 |
-| 입력 | 별도 CT 데이터와 클래스 폴더 |
-| 변환 조건 | 입력 10 조건 |
-| 최대 epoch | EPOCHS_S1=80·EPOCHS_S2=200 |
-| 학습 증강 | 밝기 최대 0.25×255·대비 0.75~1.25·Gaussian 잡음 표준편차 5 |
-| TTA 증강 | 좌우 반전·밝기 최대 0.15×255·대비 0.85~1.15 |
-| fold | StratifiedKFold·shuffle·seed42·클래스 가중치 |
-| 손실 | focal_loss: gamma2·학습 label smoothing0.02 |
-| 최적화 | AdamW·weight decay1e-4·학습률 1e-4 |
-| 후속 재학습 | 학습률 3e-5·label smoothing0.05 |
-| 중단·체크포인트 | val_loss 조기 중단·최선 가중치·과적합 제어·SWA/TTA 경로 |
-| 분리 모델의 fit | 최대 EPOCHS_S1 +EPOCHS_S2 =280epoch로 연결 학습 |
+| :---: | :--- |
+| **이미지·배치** | 512×512·batch8 |
+| **재현 설정** | seed42·7fold·test 비율 0.10 |
+| **학습 설정** | 설정 셀의 단계별 epoch·SWA 시작 40·TTA20 |
+| **입력** | 별도 CT 데이터와 클래스 폴더 |
+| **변환 조건** | 입력 10 조건 |
+| **최대 epoch** | EPOCHS_S1=80·EPOCHS_S2=200 |
+| **학습 증강** | 밝기 최대 0.25×255·대비 0.75~1.25·Gaussian 잡음 표준편차 5 |
+| **TTA 증강** | 좌우 반전·밝기 최대 0.15×255·대비 0.85~1.15 |
+| **fold** | StratifiedKFold·shuffle·seed42·클래스 가중치 |
+| **손실** | focal_loss: gamma2·학습 label smoothing0.02 |
+| **최적화** | AdamW·weight decay1e-4·학습률 1e-4 |
+| **후속 재학습** | 학습률 3e-5·label smoothing0.05 |
+| **중단·체크포인트** | val_loss 조기 중단·최선 가중치·과적합 제어·SWA/TTA 경로 |
+| **분리 모델의 fit** | 최대 EPOCHS_S1 +EPOCHS_S2 =280epoch로 연결 학습 |
 
 블록별 특징 그림과 edge·cloud 가중치 저장 경로를 함께 확인합니다.
 
 원고 보고값과 이 코드의 조건별 저장 결과를 구분합니다. 변환 위치·분할·시드와 실제 결과 파일이 같은지 확인합니다.
 
 | 제약 | 확인할 내용 |
-| --- | --- |
+| :---: | :--- |
 | <a id="layout18-table-44-row-1"></a> 변환의 의미 | 블록 재배열·블러 강도만으로 환자 재식별 저항성이나 암호학적 안전성을 보증하지 않습니다. |
 | <a id="layout18-table-44-row-2"></a> 결과 재사용 | 조건별 데이터·가중치·결과를 만들거나 재사용하므로 입력·출력 폴더와 기존 결과를 구분합니다. |
 | <a id="layout18-table-44-row-3"></a> 분할 | 이 사본은 증강 후 train/test를 나누는 경로입니다. |
@@ -990,14 +1044,14 @@ ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 
 </details>
 
 <details>
-<summary>조합엣지·입력 100 조합과 분리 모델</summary>
+<summary><strong>조합엣지·입력 100 조합과 분리 모델</strong></summary>
 
 <a id="조합엣지입력-100-조합과-분리-모델"></a>
 
 입력 Block →Blur의 100 조합 뒤에 분리 모델을 연결합니다. 경계 특징에 FeatureGaussianBlur를 넣는 Stage1 실험과 변환 위치가 다릅니다.
 
 | 구성 | 처리 내용 |
-| --- | --- |
+| :---: | :--- |
 | <a id="layout18-table-45-row-1"></a> 변환 위치 | 입력 Block →Blur의 100 조합 뒤에 분리 모델을 연결합니다.<br>경계 특징에 FeatureGaussianBlur를 넣는 Stage1 실험과 변환 위치가 다릅니다. |
 | <a id="layout18-table-45-row-2"></a> 모델 연결 | edge와 cloud를 같은 TensorFlow 프로세스에서 연결합니다. |
 | <a id="layout18-table-45-row-3"></a> 분할·증강 | 변환 원본에서 train/test를 먼저 나누고 학습 쪽을 증강합니다. |
@@ -1008,28 +1062,28 @@ ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 
 
 
 | 입력·실행 조건 | 내용 |
-| --- | --- |
-| 이미지·배치 | 512×512·batch8 |
-| 재현 설정 | seed42·7fold·test 비율 0.10 |
-| 학습 설정 | 설정 셀의 단계별 epoch·SWA 시작 40·TTA20 |
-| 입력 | 별도 CT 데이터와 클래스 폴더 |
-| 변환 조건 | 입력 100 조합 |
-| 최대 epoch | EPOCHS_S1=80·EPOCHS_S2=200 |
-| 학습 증강 | 밝기 최대 0.25×255·대비 0.75~1.25·Gaussian 잡음 표준편차 5 |
-| TTA 증강 | 좌우 반전·밝기 최대 0.15×255·대비 0.85~1.15 |
-| fold | StratifiedKFold·shuffle·seed42·클래스 가중치 |
-| 손실 | focal_loss: gamma2·학습 label smoothing0.02 |
-| 최적화 | AdamW·weight decay1e-4·학습률 1e-4 |
-| 후속 재학습 | 학습률 3e-5·label smoothing0.05 |
-| 중단·체크포인트 | val_loss 조기 중단·최선 가중치·과적합 제어·SWA/TTA 경로 |
-| 분리 모델의 fit | 최대 EPOCHS_S1 +EPOCHS_S2 =280epoch로 연결 학습 |
+| :---: | :--- |
+| **이미지·배치** | 512×512·batch8 |
+| **재현 설정** | seed42·7fold·test 비율 0.10 |
+| **학습 설정** | 설정 셀의 단계별 epoch·SWA 시작 40·TTA20 |
+| **입력** | 별도 CT 데이터와 클래스 폴더 |
+| **변환 조건** | 입력 100 조합 |
+| **최대 epoch** | EPOCHS_S1=80·EPOCHS_S2=200 |
+| **학습 증강** | 밝기 최대 0.25×255·대비 0.75~1.25·Gaussian 잡음 표준편차 5 |
+| **TTA 증강** | 좌우 반전·밝기 최대 0.15×255·대비 0.85~1.15 |
+| **fold** | StratifiedKFold·shuffle·seed42·클래스 가중치 |
+| **손실** | focal_loss: gamma2·학습 label smoothing0.02 |
+| **최적화** | AdamW·weight decay1e-4·학습률 1e-4 |
+| **후속 재학습** | 학습률 3e-5·label smoothing0.05 |
+| **중단·체크포인트** | val_loss 조기 중단·최선 가중치·과적합 제어·SWA/TTA 경로 |
+| **분리 모델의 fit** | 최대 EPOCHS_S1 +EPOCHS_S2 =280epoch로 연결 학습 |
 
 두 입력 변환의 순서와 특징 시각화를 같은 조건명으로 읽습니다.
 
 원고 보고값과 이 코드의 조건별 저장 결과를 구분합니다. 변환 위치·분할·시드와 실제 결과 파일이 같은지 확인합니다.
 
 | 제약 | 확인할 내용 |
-| --- | --- |
+| :---: | :--- |
 | <a id="layout18-table-47-row-1"></a> 변환의 의미 | 블록 재배열·블러 강도만으로 환자 재식별 저항성이나 암호학적 안전성을 보증하지 않습니다. |
 | <a id="layout18-table-47-row-2"></a> 결과 재사용 | 조건별 데이터·가중치·결과를 만들거나 재사용하므로 입력·출력 폴더와 기존 결과를 구분합니다. |
 | <a id="layout18-table-47-row-3"></a> 분할 | 변환 원본에서 train/test를 먼저 나누고 학습 쪽을 증강합니다. |
@@ -1046,14 +1100,14 @@ ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 
 </details>
 
 <details>
-<summary>Stage1 엣지·특징맵 자체에 블러</summary>
+<summary><strong>Stage1 엣지·특징맵 자체에 블러</strong></summary>
 
 <a id="stage1-엣지특징맵-자체에-블러"></a>
 
 ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_conv2d로 적용합니다.
 
 | 구성 | 처리 내용 |
-| --- | --- |
+| :---: | :--- |
 | <a id="layout18-table-48-row-1"></a> 변환 위치 | ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_conv2d로 적용합니다. |
 | <a id="layout18-table-48-row-2"></a> 모델 연결 | edge→FeatureGaussianBlur→cloud 순서로 연결합니다. |
 | <a id="layout18-table-48-row-3"></a> 분할·증강 | 원본 test를 먼저 분리하고 학습 쪽을 증강합니다. |
@@ -1065,29 +1119,29 @@ ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_c
 
 
 | 입력·실행 조건 | 내용 |
-| --- | --- |
-| 이미지·배치 | 512×512·batch8 |
-| 재현 설정 | seed42·7fold·test 비율 0.10 |
-| 학습 설정 | 설정 셀의 단계별 epoch·SWA 시작 40·TTA20 |
-| 입력 | 별도 CT 데이터와 클래스 폴더 |
-| 변환 조건 | 특징 σ 10개 |
-| 최대 epoch | EPOCHS_S1=80·EPOCHS_S2=200 |
-| 학습 증강 | 밝기 최대 0.25×255·대비 0.75~1.25·Gaussian 잡음 표준편차 5 |
-| TTA 증강 | 좌우 반전·밝기 최대 0.15×255·대비 0.85~1.15 |
-| fold | StratifiedKFold·shuffle·seed42·클래스 가중치 |
-| 손실 | focal_loss: gamma2·학습 label smoothing0.02 |
-| 최적화 | AdamW·weight decay1e-4·학습률 1e-4 |
-| 후속 재학습 | 학습률 3e-5·label smoothing0.05 |
-| 중단·체크포인트 | val_loss 조기 중단·최선 가중치·과적합 제어·SWA/TTA 경로 |
-| 분리 모델의 fit | 최대 EPOCHS_S1 +EPOCHS_S2 =280epoch로 연결 학습 |
-| 선택적 복원 디코더 | AdamW 학습률 5e-4·weight decay1e-5·MAE 손실 |
+| :---: | :--- |
+| **이미지·배치** | 512×512·batch8 |
+| **재현 설정** | seed42·7fold·test 비율 0.10 |
+| **학습 설정** | 설정 셀의 단계별 epoch·SWA 시작 40·TTA20 |
+| **입력** | 별도 CT 데이터와 클래스 폴더 |
+| **변환 조건** | 특징 σ 10개 |
+| **최대 epoch** | EPOCHS_S1=80·EPOCHS_S2=200 |
+| **학습 증강** | 밝기 최대 0.25×255·대비 0.75~1.25·Gaussian 잡음 표준편차 5 |
+| **TTA 증강** | 좌우 반전·밝기 최대 0.15×255·대비 0.85~1.15 |
+| **fold** | StratifiedKFold·shuffle·seed42·클래스 가중치 |
+| **손실** | focal_loss: gamma2·학습 label smoothing0.02 |
+| **최적화** | AdamW·weight decay1e-4·학습률 1e-4 |
+| **후속 재학습** | 학습률 3e-5·label smoothing0.05 |
+| **중단·체크포인트** | val_loss 조기 중단·최선 가중치·과적합 제어·SWA/TTA 경로 |
+| **분리 모델의 fit** | 최대 EPOCHS_S1 +EPOCHS_S2 =280epoch로 연결 학습 |
+| **선택적 복원 디코더** | AdamW 학습률 5e-4·weight decay1e-5·MAE 손실 |
 
 σ32·64·128·256은 전역 평균 분기로 처리됩니다. REUSE_COLLAPSED_RESULTS를 켜면 같은 분기의 결과를 재사용합니다.
 
 원고 보고값과 이 코드의 조건별 저장 결과를 구분합니다. 변환 위치·분할·시드와 실제 결과 파일이 같은지 확인합니다.
 
 | 제약 | 확인할 내용 |
-| --- | --- |
+| :---: | :--- |
 | <a id="layout18-table-50-row-1"></a> 변환의 의미 | 블록 재배열·블러 강도만으로 환자 재식별 저항성이나 암호학적 안전성을 보증하지 않습니다. |
 | <a id="layout18-table-50-row-2"></a> 결과 재사용 | 조건별 데이터·가중치·결과를 만들거나 재사용하므로 입력·출력 폴더와 기존 결과를 구분합니다. |
 | <a id="layout18-table-50-row-3"></a> 분할 | 원본 test를 먼저 분리하고 학습 쪽을 증강합니다. |
@@ -1106,14 +1160,14 @@ ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_c
 </details>
 
 <details>
-<summary>원본 실험 · 조직영상 화면과 학습 노트북</summary>
+<summary><strong>원본 실험 · 조직영상 화면과 학습 노트북</strong></summary>
 
 <a id="원본-실험--조직영상-화면과-학습-노트북"></a>
 
 Streamlit 화면은 업로드 영상을 224×224로 전 처리해 Model.h5의 조직 영상 5 라벨 예측을 표시합니다. 함께 있는 학습 노트북은 MobileNetV2의 3 클래스 구성이어서 그대로 같은 모델로 간주하면 안 됩니다.
 
 | 구성 | 처리 내용 |
-| --- | --- |
+| :---: | :--- |
 | <a id="layout18-table-51-row-1"></a> 전처리 | preprocess_image가 영상을 224×224로 맞추고 255로 나누어 배치 차원을 추가합니다. |
 | <a id="layout18-table-51-row-2"></a> 5 라벨 화면 | 대장선암·대장 정상·폐선암·폐 정상·폐 편평상피암의 예측 확률을 표시합니다. |
 | <a id="layout18-table-51-row-3"></a> 그래프 | 예측 확률을 텍스트와 원형 그래프로 보여 줍니다. |
@@ -1121,21 +1175,21 @@ Streamlit 화면은 업로드 영상을 224×224로 전 처리해 Model.h5의 �
 
 
 | 입력·실행 조건 | 내용 |
-| --- | --- |
-| 환경 | Streamlit·TensorFlow·NumPy·Matplotlib |
-| 입력 크기 | 224×224 |
-| 모델 | 화면은 Model.h5와 5 라벨 |
-| 학습 노트북 | 3 클래스 MobileNetV2·별도 모델 대응 확인 |
+| :---: | :--- |
+| **환경** | Streamlit·TensorFlow·NumPy·Matplotlib |
+| **입력 크기** | 224×224 |
+| **모델** | 화면은 Model.h5와 5 라벨 |
+| **학습 노트북** | 3 클래스 MobileNetV2·별도 모델 대응 확인 |
 
 화면의 확률은 지정한 모델의 출력입니다. 5 라벨 화면과 3 클래스 학습 파일은 같은 모델이라는 근거가 필요합니다.
 
 이 초기 조직영상 코드는 후속 CT 비식별화 실험과 입력·모델이 다릅니다. 실제 진단 결과를 제공하는 자료로 해석하지 않습니다.
 
 | 제약 | 확인할 내용 |
-| --- | --- |
-| 모델 불일치 | 5 라벨 화면과 3 클래스 학습의 모델·라벨 대응을 먼저 확인합니다. |
-| 입력 범위 | 조직 영상과 CT를 구분합니다. |
-| 사용 목적 | 연구용 예측 화면이며 임상 진단 승인 자료가 아닙니다. |
+| :---: | :--- |
+| **모델 불일치** | 5 라벨 화면과 3 클래스 학습의 모델·라벨 대응을 먼저 확인합니다. |
+| **입력 범위** | 조직 영상과 CT를 구분합니다. |
+| **사용 목적** | 연구용 예측 화면이며 임상 진단 승인 자료가 아닙니다. |
 
 [파일 구성·핵심 정의·사용 순서](docs/revisions/experiment-13.md) · [이 단계 전체 비교](docs/revision-diffs/experiment-13.diff)
 
@@ -1144,14 +1198,14 @@ Streamlit 화면은 업로드 영상을 224×224로 전 처리해 Model.h5의 �
 </details>
 
 <details>
-<summary>추가 실험 · 학습·유사도·도표 코드 모음</summary>
+<summary><strong>추가 실험 · 학습·유사도·도표 코드 모음</strong></summary>
 
 <a id="추가-실험--학습유사도도표-코드-모음"></a>
 
 EfficientNetV2-S·MobileNetV2·ResNet50의 서로 다른 학습 셀과 SSIM/MS-SSIM·도표 코드를 모은 자료입니다.
 
 | 구성 | 처리 내용 |
-| --- | --- |
+| :---: | :--- |
 | <a id="layout18-table-54-row-1"></a> Train.ipynb | 셀 0은 조직 영상 5 클래스, 셀 1·2는 EfficientNetV2-S의 CT 블록·블러, 셀 3~5는 MobileNetV2와 풀링 비교입니다. |
 | <a id="layout18-table-54-row-2"></a> ResNet50 사본 | 단독·조합·edge·Stage1 특징 블러 노트북을 각각 구분합니다. |
 | <a id="layout18-table-54-row-3"></a> 유사도 코드 | SSIM·PSNR·MS-SSIM과 DSSIM 기반 점수의 여러 버전을 보관합니다. |
@@ -1159,21 +1213,21 @@ EfficientNetV2-S·MobileNetV2·ResNet50의 서로 다른 학습 셀과 SSIM/MS-S
 
 
 | 입력·실행 조건 | 내용 |
-| --- | --- |
-| 입력 크기 | 코드별 224 또는 512 |
-| 점수 식 | SSIM과 MS-SSIM 기반 변형을 구분 |
-| 모델 | 조직영상·CT 모델과 클래스 수를 각 셀에서 확인 |
-| 실행 | 선택한 입력·가중치·패키지·GPU를 준비 |
+| :---: | :--- |
+| **입력 크기** | 코드별 224 또는 512 |
+| **점수 식** | SSIM과 MS-SSIM 기반 변형을 구분 |
+| **모델** | 조직영상·CT 모델과 클래스 수를 각 셀에서 확인 |
+| **실행** | 선택한 입력·가중치·패키지·GPU를 준비 |
 
 Train.ipynb에는 정확도나 특징 수의 비율로 만든 security 표현도 있습니다. 이 값은 실제 공격 저항성 평가와 다릅니다.
 
 첫 학습 셀 끝의 Markdown 백틱과 사본별 문법·설정 차이를 확인해야 합니다. 후속 논문 보고값과 여러 실험 코드를 한 번의 동일 실행으로 합치지 않습니다.
 
 | 제약 | 확인할 내용 |
-| --- | --- |
-| 셀 독립성 | 입력 종류·모델·클래스가 달라 모든 셀을 같은 학습으로 연속 실행하지 않습니다. |
-| 점수 정의 | 유사도·정확도·특징 수 비율로 만든 값은 서로 다른 지표입니다. |
-| 문법 | Train 첫 셀 끝의 백틱과 각 노트북의 구문을 확인합니다. |
+| :---: | :--- |
+| **셀 독립성** | 입력 종류·모델·클래스가 달라 모든 셀을 같은 학습으로 연속 실행하지 않습니다. |
+| **점수 정의** | 유사도·정확도·특징 수 비율로 만든 값은 서로 다른 지표입니다. |
+| **문법** | Train 첫 셀 끝의 백틱과 각 노트북의 구문을 확인합니다. |
 
 [파일 구성·핵심 정의·사용 순서](docs/revisions/experiment-14.md) · [이 단계 전체 비교](docs/revision-diffs/experiment-14-%EC%97%B4%EB%9E%8C.md)
 
@@ -1182,35 +1236,37 @@ Train.ipynb에는 정확도나 특징 수의 비율로 만든 security 표현도
 </details>
 
 <details>
-<summary>블러 1차·저장된 10 조건 분류 결과</summary>
+<summary><strong>블러 1차·저장된 10 조건 분류 결과</strong></summary>
 
 ### 블러 1차·저장된 10 조 건 분류 결과
 
-입력 변환 조건별 정확도·ROC-AUC·클래스별 Recall·혼동 행렬을 보관한 결과 JSON입니다. 저장 결과와 그래프 입력을 대조할 수 있습니다.
+**입력 변환 조건별 정확도·ROC-AUC·클래스별 Recall·혼동 행렬을 보관한 결과 JSON입니다.**
+
+저장 결과와 그래프 입력을 대조할 수 있습니다.
 
 | 구성 | 처리 내용 |
-| --- | --- |
-| 조건 | 실제로 저장된 σ0·1·2·4·8·16·32·64·128·256의 10 조건을 읽습니다. |
-| 분류 지표 | acc·roc_auc·per_class_acc를 조건별로 담습니다. |
-| 혼동 행렬 | cm과 class_names의 순서를 함께 보며 클래스별 Recall을 확인합니다. |
-| 그래프 입력 | 연구 1의 그래프 노트북에서 같은 조건 명·실행의 값을 사용하는지 확인합니다. |
+| :---: | :--- |
+| **조건** | 실제로 저장된 σ0·1·2·4·8·16·32·64·128·256의 10 조건을 읽습니다. |
+| **분류 지표** | acc·roc_auc·per_class_acc를 조건별로 담습니다. |
+| **혼동 행렬** | cm과 class_names의 순서를 함께 보며 클래스별 Recall을 확인합니다. |
+| **그래프 입력** | 연구 1의 그래프 노트북에서 같은 조건 명·실행의 값을 사용하는지 확인합니다. |
 
 | 입력·실행 조건 | 내용 |
-| --- | --- |
-| 읽기 | JSON 뷰어 또는 Python |
-| 조건 수 | 10 |
-| 클래스 순서 | Bengin cases·Malignant cases·Normal cases |
-| 기준 정확도 | 0.925 |
+| :---: | :--- |
+| **읽기** | JSON 뷰어 또는 Python |
+| **조건 수** | 10 |
+| **클래스 순서** | Bengin cases·Malignant cases·Normal cases |
+| **기준 정확도** | 0.925 |
 
 per_class_acc는 혼동 행렬의 해당 행 정답 비율과 대응하므로 클래스별 Recall로 읽습니다.
 
 저장 JSON은 조건별 결과 기록입니다. 전체 학습을 재현하려면 원영상·가중치·분할 기록이 따로 필요하며 후속 ResNet50 원고의 결과와 구분합니다.
 
 | 제약 | 확인할 내용 |
-| --- | --- |
-| 실행 범위 | 결과 기록이며 새 학습을 진행하는 코드가 아닙니다. |
-| 재현 입력 | 원영상·모델·분할·학습 기록은 별도로 필요합니다. |
-| 연구 구분 | EfficientNetV2-S 하계 결과와 후속 ResNet50 결과를 혼합하지 않습니다. |
+| :---: | :--- |
+| **실행 범위** | 결과 기록이며 새 학습을 진행하는 코드가 아닙니다. |
+| **재현 입력** | 원영상·모델·분할·학습 기록은 별도로 필요합니다. |
+| **연구 구분** | EfficientNetV2-S 하계 결과와 후속 ResNet50 결과를 혼합하지 않습니다. |
 
 [파일 구성·핵심 정의·사용 순서](docs/revisions/experiment-original-blur.md) · [이 단계 전체 비교](docs/revision-diffs/experiment-original-blur.diff)
 
@@ -1219,35 +1275,37 @@ per_class_acc는 혼동 행렬의 해당 행 정답 비율과 대응하므로 �
 </details>
 
 <details>
-<summary>블록 1차·저장된 10 조건 분류 결과</summary>
+<summary><strong>블록 1차·저장된 10 조건 분류 결과</strong></summary>
 
 ### 블록 1차·저장된 10 조 건 분류 결과
 
-입력 변환 조건별 정확도·ROC-AUC·클래스별 Recall·혼동 행렬을 보관한 결과 JSON입니다. 저장 결과와 그래프 입력을 대조할 수 있습니다.
+**입력 변환 조건별 정확도·ROC-AUC·클래스별 Recall·혼동 행렬을 보관한 결과 JSON입니다.**
+
+저장 결과와 그래프 입력을 대조할 수 있습니다.
 
 | 구성 | 처리 내용 |
-| --- | --- |
-| 조건 | 실제로 저장된 블록 512·256·128·64·32·16·8·4·2·1의 10 조건을 읽습니다. |
-| 분류 지표 | acc·roc_auc·per_class_acc를 조건별로 담습니다. |
-| 혼동 행렬 | cm과 class_names의 순서를 함께 보며 클래스별 Recall을 확인합니다. |
-| 그래프 입력 | 연구 1의 그래프 노트북에서 같은 조건 명·실행의 값을 사용하는지 확인합니다. |
+| :---: | :--- |
+| **조건** | 실제로 저장된 블록 512·256·128·64·32·16·8·4·2·1의 10 조건을 읽습니다. |
+| **분류 지표** | acc·roc_auc·per_class_acc를 조건별로 담습니다. |
+| **혼동 행렬** | cm과 class_names의 순서를 함께 보며 클래스별 Recall을 확인합니다. |
+| **그래프 입력** | 연구 1의 그래프 노트북에서 같은 조건 명·실행의 값을 사용하는지 확인합니다. |
 
 | 입력·실행 조건 | 내용 |
-| --- | --- |
-| 읽기 | JSON 뷰어 또는 Python |
-| 조건 수 | 10 |
-| 클래스 순서 | Bengin cases·Malignant cases·Normal cases |
-| 기준 정확도 | 0.9291666666666667 |
+| :---: | :--- |
+| **읽기** | JSON 뷰어 또는 Python |
+| **조건 수** | 10 |
+| **클래스 순서** | Bengin cases·Malignant cases·Normal cases |
+| **기준 정확도** | 0.9291666666666667 |
 
 per_class_acc는 혼동 행렬의 해당 행 정답 비율과 대응하므로 클래스별 Recall로 읽습니다.
 
 저장 JSON은 조건별 결과 기록입니다. 전체 학습을 재현하려면 원영상·가중치·분할 기록이 따로 필요하며 후속 ResNet50 원고의 결과와 구분합니다.
 
 | 제약 | 확인할 내용 |
-| --- | --- |
-| 실행 범위 | 결과 기록이며 새 학습을 진행하는 코드가 아닙니다. |
-| 재현 입력 | 원영상·모델·분할·학습 기록은 별도로 필요합니다. |
-| 연구 구분 | EfficientNetV2-S 하계 결과와 후속 ResNet50 결과를 혼합하지 않습니다. |
+| :---: | :--- |
+| **실행 범위** | 결과 기록이며 새 학습을 진행하는 코드가 아닙니다. |
+| **재현 입력** | 원영상·모델·분할·학습 기록은 별도로 필요합니다. |
+| **연구 구분** | EfficientNetV2-S 하계 결과와 후속 ResNet50 결과를 혼합하지 않습니다. |
 
 [파일 구성·핵심 정의·사용 순서](docs/revisions/experiment-original-block.md) · [이 단계 전체 비교](docs/revision-diffs/experiment-original-block.diff)
 
@@ -1258,13 +1316,15 @@ per_class_acc는 혼동 행렬의 해당 행 정답 비율과 대응하므로 �
 
 <!-- independent-privacy-publication:start -->
 
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 실제 8차·독립 학습과 제안 점수
 
 8차는 강도마다 새 100회 학습 후 분류 정확도와 프라이버시 제안 점수를 실제 계산하는 별도 실험입니다. 7차의 단일 고정 모델 프로토콜과 구분하며 기존 1~7차·원고·관측값은 보존합니다.
 
 | 차수 | 동작·현재 결과 | 자료 · 상세 · 직전 비교 |
-| --- | --- | --- |
-| 실제 8차 | 열 강도 각각 100회 → 분류·공격 완료 → 다음 강도. σ0 학습 중·분류 성적과 점수 미측정 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/8%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round8.md) · [직전 비교](docs/revision-diffs/conv1-okng-round8.md) |
+| :---: | :--- | :--- |
+| **실제 8차** | 열 강도 각각 100회 → 분류·공격 완료 → 다음 강도. σ0 학습 중·분류 성적과 점수 미측정 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/8%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round8.md) · [직전 비교](docs/revision-diffs/conv1-okng-round8.md) |
 
 점수는 **gallery-residual-v1**, 알려진 인코더·원본 후보 모음에서의 연구용 잔여 척도입니다.
 
@@ -1279,18 +1339,24 @@ per_class_acc는 혼동 행렬의 해당 행 정답 비율과 대응하므로 �
 <!-- independent-privacy-publication:end -->
 
 
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 새 SCI 준비 구현 · 실제17차
 
 | 실제 차수 | 자료 | 상세 | 비교 | 상태 |
-|---|---|---|---|---|
-| 17차 | [소스](Conv1%20블러%20OK-NG%20실험/17차/) | [다섯 수준](docs/revisions/conv1-okng-round17.md#user-content-reading-level-1) | [공개 파일 비교](docs/revision-diffs/conv1-okng-round17.md) | 자료·코드 준비, GPU 미실행 |
+| :---: | :---: | :---: | :---: | :---: |
+| **17차** | [소스](Conv1%20블러%20OK-NG%20실험/17차/) | [다섯 수준](docs/revisions/conv1-okng-round17.md#user-content-reading-level-1) | [공개 파일 비교](docs/revision-diffs/conv1-okng-round17.md) | 자료·코드 준비, GPU 미실행 |
 
 9~16차의 로컬 이력과 기존12차 실행은 보존합니다. 이번 공개 묶음은17차 SCI 구현이며, 기존 공개8차에 새 번호만 붙인 실험이 아닙니다.
+
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 현재 코드 준비 묶음
 
 | 묶음 | 폴더 | 설명 | 비교 |
-|---|---|---|---|
-| 최종 | [공개 코드 준비본](Conv1%20블러%20OK-NG%20실험/17차/) | [범위·미측정 상태](docs/revisions/conv1-okng-round17.md#user-content-reading-level-5) | [전체 비교](docs/revision-diffs/conv1-okng-round17.md) |
+| :---: | :---: | :---: | :---: |
+| **최종** | [공개 코드 준비본](Conv1%20블러%20OK-NG%20실험/17차/) | [범위·미측정 상태](docs/revisions/conv1-okng-round17.md#user-content-reading-level-5) | [전체 비교](docs/revision-diffs/conv1-okng-round17.md) |
 
-최종은 현재17차의 코드 준비 묶음입니다. 로컬 코드ZIP에는 비공개 운영 자료가 있어 ZIP 자체는 공개하지 않으며, 검토한 소스·예제·집계 설명만 게시합니다. GPU 실험 최종 결과를 뜻하지 않습니다.
+최종은 현재17차의 코드 준비 묶음입니다. 로컬 코드ZIP에는 비공개 운영 자료가 있어 ZIP 자체는 공개하지 않으며, 검토한 소스·예제·집계 설명만 게시합니다.
+
+GPU 실험 최종 결과를 뜻하지 않습니다.

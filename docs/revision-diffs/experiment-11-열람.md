@@ -1,7 +1,10 @@
 # 차수 전체 비교
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
+
 | 부분 | 시작 자료 | 읽기 |
-| --- | --- | --- |
+| ---: | :--- | :---: |
 | 1 / 6 | 블록+블러 엣지/block_blur_resnet50_edge.ipynb | [비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/experiment-11-%EC%97%B4%EB%9E%8C_1b6baed9/%EB%B9%84%EA%B5%90_001.md) |
 | 2 / 6 | 원본자료/블록+블러 엣지/block_blur_resnet50_edge.ipynb | [비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/experiment-11-%EC%97%B4%EB%9E%8C_1b6baed9/%EB%B9%84%EA%B5%90_002.md) |
 | 3 / 6 | 블록+블러 엣지/block_blur_resnet50_edge.ipynb | [비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/experiment-11-%EC%97%B4%EB%9E%8C_1b6baed9/%EB%B9%84%EA%B5%90_003.md) |

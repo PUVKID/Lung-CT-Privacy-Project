@@ -10,15 +10,15 @@
 
 <!-- reading-levels17:start -->
 <details>
-<summary>읽기 수준 선택</summary>
+<summary><strong>읽기 수준 선택</strong></summary>
 
 | 레벨 | 읽는 목적 |
-| --- | --- |
-| [LEVEL 1 - Beginner](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md) | 목적과 입력·출력을 쉬운 말로 이해하기 |
-| [LEVEL 2 - Explorer](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md) | 주요 기능과 전체 처리 흐름 살펴보기 |
-| [LEVEL 3 - Practitioner](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md) | 설정·실행 순서와 결과 확인하기 |
-| [LEVEL 4 - Advanced](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md) | 구현 선택과 조건·한계 비교하기 |
-| [LEVEL 5 - Expert](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md) | 세부 근거와 재현 조건 검토하기 |
+| :---: | :--- |
+| **[LEVEL 1 - Beginner](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md)** | 목적과 입력·출력을 쉬운 말로 이해하기 |
+| **[LEVEL 2 - Explorer](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md)** | 주요 기능과 전체 처리 흐름 살펴보기 |
+| **[LEVEL 3 - Practitioner](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md)** | 설정·실행 순서와 결과 확인하기 |
+| **[LEVEL 4 - Advanced](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md)** | 구현 선택과 조건·한계 비교하기 |
+| **[LEVEL 5 - Expert](../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)** | 세부 근거와 재현 조건 검토하기 |
 
 </details>
 <!-- reading-levels17:end -->
@@ -26,7 +26,7 @@
 입력 블록을 재배열한 뒤 pool1_pool 경계에서 edge와 cloud로 나눈 모델을 학습합니다.
 
 | 주요 구성 | 내용 |
-| --- | --- |
+| :---: | :--- |
 | <a id="layout18-table-1-row-1"></a> 변환 위치 | 입력 블록을 재배열한 뒤 pool1_pool 경계에서 edge와 cloud로 나눈 모델을 학습합니다. |
 | <a id="layout18-table-1-row-2"></a> 모델 연결 | edge와 cloud를 같은 TensorFlow 프로세스에서 연결합니다. |
 | <a id="layout18-table-1-row-3"></a> 분할·증강 | 이 사본은 증강 후 train/test를 나누는 경로입니다. |
@@ -38,17 +38,21 @@
 
 <a id="-이용-순서"></a>
 
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 이용 순서
 
-1. 설정 셀에서 입력·작업·결과 경로와 변환 조건을 확인합니다.
+1.
+
+설정 셀에서 입력·작업·결과 경로와 변환 조건을 확인합니다.
 2. 분할·증강 함수의 호출 순서와 시험 자료가 분리되는 지점을 읽습니다.
 3. GPU·TensorFlow·학습 자료를 준비하고 설치·모니터·학습·출력 셀을 구분해 순서대로 읽습니다.
 4. 기존 결과의 재사용 조건을 확인한 뒤 필요한 조건을 선택합니다.
 5. 조건별 JSON과 혼동 행렬·ROC-AUC·Recall을 같은 분모와 클래스 순서로 비교합니다.
 
 | 차수·단계 | 주요 내용 | 자료 | 직전 비교 |
-| --- | --- | --- | --- |
-| [블록 엣지 · 기본](../docs/revisions/experiment-10.md) | <a id="layout18-table-2-row-1-field-1"></a>입력 블록을 재배열한 뒤 pool1_pool 경계에서 edge와 cloud로 나눈 모델을 학습합니다. | [폴더](.) | [전체 비교](../docs/revision-diffs/experiment-10-%EC%97%B4%EB%9E%8C.md) |
+| :---: | :--- | :---: | :---: |
+| **[블록 엣지 · 기본](../docs/revisions/experiment-10.md)** | <a id="layout18-table-2-row-1-field-1"></a>입력 블록을 재배열한 뒤 pool1_pool 경계에서 edge와 cloud로 나눈 모델을 학습합니다. | [폴더](.) | [전체 비교](../docs/revision-diffs/experiment-10-%EC%97%B4%EB%9E%8C.md) |
 
 
 [프로젝트](../README.md) · [전체 차수](../docs/REVISION_INDEX.md)

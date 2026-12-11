@@ -12,28 +12,30 @@
 읽기 수준 · [LEVEL 1](#user-content-reading-level-1) · [LEVEL 2](#user-content-reading-level-2) · [LEVEL 3](#user-content-reading-level-3) · [LEVEL 4](#user-content-reading-level-4) · [LEVEL 5](#user-content-reading-level-5)
 
 <details open>
-<summary>LEVEL 1 · Beginner — 목적과 동작부터</summary>
+<summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
 
 <a id="reading-level-1"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner
 
 <a id="semantic-lung-legacy-level-1"></a>
 
 | 항목 | 이 차수의 내용 |
-| --- | --- |
-| 목적 | EfficientNetV2-S·MobileNetV2·ResNet50의 서로 다른 학습 셀과 SSIM/MS-SSIM·도표 코드를 모은 자료입니다. |
-| 변경 | 분류·유사도·도표의 추가 연구 코드를 모은 묶음입니다.<br>단독 실험·조합 실험·특징 변환과 각각 연결합니다. |
-| 조건 | **입력 크기**: 코드별 224 또는 512<br>**점수 식**: SSIM과 MS-SSIM 기반 변형을 구분<br>**모델**: 조직영상·CT 모델과 클래스 수를 각 셀에서 확인<br>**실행**: 선택한 입력·가중치·패키지·GPU를 준비 |
-| 동작 | 1.<br>분류 학습·유사도 계산·도표 중 목적을 먼저 정합니다. |
-| 결과 | Train.ipynb에는 정확도나 특징 수의 비율로 만든 security 표현도 있습니다.<br>이 값은 실제 공격 저항성 평가와 다릅니다. |
+| :---: | :--- |
+| **목적** | EfficientNetV2-S·MobileNetV2·ResNet50의 서로 다른 학습 셀과 SSIM/MS-SSIM·도표 코드를 모은 자료입니다. |
+| **변경** | 분류·유사도·도표의 추가 연구 코드를 모은 묶음입니다.<br>단독 실험·조합 실험·특징 변환과 각각 연결합니다. |
+| **조건** | **입력 크기**: 코드별 224 또는 512<br>**점수 식**: SSIM과 MS-SSIM 기반 변형을 구분<br>**모델**: 조직영상·CT 모델과 클래스 수를 각 셀에서 확인<br>**실행**: 선택한 입력·가중치·패키지·GPU를 준비 |
+| **동작** | 1.<br>분류 학습·유사도 계산·도표 중 목적을 먼저 정합니다. |
+| **결과** | Train.ipynb에는 정확도나 특징 수의 비율로 만든 security 표현도 있습니다.<br>이 값은 실제 공격 저항성 평가와 다릅니다. |
 
 ### LEVEL 1 · 초기 조직영상 앱과 추가 학습 코드
 
 **추가 실험 · 학습·유사도·도표 코드 모음**의 범위에서 설명합니다. 먼저 이 자료가 무엇을 바꾸고 무엇을 보여 주는지 살펴봅니다. 아래 조건은 이 문서에 연결된 파일의 내용이며 다른 차수의 결과를 함께 센 값이 아닙니다.
 
 | 항목 | 이 차수의 내용 |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-1-row-1"></a> **목적** | 모델·입력 종류·크기·점수식·변환 위치가 다른 코드를 목적에 맞게 선택해 읽습니다. 모든 셀을 하나의 연속된 학습으로 실행하는 구성은 아닙니다. |
 | <a id="layout18-table-1-row-2"></a> **구현** | **Train.ipynb**: 셀 0은 조직 영상 5 클래스, 셀 1·2는 EfficientNetV2-S의 CT 블록·블러, 셀 3~5는 MobileNetV2와 풀링 비교입니다.<br>**ResNet50 사본**: 단독·조합·edge·Stage1 특징 블러 노트북을 각각 구분합니다.<br>**유사도 코드**: SSIM·PSNR·MS-SSIM과 DSSIM 기반 점수의 여러 버전을 보관합니다.<br>**도표**: 저장된 분류 JSON과 유사도 CSV에서 막대·히트맵·논문 그림을 구성합니다. |
 | <a id="layout18-table-1-row-3"></a> **조건·관측과 해석·한계·자료 연결** | **입력 크기**: 코드별 224 또는 512<br>**점수 식**: SSIM과 MS-SSIM 기반 변형을 구분<br>**모델**: 조직영상·CT 모델과 클래스 수를 각 셀에서 확인<br>**실행**: 선택한 입력·가중치·패키지·GPU를 준비<br>Train.ipynb에는 정확도나 특징 수의 비율로 만든 security 표현도 있습니다. 이 값은 실제 공격 저항성 평가와 다릅니다.<br>첫 학습 셀 끝의 Markdown 백틱과 사본별 문법·설정 차이를 확인해야 합니다. 후속 논문 보고값과 여러 실험 코드를 한 번의 동일 실행으로 합치지 않습니다.<br>**셀 독립성**: 입력 종류·모델·클래스가 달라 모든 셀을 같은 학습으로 연속 실행하지 않습니다.<br>**점수 정의**: 유사도·정확도·특징 수 비율로 만든 값은 서로 다른 지표입니다.<br>**문법**: Train 첫 셀 끝의 백틱과 각 노트북의 구문을 확인합니다.<br>[이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 입력 변환·모델 구성과 원고 보고값은 [공통 프로젝트 안내](../../README.md)에서 해당 자료로 이동합니다. |
@@ -45,28 +47,30 @@
 </details>
 
 <details>
-<summary>LEVEL 2 · Explorer — 구성과 연결 원리</summary>
+<summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
 
 <a id="reading-level-2"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 2 - Explorer
 
 <a id="semantic-lung-legacy-level-2"></a>
 
 | 항목 | 이 차수의 내용 |
-| --- | --- |
-| 목적 | EfficientNetV2-S·MobileNetV2·ResNet50의 서로 다른 학습 셀과 SSIM/MS-SSIM·도표 코드를 모은 자료입니다. |
-| 변경 | 분류·유사도·도표의 추가 연구 코드를 모은 묶음입니다.<br>단독 실험·조합 실험·특징 변환과 각각 연결합니다. |
-| 조건 | **입력 크기**: 코드별 224 또는 512<br>**점수 식**: SSIM과 MS-SSIM 기반 변형을 구분<br>**모델**: 조직영상·CT 모델과 클래스 수를 각 셀에서 확인<br>**실행**: 선택한 입력·가중치·패키지·GPU를 준비 |
-| 동작 | 1.<br>분류 학습·유사도 계산·도표 중 목적을 먼저 정합니다. |
-| 결과 | Train.ipynb에는 정확도나 특징 수의 비율로 만든 security 표현도 있습니다.<br>이 값은 실제 공격 저항성 평가와 다릅니다. |
+| :---: | :--- |
+| **목적** | EfficientNetV2-S·MobileNetV2·ResNet50의 서로 다른 학습 셀과 SSIM/MS-SSIM·도표 코드를 모은 자료입니다. |
+| **변경** | 분류·유사도·도표의 추가 연구 코드를 모은 묶음입니다.<br>단독 실험·조합 실험·특징 변환과 각각 연결합니다. |
+| **조건** | **입력 크기**: 코드별 224 또는 512<br>**점수 식**: SSIM과 MS-SSIM 기반 변형을 구분<br>**모델**: 조직영상·CT 모델과 클래스 수를 각 셀에서 확인<br>**실행**: 선택한 입력·가중치·패키지·GPU를 준비 |
+| **동작** | 1.<br>분류 학습·유사도 계산·도표 중 목적을 먼저 정합니다. |
+| **결과** | Train.ipynb에는 정확도나 특징 수의 비율로 만든 security 표현도 있습니다.<br>이 값은 실제 공격 저항성 평가와 다릅니다. |
 
 ### LEVEL 2 · 초기 조직영상 앱과 추가 학습 코드
 
 **추가 실험 · 학습·유사도·도표 코드 모음**의 범위에서 설명합니다. 입력 → 처리 → 출력의 순서로 읽습니다. 설정을 준비한 것과 실제 실행에서 얻은 결과를 구분하고, 관측값은 같은 입력·설정의 기록과 연결합니다.
 
 | 항목 | 이 차수의 내용 |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-6-row-1"></a> **목적** | 모델·입력 종류·크기·점수식·변환 위치가 다른 코드를 목적에 맞게 선택해 읽습니다. 모든 셀을 하나의 연속된 학습으로 실행하는 구성은 아닙니다. |
 | <a id="layout18-table-6-row-2"></a> **구현** | **Train.ipynb**: 셀 0은 조직 영상 5 클래스, 셀 1·2는 EfficientNetV2-S의 CT 블록·블러, 셀 3~5는 MobileNetV2와 풀링 비교입니다.<br>**ResNet50 사본**: 단독·조합·edge·Stage1 특징 블러 노트북을 각각 구분합니다.<br>**유사도 코드**: SSIM·PSNR·MS-SSIM과 DSSIM 기반 점수의 여러 버전을 보관합니다.<br>**도표**: 저장된 분류 JSON과 유사도 CSV에서 막대·히트맵·논문 그림을 구성합니다. |
 | <a id="layout18-table-6-row-3"></a> **조건·관측과 해석·한계·자료 연결** | **입력 크기**: 코드별 224 또는 512<br>**점수 식**: SSIM과 MS-SSIM 기반 변형을 구분<br>**모델**: 조직영상·CT 모델과 클래스 수를 각 셀에서 확인<br>**실행**: 선택한 입력·가중치·패키지·GPU를 준비<br>Train.ipynb에는 정확도나 특징 수의 비율로 만든 security 표현도 있습니다. 이 값은 실제 공격 저항성 평가와 다릅니다.<br>첫 학습 셀 끝의 Markdown 백틱과 사본별 문법·설정 차이를 확인해야 합니다. 후속 논문 보고값과 여러 실험 코드를 한 번의 동일 실행으로 합치지 않습니다.<br>**셀 독립성**: 입력 종류·모델·클래스가 달라 모든 셀을 같은 학습으로 연속 실행하지 않습니다.<br>**점수 정의**: 유사도·정확도·특징 수 비율로 만든 값은 서로 다른 지표입니다.<br>**문법**: Train 첫 셀 끝의 백틱과 각 노트북의 구문을 확인합니다.<br>[이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 입력 변환·모델 구성과 원고 보고값은 [공통 프로젝트 안내](../../README.md)에서 해당 자료로 이동합니다. |
@@ -78,28 +82,30 @@
 </details>
 
 <details>
-<summary>LEVEL 3 · Practitioner — 준비·실행·결과 확인</summary>
+<summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
 
 <a id="reading-level-3"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 3 - Practitioner
 
 <a id="semantic-lung-legacy-level-3"></a>
 
 | 항목 | 이 차수의 내용 |
-| --- | --- |
-| 목적 | EfficientNetV2-S·MobileNetV2·ResNet50의 서로 다른 학습 셀과 SSIM/MS-SSIM·도표 코드를 모은 자료입니다. |
-| 변경 | 분류·유사도·도표의 추가 연구 코드를 모은 묶음입니다.<br>단독 실험·조합 실험·특징 변환과 각각 연결합니다. |
-| 조건 | **입력 크기**: 코드별 224 또는 512<br>**점수 식**: SSIM과 MS-SSIM 기반 변형을 구분<br>**모델**: 조직영상·CT 모델과 클래스 수를 각 셀에서 확인<br>**실행**: 선택한 입력·가중치·패키지·GPU를 준비 |
-| 동작 | 1.<br>분류 학습·유사도 계산·도표 중 목적을 먼저 정합니다. |
-| 결과 | Train.ipynb에는 정확도나 특징 수의 비율로 만든 security 표현도 있습니다.<br>이 값은 실제 공격 저항성 평가와 다릅니다. |
+| :---: | :--- |
+| **목적** | EfficientNetV2-S·MobileNetV2·ResNet50의 서로 다른 학습 셀과 SSIM/MS-SSIM·도표 코드를 모은 자료입니다. |
+| **변경** | 분류·유사도·도표의 추가 연구 코드를 모은 묶음입니다.<br>단독 실험·조합 실험·특징 변환과 각각 연결합니다. |
+| **조건** | **입력 크기**: 코드별 224 또는 512<br>**점수 식**: SSIM과 MS-SSIM 기반 변형을 구분<br>**모델**: 조직영상·CT 모델과 클래스 수를 각 셀에서 확인<br>**실행**: 선택한 입력·가중치·패키지·GPU를 준비 |
+| **동작** | 1.<br>분류 학습·유사도 계산·도표 중 목적을 먼저 정합니다. |
+| **결과** | Train.ipynb에는 정확도나 특징 수의 비율로 만든 security 표현도 있습니다.<br>이 값은 실제 공격 저항성 평가와 다릅니다. |
 
 ### LEVEL 3 · 초기 조직영상 앱과 추가 학습 코드
 
 **추가 실험 · 학습·유사도·도표 코드 모음**의 범위에서 설명합니다. 실행할 파일을 먼저 고르고 아래 전체 상세의 경로·설정·호출 순서를 확인합니다. 표의 구성과 조건을 해당 파일에 맞춰 읽으며 문서 정리 자체가 새 실행을 뜻하지는 않습니다.
 
 | 항목 | 이 차수의 내용 |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-11-row-1"></a> **목적** | 모델·입력 종류·크기·점수식·변환 위치가 다른 코드를 목적에 맞게 선택해 읽습니다. 모든 셀을 하나의 연속된 학습으로 실행하는 구성은 아닙니다. |
 | <a id="layout18-table-11-row-2"></a> **구현** | **Train.ipynb**: 셀 0은 조직 영상 5 클래스, 셀 1·2는 EfficientNetV2-S의 CT 블록·블러, 셀 3~5는 MobileNetV2와 풀링 비교입니다.<br>**ResNet50 사본**: 단독·조합·edge·Stage1 특징 블러 노트북을 각각 구분합니다.<br>**유사도 코드**: SSIM·PSNR·MS-SSIM과 DSSIM 기반 점수의 여러 버전을 보관합니다.<br>**도표**: 저장된 분류 JSON과 유사도 CSV에서 막대·히트맵·논문 그림을 구성합니다. |
 | <a id="layout18-table-11-row-3"></a> **조건·관측과 해석·한계·자료 연결** | **입력 크기**: 코드별 224 또는 512<br>**점수 식**: SSIM과 MS-SSIM 기반 변형을 구분<br>**모델**: 조직영상·CT 모델과 클래스 수를 각 셀에서 확인<br>**실행**: 선택한 입력·가중치·패키지·GPU를 준비<br>Train.ipynb에는 정확도나 특징 수의 비율로 만든 security 표현도 있습니다. 이 값은 실제 공격 저항성 평가와 다릅니다.<br>첫 학습 셀 끝의 Markdown 백틱과 사본별 문법·설정 차이를 확인해야 합니다. 후속 논문 보고값과 여러 실험 코드를 한 번의 동일 실행으로 합치지 않습니다.<br>**셀 독립성**: 입력 종류·모델·클래스가 달라 모든 셀을 같은 학습으로 연속 실행하지 않습니다.<br>**점수 정의**: 유사도·정확도·특징 수 비율로 만든 값은 서로 다른 지표입니다.<br>**문법**: Train 첫 셀 끝의 백틱과 각 노트북의 구문을 확인합니다.<br>[이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 입력 변환·모델 구성과 원고 보고값은 [공통 프로젝트 안내](../../README.md)에서 해당 자료로 이동합니다. |
@@ -111,28 +117,30 @@
 </details>
 
 <details>
-<summary>LEVEL 4 · Advanced — 구현·설계·실패 처리</summary>
+<summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
 
 <a id="reading-level-4"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 4 - Advanced
 
 <a id="semantic-lung-legacy-level-4"></a>
 
 | 항목 | 이 차수의 내용 |
-| --- | --- |
-| 목적 | EfficientNetV2-S·MobileNetV2·ResNet50의 서로 다른 학습 셀과 SSIM/MS-SSIM·도표 코드를 모은 자료입니다. |
-| 변경 | 분류·유사도·도표의 추가 연구 코드를 모은 묶음입니다.<br>단독 실험·조합 실험·특징 변환과 각각 연결합니다. |
-| 조건 | **입력 크기**: 코드별 224 또는 512<br>**점수 식**: SSIM과 MS-SSIM 기반 변형을 구분<br>**모델**: 조직영상·CT 모델과 클래스 수를 각 셀에서 확인<br>**실행**: 선택한 입력·가중치·패키지·GPU를 준비 |
-| 동작 | 1.<br>분류 학습·유사도 계산·도표 중 목적을 먼저 정합니다. |
-| 결과 | Train.ipynb에는 정확도나 특징 수의 비율로 만든 security 표현도 있습니다.<br>이 값은 실제 공격 저항성 평가와 다릅니다. |
+| :---: | :--- |
+| **목적** | EfficientNetV2-S·MobileNetV2·ResNet50의 서로 다른 학습 셀과 SSIM/MS-SSIM·도표 코드를 모은 자료입니다. |
+| **변경** | 분류·유사도·도표의 추가 연구 코드를 모은 묶음입니다.<br>단독 실험·조합 실험·특징 변환과 각각 연결합니다. |
+| **조건** | **입력 크기**: 코드별 224 또는 512<br>**점수 식**: SSIM과 MS-SSIM 기반 변형을 구분<br>**모델**: 조직영상·CT 모델과 클래스 수를 각 셀에서 확인<br>**실행**: 선택한 입력·가중치·패키지·GPU를 준비 |
+| **동작** | 1.<br>분류 학습·유사도 계산·도표 중 목적을 먼저 정합니다. |
+| **결과** | Train.ipynb에는 정확도나 특징 수의 비율로 만든 security 표현도 있습니다.<br>이 값은 실제 공격 저항성 평가와 다릅니다. |
 
 ### LEVEL 4 · 초기 조직영상 앱과 추가 학습 코드
 
 **추가 실험 · 학습·유사도·도표 코드 모음**의 범위에서 설명합니다. 입력 준비·변환 또는 셀 수정·계산·저장의 경계를 나누어 읽습니다. 각 설정과 출력의 대응은 이 차수 자료를 기준으로 확인하고 다른 차수의 구현은 관련 링크에서 별도로 살펴봅니다.
 
 | 항목 | 이 차수의 내용 |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-16-row-1"></a> **목적** | 모델·입력 종류·크기·점수식·변환 위치가 다른 코드를 목적에 맞게 선택해 읽습니다. 모든 셀을 하나의 연속된 학습으로 실행하는 구성은 아닙니다. |
 | <a id="layout18-table-16-row-2"></a> **구현** | **Train.ipynb**: 셀 0은 조직 영상 5 클래스, 셀 1·2는 EfficientNetV2-S의 CT 블록·블러, 셀 3~5는 MobileNetV2와 풀링 비교입니다.<br>**ResNet50 사본**: 단독·조합·edge·Stage1 특징 블러 노트북을 각각 구분합니다.<br>**유사도 코드**: SSIM·PSNR·MS-SSIM과 DSSIM 기반 점수의 여러 버전을 보관합니다.<br>**도표**: 저장된 분류 JSON과 유사도 CSV에서 막대·히트맵·논문 그림을 구성합니다. |
 | <a id="layout18-table-16-row-3"></a> **조건·관측과 해석·한계·자료 연결** | **입력 크기**: 코드별 224 또는 512<br>**점수 식**: SSIM과 MS-SSIM 기반 변형을 구분<br>**모델**: 조직영상·CT 모델과 클래스 수를 각 셀에서 확인<br>**실행**: 선택한 입력·가중치·패키지·GPU를 준비<br>Train.ipynb에는 정확도나 특징 수의 비율로 만든 security 표현도 있습니다. 이 값은 실제 공격 저항성 평가와 다릅니다.<br>첫 학습 셀 끝의 Markdown 백틱과 사본별 문법·설정 차이를 확인해야 합니다. 후속 논문 보고값과 여러 실험 코드를 한 번의 동일 실행으로 합치지 않습니다.<br>**셀 독립성**: 입력 종류·모델·클래스가 달라 모든 셀을 같은 학습으로 연속 실행하지 않습니다.<br>**점수 정의**: 유사도·정확도·특징 수 비율로 만든 값은 서로 다른 지표입니다.<br>**문법**: Train 첫 셀 끝의 백틱과 각 노트북의 구문을 확인합니다.<br>[이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 입력 변환·모델 구성과 원고 보고값은 [공통 프로젝트 안내](../../README.md)에서 해당 자료로 이동합니다. |
@@ -144,9 +152,11 @@
 </details>
 
 <details>
-<summary>LEVEL 5 · Expert — 근거·프로토콜·한계 검토</summary>
+<summary><strong>LEVEL 5 · Expert — 근거·프로토콜·한계 검토</strong></summary>
 
 <a id="reading-level-5"></a>
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 5 - Expert
 
@@ -157,7 +167,7 @@
 **추가 실험 · 학습·유사도·도표 코드 모음**의 범위에서 설명합니다. 코드에 정의된 동작·설정, 저장된 관측값, 재현에 필요한 입력을 구분합니다. 분모·변환 위치·모델 대응과 알려진 한계를 유지하며 다른 차수나 원고의 결과를 이 자료의 실측으로 합치지 않습니다.
 
 | 항목 | 이 차수의 내용 |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-21-row-1"></a> **목적** | 모델·입력 종류·크기·점수식·변환 위치가 다른 코드를 목적에 맞게 선택해 읽습니다. 모든 셀을 하나의 연속된 학습으로 실행하는 구성은 아닙니다. |
 | <a id="layout18-table-21-row-2"></a> **구현** | **Train.ipynb**: 셀 0은 조직 영상 5 클래스, 셀 1·2는 EfficientNetV2-S의 CT 블록·블러, 셀 3~5는 MobileNetV2와 풀링 비교입니다.<br>**ResNet50 사본**: 단독·조합·edge·Stage1 특징 블러 노트북을 각각 구분합니다.<br>**유사도 코드**: SSIM·PSNR·MS-SSIM과 DSSIM 기반 점수의 여러 버전을 보관합니다.<br>**도표**: 저장된 분류 JSON과 유사도 CSV에서 막대·히트맵·논문 그림을 구성합니다. |
 | <a id="layout18-table-21-row-3"></a> **조건·관측과 해석·한계·자료 연결** | **입력 크기**: 코드별 224 또는 512<br>**점수 식**: SSIM과 MS-SSIM 기반 변형을 구분<br>**모델**: 조직영상·CT 모델과 클래스 수를 각 셀에서 확인<br>**실행**: 선택한 입력·가중치·패키지·GPU를 준비<br>Train.ipynb에는 정확도나 특징 수의 비율로 만든 security 표현도 있습니다. 이 값은 실제 공격 저항성 평가와 다릅니다.<br>첫 학습 셀 끝의 Markdown 백틱과 사본별 문법·설정 차이를 확인해야 합니다. 후속 논문 보고값과 여러 실험 코드를 한 번의 동일 실행으로 합치지 않습니다.<br>**셀 독립성**: 입력 종류·모델·클래스가 달라 모든 셀을 같은 학습으로 연속 실행하지 않습니다.<br>**점수 정의**: 유사도·정확도·특징 수 비율로 만든 값은 서로 다른 지표입니다.<br>**문법**: Train 첫 셀 끝의 백틱과 각 노트북의 구문을 확인합니다.<br>[이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 입력 변환·모델 구성과 원고 보고값은 [공통 프로젝트 안내](../../README.md)에서 해당 자료로 이동합니다. |
@@ -177,18 +187,24 @@ EfficientNetV2-S·MobileNetV2·ResNet50의 **서로 다른** 학습 셀과 SSIM/
 
 <a id="-이-단계에서-하는-일"></a>
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 연구 목적
 
-모델·입력 종류·크기·점수식·변환 위치가 다른 코드를 목적에 맞게 선택해 읽습니다. 모든 셀을 하나의 연속된 학습으로 실행하는 구성은 아닙니다.
+**모델·입력 종류·크기·점수식·변환 위치가 다른 코드를 목적에 맞게 선택해 읽습니다.**
+
+모든 셀을 하나의 연속된 학습으로 실행하는 구성은 아닙니다.
 
 <a name="features"></a>
 
 <a id="-주요-기능과-처리-방식"></a>
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 방법과 구현
 
 | 구성 | 실제 역할 |
-| --- | --- |
+| :---: | :--- |
 | <a id="layout18-table-22-row-1"></a> Train.ipynb | 셀 0은 조직 영상 5 클래스, 셀 1·2는 EfficientNetV2-S의 CT 블록·블러, 셀 3~5는 MobileNetV2와 풀링 비교입니다. |
 | <a id="layout18-table-22-row-2"></a> ResNet50 사본 | 단독·조합·edge·Stage1 특징 블러 노트북을 각각 구분합니다. |
 | <a id="layout18-table-22-row-3"></a> 유사도 코드 | SSIM·PSNR·MS-SSIM과 DSSIM 기반 점수의 여러 버전을 보관합니다. |
@@ -199,22 +215,26 @@ EfficientNetV2-S·MobileNetV2·ResNet50의 **서로 다른** 학습 셀과 SSIM/
 
 <a id="-입력--처리--출력"></a>
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 입력·처리·출력
 
 | 입력 | 처리 | 출력 |
-| --- | --- | --- |
-| 선택한 모델·영상 | 해당 셀의 학습·분류 | 모델별 결과 |
-| 원본·변환 영상 | SSIM·PSNR·MS-SSIM 계산 | 정의가 다른 유사도 지표 |
-| 저장 결과 | 조건 대조와 도표 작성 | 표·그림 |
+| :---: | :--- | :--- |
+| **선택한 모델·영상** | 해당 셀의 학습·분류 | 모델별 결과 |
+| **원본·변환 영상** | SSIM·PSNR·MS-SSIM 계산 | 정의가 다른 유사도 지표 |
+| **저장 결과** | 조건 대조와 도표 작성 | 표·그림 |
 
 <a name="files"></a>
 
 <a id="-파일과-핵심-처리"></a>
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 파일별 역할
 
 | 파일 | 이용 방법 |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-24-row-1"></a> [추가 학습모델과 실험/Train.ipynb](../../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/Train.ipynb) | 설정·함수·실행 셀 |
 | <a id="layout18-table-24-row-2"></a> [추가 학습모델과 실험/privacy_score_ssim_psnr_updated.ipynb](../../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/privacy_score_ssim_psnr_updated.ipynb) | 설정·함수·실행 셀 |
 | <a id="layout18-table-24-row-3"></a> [추가 학습모델과 실험/privacy_score_quantitative_docker_vscode.ipynb](../../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/privacy_score_quantitative_docker_vscode.ipynb) | 설정·함수·실행 셀 |
@@ -225,10 +245,12 @@ EfficientNetV2-S·MobileNetV2·ResNet50의 **서로 다른** 학습 셀과 SSIM/
 
 ### 관련 함수와 셀
 
-관련 함수와 셀을 파일별로 정리했습니다. 실행 전 설정과 호출 순서, 출력 경로를 확인하세요.
+**관련 함수와 셀을 파일별로 정리했습니다.**
+
+실행 전 설정과 호출 순서, 출력 경로를 확인하세요.
 
 | 파일 | 핵심 정의 |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-25-row-1"></a> [추가 학습모델과 실험/Train.ipynb](../../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/Train.ipynb) | 셀 1: `block_scramble` · `generate_block_dataset` · `oversample_dir` · `prepare_split` · `get_paths_labels` · `load_image` · `augment_train` · `cutmix_batch`<br>셀 2: `apply_gaussian_blur` · `generate_blur_dataset` · `oversample_dir` · `prepare_split` · `get_paths_labels` · `load_image` · `augment_train` · `cutmix_batch`<br>셀 3: `oversample_dir` · `style_ax`<br>셀 4: `style_ax` · `oversample_dir`<br>셀 5: `style_ax` · `oversample_dir` |
 | <a id="layout18-table-25-row-2"></a> [추가 학습모델과 실험/privacy_score_ssim_psnr_updated.ipynb](../../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/privacy_score_ssim_psnr_updated.ipynb) | 셀 9: `save_condition_sample`<br>셀 11: `block_scramble` · `apply_gaussian_blur`<br>셀 13: `_is_image_file` · `_is_ignored_path` · `collect_image_files` · `load_original_images`<br>셀 15: `_to_gray` · `_downsample_avg2x2` · `_ssim_l_cs` · `compute_ms_ssim` · `compute_ssim_psnr_msssim` · `privacy_score_from_ms_ssim` · `evaluate_condition`<br>셀 21: `combo_fn`<br>셀 25: `_save` · `_annotate_bars`<br>셀 38: `_combo_transform` |
 | <a id="layout18-table-25-row-3"></a> [추가 학습모델과 실험/privacy_score_quantitative_docker_vscode.ipynb](../../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/privacy_score_quantitative_docker_vscode.ipynb) | 셀 6: `path_exists` · `candidate_train_dirs` · `should_ignore` · `count_images_under`<br>셀 8: `collect_image_table`<br>셀 10: `setup_matplotlib_font` · `load_rgb_image` · `block_scramble` · `apply_gaussian_blur` · `apply_transform`<br>셀 12: `compute_pair_metrics` · `load_image_records` · `iter_records` · `evaluate_condition` · `condition_name` · `format_sigma`<br>셀 18: `save_fig`<br>셀 20: `save_table_png`<br>셀 22: `parse_condition` |
@@ -239,22 +261,28 @@ EfficientNetV2-S·MobileNetV2·ResNet50의 **서로 다른** 학습 셀과 SSIM/
 
 <a id="️-환경과-설정"></a>
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 실행 환경과 설정
 
 | 항목 | 조건·기본값 |
-| --- | --- |
-| 입력 크기 | 코드별 224 또는 512 |
-| 점수 식 | SSIM과 MS-SSIM 기반 변형을 구분 |
-| 모델 | 조직영상·CT 모델과 클래스 수를 각 셀에서 확인 |
-| 실행 | 선택한 입력·가중치·패키지·GPU를 준비 |
+| :---: | :--- |
+| **입력 크기** | 코드별 224 또는 512 |
+| **점수 식** | SSIM과 MS-SSIM 기반 변형을 구분 |
+| **모델** | 조직영상·CT 모델과 클래스 수를 각 셀에서 확인 |
+| **실행** | 선택한 입력·가중치·패키지·GPU를 준비 |
 
 <a name="usage"></a>
 
 <a id="-준비와-사용-순서"></a>
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 실행 순서
 
-1. 분류 학습·유사도 계산·도표 중 목적을 먼저 정합니다.
+1.
+
+분류 학습·유사도 계산·도표 중 목적을 먼저 정합니다.
 2. 선택한 셀의 모델·영상 종류·크기·클래스와 입력 경로를 확인합니다.
 3. 설치·데이터 생성·학습·파일 쓰기 셀을 구분합니다.
 4. 지표식과 캐시·출력 파일을 읽고 같은 조건의 결과만 비교합니다.
@@ -263,9 +291,13 @@ EfficientNetV2-S·MobileNetV2·ResNet50의 **서로 다른** 학습 셀과 SSIM/
 
 <a id="-결과를-읽는-방법"></a>
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 결과와 해석
 
-Train.ipynb에는 정확도나 특징 수의 비율로 만든 security 표현도 있습니다. 이 값은 실제 공격 저항성 평가와 다릅니다.
+**Train.ipynb에는 정확도나 특징 수의 비율로 만든 security 표현도 있습니다.**
+
+이 값은 실제 공격 저항성 평가와 다릅니다.
 
 첫 학습 셀 끝의 Markdown 백틱과 사본별 문법·설정 차이를 확인해야 합니다. 후속 논문 보고값과 여러 실험 코드를 한 번의 동일 실행으로 합치지 않습니다.
 
@@ -273,31 +305,37 @@ Train.ipynb에는 정확도나 특징 수의 비율로 만든 security 표현도
 
 <a id="️-알려진-제약과-확인-지점"></a>
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 제약과 확인 사항
 
 | 상황 | 확인할 내용 |
-| --- | --- |
-| 셀 독립성 | 입력 종류·모델·클래스가 달라 모든 셀을 같은 학습으로 연속 실행하지 않습니다. |
-| 점수 정의 | 유사도·정확도·특징 수 비율로 만든 값은 서로 다른 지표입니다. |
-| 문법 | Train 첫 셀 끝의 백틱과 각 노트북의 구문을 확인합니다. |
+| :---: | :--- |
+| **셀 독립성** | 입력 종류·모델·클래스가 달라 모든 셀을 같은 학습으로 연속 실행하지 않습니다. |
+| **점수 정의** | 유사도·정확도·특징 수 비율로 만든 값은 서로 다른 지표입니다. |
+| **문법** | Train 첫 셀 끝의 백틱과 각 노트북의 구문을 확인합니다. |
 
 <a name="changes"></a>
 
 <a id="-이전-단계와의-변화"></a>
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 직전 단계와 비교
 
-분류·유사도·도표의 추가 연구 코드를 모은 묶음입니다. 단독 실험·조합 실험·특징 변환과 각각 연결합니다.
+**분류·유사도·도표의 추가 연구 코드를 모은 묶음입니다.**
+
+단독 실험·조합 실험·특징 변환과 각각 연결합니다.
 
 [직전 단계 전체 비교·구성](../revision-diffs/experiment-14-%EC%97%B4%EB%9E%8C.md) · [전체 파일 크기·해시](../revision-manifests/experiment-14.json)
 
 <details>
-<summary>이 단계의 파일 기록과 전체 해시</summary>
+<summary><strong>이 단계의 파일 기록과 전체 해시</strong></summary>
 
 아래 내용는 해당 단계가 기록될 당시의 파일 정보입니다. 현재 첨부는 [프로젝트 자료 안내](../PAPERS.md)에서 확인할 수 있습니다.
 
 | 파일 | 종류 | 바이트 | SHA-256 |
-| --- | --- | --- | --- |
+| :--- | :--- | ---: | :--- |
 | <a id="layout18-table-28-row-1"></a> [추가 학습모델과 실험/block_blur_resnet50_edge.ipynb](../../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/block_blur_resnet50_edge.ipynb) | .ipynb | 147769 | `00f076b8f3f842398c3abfbfd3984fca4cb984c619d05a04f4a7affc5c101cbb` |
 | <a id="layout18-table-28-row-2"></a> [추가 학습모델과 실험/block_blur_resnet50_v4_KO.ipynb](../../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/block_blur_resnet50_v4_KO.ipynb) | .ipynb | 136449 | `efdb4bc4e54aef87ca99b2acca4bd36c4f49093351d613ca254c6ddf90de46fc` |
 | <a id="layout18-table-28-row-3"></a> [추가 학습모델과 실험/block_encryption_resnet50_edge_v2.ipynb](../../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/block_encryption_resnet50_edge_v2.ipynb) | .ipynb | 120967 | `487f9f127c9e7c83d6bfa47b9f165858cc7d7f1630fc83cbd1b0be99070cb6e4` |

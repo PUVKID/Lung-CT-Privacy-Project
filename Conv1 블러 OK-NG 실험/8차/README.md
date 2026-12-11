@@ -6,17 +6,22 @@
 
 # 실제 8차·강도별 독립 학습과 프라이버시 제안 점수
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
+
 [LEVEL 1 - Beginner](../../docs/revisions/conv1-okng-round8.md#reading-level-1) · [LEVEL 2 - Explorer](../../docs/revisions/conv1-okng-round8.md#reading-level-2) · [LEVEL 3 - Practitioner](../../docs/revisions/conv1-okng-round8.md#reading-level-3) · [LEVEL 4 - Advanced](../../docs/revisions/conv1-okng-round8.md#reading-level-4) · [LEVEL 5 - Expert](../../docs/revisions/conv1-okng-round8.md#reading-level-5)
 
-열 블러 강도 각각 새 100회 학습 뒤 최저 검증 손실 모델을 선택하고 분류와 원본 후보 공격을 모두 계산한 다음 다음 강도로 진행합니다. **2026-11-20 확인 시점 σ0 학습 중이며 분류 성적과 점수는 미측정**입니다. 기존 7차의 단일 고정 모델 실험과 다릅니다.
+열 블러 강도 각각 새 100회 학습 뒤 최저 검증 손실 모델을 선택하고 분류와 원본 후보 공격을 모두 계산한 다음 다음 강도로 진행합니다. **2026-11-20 확인 시점 σ0 학습 중이며 분류 성적과 점수는 미측정**입니다.
+
+기존 7차의 단일 고정 모델 실험과 다릅니다.
 
 | 자료 | 역할 | 입력 조건 |
-| --- | --- | --- |
-| config.example.json | 공개 설정 형식 | 자신의 dataset/기준 manifest 경로·파일 SHA·recordsSHA·초기 가중치 필요 |
-| src/·run_training.py·안전_학습.py | 학습·선정·분류·공격·감독 | 실제자료를 포함하지 않음 |
-| dashboard.py·web/ | 강도 선택과 실제 원값 조회 | 선택 강도 모델/입력/소스 결합 검증 |
-| tests/ | 합성 단위검사·API·Node VM 회귀 | 실제 CT 공격 성적이나 화면 렌더링 검사가 아님 |
-| 결과/측정상태.json | 실제 미측정 상태 | 합성 대조군 점수를 실제 결과로 채우지 않음 |
+| :--- | :--- | :--- |
+| **config.example.json** | 공개 설정 형식 | 자신의 dataset/기준 manifest 경로·파일 SHA·recordsSHA·초기 가중치 필요 |
+| **src/·run_training.py·안전_학습.py** | 학습·선정·분류·공격·감독 | 실제자료를 포함하지 않음 |
+| **dashboard.py·web/** | 강도 선택과 실제 원값 조회 | 선택 강도 모델/입력/소스 결합 검증 |
+| **tests/** | 합성 단위검사·API·Node VM 회귀 | 실제 CT 공격 성적이나 화면 렌더링 검사가 아님 |
+| **결과/측정상태.json** | 실제 미측정 상태 | 합성 대조군 점수를 실제 결과로 채우지 않음 |
 
 공개 사본의 config.example.json을 config.json으로 복사하고 자신의 입력을 준비해야 합니다.
 
@@ -32,7 +37,9 @@
 
 실제 연구 폴더나 실행 중인 서버를 이 공개 예제로 바꾸지 않습니다.
 
-합성 검사는 별도의 공개 사본에서 다음과 같이 실행합니다. Python·PyTorch·torchvision·NumPy·SciPy·Pillow와 Node.js가 필요하며 호환 환경은 직접 확인해야 합니다. 이 저장소에 의료 자료와 초기 가중치를 포함했다는 뜻은 아닙니다.
+합성 검사는 별도의 공개 사본에서 다음과 같이 실행합니다. Python·PyTorch·torchvision·NumPy·SciPy·Pillow와 Node.js가 필요하며 호환 환경은 직접 확인해야 합니다.
+
+이 저장소에 의료 자료와 초기 가중치를 포함했다는 뜻은 아닙니다.
 
 ```powershell
 Copy-Item -LiteralPath config.example.json -Destination config.json

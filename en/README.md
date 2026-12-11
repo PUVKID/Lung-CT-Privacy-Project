@@ -17,54 +17,69 @@
 <a id="lung-ct-privacy-project"></a>
 
 
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## Added experiment and development records
 
 | Round | Scope | Explanation | Comparison |
-|---|---|---|---|
-| [12차](../Conv1%20블러%20OK-NG%20실험/12차/) | Completed 40-condition run | [Details](docs/lung12.md) | [Compare](../Conv1%20블러%20OK-NG%20실험/12차/docs/차수비교.md) |
-| [13차](../Conv1%20블러%20OK-NG%20실험/13차/) | Audit-method documentation | [Details](docs/lung13.md) | [Compare](../Conv1%20블러%20OK-NG%20실험/13차/docs/차수비교.md) |
-| [16차](../Conv1%20블러%20OK-NG%20실험/16차/) | Read-only dashboard source | [Details](docs/lung16.md) | [Compare](../Conv1%20블러%20OK-NG%20실험/16차/docs/차수비교.md) |
+| :---: | :--- | :---: | :---: |
+| **[12차](../Conv1%20블러%20OK-NG%20실험/12차/)** | Completed 40-condition run | [Details](docs/lung12.md) | [Compare](../Conv1%20블러%20OK-NG%20실험/12차/docs/차수비교.md) |
+| **[13차](../Conv1%20블러%20OK-NG%20실험/13차/)** | Audit-method documentation | [Details](docs/lung13.md) | [Compare](../Conv1%20블러%20OK-NG%20실험/13차/docs/차수비교.md) |
+| **[16차](../Conv1%20블러%20OK-NG%20실험/16차/)** | Read-only dashboard source | [Details](docs/lung16.md) | [Compare](../Conv1%20블러%20OK-NG%20실험/16차/docs/차수비교.md) |
 
-Round 12 reuses image/similarity-lineage data; it is not patient-level clinical validation. Round 13 contains authored audit explanations, not received source code. Round 16 is UI development, not a new learning result.
+Round 12 reuses image/similarity-lineage data; it is not patient-level clinical validation.
+
+Round 13 contains authored audit explanations, not received source code. Round 16 is UI development, not a new learning result.
 
 
 
 Compares the effects of blur/block transformations on lung CT classification and privacy.
 
 <!-- reading-levels17:start -->
+
 | Reading level | Guide contents |
-| --- | --- |
-| [LEVEL 1 - Beginner](docs/levels/level1.md) | Explains unfamiliar terms with concrete examples from input to results |
-| [LEVEL 2 - Explorer](docs/levels/level2.md) | Understand relationships between core concepts and processing flows |
-| [LEVEL 3 - Practitioner](docs/levels/level3.md) | Follow experiment/usage procedures and interpretation of results |
-| [LEVEL 4 - Advanced](docs/levels/level4.md) | Review code structure, settings, design choices, and constraints |
-| [LEVEL 5 - Expert](docs/levels/level5.md) | Compare papers, protocols, denominators, leakage, and unverified scope |
+| :--- | :--- |
+| **[LEVEL 1 - Beginner](docs/levels/level1.md)** | Explains unfamiliar terms with concrete examples from input to results |
+| **[LEVEL 2 - Explorer](docs/levels/level2.md)** | Understand relationships between core concepts and processing flows |
+| **[LEVEL 3 - Practitioner](docs/levels/level3.md)** | Follow experiment/usage procedures and interpretation of results |
+| **[LEVEL 4 - Advanced](docs/levels/level4.md)** | Review code structure, settings, design choices, and constraints |
+| **[LEVEL 5 - Expert](docs/levels/level5.md)** | Compare papers, protocols, denominators, leakage, and unverified scope |
+
 <!-- reading-levels17:end -->
 
 <!-- fixed-model-publication-20261120:start -->
 
 <a id="conv1-실제-실험-17차와-공개-코드의-대응"></a>
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## Correspondence between actual Conv1 experiments 1–7 and public code
 
-Existing public revisions 1–5 and actual experiment numbers are separate numbering systems. Public revision 3 is feature-visualization software for training round 2; public revision 4 repairs the selection screen in local round 3; public revision 5 contains fixed-100-epoch code for actual round 4.
+**Existing public revisions 1–5 and actual experiment numbers are separate numbering systems.**
+
+Public revision 3 is feature-visualization software for training round 2; public revision 4 repairs the selection screen in local round 3; public revision 5 contains fixed-100-epoch code for actual round 4.
 
 Existing numbers/originals are preserved; actual round 5 recovery was added under a separate name.
 
 Actual round 3 means screen repairs for training round 2, not a new training experiment.
 
 | Actual round | Main change | Materials · details · preceding comparison |
-| --- | --- | --- |
-| Actual round 1 | First preliminary experiment with a 35-epoch cap and separation of exact duplicates | [Materials](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/1%EC%B0%A8) · [Details](../docs/revisions/conv1-okng-round1.md) · [Preceding comparison](../docs/revision-diffs/conv1-okng-round1-%EC%97%B4%EB%9E%8C.md) |
-| Actual round 2 | 100-epoch cap, similarity groups, and more precise evaluation | [Materials](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/2%EC%B0%A8) · [Details](../docs/revisions/conv1-okng-round2.md) · [Preceding comparison](../docs/revision-diffs/conv1-okng-round2-%EC%97%B4%EB%9E%8C.md) |
+| :--- | :--- | :--- |
+| **Actual round 1** | First preliminary experiment with a 35-epoch cap and separation of exact duplicates | [Materials](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/1%EC%B0%A8) · [Details](../docs/revisions/conv1-okng-round1.md) · [Preceding comparison](../docs/revision-diffs/conv1-okng-round1-%EC%97%B4%EB%9E%8C.md) |
+| **Actual round 2** | 100-epoch cap, similarity groups, and more precise evaluation | [Materials](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/2%EC%B0%A8) · [Details](../docs/revisions/conv1-okng-round2.md) · [Preceding comparison](../docs/revision-diffs/conv1-okng-round2-%EC%97%B4%EB%9E%8C.md) |
 | Actual round 3 · screen repair for training round 2 | Repairs training round 2 intensity-selection screen; no new training | [Materials](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/4%EC%B0%A8) · [Details](../docs/revisions/conv1-okng-round4.md) · [Preceding comparison](../docs/revision-diffs/conv1-okng-round4-%EC%97%B4%EB%9E%8C.md) |
-| Actual round 4 | 100 training epochs per intensity; comparison of end-of-training models for observation | [Materials](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/5%EC%B0%A8) · [Details](../docs/revisions/conv1-okng-round5.md) · [Preceding comparison](../docs/revision-diffs/conv1-okng-round5-%EC%97%B4%EB%9E%8C.md) |
-| Actual round 5 | Preserves and recovers training state while retaining scientific conditions | [Materials](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/%EC%8B%A4%EC%A0%9C5%EC%B0%A8_%ED%95%99%EC%8A%B5%EB%B3%B5%EA%B5%AC) · [Details](../docs/revisions/conv1-actual-round5-recovery.md) · [Preceding comparison](../docs/revision-diffs/conv1-actual-round5-recovery.md) |
-| Actual round 6 | Diagnoses blur formulas and differences between adaptive training and fixed models | [Materials](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/6%EC%B0%A8) · [Details](../docs/revisions/conv1-okng-round6.md) · [Preceding comparison](../docs/revision-diffs/conv1-okng-round6.md) |
-| Actual round 7 | Fixes one new σ0 model; evaluates ten intensities without additional training | [Materials](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/7%EC%B0%A8) · [Details](../docs/revisions/conv1-okng-round7.md) · [Preceding comparison](../docs/revision-diffs/conv1-okng-round7.md) |
+| **Actual round 4** | 100 training epochs per intensity; comparison of end-of-training models for observation | [Materials](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/5%EC%B0%A8) · [Details](../docs/revisions/conv1-okng-round5.md) · [Preceding comparison](../docs/revision-diffs/conv1-okng-round5-%EC%97%B4%EB%9E%8C.md) |
+| **Actual round 5** | Preserves and recovers training state while retaining scientific conditions | [Materials](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/%EC%8B%A4%EC%A0%9C5%EC%B0%A8_%ED%95%99%EC%8A%B5%EB%B3%B5%EA%B5%AC) · [Details](../docs/revisions/conv1-actual-round5-recovery.md) · [Preceding comparison](../docs/revision-diffs/conv1-actual-round5-recovery.md) |
+| **Actual round 6** | Diagnoses blur formulas and differences between adaptive training and fixed models | [Materials](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/6%EC%B0%A8) · [Details](../docs/revisions/conv1-okng-round6.md) · [Preceding comparison](../docs/revision-diffs/conv1-okng-round6.md) |
+| **Actual round 7** | Fixes one new σ0 model; evaluates ten intensities without additional training | [Materials](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/7%EC%B0%A8) · [Details](../docs/revisions/conv1-okng-round7.md) · [Preceding comparison](../docs/revision-diffs/conv1-okng-round7.md) |
 
 Actual round 6 is exploratory diagnosis using existing round 5 models and **the same 164 test images**.
 
-Actual round 7 is **a separate experiment starting from fresh ImageNet initialization**. At publication on 2026-11-20, training was in progress and final test results were unmeasured. Round 6 figures are not used to fill missing round 7 results.
+Actual round 7 is **a separate experiment starting from fresh ImageNet initialization**.
+
+At publication on 2026-11-20, training was in progress and final test results were unmeasured.
+
+Round 6 figures are not used to fill missing round 7 results.
 
 [This publication's change log](../docs/changes/2026-11-20-%EA%B3%A0%EC%A0%95%EB%AA%A8%EB%8D%B8%EC%8B%A4%ED%97%98%EA%B3%BC%EC%A7%84%EB%8B%A8.md) · [Full public-bundle comparison](../docs/changes/2026-11-20-%EA%B3%A0%EC%A0%95%EB%AA%A8%EB%8D%B8%EC%8B%A4%ED%97%98%EA%B3%BC%EC%A7%84%EB%8B%A8-%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md)
 
@@ -82,11 +97,15 @@ Field: Computer vision › deep-learning image classification › input/feature 
 <a id="-연구-핵심"></a>
 
 <a id="연구-요약"></a>
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## Research overview
 
 <a id="-연구-1--하계-efficientnetv2-s"></a>
 
 <a id="연구-1--하계-efficientnetv2-s"></a>
+
 ### Study 1 · summer EfficientNetV2-S study
 
 Applies blur and block rearrangement separately to 512×512 CT inputs, comparing classification accuracy, ROC-AUC, and confusion matrices.
@@ -96,15 +115,19 @@ The three-page summer manuscript reports accuracy of 92.5% for originals, 53.3% 
 <a id="-연구-2--resnet50와-프라이버시정확도-절충"></a>
 
 <a id="연구-2resnet50와-프라이버시정확도-절충"></a>
+
 ### Study 2 · ResNet50 privacy–accuracy trade-off
 
-Compares classification performance with image-structure dissimilarity. This 19-page follow-up manuscript compares 20 standalone conditions and 100 Block → Blur combinations, computing Privacy Score from input-image MS-SSIM across all 1,097 images.
+**Compares classification performance with image-structure dissimilarity.**
+
+This 19-page follow-up manuscript compares 20 standalone conditions and 100 Block → Blur combinations, computing Privacy Score from input-image MS-SSIM across all 1,097 images.
 
 Reported values for combined Block256 + σ0 are 98.17% accuracy and 49.65 points. The score is not reconstruction-attack success rate; read it alongside evaluation conditions including test pseudo-label use. [Study 2 details](../docs/versions/stage-2.md)
 
 <a id="-후속-코드--모델-분리와-특징맵-블러"></a>
 
 <a id="후속-코드--모델-분리와-특징맵-블러"></a>
+
 ### Follow-up code · model splitting and feature-map blur
 
 Extends an edge/cloud split model retaining input transformations to a Stage 1 experiment blurring **the features themselves** at `pool1_pool`. Models are connected in one process; this is not an actual remote-transmission implementation.
@@ -130,57 +153,66 @@ Code computes feature SSIM/cosine and decoder-reconstruction PSNR/SSIM, but larg
 <a id="-입력처리출력"></a>
 
 <a id="입력처리출력"></a>
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## Input, processing, and output
 
 | Category | Content |
-| --- | --- |
-| Problem | Compares how classification performance and privacy metrics vary with transformation intensity and application location. |
-| Input | CT images and class labels |
-| Processing | EfficientNetV2-S/ResNet50 classification, blur/block transformations, and structural-similarity comparison |
-| Output | Classification metrics, Privacy Scores, and graphs by condition |
+| :---: | :--- |
+| **Problem** | Compares how classification performance and privacy metrics vary with transformation intensity and application location. |
+| **Input** | CT images and class labels |
+| **Processing** | EfficientNetV2-S/ResNet50 classification, blur/block transformations, and structural-similarity comparison |
+| **Output** | Classification metrics, Privacy Scores, and graphs by condition |
 
 <a id="-논문과-최신-자료"></a>
 
 <a id="논문과-최신-자료"></a>
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## Papers and latest materials
 
 | Material | Original file |
-| --- | --- |
-| Study 1 final paper · EfficientNetV2-S | [Writing/publication status](../docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md) |
-| Study 2 final paper · ResNet50 | [Writing/publication status](../docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md) |
-| Final presentation · summer study | [Download PDF](../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C/%ED%95%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%20PPT.pdf) |
-| Final presentation · summer study | [Download PPTX](../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C/%ED%95%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%20PPT.pptx) |
-| Completed script · summer study | [Download PDF](../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C/%ED%95%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%20%EB%B0%9C%ED%91%9C%20%EB%8C%80%EB%B3%B8.pdf) |
-| Completed script · summer study | [Download DOCX](../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C/%ED%95%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%20%EB%B0%9C%ED%91%9C%20%EB%8C%80%EB%B3%B8.docx) |
+| :--- | :--- |
+| **Study 1 final paper · EfficientNetV2-S** | [Writing/publication status](../docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md) |
+| **Study 2 final paper · ResNet50** | [Writing/publication status](../docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md) |
+| **Final presentation · summer study** | [Download PDF](../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C/%ED%95%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%20PPT.pdf) |
+| **Final presentation · summer study** | [Download PPTX](../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C/%ED%95%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%20PPT.pptx) |
+| **Completed script · summer study** | [Download PDF](../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C/%ED%95%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%20%EB%B0%9C%ED%91%9C%20%EB%8C%80%EB%B3%B8.pdf) |
+| **Completed script · summer study** | [Download DOCX](../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C/%ED%95%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%20%EB%B0%9C%ED%91%9C%20%EB%8C%80%EB%B3%B8.docx) |
 
 [Material descriptions](../docs/PAPERS.md) · [Code revisions and change history](../docs/REVISION_INDEX.md)
 
 <a id="️-차수별-프로젝트-안내"></a>
 
 <a id="전체-차수"></a>
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## All revisions
 
 | Revision/stage | Main contents | Materials · preceding comparison |
-| --- | --- | --- |
-| [Study 1 · summer EfficientNetV2-S](../docs/revisions/study-1.md) | <a id="layout18-table-4-row-1-field-1"></a>A three-page summer study comparing classification changes when Gaussian Blur and block rearrangement are separately applied to input CT images in EfficientNetV2-S. | [Folder](../%EB%85%BC%EB%AC%B8)<br>[Full comparison](../docs/revision-diffs/study-1-%EC%97%B4%EB%9E%8C.md) |
-| [Study 2 · ResNet50 follow-up manuscript](../docs/revisions/study-2.md) | <a id="layout18-table-4-row-2-field-1"></a>A 19-page follow-up manuscript comparing 20 standalone Block/Blur conditions and 100 Block → Blur combinations in ResNet50, considering classification accuracy alongside image-similarity-based scores. | [Folder](../%EB%85%BC%EB%AC%B8)<br>[Full comparison](../docs/revision-diffs/study-2-%EC%97%B4%EB%9E%8C.md) |
-| [Revision 1](../docs/revisions/folder-1.md) | <a id="layout18-table-4-row-3-field-1"></a>A code-material revision covering rebuilt, same_settings, and metric_matched block/blur variants alongside notebook-modification helpers. | [Folder](../1%EC%B0%A8)<br>[Full comparison](../docs/revision-diffs/folder-1-%EC%97%B4%EB%9E%8C.md) |
-| [Folder revision 2](../docs/revisions/folder-2.md) | <a id="layout18-table-4-row-4-field-1"></a>A JavaScript helper-tool stage aligning training/monitor outputs in existing Blur/Block notebooks and generating a Block→Blur combination notebook. | [Folder](../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/2%EC%B0%A8)<br>[Full comparison](../docs/revision-diffs/folder-2-%EC%97%B4%EB%9E%8C.md) |
-| [Folder revision 3](../docs/revisions/folder-3.md) | <a id="layout18-table-4-row-5-field-1"></a>A material revision checking the SSIM-to-DSSIM-based Privacy Score calculation and saved results for 3 images/8 conditions.<br>Distinct from the full paper's 1,097-image experiment. | [Folder](../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/3%EC%B0%A8/tables)<br>[Full comparison](../docs/revision-diffs/folder-3-%EC%97%B4%EB%9E%8C.md) |
-| [Folder revision 4](../docs/revisions/folder-4.md) | <a id="layout18-table-4-row-6-field-1"></a>A material revision connecting the ResNet50 follow-up manuscript with input-transformation, similarity, and chart code.<br>The actual code folder is `자료 차수/4차/코드`. | [Folder](../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/4%EC%B0%A8/%EC%BD%94%EB%93%9C)<br>[Full comparison](../docs/revision-diffs/folder-4-%EC%97%B4%EB%9E%8C.md) |
-| [Blur · experiment 2](../docs/revisions/experiment-6.md) | <a id="layout18-table-4-row-7-field-1"></a>A 10-condition experiment applying PIL GaussianBlur to input images. σ0 copies the original array. | [Folder](../%EB%B8%94%EB%9F%AC/2%EC%B0%A8%20%EC%8B%A4%ED%97%98)<br>[Full comparison](../docs/revision-diffs/experiment-6-%EC%97%B4%EB%9E%8C.md) |
-| [Block · experiment 2](../docs/revisions/experiment-7.md) | <a id="layout18-table-4-row-8-field-1"></a>Repositions input blocks using a seeded permutation while preserving pixels within each block.<br>Blocks no smaller than the image copy the original. | [Folder](../%EB%B8%94%EB%A1%9D/2%EC%B0%A8%20%EC%8B%A4%ED%97%98)<br>[Full comparison](../docs/revision-diffs/experiment-7-%EC%97%B4%EB%9E%8C.md) |
-| [Block+Blur · base](../docs/revisions/experiment-8.md) | <a id="layout18-table-4-row-9-field-1"></a>Compares 100 combinations of 10 block sizes and 10 blur intensities.<br>Rearranges input blocks before applying Gaussian Blur. | [Folder](../%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC)<br>[Full comparison](../docs/revision-diffs/experiment-8-%EC%97%B4%EB%9E%8C.md) |
-| [Blur edge · base](../docs/revisions/experiment-9.md) | <a id="layout18-table-4-row-10-field-1"></a>Blurs input images, then connects a model split into edge/cloud at ResNet50's pool1_pool boundary. | [Folder](../%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80)<br>[Full comparison](../docs/revision-diffs/experiment-9-%EC%97%B4%EB%9E%8C.md) |
-| [Block edge · base](../docs/revisions/experiment-10.md) | <a id="layout18-table-4-row-11-field-1"></a>Rearranges input blocks, then trains a model split into edge/cloud at the pool1_pool boundary. | [Folder](../%EB%B8%94%EB%A1%9D%20%EC%97%A3%EC%A7%80)<br>[Full comparison](../docs/revision-diffs/experiment-10-%EC%97%B4%EB%9E%8C.md) |
-| [Block+Blur edge · base](../docs/revisions/experiment-11.md) | <a id="layout18-table-4-row-12-field-1"></a>Connects a split model after 100 input Block → Blur combinations.<br>The transformation location differs from Stage1 experiments inserting FeatureGaussianBlur into boundary features. | [Folder](../%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80)<br>[Full comparison](../docs/revision-diffs/experiment-11-%EC%97%B4%EB%9E%8C.md) |
-| [Blur Stage 1 edge · base](../docs/revisions/experiment-12.md) | <a id="layout18-table-4-row-13-field-1"></a>Applies fixed per-channel Gaussian kernels to ResNet50 pool1_pool features with depthwise_conv2d. | [Folder](../%EB%B8%94%EB%9F%AC%20%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80%201%20%EC%97%A3%EC%A7%80)<br>[Full comparison](../docs/revision-diffs/experiment-12-%EC%97%B4%EB%9E%8C.md) |
-| [Original experiment · base](../docs/revisions/experiment-13.md) | <a id="layout18-table-4-row-14-field-1"></a>The Streamlit screen preprocesses uploaded images to 224×224 and displays Model.h5 predictions for 5 tissue-image labels.<br>The accompanying training notebook uses a 3-class MobileNetV2 configuration and must not be assumed to be the same model. | [Folder](../%EC%9B%90%EB%B3%B8%20%EC%8B%A4%ED%97%98/Lung%20Cancer)<br>[Full comparison](../docs/revision-diffs/experiment-13.diff) |
+| :--- | :--- | :--- |
+| **[Study 1 · summer EfficientNetV2-S](../docs/revisions/study-1.md)** | <a id="layout18-table-4-row-1-field-1"></a>A three-page summer study comparing classification changes when Gaussian Blur and block rearrangement are separately applied to input CT images in EfficientNetV2-S. | [Folder](../%EB%85%BC%EB%AC%B8)<br>[Full comparison](../docs/revision-diffs/study-1-%EC%97%B4%EB%9E%8C.md) |
+| **[Study 2 · ResNet50 follow-up manuscript](../docs/revisions/study-2.md)** | <a id="layout18-table-4-row-2-field-1"></a>A 19-page follow-up manuscript comparing 20 standalone Block/Blur conditions and 100 Block → Blur combinations in ResNet50, considering classification accuracy alongside image-similarity-based scores. | [Folder](../%EB%85%BC%EB%AC%B8)<br>[Full comparison](../docs/revision-diffs/study-2-%EC%97%B4%EB%9E%8C.md) |
+| **[Revision 1](../docs/revisions/folder-1.md)** | <a id="layout18-table-4-row-3-field-1"></a>A code-material revision covering rebuilt, same_settings, and metric_matched block/blur variants alongside notebook-modification helpers. | [Folder](../1%EC%B0%A8)<br>[Full comparison](../docs/revision-diffs/folder-1-%EC%97%B4%EB%9E%8C.md) |
+| **[Folder revision 2](../docs/revisions/folder-2.md)** | <a id="layout18-table-4-row-4-field-1"></a>A JavaScript helper-tool stage aligning training/monitor outputs in existing Blur/Block notebooks and generating a Block→Blur combination notebook. | [Folder](../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/2%EC%B0%A8)<br>[Full comparison](../docs/revision-diffs/folder-2-%EC%97%B4%EB%9E%8C.md) |
+| **[Folder revision 3](../docs/revisions/folder-3.md)** | <a id="layout18-table-4-row-5-field-1"></a>A material revision checking the SSIM-to-DSSIM-based Privacy Score calculation and saved results for 3 images/8 conditions.<br>Distinct from the full paper's 1,097-image experiment. | [Folder](../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/3%EC%B0%A8/tables)<br>[Full comparison](../docs/revision-diffs/folder-3-%EC%97%B4%EB%9E%8C.md) |
+| **[Folder revision 4](../docs/revisions/folder-4.md)** | <a id="layout18-table-4-row-6-field-1"></a>A material revision connecting the ResNet50 follow-up manuscript with input-transformation, similarity, and chart code.<br>The actual code folder is `자료 차수/4차/코드`. | [Folder](../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/4%EC%B0%A8/%EC%BD%94%EB%93%9C)<br>[Full comparison](../docs/revision-diffs/folder-4-%EC%97%B4%EB%9E%8C.md) |
+| **[Blur · experiment 2](../docs/revisions/experiment-6.md)** | <a id="layout18-table-4-row-7-field-1"></a>A 10-condition experiment applying PIL GaussianBlur to input images. σ0 copies the original array. | [Folder](../%EB%B8%94%EB%9F%AC/2%EC%B0%A8%20%EC%8B%A4%ED%97%98)<br>[Full comparison](../docs/revision-diffs/experiment-6-%EC%97%B4%EB%9E%8C.md) |
+| **[Block · experiment 2](../docs/revisions/experiment-7.md)** | <a id="layout18-table-4-row-8-field-1"></a>Repositions input blocks using a seeded permutation while preserving pixels within each block.<br>Blocks no smaller than the image copy the original. | [Folder](../%EB%B8%94%EB%A1%9D/2%EC%B0%A8%20%EC%8B%A4%ED%97%98)<br>[Full comparison](../docs/revision-diffs/experiment-7-%EC%97%B4%EB%9E%8C.md) |
+| **[Block+Blur · base](../docs/revisions/experiment-8.md)** | <a id="layout18-table-4-row-9-field-1"></a>Compares 100 combinations of 10 block sizes and 10 blur intensities.<br>Rearranges input blocks before applying Gaussian Blur. | [Folder](../%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC)<br>[Full comparison](../docs/revision-diffs/experiment-8-%EC%97%B4%EB%9E%8C.md) |
+| **[Blur edge · base](../docs/revisions/experiment-9.md)** | <a id="layout18-table-4-row-10-field-1"></a>Blurs input images, then connects a model split into edge/cloud at ResNet50's pool1_pool boundary. | [Folder](../%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80)<br>[Full comparison](../docs/revision-diffs/experiment-9-%EC%97%B4%EB%9E%8C.md) |
+| **[Block edge · base](../docs/revisions/experiment-10.md)** | <a id="layout18-table-4-row-11-field-1"></a>Rearranges input blocks, then trains a model split into edge/cloud at the pool1_pool boundary. | [Folder](../%EB%B8%94%EB%A1%9D%20%EC%97%A3%EC%A7%80)<br>[Full comparison](../docs/revision-diffs/experiment-10-%EC%97%B4%EB%9E%8C.md) |
+| **[Block+Blur edge · base](../docs/revisions/experiment-11.md)** | <a id="layout18-table-4-row-12-field-1"></a>Connects a split model after 100 input Block → Blur combinations.<br>The transformation location differs from Stage1 experiments inserting FeatureGaussianBlur into boundary features. | [Folder](../%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80)<br>[Full comparison](../docs/revision-diffs/experiment-11-%EC%97%B4%EB%9E%8C.md) |
+| **[Blur Stage 1 edge · base](../docs/revisions/experiment-12.md)** | <a id="layout18-table-4-row-13-field-1"></a>Applies fixed per-channel Gaussian kernels to ResNet50 pool1_pool features with depthwise_conv2d. | [Folder](../%EB%B8%94%EB%9F%AC%20%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80%201%20%EC%97%A3%EC%A7%80)<br>[Full comparison](../docs/revision-diffs/experiment-12-%EC%97%B4%EB%9E%8C.md) |
+| **[Original experiment · base](../docs/revisions/experiment-13.md)** | <a id="layout18-table-4-row-14-field-1"></a>The Streamlit screen preprocesses uploaded images to 224×224 and displays Model.h5 predictions for 5 tissue-image labels.<br>The accompanying training notebook uses a 3-class MobileNetV2 configuration and must not be assumed to be the same model. | [Folder](../%EC%9B%90%EB%B3%B8%20%EC%8B%A4%ED%97%98/Lung%20Cancer)<br>[Full comparison](../docs/revision-diffs/experiment-13.diff) |
 | [Additional training models and experiments · base](../docs/revisions/experiment-14.md) | <a id="layout18-table-4-row-15-field-1"></a>Collects distinct EfficientNetV2-S/MobileNetV2/ResNet50 training cells and SSIM/MS-SSIM/chart code. | [Folder](../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98)<br>[Full comparison](../docs/revision-diffs/experiment-14-%EC%97%B4%EB%9E%8C.md) |
-| [Blur · experiment 1](../docs/revisions/experiment-original-blur.md) | <a id="layout18-table-4-row-16-field-1"></a>Result JSON preserving accuracy, ROC-AUC, per-class Recall, and confusion matrices by input-transformation condition.<br>Saved results can be compared with graph inputs. | [Folder](../%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%9F%AC/1%EC%B0%A8%20%EC%8B%A4%ED%97%98/%EB%B8%94%EB%9F%AC%201/%EB%B8%94%EB%9F%AC%EB%A7%81%20%EA%B2%B0%EA%B3%BC)<br>[Full comparison](../docs/revision-diffs/experiment-original-blur.diff) |
-| [Block · experiment 1](../docs/revisions/experiment-original-block.md) | <a id="layout18-table-4-row-17-field-1"></a>Result JSON preserving accuracy, ROC-AUC, per-class Recall, and confusion matrices by input-transformation condition.<br>Saved results can be compared with graph inputs. | [Folder](../%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%A1%9D/1%EC%B0%A8%20%EC%8B%A4%ED%97%98/%EB%B8%94%EB%A1%9D%201/%EB%B6%88%EB%A1%9D%20%EA%B2%B0%EA%B3%BC)<br>[Full comparison](../docs/revision-diffs/experiment-original-block.diff) |
-| Conv1 blur OK-NG experiment · round 1 | [Folder](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/1%EC%B0%A8) | [Description](../docs/revisions/conv1-okng-round1.md)<br>[Full comparison](../docs/revision-diffs/conv1-okng-round1-%EC%97%B4%EB%9E%8C.md) |
-| Conv1 blur OK-NG experiment · round 2 | [Folder](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/2%EC%B0%A8) | [Description](../docs/revisions/conv1-okng-round2.md)<br>[Full comparison](../docs/revision-diffs/conv1-okng-round2-%EC%97%B4%EB%9E%8C.md) |
+| **[Blur · experiment 1](../docs/revisions/experiment-original-blur.md)** | <a id="layout18-table-4-row-16-field-1"></a>Result JSON preserving accuracy, ROC-AUC, per-class Recall, and confusion matrices by input-transformation condition.<br>Saved results can be compared with graph inputs. | [Folder](../%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%9F%AC/1%EC%B0%A8%20%EC%8B%A4%ED%97%98/%EB%B8%94%EB%9F%AC%201/%EB%B8%94%EB%9F%AC%EB%A7%81%20%EA%B2%B0%EA%B3%BC)<br>[Full comparison](../docs/revision-diffs/experiment-original-blur.diff) |
+| **[Block · experiment 1](../docs/revisions/experiment-original-block.md)** | <a id="layout18-table-4-row-17-field-1"></a>Result JSON preserving accuracy, ROC-AUC, per-class Recall, and confusion matrices by input-transformation condition.<br>Saved results can be compared with graph inputs. | [Folder](../%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%A1%9D/1%EC%B0%A8%20%EC%8B%A4%ED%97%98/%EB%B8%94%EB%A1%9D%201/%EB%B6%88%EB%A1%9D%20%EA%B2%B0%EA%B3%BC)<br>[Full comparison](../docs/revision-diffs/experiment-original-block.diff) |
+| **Conv1 blur OK-NG experiment · round 1** | [Folder](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/1%EC%B0%A8) | [Description](../docs/revisions/conv1-okng-round1.md)<br>[Full comparison](../docs/revision-diffs/conv1-okng-round1-%EC%97%B4%EB%9E%8C.md) |
+| **Conv1 blur OK-NG experiment · round 2** | [Folder](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/2%EC%B0%A8) | [Description](../docs/revisions/conv1-okng-round2.md)<br>[Full comparison](../docs/revision-diffs/conv1-okng-round2-%EC%97%B4%EB%9E%8C.md) |
 | Conv1 blur OK-NG experiment · round 3 (visualization) | [Folder](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/3%EC%B0%A8) | [Description](../docs/revisions/conv1-okng-round3.md)<br>[Full comparison](../docs/revision-diffs/conv1-okng-round3-%EC%97%B4%EB%9E%8C.md) |
 | Conv1 blur OK-NG experiment · round 4 (intensity-specific result selection) | [Folder](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/4%EC%B0%A8) | [Description](../docs/revisions/conv1-okng-round4.md)<br>[Full comparison](../docs/revision-diffs/conv1-okng-round4-%EC%97%B4%EB%9E%8C.md) |
 | Conv1 blur OK-NG experiment · round 5 (actual experiment 4, fixed 100 epochs) | [Folder](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/5%EC%B0%A8) | [Description](../docs/revisions/conv1-okng-round5.md)<br>[Full comparison](../docs/revision-diffs/conv1-okng-round5-%EC%97%B4%EB%9E%8C.md) |
@@ -189,6 +221,9 @@ Code computes feature SSIM/cosine and decoder-reconstruction PSNR/SSIM, but larg
 <a id="-프로젝트-소개"></a>
 
 <a id="연구-방법"></a>
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## Research methods
 
 Blurring or rearranging the global appearance of medical images makes originals harder to recognize, while changing lesion boundaries and textures needed for classification.
@@ -197,17 +232,24 @@ This project investigates how much lung CT classification accuracy remains after
 
 Extends the first EfficientNetV2-S comparison to ResNet50, combinations of both transformations, and structural-similarity-based Privacy Score analysis.
 
-Study 1 includes research for the Korean Association of Computer Education's **58th 2026 Summer Academic Conference**. Study 2 is a manuscript prepared in the **Korean Institute of Information Technology journal format**. Two papers, research code, graph-generation code, and an early classification app are organized by research stage.
+Study 1 includes research for the Korean Association of Computer Education's **58th 2026 Summer Academic Conference**.
+
+Study 2 is a manuscript prepared in the **Korean Institute of Information Technology journal format**.
+
+Two papers, research code, graph-generation code, and an early classification app are organized by research stage.
 
 Performance below consists of **values reported in the manuscripts**. Running notebooks requires data and model weights.
 
 <a id="-연구-단계와-보고-결과"></a>
 
 <a id="연구-단계와-보고-결과"></a>
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## Research stages and reported results
 
 | Category | Study 1: summer study | Study 2: ResNet50 study | Subsequent additional experiments |
-| --- | --- | --- | --- |
+| :--- | :--- | :--- | :--- |
 | <a id="layout18-table-5-row-1"></a> Question | Which transformation, Blur or Block, preserves more classification performance? | Which conditions are favorable when considering accuracy and structural-similarity-based privacy scores together? | How do classification and reconstruction possibilities change when transforming intermediate features instead of input images? |
 | <a id="layout18-table-5-row-2"></a> Model | EfficientNetV2-S | ImageNet-pretrained ResNet50 | ResNet50 split at the `pool1_pool` boundary |
 | <a id="layout18-table-5-row-3"></a> Transformation | Separate comparisons of input-image Blur and Block | 10 Block conditions, 10 Blur conditions, and 100 Block → Blur combinations | Split models using input transformations and Stage 1 feature-map Gaussian Blur |
@@ -220,6 +262,7 @@ Performance below consists of **values reported in the manuscripts**. Running no
 <a id="-연구-1--efficientnetv2-s"></a>
 
 <a id="연구-1--efficientnetv2-s"></a>
+
 ### Study 1 · EfficientNetV2-S
 
 The study described under [writing/publication status](../docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md) classifies 512×512 CT images into Benign, Malignant, and Normal.
@@ -227,11 +270,11 @@ The study described under [writing/publication status](../docs/%EB%85%BC%EB%AC%B
 Separately applies Gaussian Blur and seeded block rearrangement to compare classification performance as morphology changes.
 
 | Manuscript condition | Reported accuracy |
-| --- | --- |
-| Original | 92.5% |
-| Gaussian Blur σ=32 | 53.3% |
-| Block 32×32 | 79.2% |
-| Block 1×1 | 52.9% |
+| :--- | ---: |
+| **Original** | 92.5% |
+| **Gaussian Blur σ=32** | 53.3% |
+| **Block 32×32** | 79.2% |
+| **Block 1×1** | 52.9% |
 
 In this experiment, transformations retaining local information within blocks preserved accuracy better than strong blur.
 
@@ -244,40 +287,48 @@ Generating graphs alone does not mean retraining classification models or reprod
 <a id="-연구-2--resnet50와-정량적-트레이드오프"></a>
 
 <a id="연구-2resnet50와-정량적-트레이드오프"></a>
+
 ### Study 2 · ResNet50 and quantitative trade-offs
 
 The study described under [writing/publication status](../docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md) compares 20 standalone conditions and 100 combinations.
 
-One 100-combination notebook does not execute all 120 conditions. Block transformation repositions blocks with a fixed-seed permutation; combinations then apply PIL GaussianBlur.
+One 100-combination notebook does not execute all 120 conditions.
+
+Block transformation repositions blocks with a fixed-seed permutation; combinations then apply PIL GaussianBlur.
 
 | Manuscript experiment/condition | Accuracy | Privacy Score | Interpretation |
-| --- | --- | --- | --- |
-| Original | 98.17% | Baseline condition | Baseline performance under the paper's evaluation procedure |
-| Combination experiment Block256 + σ0 | 98.17% | 49.65 | Condition presented by the manuscript as a practical trade-off |
-| Combination experiment Block256 + σ16 | 62.39% | 49.70 | Large accuracy loss for a 0.05-point score increase |
-| Combination experiment Block256 + σ32 | 58.72% | 49.85 | Large accuracy loss for a 0.20-point score increase |
-| Standalone Blur σ256 | 51.38% | 34.62 | Strong information-loss condition |
+| :--- | ---: | ---: | :--- |
+| **Original** | 98.17% | Baseline condition | Baseline performance under the paper's evaluation procedure |
+| **Combination experiment Block256 + σ0** | 98.17% | 49.65 | Condition presented by the manuscript as a practical trade-off |
+| **Combination experiment Block256 + σ16** | 62.39% | 49.70 | Large accuracy loss for a 0.05-point score increase |
+| **Combination experiment Block256 + σ32** | 58.72% | 49.85 | Large accuracy loss for a 0.20-point score increase |
+| **Standalone Blur σ256** | 51.38% | 34.62 | Strong information-loss condition |
 
 51.38% is reported for 53 of the 100 combinations. This equals `56/109`, corresponding to 56 Malignant images among 109 test images; the manuscript interprets it as majority-class collapse alongside confusion matrices. It is not a universal lower bound for every condition.
 
-Combined Block512 + σ256 gives 46.8%, differing from 51.38% for separately trained standalone Blur σ256. The standalone Block256 value of 97.25% in section 4.1 and 98.17% for combination σ0 are also not merged as results from the same run.
+Combined Block512 + σ256 gives 46.8%, differing from 51.38% for separately trained standalone Blur σ256.
+
+The standalone Block256 value of 97.25% in section 4.1 and 98.17% for combination σ0 are also not merged as results from the same run.
 
 Privacy Score is `50 × (1 − MS-SSIM)`. The manuscript computes it from five-scale structural similarity of all 1,097 original/transformed images. It is not attack success rate, re-identification probability, cryptographic security, or a differential-privacy guarantee. Actual reconstruction attacks and human perceptual evaluation remain future work.
 
 <a id="-기술과-처리-흐름"></a>
 
 <a id="기술과-처리-흐름"></a>
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## Technologies and processing flow
 
 | Technology | Role and implementation scope |
-| --- | --- |
-| Python·Jupyter | Condition-specific experiments, result organization, and visualization |
-| TensorFlow/Keras | EfficientNetV2-S/ResNet50/MobileNetV2 training and model construction |
-| Pillow·NumPy | Block rearrangement and input-image Gaussian Blur |
-| scikit-learn | Stratified splits, confusion matrices, ROC-AUC, and related metrics |
-| Matplotlib·Seaborn | Learning curves, condition-specific graphs, and heatmaps |
-| SSIM·MS-SSIM·PSNR | Image similarity between originals and transformed/reconstructed outputs |
-| Streamlit | Early five-class tissue-image classification screen |
+| :--- | :--- |
+| **Python·Jupyter** | Condition-specific experiments, result organization, and visualization |
+| **TensorFlow/Keras** | EfficientNetV2-S/ResNet50/MobileNetV2 training and model construction |
+| **Pillow·NumPy** | Block rearrangement and input-image Gaussian Blur |
+| **scikit-learn** | Stratified splits, confusion matrices, ROC-AUC, and related metrics |
+| **Matplotlib·Seaborn** | Learning curves, condition-specific graphs, and heatmaps |
+| **SSIM·MS-SSIM·PSNR** | Image similarity between originals and transformed/reconstructed outputs |
+| **Streamlit** | Early five-class tissue-image classification screen |
 
 ```mermaid
 flowchart TD
@@ -313,6 +364,9 @@ The code is not described as having completed actual network transmission, remot
 <a id="-저장소-구성"></a>
 
 <a id="저장소-구성"></a>
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## Repository structure
 
 Main experiment paths and summer research materials are organized as follows.
@@ -343,7 +397,7 @@ Main experiment paths and summer research materials are organized as follows.
 ```
 
 | Material to read | Purpose |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-9-row-1"></a> [Standalone Block](../%EB%B8%94%EB%A1%9D/2%EC%B0%A8%20%EC%8B%A4%ED%97%98/block_encryption_resnet50_rebuilt_KO.ipynb) · [Standalone Blur](../%EB%B8%94%EB%9F%AC/2%EC%B0%A8%20%EC%8B%A4%ED%97%98/blur_resnet50_rebuilt2_KO.ipynb) · [100 combinations](../%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC/block_blur_resnet50_v4_KO.ipynb) | Training flows for each input transformation |
 | <a id="layout18-table-9-row-2"></a> [Input transformations and model splitting](../%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80/block_blur_resnet50_edge.ipynb) | Constructing and saving edge/cloud components |
 | <a id="layout18-table-9-row-3"></a> [Stage 1 feature-map blur](../%EB%B8%94%EB%9F%AC%20%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80%201%20%EC%97%A3%EC%A7%80/stage1_edge_feature_blur_resnet50.ipynb) | Additional intermediate-feature transformation and reconstruction-attack code |
@@ -357,6 +411,7 @@ Main experiment paths and summer research materials are organized as follows.
 <a id="-초기-앱과-ct-연구의-구분"></a>
 
 <a id="초기-앱과-ct-연구의-구분"></a>
+
 ### Distinguishing the early app from CT research
 
 The [early app](../%EC%9B%90%EB%B3%B8%20%EC%8B%A4%ED%97%98/Lung%20Cancer/main.py) loads `Model.h5` and displays **five tissue-image labels** for 224×224 images: colon adenocarcinoma, normal colon tissue, lung adenocarcinoma, normal lung tissue, and lung squamous-cell carcinoma.
@@ -374,22 +429,33 @@ The first cell of the separate `추가 학습모델과 실험/Train.ipynb` train
 <a id="-데이터평가를-해석하는-방법"></a>
 
 <a id="데이터평가를-해석하는-방법"></a>
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## Interpreting data and evaluation
 
-Study 2's IQ-OTH/NCCD data comprise 1,097 images from 110 people at two hospitals (Benign 120, Malignant 561, Normal 416). Patient counts and image counts are different units.
+**Study 2's IQ-OTH/NCCD data comprise 1,097 images from 110 people at two hospitals (Benign 120, Malignant 561, Normal 416).**
 
-The manuscript describes first holding out 10% of originals per class for 109 test images (12/56/41), augmenting the remainder to 1,000 per class, then applying 7-fold and 20-pass TTA. Study 1's three-page manuscript does not separately describe this detailed sample composition.
+Patient counts and image counts are different units.
+
+The manuscript describes first holding out 10% of originals per class for 109 test images (12/56/41), augmenting the remainder to 1,000 per class, then applying 7-fold and 20-pass TTA.
+
+Study 1's three-page manuscript does not separately describe this detailed sample composition.
 
 1.
 
-Check original-image separation and fold separation independently. Some recent experiments hold out original test data first, but then split augmented training images into folds, so derivatives of the same original may span training/validation folds.
+Check original-image separation and fold separation independently.
+
+Some recent experiments hold out original test data first, but then split augmented training images into folds, so derivatives of the same original may span training/validation folds.
 
 Earlier block experiments and some additional Train cells also split test data after augmentation.
 
 Patient-level separation and duplicate derivatives remain follow-up verification tasks.
 2.
 
-Evaluation uses test pseudo-labels. In several notebooks, if at least 10 test images have prediction confidence of 0.88 or higher, they undergo 15 additional training epochs before the same test is evaluated again.
+Evaluation uses test pseudo-labels.
+
+In several notebooks, if at least 10 test images have prediction confidence of 0.88 or higher, they undergo 15 additional training epochs before the same test is evaluated again.
 
 The additional model joins the ensemble with the 7 fold models.
 
@@ -404,9 +470,13 @@ Variants include ImageNet ResNet50 inputs without `preprocess_input`, nested mod
 4. A generated figure is not necessarily measured data. Some notebooks generate examples when results, histories, or GPU logs are absent. Heatmap scripts plot hard-coded tables. Check original result JSON, training logs, execution conditions, and corresponding weights.
 5. Repeated experiments per condition and external validation are needed. A 7-fold ensemble does not replace multi-seed repetitions per condition or validation on separate institutions/patients. Paper 2 explicitly states that Precision/F1 were not calculated. Human identifiability and attack resistance require evaluation separate from structural dissimilarity.
 
-Stage 1 Privacy Score is a **single-SSIM-based score**, computed after separately normalizing channel-averaged feature maps. Do not compare its numbers directly with paper 2's input-image MS-SSIM scores.
+Stage 1 Privacy Score is a **single-SSIM-based score**, computed after separately normalizing channel-averaged feature maps.
 
-This experiment substitutes the global feature mean at large σ and, by default, reuses σ32 results for σ64/128/256. Some of the ten conditions share the same training results.
+Do not compare its numbers directly with paper 2's input-image MS-SSIM scores.
+
+This experiment substitutes the global feature mean at large σ and, by default, reuses σ32 results for σ64/128/256.
+
+Some of the ten conditions share the same training results.
 
 The additional Train's `100 − accuracy` or feature-count-ratio-based `security` values are likewise not measured attack resistance.
 
@@ -415,6 +485,9 @@ The additional Train's `100 − accuracy` or feature-count-ratio-based `security
 <a id="-실행-조건과-권장-확인-순서"></a>
 
 <a id="실행-조건과-권장-확인-순서"></a>
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## Execution requirements and recommended checks
 
 Paper 2 reports one RTX 4090, TensorFlow, and mixed-precision training.
@@ -425,7 +498,9 @@ First check Python/TensorFlow/Keras/CUDA/driver combinations, APIs such as AdamW
 
 This repository does not guarantee a reproducible environment through a pinned dependency lockfile.
 
-1. Choose the notebook for the research purpose and first read its settings cell and known issues below. Check syntax, imports, and input paths before running all cells.
+1. Choose the notebook for the research purpose and first read its settings cell and known issues below.
+
+Check syntax, imports, and input paths before running all cells.
 2. Prepare authorized data and class folders separately. Original medical images, trained weights, and personal original materials are excluded from this public repository.
 3. Check training `BASE_TRAIN` (defaulting to `/workspace/Train` in several files), condition lists, output roots, and free disk space. Use `BB_OUTPUT_ROOT`, `SB_OUTPUT_ROOT`, and similar variables only when read by the selected notebook.
 4. For summer graph notebooks, prepare `EXPERIMENT_JSON_PATH_1`, `EXPERIMENT_JSON_PATH_2`, and `EXPERIMENT_OUTPUT_DIR`. Training-data paths and graph-input JSON paths are separate inputs.
@@ -440,12 +515,17 @@ python -m jupyter lab "블록+블러/block_blur_resnet50_v4_KO.ipynb"
 <a id="️-알려진-실행-문제와-점검-지점"></a>
 
 <a id="알려진-실행-문제와-점검-지점"></a>
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## Known execution issues and inspection points
 
-Experimental code is preserved in its historical state. Check these issues and input conditions before selecting a notebook to run.
+**Experimental code is preserved in its historical state.**
+
+Check these issues and input conditions before selecting a notebook to run.
 
 | Symptom/risk | Location and checks |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-10-row-1"></a> `unterminated f-string literal` | Static parsing found an error in zero-based cell 20, line 263 within that cell, of `블러 엣지/blur_resnet50_edge_v6.ipynb`.<br>The issue is an actual newline inside a string. |
 | <a id="layout18-table-10-row-2"></a> `Conv2D` name not found | The reconstruction decoders in two Stage 1 feature-map-blur copies use `Conv2D` without the required import/definition.<br>This may block the attack stage in a clean kernel. |
 | <a id="layout18-table-10-row-3"></a> Syntax error in the first additional Train cell | Three Markdown backticks remain at the end of the first code cell in `추가 학습모델과 실험/Train.ipynb`. |
@@ -461,15 +541,22 @@ Experimental code is preserved in its historical state. Check these issues and i
 <a id="-자료와-후속-방향"></a>
 
 <a id="자료와-후속-방향"></a>
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## Materials and follow-up directions
 
 [Research-stage details](../docs/RESEARCH_STAGES.md) separately organize manuscript/code correspondence, manuscript claims, and follow-up experiments.
 
-Existing PDFs and complete original PDF/HWP files, including study 2 contact details/author photographs, are preserved locally. Current paper entries explain writing/publication status and the research; unpublished manuscript bodies and editable originals are not published.
+**Existing PDFs and complete original PDF/HWP files, including study 2 contact details/author photographs, are preserved locally.**
+
+Current paper entries explain writing/publication status and the research; unpublished manuscript bodies and editable originals are not published.
 
 The earlier summer repository points to the integrated location through [Lung CT Study 1 Archive](https://github.com/PUVKID/Lung-CT-Study-1-Archive).
 
-Follow-up verification requires patient-level splits, fold separation by augmentation original, separate comparisons with/without test pseudo-labels, multi-seed repetition per condition, external-institution data validation, and actual reconstruction/re-identification attacks. Including feature-map decoder code does not establish completion of these checks.
+Follow-up verification requires patient-level splits, fold separation by augmentation original, separate comparisons with/without test pseudo-labels, multi-seed repetition per condition, external-institution data validation, and actual reconstruction/re-identification attacks.
+
+Including feature-map decoder code does not establish completion of these checks.
 
 ---
 
@@ -479,16 +566,21 @@ Research records examining structural image changes alongside classification per
 <a id="-현재-첨부-문서"></a>
 
 <a id="최신-문서와-변경-이력"></a>
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## Latest documents and change history
 
-Compares current public materials with the preceding publication. Stage-specific descriptions of earlier manuscripts, presentations, and code appear in the full revision table; unpublished manuscript bodies and editable originals remain local and are not published.
+**Compares current public materials with the preceding publication.**
+
+Stage-specific descriptions of earlier manuscripts, presentations, and code appear in the full revision table; unpublished manuscript bodies and editable originals remain local and are not published.
 
 | Document | Material folder | Details · full comparison with the preceding publication |
-| --- | --- | --- |
-| Study 1 final paper · EfficientNetV2-S | [Folder](../%EB%85%BC%EB%AC%B8) | [Description](../docs/latest/lung-study1-efficientnet.md)<br>[Full comparison](../docs/changes/2026-11-02-%EC%B5%9C%EC%8B%A0%EB%AC%B8%EC%84%9C-%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) |
-| Study 2 final paper · ResNet50 | [Folder](../%EB%85%BC%EB%AC%B8) | [Description](../docs/latest/lung-study2-resnet.md)<br>[Full comparison](../docs/changes/2026-11-02-%EC%B5%9C%EC%8B%A0%EB%AC%B8%EC%84%9C-%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) |
-| Final presentation · summer study | [Folder](../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C) | [Description](../docs/latest/lung-study1-presentation.md)<br>[Full comparison](../docs/changes/2026-11-02-%EC%B5%9C%EC%8B%A0%EB%AC%B8%EC%84%9C-%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) |
-| Completed script · summer study | [Folder](../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C) | [Description](../docs/latest/lung-complete-talk-script.md)<br>[Full comparison](../docs/changes/2026-11-02-%EC%B5%9C%EC%8B%A0%EB%AC%B8%EC%84%9C-%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) |
+| :--- | :---: | :--- |
+| **Study 1 final paper · EfficientNetV2-S** | [Folder](../%EB%85%BC%EB%AC%B8) | [Description](../docs/latest/lung-study1-efficientnet.md)<br>[Full comparison](../docs/changes/2026-11-02-%EC%B5%9C%EC%8B%A0%EB%AC%B8%EC%84%9C-%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) |
+| **Study 2 final paper · ResNet50** | [Folder](../%EB%85%BC%EB%AC%B8) | [Description](../docs/latest/lung-study2-resnet.md)<br>[Full comparison](../docs/changes/2026-11-02-%EC%B5%9C%EC%8B%A0%EB%AC%B8%EC%84%9C-%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) |
+| **Final presentation · summer study** | [Folder](../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C) | [Description](../docs/latest/lung-study1-presentation.md)<br>[Full comparison](../docs/changes/2026-11-02-%EC%B5%9C%EC%8B%A0%EB%AC%B8%EC%84%9C-%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) |
+| **Completed script · summer study** | [Folder](../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C) | [Description](../docs/latest/lung-complete-talk-script.md)<br>[Full comparison](../docs/changes/2026-11-02-%EC%B5%9C%EC%8B%A0%EB%AC%B8%EC%84%9C-%EC%A0%84%EC%B2%B4%EB%B9%84%EA%B5%90.md) |
 
 [Latest document-structure changes](../docs/changes/2026-11-02-%EC%B5%9C%EC%8B%A0%EB%AC%B8%EC%84%9C.md)
 
@@ -497,6 +589,9 @@ Compares current public materials with the preceding publication. Stage-specific
 <a id="-연구구현의-세부-흐름"></a>
 
 <a id="차수별-방법과-조건"></a>
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## Methods and conditions by revision
 
 Organizes revision-specific inputs, processing methods, execution conditions, and results.
@@ -504,37 +599,39 @@ Organizes revision-specific inputs, processing methods, execution conditions, an
 <a id="-연구-1--efficientnetv2-s와-입력-비식별화"></a>
 
 <details>
-<summary>Study 1 · EfficientNetV2-S and input de-identification</summary>
+<summary><strong>Study 1 · EfficientNetV2-S and input de-identification</strong></summary>
 
 <a id="연구-1efficientnetv2-s와-입력-비식별화"></a>
 
 A three-page summer study comparing classification changes when Gaussian Blur and block rearrangement are separately applied to input CT images in EfficientNetV2-S.
 
 | Component | Processing |
-| --- | --- |
-| Blur comparison | Compares input blur at σ0/1/2/4/8/16/32/64/128/256. |
-| Block comparison | Compares inputs rearranged with 10 block sizes from 512 down to 1. |
-| Reading metrics | Considers accuracy, ROC-AUC, per-class Recall, and confusion matrices together. |
-| Presentation links | Connects the completed 19-slide presentation, complete 9-page script, and graph notebook as explanatory materials for the same study. |
+| :--- | :--- |
+| **Blur comparison** | Compares input blur at σ0/1/2/4/8/16/32/64/128/256. |
+| **Block comparison** | Compares inputs rearranged with 10 block sizes from 512 down to 1. |
+| **Reading metrics** | Considers accuracy, ROC-AUC, per-class Recall, and confusion matrices together. |
+| **Presentation links** | Connects the completed 19-slide presentation, complete 9-page script, and graph notebook as explanatory materials for the same study. |
 
 | Input/execution conditions | Content |
-| --- | --- |
-| Manuscript | Final three-page summer PDF/HWP |
-| Input | 512×512 CT three-class classification |
-| Conditions | Separate comparisons of 10 Blur and 10 Block conditions |
-| Result materials | Condition-specific JSON, graph notebook, presentation/script |
+| :--- | :--- |
+| **Manuscript** | Final three-page summer PDF/HWP |
+| **Input** | 512×512 CT three-class classification |
+| **Conditions** | Separate comparisons of 10 Blur and 10 Block conditions |
+| **Result materials** | Condition-specific JSON, graph notebook, presentation/script |
 
 The manuscript reports original 92.5%, Blurσ32 53.3%, Block32 79.2%, and Block1 52.9%, among other values.
 
 These are summer-study reported values and are not replaced by follow-up-study numbers.
 
-Saved Block512 accuracy 0.929166… and Blur σ0 accuracy 0.925 are baselines from different runs. Do not merge them because both represent original conditions; distinguish runs and metrics.
+Saved Block512 accuracy 0.929166… and Blur σ0 accuracy 0.925 are baselines from different runs.
+
+Do not merge them because both represent original conditions; distinguish runs and metrics.
 
 | Constraint | What to check |
-| --- | --- |
-| Conditions across studies | Do not retroactively apply study 2's 1,097-image/ResNet50 settings to this summer study. |
-| Privacy interpretation | Analysis concerns input transformations' classification utility, distinct from proving resistance to actual privacy attacks. |
-| Material scope | Original medical images and patient records are excluded. |
+| :--- | :--- |
+| **Conditions across studies** | Do not retroactively apply study 2's 1,097-image/ResNet50 settings to this summer study. |
+| **Privacy interpretation** | Analysis concerns input transformations' classification utility, distinct from proving resistance to actual privacy attacks. |
+| **Material scope** | Original medical images and patient records are excluded. |
 
 [File structure, core definitions, and usage order](../docs/revisions/study-1.md) · [Full comparison for this stage](../docs/revision-diffs/study-1-%EC%97%B4%EB%9E%8C.md)
 
@@ -543,25 +640,25 @@ Saved Block512 accuracy 0.929166… and Blur σ0 accuracy 0.925 are baselines fr
 </details>
 
 <details>
-<summary>Study 2 · ResNet50 privacy–accuracy trade-off</summary>
+<summary><strong>Study 2 · ResNet50 privacy–accuracy trade-off</strong></summary>
 
 <a id="연구-2resnet50의-프라이버시정확도-절충"></a>
 
 A 19-page follow-up manuscript comparing 20 standalone Block/Blur conditions and 100 Block → Blur combinations in ResNet50, considering classification accuracy and image-similarity-based scores together.
 
 | Component | Processing |
-| --- | --- |
-| Standalone/combined | Compares 10 block sizes, 10 blur intensities, and 100 Block → Blur combinations. |
-| Classification evaluation | Examines accuracy, macro OvR ROC-AUC, per-class Recall, and confusion matrices. |
-| Image similarity | Organizes MS-SSIM and Privacy Score for 1,097 input images. |
-| Trade-off analysis | Reads Pareto results selecting conditions on two axes: accuracy and structural change. |
+| :--- | :--- |
+| **Standalone/combined** | Compares 10 block sizes, 10 blur intensities, and 100 Block → Blur combinations. |
+| **Classification evaluation** | Examines accuracy, macro OvR ROC-AUC, per-class Recall, and confusion matrices. |
+| **Image similarity** | Organizes MS-SSIM and Privacy Score for 1,097 input images. |
+| **Trade-off analysis** | Reads Pareto results selecting conditions on two axes: accuracy and structural change. |
 
 | Input/execution conditions | Content |
-| --- | --- |
-| Manuscript | Final 19-page PDF/HWP |
-| Conditions | 20 standalone conditions/100 combinations |
-| Similarity inputs | All 1,097 images in the manuscript |
-| Score formula | Privacy Score=((1−MS-SSIM)/2)×100 |
+| :--- | :--- |
+| **Manuscript** | Final 19-page PDF/HWP |
+| **Conditions** | 20 standalone conditions/100 combinations |
+| **Similarity inputs** | All 1,097 images in the manuscript |
+| **Score formula** | Privacy Score=((1−MS-SSIM)/2)×100 |
 
 The manuscript reports original accuracy 98.17% and Block256 + σ0 accuracy 98.17%/Privacy Score 49.65, among other values.
 
@@ -570,10 +667,10 @@ A model change alone does not establish the cause of differences from study 1.
 Privacy Score is a relative metric derived from structural differences between original/transformed images, distinct from directly measured reconstruction attacks, identity re-identification, or cryptographic security.
 
 | Constraint | What to check |
-| --- | --- |
-| Score definition | Distinguish small SSIM-based checking materials from the final MS-SSIM score formula. |
-| Reference images | Original medical images must be prepared separately and are not included in public attachments. |
-| Follow-up code | Do not mix pool1_pool feature-blur/reconstruction code with manuscript input-transformation results. |
+| :--- | :--- |
+| **Score definition** | Distinguish small SSIM-based checking materials from the final MS-SSIM score formula. |
+| **Reference images** | Original medical images must be prepared separately and are not included in public attachments. |
+| **Follow-up code** | Do not mix pool1_pool feature-blur/reconstruction code with manuscript input-transformation results. |
 
 [File structure, core definitions, and usage order](../docs/revisions/study-2.md) · [Full comparison for this stage](../docs/revision-diffs/study-2-%EC%97%B4%EB%9E%8C.md)
 
@@ -582,14 +679,14 @@ Privacy Score is a relative metric derived from structural differences between o
 </details>
 
 <details>
-<summary>Material revision 1 · settings in ResNet50 comparison notebooks</summary>
+<summary><strong>Material revision 1 · settings in ResNet50 comparison notebooks</strong></summary>
 
 <a id="자료-1차resnet50-비교-노트북의-설정-정리"></a>
 
 A code-material revision covering rebuilt, same_settings, and metric_matched block/blur variants alongside notebook-modification helpers.
 
 | Component | Processing |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-18-row-1"></a> Six notebooks | Preserves block and blur separately in rebuilt, same_settings, and metric_matched variants. |
 | <a id="layout18-table-18-row-2"></a> Intensity matching | metric_matched blur includes a function calibrating sigma to match average SSIM/PSNR from block transformations. |
 | <a id="layout18-table-18-row-3"></a> Training settings | Check settings cells because variants differ in batch4/8, stage-specific epochs, and SWA start values. |
@@ -597,21 +694,23 @@ A code-material revision covering rebuilt, same_settings, and metric_matched blo
 
 
 | Input/execution conditions | Content |
-| --- | --- |
-| Input size | 512 |
-| Transformation | Blocks 512–1 and condition-specific blur sigma |
-| Comparison purpose | Distinguish same_settings from metric_matched |
-| Modification tools | Python and Node.js, with actual notebook paths |
+| :--- | :--- |
+| **Input size** | 512 |
+| **Transformation** | Blocks 512–1 and condition-specific blur sigma |
+| **Comparison purpose** | Distinguish same_settings from metric_matched |
+| **Modification tools** | Python and Node.js, with actual notebook paths |
 
 Notebook variants organize experimental conditions in code. Changed settings do not mean new performance results have already been obtained.
 
-Calibrating image similarity does not guarantee equivalent classification performance or privacy. Check the relationship between calibration and test data too.
+Calibrating image similarity does not guarantee equivalent classification performance or privacy.
+
+Check the relationship between calibration and test data too.
 
 | Constraint | What to check |
-| --- | --- |
-| Names and roles | rebuilt, same_settings, and metric_matched do not mean the same execution. |
-| File writing | Helpers can overwrite specified notebooks; prepare copies and paths. |
-| Evaluation criteria | Distinguish similarity matching from independent classification testing. |
+| :--- | :--- |
+| **Names and roles** | rebuilt, same_settings, and metric_matched do not mean the same execution. |
+| **File writing** | Helpers can overwrite specified notebooks; prepare copies and paths. |
+| **Evaluation criteria** | Distinguish similarity matching from independent classification testing. |
 
 [File structure, core definitions, and usage order](../docs/revisions/folder-1.md) · [Full comparison for this stage](../docs/revision-diffs/folder-1-%EC%97%B4%EB%9E%8C.md)
 
@@ -620,14 +719,14 @@ Calibrating image similarity does not guarantee equivalent classification perfor
 </details>
 
 <details>
-<summary>Material revision 2 · aligning experiment methods and generating combination notebooks</summary>
+<summary><strong>Material revision 2 · aligning experiment methods and generating combination notebooks</strong></summary>
 
 <a id="자료-2차실험-방식-정렬과-조합-노트북-생성"></a>
 
 A JavaScript helper-tool stage aligning training/monitor outputs in existing Blur/Block notebooks and generating a Block→Blur combination notebook.
 
 | Component | Processing |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-21-row-1"></a> Method alignment | align_experiment_methods.mjs retains the Blur design while aligning GPU-monitor fields and graph compatibility handling. |
 | <a id="layout18-table-21-row-2"></a> Combination generation | build_block_blur_notebook.mjs configures settings/functions for 100 Block → Blur combinations based on the Blur notebook. |
 | <a id="layout18-table-21-row-3"></a> Input checks | replaceOrThrow stops when the target string is absent. |
@@ -635,21 +734,21 @@ A JavaScript helper-tool stage aligning training/monitor outputs in existing Blu
 
 
 | Input/execution conditions | Content |
-| --- | --- |
-| Runtime | Node.js |
-| Input | Original/archived notebooks specified in the scripts |
-| Output | Modified/generated ipynb |
-| Caution | First check input paths, cell numbers, and replacement strings |
+| :---: | :--- |
+| **Runtime** | Node.js |
+| **Input** | Original/archived notebooks specified in the scripts |
+| **Output** | Modified/generated ipynb |
+| **Caution** | First check input paths, cell numbers, and replacement strings |
 
 Tool execution changes notebook code; it does not mean completed training or new performance evaluation.
 
 Distinguish shared monitor-field/graph compatibility, transformation order, and original-restoration scope.
 
 | Constraint | What to check |
-| --- | --- |
-| Paths | Check tool-specified paths and execution locations. |
-| Changing originals | Notebooks are rewritten directly, so distinguish originals from working copies. |
-| Exact replacement | If expected cells belong to another version, check pre-replacement conditions first. |
+| :--- | :--- |
+| **Paths** | Check tool-specified paths and execution locations. |
+| **Changing originals** | Notebooks are rewritten directly, so distinguish originals from working copies. |
+| **Exact replacement** | If expected cells belong to another version, check pre-replacement conditions first. |
 
 [File structure, core definitions, and usage order](../docs/revisions/folder-2.md) · [Full comparison for this stage](../docs/revision-diffs/folder-2-%EC%97%B4%EB%9E%8C.md)
 
@@ -658,14 +757,14 @@ Distinguish shared monitor-field/graph compatibility, transformation order, and 
 </details>
 
 <details>
-<summary>Material revision 3 · small-scale Privacy Score calculation checks</summary>
+<summary><strong>Material revision 3 · small-scale Privacy Score calculation checks</strong></summary>
 
 <a id="자료-3차privacy-score의-소규모-계산-확인"></a>
 
 A material revision checking the SSIM-to-DSSIM-based Privacy Score calculation and saved results for 3 images/8 conditions, distinct from the full paper's 1,097-image experiment.
 
 | Component | Processing |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-24-row-1"></a> Score formula | Uses Privacy Score = ((1 − SSIM)/2)×100; PSNR is saved separately as a reference value. |
 | <a id="layout18-table-24-row-2"></a> Small condition set | Uses blocks 512/32, blur σ0/2, and four combinations. |
 | <a id="layout18-table-24-row-3"></a> Aggregation | Provides 4 CSVs: long, method summaries, combination pivot, and best_conditions. |
@@ -673,21 +772,23 @@ A material revision checking the SSIM-to-DSSIM-based Privacy Score calculation a
 
 
 | Input/execution conditions | Content |
-| --- | --- |
-| Input count | 3 images per condition |
-| Condition count | 2 block conditions, 2 blur conditions, 4 combinations |
-| Size/seed | 512·42 |
-| Metrics | SSIM, PSNR, and DSSIM-based score |
+| :--- | :--- |
+| **Input count** | 3 images per condition |
+| **Condition count** | 2 block conditions, 2 blur conditions, 4 combinations |
+| **Size/seed** | 512·42 |
+| **Metrics** | SSIM, PSNR, and DSSIM-based score |
 
-The saved table gives the same score, 35.3667978…, for Block32 and B32 + σ0; identity conditions score 0. These are calculation checks on 3 input images.
+The saved table gives the same score, 35.3667978…, for Block32 and B32 + σ0; identity conditions score 0.
+
+These are calculation checks on 3 input images.
 
 These small-scale materials check calculation paths; they do not replace clinical/attack-resistance evaluation or full 1,097-image paper results.
 
 | Constraint | What to check |
-| --- | --- |
-| Sample | Do not generalize 3-image results to the full paper. |
-| Score formula | These materials use SSIM, distinct from the final MS-SSIM-based score. |
-| Original images | Original medical/comparison images themselves are excluded. |
+| :--- | :--- |
+| **Sample** | Do not generalize 3-image results to the full paper. |
+| **Score formula** | These materials use SSIM, distinct from the final MS-SSIM-based score. |
+| **Original images** | Original medical/comparison images themselves are excluded. |
 
 [File structure, core definitions, and usage order](../docs/revisions/folder-3.md) · [Full comparison for this stage](../docs/revision-diffs/folder-3-%EC%97%B4%EB%9E%8C.md)
 
@@ -696,14 +797,14 @@ These small-scale materials check calculation paths; they do not replace clinica
 </details>
 
 <details>
-<summary>Material revision 4 · follow-up manuscript and metric/chart code</summary>
+<summary><strong>Material revision 4 · follow-up manuscript and metric/chart code</strong></summary>
 
 <a id="자료-4차후속-원고와-지표도표-코드"></a>
 
 A material revision connecting the ResNet50 follow-up manuscript with input-transformation, similarity, and chart code. The actual code folder is `자료 차수/4차/코드`.
 
 | Component | Processing |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-27-row-1"></a> Training code | Blur, Block, and combination notebooks configure condition-specific inputs and ResNet50 evaluation. |
 | <a id="layout18-table-27-row-2"></a> Metric calculations | privacy_score_ssim_psnr_updated computes MS-SSIM and the score formula. |
 | <a id="layout18-table-27-row-3"></a> Figure code | heatmaps_windows, paper_figures_resnet50, plot_privacy_metrics_split, and related tools compose tables/figures. |
@@ -711,21 +812,21 @@ A material revision connecting the ResNet50 follow-up manuscript with input-tran
 
 
 | Input/execution conditions | Content |
-| --- | --- |
-| Code location | `자료 차수/4차/코드` |
-| Manuscript | Study 2 final 19-page manuscript |
-| Input | Original medical images/weights prepared separately |
-| Empty file | pareto_scatter.ipynb is 0 bytes |
+| :--- | :--- |
+| **Code location** | `자료 차수/4차/코드` |
+| **Manuscript** | Study 2 final 19-page manuscript |
+| **Input** | Original medical images/weights prepared separately |
+| **Empty file** | pareto_scatter.ipynb is 0 bytes |
 
 Materials for comparing manuscript reports with code settings/saved results. Do not infer new experimental results from chart filenames alone.
 
 The 0-byte pareto_scatter.ipynb is an empty original file. Check corresponding nonempty notebooks for actual scatter plots/metric calculations.
 
 | Constraint | What to check |
-| --- | --- |
-| Empty notebook | A 0-byte file contains no executable analysis. |
-| Material scope | Personal execution records and original medical images are excluded. |
-| Numbering distinction | Material revision 4 denotes a code/material archive category, not a fourth research paper. |
+| :--- | :--- |
+| **Empty notebook** | A 0-byte file contains no executable analysis. |
+| **Material scope** | Personal execution records and original medical images are excluded. |
+| **Numbering distinction** | Material revision 4 denotes a code/material archive category, not a fourth research paper. |
 
 [File structure, core definitions, and usage order](../docs/revisions/folder-4.md) · [Full comparison for this stage](../docs/revision-diffs/folder-4-%EC%97%B4%EB%9E%8C.md)
 
@@ -734,14 +835,14 @@ The 0-byte pareto_scatter.ipynb is an empty original file. Check corresponding n
 </details>
 
 <details>
-<summary>Blur experiment 2 · input images and ResNet50</summary>
+<summary><strong>Blur experiment 2 · input images and ResNet50</strong></summary>
 
 <a id="블러-2차입력-영상과-resnet50"></a>
 
 A 10-condition experiment applying PIL GaussianBlur to input images. σ0 copies the original array.
 
 | Component | Processing |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-30-row-1"></a> Transformation location | A 10-condition experiment applying PIL GaussianBlur to input images. σ0 copies the original array. |
 | <a id="layout18-table-30-row-2"></a> Model connection | Uses a standard ResNet50 classifier. |
 | <a id="layout18-table-30-row-3"></a> Splitting/augmentation | Splits original train/test first, then augments the training side. |
@@ -752,27 +853,27 @@ A 10-condition experiment applying PIL GaussianBlur to input images. σ0 copies 
 
 
 | Input/execution conditions | Content |
-| --- | --- |
-| Image/batch | 512×512·batch8 |
-| Reproducibility settings | seed42, 7 folds, test ratio 0.10 |
-| Training settings | Stage-specific epochs in the settings cell, SWA starting at 40, TTA20 |
-| Input | Separate CT data and class folders |
-| Transformation conditions | 10 input conditions |
-| Maximum epochs | EPOCHS_S1=80·EPOCHS_S2=200 |
-| Training augmentation | Brightness up to 0.25×255, contrast 0.75–1.25, Gaussian-noise standard deviation 5 |
-| TTA augmentation | Horizontal flip, brightness up to 0.15×255, contrast 0.85–1.15 |
-| fold | StratifiedKFold, shuffle, seed42, class weights |
-| Loss | focal_loss: gamma2, training label smoothing0.02 |
-| Optimization | AdamW, weight decay1e-4, learning rate 1e-3→1e-4 |
-| Subsequent retraining | Learning rate 3e-5, label smoothing0.05 |
-| Stopping/checkpoints | val_loss early stopping, best weights, overfitting control, and SWA/TTA paths |
+| :--- | :--- |
+| **Image/batch** | 512×512·batch8 |
+| **Reproducibility settings** | seed42, 7 folds, test ratio 0.10 |
+| **Training settings** | Stage-specific epochs in the settings cell, SWA starting at 40, TTA20 |
+| **Input** | Separate CT data and class folders |
+| **Transformation conditions** | 10 input conditions |
+| **Maximum epochs** | EPOCHS_S1=80·EPOCHS_S2=200 |
+| **Training augmentation** | Brightness up to 0.25×255, contrast 0.75–1.25, Gaussian-noise standard deviation 5 |
+| **TTA augmentation** | Horizontal flip, brightness up to 0.15×255, contrast 0.85–1.15 |
+| **fold** | StratifiedKFold, shuffle, seed42, class weights |
+| **Loss** | focal_loss: gamma2, training label smoothing0.02 |
+| **Optimization** | AdamW, weight decay1e-4, learning rate 1e-3→1e-4 |
+| **Subsequent retraining** | Learning rate 3e-5, label smoothing0.05 |
+| **Stopping/checkpoints** | val_loss early stopping, best weights, overfitting control, and SWA/TTA paths |
 
 Reads classification results across input σ0–256.
 
 Distinguish manuscript reports from this code's saved condition-specific results. Check that transformation location, splits, seeds, and actual result files correspond.
 
 | Constraint | What to check |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-32-row-1"></a> Meaning of transformations | Block rearrangement/blur intensity alone does not guarantee patient re-identification resistance or cryptographic security. |
 | <a id="layout18-table-32-row-2"></a> Result reuse | Condition-specific data, weights, and results are created or reused; distinguish input/output folders and existing results. |
 | <a id="layout18-table-32-row-3"></a> Splits | Splits original train/test first, then augments the training side. |
@@ -788,14 +889,16 @@ Distinguish manuscript reports from this code's saved condition-specific results
 </details>
 
 <details>
-<summary>Block experiment 2 · position rearrangement and ResNet50</summary>
+<summary><strong>Block experiment 2 · position rearrangement and ResNet50</strong></summary>
 
 <a id="블록-2차위치-재배열과-resnet50"></a>
 
-Repositions input blocks using a seeded permutation while preserving pixels within blocks. Blocks no smaller than the image copy the original.
+Repositions input blocks using a seeded permutation while preserving pixels within blocks.
+
+Blocks no smaller than the image copy the original.
 
 | Component | Processing |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-33-row-1"></a> Transformation location | Repositions input blocks using a seeded permutation while preserving pixels within blocks.<br>Blocks no smaller than the image copy the original. |
 | <a id="layout18-table-33-row-2"></a> Model connection | Uses a standard ResNet50 classifier. |
 | <a id="layout18-table-33-row-3"></a> Splitting/augmentation | This copy calls prepare_split after oversample_dir, splitting train/test after augmentation. |
@@ -806,27 +909,27 @@ Repositions input blocks using a seeded permutation while preserving pixels with
 
 
 | Input/execution conditions | Content |
-| --- | --- |
-| Image/batch | 512×512·batch8 |
-| Reproducibility settings | seed42, 7 folds, test ratio 0.10 |
-| Training settings | Stage-specific epochs in the settings cell, SWA starting at 40, TTA20 |
-| Input | Separate CT data and class folders |
-| Transformation conditions | 10 input conditions |
-| Maximum epochs | EPOCHS_S1=80·EPOCHS_S2=200 |
-| Training augmentation | Brightness up to 0.25×255, contrast 0.75–1.25, Gaussian-noise standard deviation 5 |
-| TTA augmentation | Horizontal flip, brightness up to 0.15×255, contrast 0.85–1.15 |
-| fold | StratifiedKFold, shuffle, seed42, class weights |
-| Loss | focal_loss: gamma2, training label smoothing0.02 |
-| Optimization | AdamW, weight decay1e-4, learning rate 1e-3→1e-4 |
-| Subsequent retraining | Learning rate 3e-5, label smoothing0.05 |
-| Stopping/checkpoints | val_loss early stopping, best weights, overfitting control, and SWA/TTA paths |
+| :--- | :--- |
+| **Image/batch** | 512×512·batch8 |
+| **Reproducibility settings** | seed42, 7 folds, test ratio 0.10 |
+| **Training settings** | Stage-specific epochs in the settings cell, SWA starting at 40, TTA20 |
+| **Input** | Separate CT data and class folders |
+| **Transformation conditions** | 10 input conditions |
+| **Maximum epochs** | EPOCHS_S1=80·EPOCHS_S2=200 |
+| **Training augmentation** | Brightness up to 0.25×255, contrast 0.75–1.25, Gaussian-noise standard deviation 5 |
+| **TTA augmentation** | Horizontal flip, brightness up to 0.15×255, contrast 0.85–1.15 |
+| **fold** | StratifiedKFold, shuffle, seed42, class weights |
+| **Loss** | focal_loss: gamma2, training label smoothing0.02 |
+| **Optimization** | AdamW, weight decay1e-4, learning rate 1e-3→1e-4 |
+| **Subsequent retraining** | Learning rate 3e-5, label smoothing0.05 |
+| **Stopping/checkpoints** | val_loss early stopping, best weights, overfitting control, and SWA/TTA paths |
 
 Compares classification results for block sizes 512–1.
 
 Distinguish manuscript reports from this code's saved condition-specific results. Check that transformation location, splits, seeds, and actual result files correspond.
 
 | Constraint | What to check |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-35-row-1"></a> Meaning of transformations | Block rearrangement/blur intensity alone does not guarantee patient re-identification resistance or cryptographic security. |
 | <a id="layout18-table-35-row-2"></a> Result reuse | Condition-specific data, weights, and results are created or reused; distinguish input/output folders and existing results. |
 | <a id="layout18-table-35-row-3"></a> Splits | This copy calls prepare_split after oversample_dir, splitting train/test after augmentation. |
@@ -843,14 +946,14 @@ Distinguish manuscript reports from this code's saved condition-specific results
 </details>
 
 <details>
-<summary>Base combination · 100 input Block → Blur conditions</summary>
+<summary><strong>Base combination · 100 input Block → Blur conditions</strong></summary>
 
 <a id="조합-기본입력-block-blur100-조건"></a>
 
 Compares 100 combinations of 10 block sizes and 10 blur intensities. Rearranges input blocks before applying Gaussian Blur.
 
 | Component | Processing |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-36-row-1"></a> Transformation location | Compares 100 combinations of 10 block sizes and 10 blur intensities.<br>Rearranges input blocks before applying Gaussian Blur. |
 | <a id="layout18-table-36-row-2"></a> Model connection | Uses a standard ResNet50 classifier. |
 | <a id="layout18-table-36-row-3"></a> Splitting/augmentation | Splits train/test from transformed originals first, then augments the training side. |
@@ -861,27 +964,27 @@ Compares 100 combinations of 10 block sizes and 10 blur intensities. Rearranges 
 
 
 | Input/execution conditions | Content |
-| --- | --- |
-| Image/batch | 512×512·batch8 |
-| Reproducibility settings | seed42, 7 folds, test ratio 0.10 |
-| Training settings | Stage-specific epochs in the settings cell, SWA starting at 40, TTA20 |
-| Input | Separate CT data and class folders |
-| Transformation conditions | 100 input combinations |
-| Maximum epochs | EPOCHS_S1=80·EPOCHS_S2=200 |
-| Training augmentation | Brightness up to 0.25×255, contrast 0.75–1.25, Gaussian-noise standard deviation 5 |
-| TTA augmentation | Horizontal flip, brightness up to 0.15×255, contrast 0.85–1.15 |
-| fold | StratifiedKFold, shuffle, seed42, class weights |
-| Loss | focal_loss: gamma2, training label smoothing0.02 |
-| Optimization | AdamW, weight decay1e-4, learning rate 1e-3→1e-4 |
-| Subsequent retraining | Learning rate 3e-5, label smoothing0.05 |
-| Stopping/checkpoints | val_loss early stopping, best weights, overfitting control, and SWA/TTA paths |
+| :--- | :--- |
+| **Image/batch** | 512×512·batch8 |
+| **Reproducibility settings** | seed42, 7 folds, test ratio 0.10 |
+| **Training settings** | Stage-specific epochs in the settings cell, SWA starting at 40, TTA20 |
+| **Input** | Separate CT data and class folders |
+| **Transformation conditions** | 100 input combinations |
+| **Maximum epochs** | EPOCHS_S1=80·EPOCHS_S2=200 |
+| **Training augmentation** | Brightness up to 0.25×255, contrast 0.75–1.25, Gaussian-noise standard deviation 5 |
+| **TTA augmentation** | Horizontal flip, brightness up to 0.15×255, contrast 0.85–1.15 |
+| **fold** | StratifiedKFold, shuffle, seed42, class weights |
+| **Loss** | focal_loss: gamma2, training label smoothing0.02 |
+| **Optimization** | AdamW, weight decay1e-4, learning rate 1e-3→1e-4 |
+| **Subsequent retraining** | Learning rate 3e-5, label smoothing0.05 |
+| **Stopping/checkpoints** | val_loss early stopping, best weights, overfitting control, and SWA/TTA paths |
 
 Read different block sizes at the same blur intensity, or different blur intensities at the same block size.
 
 Distinguish manuscript reports from this code's saved condition-specific results. Check that transformation location, splits, seeds, and actual result files correspond.
 
 | Constraint | What to check |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-38-row-1"></a> Meaning of transformations | Block rearrangement/blur intensity alone does not guarantee patient re-identification resistance or cryptographic security. |
 | <a id="layout18-table-38-row-2"></a> Result reuse | Condition-specific data, weights, and results are created or reused; distinguish input/output folders and existing results. |
 | <a id="layout18-table-38-row-3"></a> Splits | Splits train/test from transformed originals first, then augments the training side. |
@@ -897,14 +1000,14 @@ Distinguish manuscript reports from this code's saved condition-specific results
 </details>
 
 <details>
-<summary>Blur edge · input blur and a split model</summary>
+<summary><strong>Blur edge · input blur and a split model</strong></summary>
 
 <a id="블러엣지--입력-블러와-분리-모델"></a>
 
 Blurs input images, then connects a model split into edge/cloud at ResNet50's pool1_pool boundary.
 
 | Component | Processing |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-39-row-1"></a> Transformation location | Blurs input images, then connects a model split into edge/cloud at ResNet50's pool1_pool boundary. |
 | <a id="layout18-table-39-row-2"></a> Model connection | Connects edge/cloud in the same TensorFlow process. |
 | <a id="layout18-table-39-row-3"></a> Splitting/augmentation | This copy splits train/test after augmentation. |
@@ -915,28 +1018,28 @@ Blurs input images, then connects a model split into edge/cloud at ResNet50's po
 
 
 | Input/execution conditions | Content |
-| --- | --- |
-| Image/batch | 512×512·batch8 |
-| Reproducibility settings | seed42, 7 folds, test ratio 0.10 |
-| Training settings | Stage-specific epochs in the settings cell, SWA starting at 40, TTA20 |
-| Input | Separate CT data and class folders |
-| Transformation conditions | 10 input conditions |
-| Maximum epochs | EPOCHS_S1=80·EPOCHS_S2=200 |
-| Training augmentation | Brightness up to 0.25×255, contrast 0.75–1.25, Gaussian-noise standard deviation 5 |
-| TTA augmentation | Horizontal flip, brightness up to 0.15×255, contrast 0.85–1.15 |
-| fold | StratifiedKFold, shuffle, seed42, class weights |
-| Loss | focal_loss: gamma2, training label smoothing0.02 |
-| Optimization | AdamW, weight decay1e-4, learning rate 1e-4 |
-| Subsequent retraining | Learning rate 3e-5, label smoothing0.05 |
-| Stopping/checkpoints | val_loss early stopping, best weights, overfitting control, and SWA/TTA paths |
-| Split-model fit | Connected training for up to EPOCHS_S1 + EPOCHS_S2 = 280 epochs |
+| :--- | :--- |
+| **Image/batch** | 512×512·batch8 |
+| **Reproducibility settings** | seed42, 7 folds, test ratio 0.10 |
+| **Training settings** | Stage-specific epochs in the settings cell, SWA starting at 40, TTA20 |
+| **Input** | Separate CT data and class folders |
+| **Transformation conditions** | 10 input conditions |
+| **Maximum epochs** | EPOCHS_S1=80·EPOCHS_S2=200 |
+| **Training augmentation** | Brightness up to 0.25×255, contrast 0.75–1.25, Gaussian-noise standard deviation 5 |
+| **TTA augmentation** | Horizontal flip, brightness up to 0.15×255, contrast 0.85–1.15 |
+| **fold** | StratifiedKFold, shuffle, seed42, class weights |
+| **Loss** | focal_loss: gamma2, training label smoothing0.02 |
+| **Optimization** | AdamW, weight decay1e-4, learning rate 1e-4 |
+| **Subsequent retraining** | Learning rate 3e-5, label smoothing0.05 |
+| **Stopping/checkpoints** | val_loss early stopping, best weights, overfitting control, and SWA/TTA paths |
+| **Split-model fit** | Connected training for up to EPOCHS_S1 + EPOCHS_S2 = 280 epochs |
 
 Cell 20 contains an unterminated multiline f-string. Check this string syntax before execution.
 
 Distinguish manuscript reports from this code's saved condition-specific results. Check that transformation location, splits, seeds, and actual result files correspond.
 
 | Constraint | What to check |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-41-row-1"></a> Meaning of transformations | Block rearrangement/blur intensity alone does not guarantee patient re-identification resistance or cryptographic security. |
 | <a id="layout18-table-41-row-2"></a> Result reuse | Condition-specific data, weights, and results are created or reused; distinguish input/output folders and existing results. |
 | <a id="layout18-table-41-row-3"></a> Splits | This copy splits train/test after augmentation. |
@@ -955,14 +1058,14 @@ Distinguish manuscript reports from this code's saved condition-specific results
 </details>
 
 <details>
-<summary>Block edge · input rearrangement and a split model</summary>
+<summary><strong>Block edge · input rearrangement and a split model</strong></summary>
 
 <a id="블록엣지--입력-재배열과-분리-모델"></a>
 
 Rearranges input blocks, then trains a model split into edge/cloud at the pool1_pool boundary.
 
 | Component | Processing |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-42-row-1"></a> Transformation location | Rearranges input blocks, then trains a model split into edge/cloud at the pool1_pool boundary. |
 | <a id="layout18-table-42-row-2"></a> Model connection | Connects edge/cloud in the same TensorFlow process. |
 | <a id="layout18-table-42-row-3"></a> Splitting/augmentation | This copy splits train/test after augmentation. |
@@ -973,28 +1076,28 @@ Rearranges input blocks, then trains a model split into edge/cloud at the pool1_
 
 
 | Input/execution conditions | Content |
-| --- | --- |
-| Image/batch | 512×512·batch8 |
-| Reproducibility settings | seed42, 7 folds, test ratio 0.10 |
-| Training settings | Stage-specific epochs in the settings cell, SWA starting at 40, TTA20 |
-| Input | Separate CT data and class folders |
-| Transformation conditions | 10 input conditions |
-| Maximum epochs | EPOCHS_S1=80·EPOCHS_S2=200 |
-| Training augmentation | Brightness up to 0.25×255, contrast 0.75–1.25, Gaussian-noise standard deviation 5 |
-| TTA augmentation | Horizontal flip, brightness up to 0.15×255, contrast 0.85–1.15 |
-| fold | StratifiedKFold, shuffle, seed42, class weights |
-| Loss | focal_loss: gamma2, training label smoothing0.02 |
-| Optimization | AdamW, weight decay1e-4, learning rate 1e-4 |
-| Subsequent retraining | Learning rate 3e-5, label smoothing0.05 |
-| Stopping/checkpoints | val_loss early stopping, best weights, overfitting control, and SWA/TTA paths |
-| Split-model fit | Connected training for up to EPOCHS_S1 + EPOCHS_S2 = 280 epochs |
+| :--- | :--- |
+| **Image/batch** | 512×512·batch8 |
+| **Reproducibility settings** | seed42, 7 folds, test ratio 0.10 |
+| **Training settings** | Stage-specific epochs in the settings cell, SWA starting at 40, TTA20 |
+| **Input** | Separate CT data and class folders |
+| **Transformation conditions** | 10 input conditions |
+| **Maximum epochs** | EPOCHS_S1=80·EPOCHS_S2=200 |
+| **Training augmentation** | Brightness up to 0.25×255, contrast 0.75–1.25, Gaussian-noise standard deviation 5 |
+| **TTA augmentation** | Horizontal flip, brightness up to 0.15×255, contrast 0.85–1.15 |
+| **fold** | StratifiedKFold, shuffle, seed42, class weights |
+| **Loss** | focal_loss: gamma2, training label smoothing0.02 |
+| **Optimization** | AdamW, weight decay1e-4, learning rate 1e-4 |
+| **Subsequent retraining** | Learning rate 3e-5, label smoothing0.05 |
+| **Stopping/checkpoints** | val_loss early stopping, best weights, overfitting control, and SWA/TTA paths |
+| **Split-model fit** | Connected training for up to EPOCHS_S1 + EPOCHS_S2 = 280 epochs |
 
 Check block-specific feature figures alongside edge/cloud weight-saving paths.
 
 Distinguish manuscript reports from this code's saved condition-specific results. Check that transformation location, splits, seeds, and actual result files correspond.
 
 | Constraint | What to check |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-44-row-1"></a> Meaning of transformations | Block rearrangement/blur intensity alone does not guarantee patient re-identification resistance or cryptographic security. |
 | <a id="layout18-table-44-row-2"></a> Result reuse | Condition-specific data, weights, and results are created or reused; distinguish input/output folders and existing results. |
 | <a id="layout18-table-44-row-3"></a> Splits | This copy splits train/test after augmentation. |
@@ -1012,14 +1115,16 @@ Distinguish manuscript reports from this code's saved condition-specific results
 </details>
 
 <details>
-<summary>Combination edge · 100 input combinations and a split model</summary>
+<summary><strong>Combination edge · 100 input combinations and a split model</strong></summary>
 
 <a id="조합엣지입력-100-조합과-분리-모델"></a>
 
-Connects a split model after 100 input Block → Blur combinations. The transformation location differs from Stage1 experiments inserting FeatureGaussianBlur into boundary features.
+Connects a split model after 100 input Block → Blur combinations.
+
+The transformation location differs from Stage1 experiments inserting FeatureGaussianBlur into boundary features.
 
 | Component | Processing |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-45-row-1"></a> Transformation location | Connects a split model after 100 input Block → Blur combinations.<br>The transformation location differs from Stage1 experiments inserting FeatureGaussianBlur into boundary features. |
 | <a id="layout18-table-45-row-2"></a> Model connection | Connects edge/cloud in the same TensorFlow process. |
 | <a id="layout18-table-45-row-3"></a> Splitting/augmentation | Splits train/test from transformed originals first, then augments the training side. |
@@ -1030,28 +1135,28 @@ Connects a split model after 100 input Block → Blur combinations. The transfor
 
 
 | Input/execution conditions | Content |
-| --- | --- |
-| Image/batch | 512×512·batch8 |
-| Reproducibility settings | seed42, 7 folds, test ratio 0.10 |
-| Training settings | Stage-specific epochs in the settings cell, SWA starting at 40, TTA20 |
-| Input | Separate CT data and class folders |
-| Transformation conditions | 100 input combinations |
-| Maximum epochs | EPOCHS_S1=80·EPOCHS_S2=200 |
-| Training augmentation | Brightness up to 0.25×255, contrast 0.75–1.25, Gaussian-noise standard deviation 5 |
-| TTA augmentation | Horizontal flip, brightness up to 0.15×255, contrast 0.85–1.15 |
-| fold | StratifiedKFold, shuffle, seed42, class weights |
-| Loss | focal_loss: gamma2, training label smoothing0.02 |
-| Optimization | AdamW, weight decay1e-4, learning rate 1e-4 |
-| Subsequent retraining | Learning rate 3e-5, label smoothing0.05 |
-| Stopping/checkpoints | val_loss early stopping, best weights, overfitting control, and SWA/TTA paths |
-| Split-model fit | Connected training for up to EPOCHS_S1 + EPOCHS_S2 = 280 epochs |
+| :--- | :--- |
+| **Image/batch** | 512×512·batch8 |
+| **Reproducibility settings** | seed42, 7 folds, test ratio 0.10 |
+| **Training settings** | Stage-specific epochs in the settings cell, SWA starting at 40, TTA20 |
+| **Input** | Separate CT data and class folders |
+| **Transformation conditions** | 100 input combinations |
+| **Maximum epochs** | EPOCHS_S1=80·EPOCHS_S2=200 |
+| **Training augmentation** | Brightness up to 0.25×255, contrast 0.75–1.25, Gaussian-noise standard deviation 5 |
+| **TTA augmentation** | Horizontal flip, brightness up to 0.15×255, contrast 0.85–1.15 |
+| **fold** | StratifiedKFold, shuffle, seed42, class weights |
+| **Loss** | focal_loss: gamma2, training label smoothing0.02 |
+| **Optimization** | AdamW, weight decay1e-4, learning rate 1e-4 |
+| **Subsequent retraining** | Learning rate 3e-5, label smoothing0.05 |
+| **Stopping/checkpoints** | val_loss early stopping, best weights, overfitting control, and SWA/TTA paths |
+| **Split-model fit** | Connected training for up to EPOCHS_S1 + EPOCHS_S2 = 280 epochs |
 
 Read the ordering of both input transformations and feature visualizations under the same condition names.
 
 Distinguish manuscript reports from this code's saved condition-specific results. Check that transformation location, splits, seeds, and actual result files correspond.
 
 | Constraint | What to check |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-47-row-1"></a> Meaning of transformations | Block rearrangement/blur intensity alone does not guarantee patient re-identification resistance or cryptographic security. |
 | <a id="layout18-table-47-row-2"></a> Result reuse | Condition-specific data, weights, and results are created or reused; distinguish input/output folders and existing results. |
 | <a id="layout18-table-47-row-3"></a> Splits | Splits train/test from transformed originals first, then augments the training side. |
@@ -1068,14 +1173,14 @@ Distinguish manuscript reports from this code's saved condition-specific results
 </details>
 
 <details>
-<summary>Stage1 edge · blurring feature maps themselves</summary>
+<summary><strong>Stage1 edge · blurring feature maps themselves</strong></summary>
 
 <a id="stage1-엣지특징맵-자체에-블러"></a>
 
 Applies fixed per-channel Gaussian kernels to ResNet50 pool1_pool features with depthwise_conv2d.
 
 | Component | Processing |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-48-row-1"></a> Transformation location | Applies fixed per-channel Gaussian kernels to ResNet50 pool1_pool features with depthwise_conv2d. |
 | <a id="layout18-table-48-row-2"></a> Model connection | Connects edge → FeatureGaussianBlur → cloud. |
 | <a id="layout18-table-48-row-3"></a> Splitting/augmentation | Holds out original test data first, then augments the training side. |
@@ -1087,29 +1192,29 @@ Applies fixed per-channel Gaussian kernels to ResNet50 pool1_pool features with 
 
 
 | Input/execution conditions | Content |
-| --- | --- |
-| Image/batch | 512×512·batch8 |
-| Reproducibility settings | seed42, 7 folds, test ratio 0.10 |
-| Training settings | Stage-specific epochs in the settings cell, SWA starting at 40, TTA20 |
-| Input | Separate CT data and class folders |
-| Transformation conditions | 10 feature σ conditions |
-| Maximum epochs | EPOCHS_S1=80·EPOCHS_S2=200 |
-| Training augmentation | Brightness up to 0.25×255, contrast 0.75–1.25, Gaussian-noise standard deviation 5 |
-| TTA augmentation | Horizontal flip, brightness up to 0.15×255, contrast 0.85–1.15 |
-| fold | StratifiedKFold, shuffle, seed42, class weights |
-| Loss | focal_loss: gamma2, training label smoothing0.02 |
-| Optimization | AdamW, weight decay1e-4, learning rate 1e-4 |
-| Subsequent retraining | Learning rate 3e-5, label smoothing0.05 |
-| Stopping/checkpoints | val_loss early stopping, best weights, overfitting control, and SWA/TTA paths |
-| Split-model fit | Connected training for up to EPOCHS_S1 + EPOCHS_S2 = 280 epochs |
-| Optional reconstruction decoder | AdamW learning rate 5e-4, weight decay1e-5, MAE loss |
+| :--- | :--- |
+| **Image/batch** | 512×512·batch8 |
+| **Reproducibility settings** | seed42, 7 folds, test ratio 0.10 |
+| **Training settings** | Stage-specific epochs in the settings cell, SWA starting at 40, TTA20 |
+| **Input** | Separate CT data and class folders |
+| **Transformation conditions** | 10 feature σ conditions |
+| **Maximum epochs** | EPOCHS_S1=80·EPOCHS_S2=200 |
+| **Training augmentation** | Brightness up to 0.25×255, contrast 0.75–1.25, Gaussian-noise standard deviation 5 |
+| **TTA augmentation** | Horizontal flip, brightness up to 0.15×255, contrast 0.85–1.15 |
+| **fold** | StratifiedKFold, shuffle, seed42, class weights |
+| **Loss** | focal_loss: gamma2, training label smoothing0.02 |
+| **Optimization** | AdamW, weight decay1e-4, learning rate 1e-4 |
+| **Subsequent retraining** | Learning rate 3e-5, label smoothing0.05 |
+| **Stopping/checkpoints** | val_loss early stopping, best weights, overfitting control, and SWA/TTA paths |
+| **Split-model fit** | Connected training for up to EPOCHS_S1 + EPOCHS_S2 = 280 epochs |
+| **Optional reconstruction decoder** | AdamW learning rate 5e-4, weight decay1e-5, MAE loss |
 
 σ32/64/128/256 use the global-mean branch. Enabling REUSE_COLLAPSED_RESULTS reuses results from the same branch.
 
 Distinguish manuscript reports from this code's saved condition-specific results. Check that transformation location, splits, seeds, and actual result files correspond.
 
 | Constraint | What to check |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-50-row-1"></a> Meaning of transformations | Block rearrangement/blur intensity alone does not guarantee patient re-identification resistance or cryptographic security. |
 | <a id="layout18-table-50-row-2"></a> Result reuse | Condition-specific data, weights, and results are created or reused; distinguish input/output folders and existing results. |
 | <a id="layout18-table-50-row-3"></a> Splits | Holds out original test data first, then augments the training side. |
@@ -1128,14 +1233,16 @@ Distinguish manuscript reports from this code's saved condition-specific results
 </details>
 
 <details>
-<summary>Original experiment · tissue-image screen and training notebook</summary>
+<summary><strong>Original experiment · tissue-image screen and training notebook</strong></summary>
 
 <a id="원본-실험--조직영상-화면과-학습-노트북"></a>
 
-The Streamlit screen preprocesses uploads to 224×224 and displays Model.h5 predictions for 5 tissue-image labels. Its accompanying training notebook uses 3-class MobileNetV2 and must not be assumed to be the same model.
+The Streamlit screen preprocesses uploads to 224×224 and displays Model.h5 predictions for 5 tissue-image labels.
+
+Its accompanying training notebook uses 3-class MobileNetV2 and must not be assumed to be the same model.
 
 | Component | Processing |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-51-row-1"></a> Preprocessing | preprocess_image resizes to 224×224, divides by 255, and adds a batch dimension. |
 | <a id="layout18-table-51-row-2"></a> Five-label screen | Displays probabilities for colon adenocarcinoma, normal colon, lung adenocarcinoma, normal lung, and lung squamous-cell carcinoma. |
 | <a id="layout18-table-51-row-3"></a> Graphs | Shows prediction probabilities as text and a pie chart. |
@@ -1143,21 +1250,23 @@ The Streamlit screen preprocesses uploads to 224×224 and displays Model.h5 pred
 
 
 | Input/execution conditions | Content |
-| --- | --- |
-| Environment | Streamlit·TensorFlow·NumPy·Matplotlib |
-| Input size | 224×224 |
-| Model | Screen uses Model.h5 with 5 labels |
-| Training notebook | 3-class MobileNetV2; model correspondence needs separate checking |
+| :--- | :--- |
+| **Environment** | Streamlit·TensorFlow·NumPy·Matplotlib |
+| **Input size** | 224×224 |
+| **Model** | Screen uses Model.h5 with 5 labels |
+| **Training notebook** | 3-class MobileNetV2; model correspondence needs separate checking |
 
 Screen probabilities are the designated model's outputs. Evidence is needed that the five-label screen and three-class training file correspond to the same model.
 
-This early tissue-image code differs in inputs/models from later CT de-identification experiments. Do not interpret it as providing actual diagnostic results.
+This early tissue-image code differs in inputs/models from later CT de-identification experiments.
+
+Do not interpret it as providing actual diagnostic results.
 
 | Constraint | What to check |
-| --- | --- |
-| Model mismatch | First check model/label correspondence between the five-label screen and three-class training. |
-| Input scope | Distinguish tissue images from CT. |
-| Purpose | A research prediction screen, not evidence of clinical diagnostic approval. |
+| :--- | :--- |
+| **Model mismatch** | First check model/label correspondence between the five-label screen and three-class training. |
+| **Input scope** | Distinguish tissue images from CT. |
+| **Purpose** | A research prediction screen, not evidence of clinical diagnostic approval. |
 
 [File structure, core definitions, and usage order](../docs/revisions/experiment-13.md) · [Full comparison for this stage](../docs/revision-diffs/experiment-13.diff)
 
@@ -1166,14 +1275,14 @@ This early tissue-image code differs in inputs/models from later CT de-identific
 </details>
 
 <details>
-<summary>Additional experiments · training, similarity, and chart code</summary>
+<summary><strong>Additional experiments · training, similarity, and chart code</strong></summary>
 
 <a id="추가-실험--학습유사도도표-코드-모음"></a>
 
 Collects distinct EfficientNetV2-S/MobileNetV2/ResNet50 training cells and SSIM/MS-SSIM/chart code.
 
 | Component | Processing |
-| --- | --- |
+| :--- | :--- |
 | <a id="layout18-table-54-row-1"></a> Train.ipynb | Cell 0 covers five tissue classes; cells 1/2 cover EfficientNetV2-S CT block/blur; cells 3–5 compare MobileNetV2 and pooling. |
 | <a id="layout18-table-54-row-2"></a> ResNet50 copies | Distinguish standalone, combination, edge, and Stage1 feature-blur notebooks. |
 | <a id="layout18-table-54-row-3"></a> Similarity code | Preserves several versions of SSIM, PSNR, MS-SSIM, and DSSIM-based scores. |
@@ -1181,21 +1290,25 @@ Collects distinct EfficientNetV2-S/MobileNetV2/ResNet50 training cells and SSIM/
 
 
 | Input/execution conditions | Content |
-| --- | --- |
-| Input size | 224 or 512 depending on code |
-| Score formula | Distinguish SSIM-based from MS-SSIM-based variants |
-| Model | Check tissue/CT models and class counts in each cell |
-| Execution | Prepare selected inputs, weights, packages, and GPU |
+| :--- | :--- |
+| **Input size** | 224 or 512 depending on code |
+| **Score formula** | Distinguish SSIM-based from MS-SSIM-based variants |
+| **Model** | Check tissue/CT models and class counts in each cell |
+| **Execution** | Prepare selected inputs, weights, packages, and GPU |
 
-Train.ipynb also contains security expressions derived from accuracy or feature-count ratios. These differ from actual attack-resistance evaluations.
+Train.ipynb also contains security expressions derived from accuracy or feature-count ratios.
 
-Check Markdown backticks at the end of the first training cell and syntax/settings differences between copies. Do not combine later paper reports and multiple experiment codes into one identical execution.
+These differ from actual attack-resistance evaluations.
+
+Check Markdown backticks at the end of the first training cell and syntax/settings differences between copies.
+
+Do not combine later paper reports and multiple experiment codes into one identical execution.
 
 | Constraint | What to check |
-| --- | --- |
-| Cell independence | Inputs, models, and classes differ; do not run every cell consecutively as one training experiment. |
-| Score definition | Similarity, accuracy, and feature-count-ratio-derived values are different metrics. |
-| Syntax | Check backticks at the end of the first Train cell and syntax in each notebook. |
+| :--- | :--- |
+| **Cell independence** | Inputs, models, and classes differ; do not run every cell consecutively as one training experiment. |
+| **Score definition** | Similarity, accuracy, and feature-count-ratio-derived values are different metrics. |
+| **Syntax** | Check backticks at the end of the first Train cell and syntax in each notebook. |
 
 [File structure, core definitions, and usage order](../docs/revisions/experiment-14.md) · [Full comparison for this stage](../docs/revision-diffs/experiment-14-%EC%97%B4%EB%9E%8C.md)
 
@@ -1204,36 +1317,41 @@ Check Markdown backticks at the end of the first training cell and syntax/settin
 </details>
 
 <details>
-<summary>Blur experiment 1 · saved classification results for 10 conditions</summary>
+<summary><strong>Blur experiment 1 · saved classification results for 10 conditions</strong></summary>
 
 <a id="블러-1차저장된-10-조-건-분류-결과"></a>
+
 ### Blur experiment 1 · saved classification results for 10 conditions
 
-Result JSON preserving accuracy, ROC-AUC, per-class Recall, and confusion matrices by input-transformation condition. Saved results can be compared with graph inputs.
+**Result JSON preserving accuracy, ROC-AUC, per-class Recall, and confusion matrices by input-transformation condition.**
+
+Saved results can be compared with graph inputs.
 
 | Component | Processing |
-| --- | --- |
-| Conditions | Reads the 10 saved conditions σ0/1/2/4/8/16/32/64/128/256. |
-| Classification metrics | Contains acc, roc_auc, and per_class_acc by condition. |
-| Confusion matrix | Checks per-class Recall alongside cm and class_names order. |
-| Graph inputs | Check that study 1's graph notebook uses values from the same condition names/runs. |
+| :--- | :--- |
+| **Conditions** | Reads the 10 saved conditions σ0/1/2/4/8/16/32/64/128/256. |
+| **Classification metrics** | Contains acc, roc_auc, and per_class_acc by condition. |
+| **Confusion matrix** | Checks per-class Recall alongside cm and class_names order. |
+| **Graph inputs** | Check that study 1's graph notebook uses values from the same condition names/runs. |
 
 | Input/execution conditions | Content |
-| --- | --- |
-| Reading | JSON viewer or Python |
-| Condition count | 10 |
-| Class order | Bengin cases·Malignant cases·Normal cases |
-| Baseline accuracy | 0.925 |
+| :--- | :--- |
+| **Reading** | JSON viewer or Python |
+| **Condition count** | 10 |
+| **Class order** | Bengin cases·Malignant cases·Normal cases |
+| **Baseline accuracy** | 0.925 |
 
 per_class_acc corresponds to the fraction correct in the relevant confusion-matrix row, so read it as per-class Recall.
 
-Saved JSON records condition-specific results. Reproducing full training requires separate original images, weights, and split records; distinguish these results from the follow-up ResNet50 manuscript.
+Saved JSON records condition-specific results.
+
+Reproducing full training requires separate original images, weights, and split records; distinguish these results from the follow-up ResNet50 manuscript.
 
 | Constraint | What to check |
-| --- | --- |
-| Execution scope | Result records, not code performing new training. |
-| Reproduction inputs | Original images, models, splits, and training records are needed separately. |
-| Study distinction | Do not mix EfficientNetV2-S summer results with later ResNet50 results. |
+| :--- | :--- |
+| **Execution scope** | Result records, not code performing new training. |
+| **Reproduction inputs** | Original images, models, splits, and training records are needed separately. |
+| **Study distinction** | Do not mix EfficientNetV2-S summer results with later ResNet50 results. |
 
 [File structure, core definitions, and usage order](../docs/revisions/experiment-original-blur.md) · [Full comparison for this stage](../docs/revision-diffs/experiment-original-blur.diff)
 
@@ -1242,36 +1360,41 @@ Saved JSON records condition-specific results. Reproducing full training require
 </details>
 
 <details>
-<summary>Block experiment 1 · saved classification results for 10 conditions</summary>
+<summary><strong>Block experiment 1 · saved classification results for 10 conditions</strong></summary>
 
 <a id="블록-1차저장된-10-조-건-분류-결과"></a>
+
 ### Block experiment 1 · saved classification results for 10 conditions
 
-Result JSON preserving accuracy, ROC-AUC, per-class Recall, and confusion matrices by input-transformation condition. Saved results can be compared with graph inputs.
+**Result JSON preserving accuracy, ROC-AUC, per-class Recall, and confusion matrices by input-transformation condition.**
+
+Saved results can be compared with graph inputs.
 
 | Component | Processing |
-| --- | --- |
-| Conditions | Reads the 10 saved block conditions 512/256/128/64/32/16/8/4/2/1. |
-| Classification metrics | Contains acc, roc_auc, and per_class_acc by condition. |
-| Confusion matrix | Checks per-class Recall alongside cm and class_names order. |
-| Graph inputs | Check that study 1's graph notebook uses values from the same condition names/runs. |
+| :--- | :--- |
+| **Conditions** | Reads the 10 saved block conditions 512/256/128/64/32/16/8/4/2/1. |
+| **Classification metrics** | Contains acc, roc_auc, and per_class_acc by condition. |
+| **Confusion matrix** | Checks per-class Recall alongside cm and class_names order. |
+| **Graph inputs** | Check that study 1's graph notebook uses values from the same condition names/runs. |
 
 | Input/execution conditions | Content |
-| --- | --- |
-| Reading | JSON viewer or Python |
-| Condition count | 10 |
-| Class order | Bengin cases·Malignant cases·Normal cases |
-| Baseline accuracy | 0.9291666666666667 |
+| :--- | :--- |
+| **Reading** | JSON viewer or Python |
+| **Condition count** | 10 |
+| **Class order** | Bengin cases·Malignant cases·Normal cases |
+| **Baseline accuracy** | 0.9291666666666667 |
 
 per_class_acc corresponds to the fraction correct in the relevant confusion-matrix row, so read it as per-class Recall.
 
-Saved JSON records condition-specific results. Reproducing full training requires separate original images, weights, and split records; distinguish these results from the follow-up ResNet50 manuscript.
+Saved JSON records condition-specific results.
+
+Reproducing full training requires separate original images, weights, and split records; distinguish these results from the follow-up ResNet50 manuscript.
 
 | Constraint | What to check |
-| --- | --- |
-| Execution scope | Result records, not code performing new training. |
-| Reproduction inputs | Original images, models, splits, and training records are needed separately. |
-| Study distinction | Do not mix EfficientNetV2-S summer results with later ResNet50 results. |
+| :--- | :--- |
+| **Execution scope** | Result records, not code performing new training. |
+| **Reproduction inputs** | Original images, models, splits, and training records are needed separately. |
+| **Study distinction** | Do not mix EfficientNetV2-S summer results with later ResNet50 results. |
 
 [File structure, core definitions, and usage order](../docs/revisions/experiment-original-block.md) · [Full comparison for this stage](../docs/revision-diffs/experiment-original-block.diff)
 
@@ -1283,13 +1406,18 @@ Saved JSON records condition-specific results. Reproducing full training require
 <!-- independent-privacy-publication:start -->
 
 <a id="실제-8차독립-학습과-제안-점수"></a>
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## Actual round 8 · independent training and a proposed score
 
-Round 8 is a separate experiment performing fresh 100-epoch training per intensity, then calculating classification accuracy and a proposed privacy score. It differs from round 7's single-fixed-model protocol; existing rounds 1–7, manuscripts, and observations are preserved.
+Round 8 is a separate experiment performing fresh 100-epoch training per intensity, then calculating classification accuracy and a proposed privacy score.
+
+It differs from round 7's single-fixed-model protocol; existing rounds 1–7, manuscripts, and observations are preserved.
 
 | Round | Behavior/current result | Materials · details · preceding comparison |
-| --- | --- | --- |
-| Actual round 8 | 100 epochs for each of ten intensities → classification/attack completion → next intensity. σ0 training in progress; classification performance and score unmeasured | [Materials](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/8%EC%B0%A8) · [Details](../docs/revisions/conv1-okng-round8.md) · [Preceding comparison](../docs/revision-diffs/conv1-okng-round8.md) |
+| :---: | :--- | :--- |
+| **Actual round 8** | 100 epochs for each of ten intensities → classification/attack completion → next intensity. σ0 training in progress; classification performance and score unmeasured | [Materials](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/8%EC%B0%A8) · [Details](../docs/revisions/conv1-okng-round8.md) · [Preceding comparison](../docs/revision-diffs/conv1-okng-round8.md) |
 
 The score is **gallery-residual-v1**, a research residual measure with a known encoder and a gallery of original candidates.
 

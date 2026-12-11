@@ -1,7 +1,10 @@
 # 차수 전체 비교
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
+
 | 부분 | 시작 자료 | 읽기 |
-| --- | --- | --- |
+| ---: | :--- | :---: |
 | 1 / 11 | 원본자료/블록 엣지/all_block_results_resnet50_same_settings_gpu4090_v2.json | [비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/experiment-10-%EC%97%B4%EB%9E%8C_06087428/%EB%B9%84%EA%B5%90_001.md) |
 | 2 / 11 | 원본자료/블록 엣지/block_encryption_resnet50_edge_v2.ipynb | [비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/experiment-10-%EC%97%B4%EB%9E%8C_06087428/%EB%B9%84%EA%B5%90_002.md) |
 | 3 / 11 | 이전 부분에 이어지는 비교 | [비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/experiment-10-%EC%97%B4%EB%9E%8C_06087428/%EB%B9%84%EA%B5%90_003.md) |

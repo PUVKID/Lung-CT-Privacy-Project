@@ -13,29 +13,31 @@
 원문 바이트는 변경하지 않았습니다.
 
 | 파일 | 차이 | 이전 → 이후 크기 |
-| --- | --- | --- |
-| README.md | 수정 | 1,792 → 1,378 B |
-| config.example.json | 수정 | 3,157 → 3,219 B |
-| dashboard.py | 수정 | 27,081 → 27,081 B |
-| docs/검토근거.md | 삭제 | 2,507 → 0 B |
-| docs/기준분할_준비.md | 삭제 | 3,396 → 0 B |
-| docs/실행계획.md | 삭제 | 2,623 → 0 B |
-| docs/실행방법.md | 삭제 | 2,678 → 0 B |
-| docs/원본대비변경.md | 삭제 | 2,361 → 0 B |
-| tests/test_dashboard.py | 수정 | 32,021 → 32,021 B |
-| tests/test_feature_recovery.py | 추가 | 0 → 8,930 B |
-| tests/test_recovery.py | 추가 | 0 → 24,314 B |
-| tests/test_return_recovery.py | 추가 | 0 → 13,244 B |
-| tests/test_sigma_selection.mjs | 삭제 | 6,886 → 0 B |
-| tools/__init__.py | 추가 | 0 → 71 B |
-| tools/feature_generator.py | 추가 | 0 → 16,828 B |
-| tools/recovery.py | 추가 | 0 → 24,427 B |
-| tools/safe_training.py | 추가 | 0 → 16,693 B |
-| web/index.html | 수정 | 8,904 → 8,904 B |
-| web/scene.js | 수정 | 45,001 → 45,001 B |
-| 결과/강도별 _전체 10 조 건 _집계.json | 추가 | 0 → 3,955 B |
-| 변경기록.md | 삭제 | 5,346 → 0 B |
-| 복구_학습.py | 추가 | 0 → 204 B |
+| :--- | :--- | :--- |
+| **README.md** | 수정 | 1,792 → 1,378 B |
+| **config.example.json** | 수정 | 3,157 → 3,219 B |
+| **dashboard.py** | 수정 | 27,081 → 27,081 B |
+| **docs/검토근거.md** | 삭제 | 2,507 → 0 B |
+| **docs/기준분할_준비.md** | 삭제 | 3,396 → 0 B |
+| **docs/실행계획.md** | 삭제 | 2,623 → 0 B |
+| **docs/실행방법.md** | 삭제 | 2,678 → 0 B |
+| **docs/원본대비변경.md** | 삭제 | 2,361 → 0 B |
+| **tests/test_dashboard.py** | 수정 | 32,021 → 32,021 B |
+| **tests/test_feature_recovery.py** | 추가 | 0 → 8,930 B |
+| **tests/test_recovery.py** | 추가 | 0 → 24,314 B |
+| **tests/test_return_recovery.py** | 추가 | 0 → 13,244 B |
+| **tests/test_sigma_selection.mjs** | 삭제 | 6,886 → 0 B |
+| **tools/__init__.py** | 추가 | 0 → 71 B |
+| **tools/feature_generator.py** | 추가 | 0 → 16,828 B |
+| **tools/recovery.py** | 추가 | 0 → 24,427 B |
+| **tools/safe_training.py** | 추가 | 0 → 16,693 B |
+| **web/index.html** | 수정 | 8,904 → 8,904 B |
+| **web/scene.js** | 수정 | 45,001 → 45,001 B |
+| **결과/강도별 _전체 10 조 건 _집계.json** | 추가 | 0 → 3,955 B |
+| **변경기록.md** | 삭제 | 5,346 → 0 B |
+| **복구_학습.py** | 추가 | 0 → 204 B |
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## README.md
 
@@ -74,6 +76,8 @@
 +`config.example.json`을 자신의 `config.json`으로 복사한 뒤 원본 경로와 고정 기준을 채워야 합니다. 예제만으로 실제학습·복구를 실행할 수 없습니다. 원영상·manifest·모델·상태·접속정보는 공개하지 않습니다.
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## config.example.json
 
 이전 3,157 B / SHA-256 `1562d73c120b4e7e2d19f9afe6498cfc42df764b2561f9cb537dee279725e642`. 이후 3,219 B / SHA-256 `23b3ad3c3ccf427ef6fe51b81e7803a0ef208da2af6db3ec194bb302e718dae2`.
@@ -92,6 +96,8 @@
    "early_stopping_patience": 15,
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## dashboard.py
 
 이전 27,081 B / SHA-256 `ce51d4aea02bf2d4196338bf10b82186065676b37367ef72fc3d7e52cbdd59b0`. 이후 27,081 B / SHA-256 `2977d6487837eb9b58997df1a4e0fbaad7298140d19d70f06c9fe97df142a0d9`.
@@ -109,6 +115,8 @@
          if folder.is_symlink() or not folder.resolve().is_relative_to(root.parent.resolve()):
              raise ValueError("이미지 폴더 경계 오류")
 ````
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## docs/검토근거.md
 
@@ -136,6 +144,8 @@
 -- [scikit-learn 데이터 누수](https://scikit-learn.org/stable/common_pitfalls.html)
 -- [scikit-learn 교차검증](https://scikit-learn.org/stable/modules/cross_validation.html)
 ````
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## docs/기준분할_준비.md
 
@@ -224,6 +234,8 @@
 -prepare는 기준 파일 해시, 기준·현재 records 해시, 각 manifest_sha256, records 전체와 splits 전체의 동일성을 함께 검사합니다. 자기 자료의 기준 생성·해시 설정은 사용자가 수행할 재현 준비이며 저장소가 연구 원본이나 연구 분할을 제공한다는 뜻은 아닙니다. 설정을 마친 뒤 실행방법의 prepare를 수행하고 검증 성공 후에만 학습합니다.
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## docs/실행계획.md
 
 이전 2,623 B / SHA-256 `b662386769ca4d1c73660e7b22a9d815def6454a4aecc188b2133e283ab4634f`. 이후 0 B / SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`.
@@ -254,6 +266,8 @@
 -
 -정확도를 낮추거나 원하는 수치를 만들기 위한 실험이 아닙니다. 100회를 돌려도 정확도가 높게 나올 수 있고, 과적합으로 손실이 커질 수도 있습니다. 모든 결과를 같은 기준으로 보존합니다. 환자 ID와 별도 출처 자료가 없어 일반화·환자 독립성·프라이버시 효과는 확정하지 않습니다.
 ````
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## docs/실행방법.md
 
@@ -288,6 +302,8 @@
 -특징맵 저장은 [이전 공개 4차 저장 도구](../../4차/생성%20도구/사용방법.md)의 --experiment-root/--output-root/--reference-root/--run-id에 새 실험의 실제 값을 명시해 재사용합니다. 새 특징맵 생성 완료를 미리 주장하지 않습니다.
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## docs/원본대비변경.md
 
 이전 2,361 B / SHA-256 `22a0918ce50a87c6565c19e377687d3c9bed457ce5f93d89e2f789bc386c9e13`. 이후 0 B / SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`.
@@ -313,6 +329,8 @@
 -환자 ID가 없어 환자 단위 7-fold·독립 임상 평가를 수행했다고 쓰지 않습니다. fixed 모델·영상 매칭·복원 공격·프라이버시 임계점 선택은 이번 4차 분류 비교에 추가하지 않았습니다. 높은 성능의 원인 검토와 실제 기법 검증 결과, 구현 차이와 검사 기록은 별도 기록합니다.
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## tests/test_dashboard.py
 
 이전 32,021 B / SHA-256 `7300f3737f7b58b6acabe97d5230acea114a3f6e9d4eda8ec5e8073b3dec7c01`. 이후 32,021 B / SHA-256 `02f061b12f8c0012334a384224060b9c457f6ceb2c6a2b948a88dd366d457361`.
@@ -330,6 +348,8 @@
  assert.equal(nodes.learningRate.textContent,'0');
  assert.equal(nodes.earlyStopping.textContent,'0 / 7회');
 ````
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## tests/test_feature_recovery.py
 
@@ -506,6 +526,8 @@
 +if __name__ == "__main__":
 +    unittest.main()
 ````
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## tests/test_recovery.py
 
@@ -894,6 +916,8 @@
 +    unittest.main()
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## tests/test_return_recovery.py
 
 이전 0 B / SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`. 이후 13,244 B / SHA-256 `9e79cc9d902a31cc7c6417ab362009fa184372be374a2e95ba7b8fa4bf07e2f5`.
@@ -1123,6 +1147,8 @@
 +    unittest.main()
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## tests/test_sigma_selection.mjs
 
 이전 6,886 B / SHA-256 `82e9bc92d38c3e25404e6fea11650e9c3af722cb61d6023097fb32bd49eda1a7`. 이후 0 B / SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`.
@@ -1209,6 +1235,8 @@
 -console.log('선택 회귀 PASS: 강도10개, 0→256→0 역순응답, 중복요청, 다른실행, 잘못된강도, 버튼재사용');
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## tools/__init__.py
 
 이전 0 B / SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`. 이후 71 B / SHA-256 `52d172d3c27451a3d4c303c62a384276921f1dbbbb8c3d3a9940889f39bf4c70`.
@@ -1219,6 +1247,8 @@
 @@ -0,0 +1 @@
 +"""학습 알고리즘과 분리한 이관·운영 도구입니다."""
 ````
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## tools/feature_generator.py
 
@@ -1508,6 +1538,8 @@
 +if __name__ == '__main__':
 +    raise SystemExit(main())
 ````
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## tools/recovery.py
 
@@ -1928,6 +1960,8 @@
 +    raise SystemExit(main())
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## tools/safe_training.py
 
 이전 0 B / SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`. 이후 16,693 B / SHA-256 `39c26c754c00be4edb4a66375572c8623c413903dd511a4053382022ed1bbde1`.
@@ -2252,6 +2286,8 @@
 +    return worker(ROOT, args.device, log_folders(ROOT)) if args.worker else supervise(ROOT, args.device, args.baseline_sha256)
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## web/index.html
 
 이전 8,904 B / SHA-256 `198be33c58446004072289b41dc7d1131936c713ad15058e14b89f453671245c`. 이후 8,904 B / SHA-256 `a5344e3d3a5151fc75adeeb474ce880292f0f536141be97f64d106183c25d332`.
@@ -2269,6 +2305,8 @@
  <main><section id="overview"><div id="alert" class="alert" role="status"></div><div class="status-row"><div class="current-heading"><div class="status-title"><span id="badge" class="pill">기록 대기</span><h2 id="currentTitle">학습 상태를 기다리고 있습니다</h2></div><p id="sigmaLabel">블러 강도 기록 대기</p><p id="message" class="sr-only">첫 합성곱 특징에 블러를 적용해 분류 성능을 비교합니다.</p></div><div class="training-progress"><div class="progress-top"><h3>학습 진행</h3><strong id="epoch">—</strong><span id="process" class="process">프로세스 확인 대기</span></div><progress id="progress" value="0" max="100" aria-label="이번 학습 회차의 배치 진행률"></progress><div class="progress-bottom"><span id="seen">이번 회차 OK — / NG —</span><span id="device">장치 확인 중</span></div><span id="batch" class="batch-note">배치 미측정</span></div></div>
  <div class="training-policy" aria-label="학습 설정과 실제 진행"><dl><div><dt>현재 학습률</dt><dd id="learningRate">미측정</dd></div><div><dt>조기 종료 설정 / 대기 회차</dt><dd id="earlyStopping">미측정 / 미측정</dd></div><div><dt>최적 검증 회차</dt><dd id="bestEpoch">미측정</dd></div><div><dt>가중치 갱신 횟수</dt><dd id="optimizerSteps">미측정</dd></div></dl><p id="trainingPolicyNote">실제 종료 설정을 기다리고 있어요.</p></div>
 ````
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## web/scene.js
 
@@ -2312,6 +2350,8 @@
        if(!disposed)previewMessage(galleryFigures.size?'선택한 그림을 표시하고 있습니다. 목록을 잠시 갱신하지 못했습니다.':'전체 특징 맵을 기다리는 중입니다. 현재 미리보기를 불러올 수 없습니다.');
      }finally{window.clearTimeout(galleryTimeout);galleryTimeout=0;galleryBusy=false;if(galleryController===controller)galleryController=null;}
 ````
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 결과/강도별 _전체 10 조 건 _집계.json
 
@@ -2534,6 +2574,8 @@
 +}
 ````
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 변경기록.md
 
 이전 5,346 B / SHA-256 `3dc7c1efef1362b5c12bdf0cbabf2d73eceac9aeb961ab53fa5af7d2bd703c98`. 이후 0 B / SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`.
@@ -2591,6 +2633,8 @@
 -|---|---:|---|
 -| web/fonts/NanumGothic-Bold.ttf | 2073868 | f96298f9fb18e364d2370f4c3ce948ac67a2b61af992d7234bc15c42b033c674 |
 ````
+
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 복구_학습.py
 
