@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../../README.md"><img src="../../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="folder-4.md">한국어</a> &nbsp; · &nbsp; <a href="../../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2Frevisions%2Ffolder-4.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="folder-4.md">한국어</a> &nbsp;·&nbsp; <a href="../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2Frevisions%2Ffolder-4.md">웹에서 보기 ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 <a id="-자료-4차--후속-원고와-지표도표-코드"></a>
@@ -15,8 +14,6 @@
 <summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
 
 <a id="reading-level-1"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner
 
@@ -43,7 +40,6 @@
 | <a id="layout18-table-1-row-5"></a> **한계** | **빈 노트북**: 0바이트 파일에는 실행 가능한 분석 내용이 없습니다.<br>**자료 범위**: 개인 실행기록과 의료 원영상은 포함하지 않습니다.<br>**번호 구분**: 자료 4차는 코드·자료 보관 구분이며 네 번째 연구 논문을 뜻하지 않습니다. |
 | <a id="layout18-table-1-row-6"></a> **자료 연결** | [이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 자료 차수의 구현·관측은 [자료 1차](folder-1.md#user-content-reading-level-1) · [자료 2차](folder-2.md#user-content-reading-level-1) · [자료 3차](folder-3.md#user-content-reading-level-1)에서 별도로 확인합니다. |
 
-
 <a id="semantic-lung-tools-level-1"></a>
 
 ### LEVEL 1 · 자료 차수의 수정 도구와 소규모 계산
@@ -52,9 +48,7 @@
 
 이 차수의 목적·구현·조건·관측과 한계는 [위의 같은 차수 표](#layout18-table-1-row-1)에서 함께 비교합니다. 다른 변환 방식과 자료 차수의 설명은 [프로젝트 공통 안내](../../README.md)에서 해당 문서로 이동합니다.
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md)
-
 
 </details>
 
@@ -62,8 +56,6 @@
 <summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
 
 <a id="reading-level-2"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 2 - Explorer
 
@@ -90,7 +82,6 @@
 | <a id="layout18-table-7-row-5"></a> **한계** | **빈 노트북**: 0바이트 파일에는 실행 가능한 분석 내용이 없습니다.<br>**자료 범위**: 개인 실행기록과 의료 원영상은 포함하지 않습니다.<br>**번호 구분**: 자료 4차는 코드·자료 보관 구분이며 네 번째 연구 논문을 뜻하지 않습니다. |
 | <a id="layout18-table-7-row-6"></a> **자료 연결** | [이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 자료 차수의 구현·관측은 [자료 1차](folder-1.md#user-content-reading-level-2) · [자료 2차](folder-2.md#user-content-reading-level-2) · [자료 3차](folder-3.md#user-content-reading-level-2)에서 별도로 확인합니다. |
 
-
 <a id="semantic-lung-tools-level-2"></a>
 
 ### LEVEL 2 · 자료 차수의 수정 도구와 소규모 계산
@@ -99,9 +90,7 @@
 
 이 차수의 목적·구현·조건·관측과 한계는 [위의 같은 차수 표](#layout18-table-7-row-1)에서 함께 비교합니다. 다른 변환 방식과 자료 차수의 설명은 [프로젝트 공통 안내](../../README.md)에서 해당 문서로 이동합니다.
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md)
-
 
 </details>
 
@@ -109,8 +98,6 @@
 <summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
 
 <a id="reading-level-3"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 3 - Practitioner
 
@@ -137,7 +124,6 @@
 | <a id="layout18-table-13-row-5"></a> **한계** | **빈 노트북**: 0바이트 파일에는 실행 가능한 분석 내용이 없습니다.<br>**자료 범위**: 개인 실행기록과 의료 원영상은 포함하지 않습니다.<br>**번호 구분**: 자료 4차는 코드·자료 보관 구분이며 네 번째 연구 논문을 뜻하지 않습니다. |
 | <a id="layout18-table-13-row-6"></a> **자료 연결** | [이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 자료 차수의 구현·관측은 [자료 1차](folder-1.md#user-content-reading-level-3) · [자료 2차](folder-2.md#user-content-reading-level-3) · [자료 3차](folder-3.md#user-content-reading-level-3)에서 별도로 확인합니다. |
 
-
 <a id="semantic-lung-tools-level-3"></a>
 
 ### LEVEL 3 · 자료 차수의 수정 도구와 소규모 계산
@@ -146,9 +132,7 @@
 
 이 차수의 목적·구현·조건·관측과 한계는 [위의 같은 차수 표](#layout18-table-13-row-1)에서 함께 비교합니다. 다른 변환 방식과 자료 차수의 설명은 [프로젝트 공통 안내](../../README.md)에서 해당 문서로 이동합니다.
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md)
-
 
 </details>
 
@@ -156,8 +140,6 @@
 <summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
 
 <a id="reading-level-4"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 4 - Advanced
 
@@ -184,7 +166,6 @@
 | <a id="layout18-table-19-row-5"></a> **한계** | **빈 노트북**: 0바이트 파일에는 실행 가능한 분석 내용이 없습니다.<br>**자료 범위**: 개인 실행기록과 의료 원영상은 포함하지 않습니다.<br>**번호 구분**: 자료 4차는 코드·자료 보관 구분이며 네 번째 연구 논문을 뜻하지 않습니다. |
 | <a id="layout18-table-19-row-6"></a> **자료 연결** | [이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 자료 차수의 구현·관측은 [자료 1차](folder-1.md#user-content-reading-level-4) · [자료 2차](folder-2.md#user-content-reading-level-4) · [자료 3차](folder-3.md#user-content-reading-level-4)에서 별도로 확인합니다. |
 
-
 <a id="semantic-lung-tools-level-4"></a>
 
 ### LEVEL 4 · 자료 차수의 수정 도구와 소규모 계산
@@ -193,9 +174,7 @@
 
 이 차수의 목적·구현·조건·관측과 한계는 [위의 같은 차수 표](#layout18-table-19-row-1)에서 함께 비교합니다. 다른 변환 방식과 자료 차수의 설명은 [프로젝트 공통 안내](../../README.md)에서 해당 문서로 이동합니다.
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md)
-
 
 </details>
 
@@ -203,8 +182,6 @@
 <summary><strong>LEVEL 5 · Expert — 근거·프로토콜·한계 검토</strong></summary>
 
 <a id="reading-level-5"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 5 - Expert
 
@@ -223,7 +200,6 @@
 | <a id="layout18-table-25-row-5"></a> **한계** | **빈 노트북**: 0바이트 파일에는 실행 가능한 분석 내용이 없습니다.<br>**자료 범위**: 개인 실행기록과 의료 원영상은 포함하지 않습니다.<br>**번호 구분**: 자료 4차는 코드·자료 보관 구분이며 네 번째 연구 논문을 뜻하지 않습니다. |
 | <a id="layout18-table-25-row-6"></a> **자료 연결** | [이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 자료 차수의 구현·관측은 [자료 1차](folder-1.md) · [자료 2차](folder-2.md) · [자료 3차](folder-3.md)에서 별도로 확인합니다. |
 
-
 <a id="semantic-lung-tools-level-5"></a>
 
 ### LEVEL 5 · 자료 차수의 수정 도구와 소규모 계산
@@ -231,7 +207,6 @@
 <a id="layout18-table-26-row-1"></a><a id="layout18-table-26-row-2"></a><a id="layout18-table-26-row-3"></a><a id="layout18-table-26-row-4"></a>
 
 이 차수의 목적·구현·조건·관측과 한계는 [위의 같은 차수 표](#layout18-table-25-row-1)에서 함께 비교합니다. 다른 변환 방식과 자료 차수의 설명은 [프로젝트 공통 안내](../../README.md)에서 해당 문서로 이동합니다.
-
 
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)
 
@@ -247,19 +222,15 @@ ResNet50 후속 원고와 입력 변환·유사도·도표 코드를 연결해 �
 
 <a id="-이-단계에서-하는-일"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 연구 목적
 
-**연구 2의 최종 전체 원고는 로컬에 보존하며 공개 안내에서는 작성·게재 상태로 연결합니다.**
+연구 2의 최종 전체 원고는 로컬에 보존하며 공개 안내에서는 작성·게재 상태로 연결합니다.
 
 학습·지표 계산·그림 작성의 코드 역할을 구분해 살펴봅니다.
 
 <a name="features"></a>
 
 <a id="-주요-기능과-처리-방식"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 방법과 구현
 
@@ -270,12 +241,9 @@ ResNet50 후속 원고와 입력 변환·유사도·도표 코드를 연결해 �
 | <a id="layout18-table-27-row-3"></a> 그림 코드 | heatmaps_windows·paper_figures_resnet50·plot_privacy_metrics_split 등이 표와 그림을 구성합니다. |
 | <a id="layout18-table-27-row-4"></a> 원고 연결 | 연구 2 최종 PDF/HWP와 코드의 조건·그림을 대조합니다. |
 
-
 <a name="flow"></a>
 
 <a id="-입력--처리--출력"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 입력·처리·출력
 
@@ -289,8 +257,6 @@ ResNet50 후속 원고와 입력 변환·유사도·도표 코드를 연결해 �
 
 <a id="-파일과-핵심-처리"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 파일별 역할
 
 | 파일 | 이용 방법 |
@@ -299,7 +265,6 @@ ResNet50 후속 원고와 입력 변환·유사도·도표 코드를 연결해 �
 | <a id="layout18-table-29-row-2"></a> [자료차수/4차/코드/paper_figures_resnet50.ipynb](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/4%EC%B0%A8/%EC%BD%94%EB%93%9C/paper_figures_resnet50.ipynb) | 설정·함수·실행 셀 |
 | <a id="layout18-table-29-row-3"></a> [자료차수/4차/코드/heatmaps_windows.ipynb](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/4%EC%B0%A8/%EC%BD%94%EB%93%9C/heatmaps_windows.ipynb) | 설정·함수·실행 셀 |
 | <a id="layout18-table-29-row-4"></a> [작성·게재 상태](../%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md) | **원고 비공개** · 작성·게재 상태 확인 |
-
 
 <a id="-함수셀로-찾아가기"></a>
 
@@ -315,12 +280,9 @@ ResNet50 후속 원고와 입력 변환·유사도·도표 코드를 연결해 �
 | <a id="layout18-table-30-row-2"></a> [자료차수/4차/코드/paper_figures_resnet50.ipynb](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/4%EC%B0%A8/%EC%BD%94%EB%93%9C/paper_figures_resnet50.ipynb) | 셀 4: `_bar_colors` · `plot_clean_bar`<br>셀 6: `_try_load_json`<br>셀 12: `_try_load_privacy_csv`<br>셀 20: `encryption_strength` |
 | <a id="layout18-table-30-row-3"></a> [자료차수/4차/코드/heatmaps_windows.ipynb](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/4%EC%B0%A8/%EC%BD%94%EB%93%9C/heatmaps_windows.ipynb) | 셀 4: `draw_heatmap` |
 
-
 <a name="setup"></a>
 
 <a id="️-환경과-설정"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 실행 환경과 설정
 
@@ -335,8 +297,6 @@ ResNet50 후속 원고와 입력 변환·유사도·도표 코드를 연결해 �
 
 <a id="-준비와-사용-순서"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 실행 순서
 
 1.
@@ -350,8 +310,6 @@ ResNet50 후속 원고와 입력 변환·유사도·도표 코드를 연결해 �
 
 <a id="-결과를-읽는-방법"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 결과와 해석
 
 **원고의 보고값과 코드의 설정·저장 결과를 대조하는 자료입니다.**
@@ -364,8 +322,6 @@ ResNet50 후속 원고와 입력 변환·유사도·도표 코드를 연결해 �
 
 <a id="️-알려진-제약과-확인-지점"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 제약과 확인 사항
 
 | 상황 | 확인할 내용 |
@@ -377,8 +333,6 @@ ResNet50 후속 원고와 입력 변환·유사도·도표 코드를 연결해 �
 <a name="changes"></a>
 
 <a id="-이전-단계와의-변화"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 직전 단계와 비교
 
@@ -405,15 +359,12 @@ ResNet50 후속 원고와 입력 변환·유사도·도표 코드를 연결해 �
 | <a id="layout18-table-33-row-10"></a> [자료차수/4차/코드/privacy_score_ssim_psnr_updated.ipynb](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/4%EC%B0%A8/%EC%BD%94%EB%93%9C/privacy_score_ssim_psnr_updated.ipynb) | .ipynb | 94241 | `1b25934ba5fbee1a8fa025596bfa852c6cfe2667f9edb56a5fe57852d35ea6b5` |
 | <a id="layout18-table-33-row-11"></a> [작성·게재 상태](../%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md) | .hwp | 414720 | `7f3d880b8df41d7549973470476f6011ce80ca835f36f7ac62e22acdb978f196` |
 
-
 </details>
 
 ---
 
 [프로젝트](../../README.md) · [전체 차수](../REVISION_INDEX.md) · [자료 폴더](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/4%EC%B0%A8/%EC%BD%94%EB%93%9C) · [폴더 3차](folder-3.md)
 
-
 <a id="layout18-table-15-row-1"></a><a id="layout18-table-15-row-2"></a><a id="layout18-table-15-row-3"></a><a id="layout18-table-15-row-4"></a><a id="layout18-table-21-row-1"></a><a id="layout18-table-21-row-2"></a><a id="layout18-table-21-row-3"></a><a id="layout18-table-21-row-4"></a><a id="layout18-table-3-row-1"></a><a id="layout18-table-3-row-2"></a><a id="layout18-table-3-row-3"></a><a id="layout18-table-3-row-4"></a><a id="layout18-table-9-row-1"></a><a id="layout18-table-9-row-2"></a><a id="layout18-table-9-row-3"></a><a id="layout18-table-9-row-4"></a>
 
 </details>
-

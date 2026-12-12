@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../../README.md"><img src="../../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="conv1-okng-round5.md">한국어</a> &nbsp; · &nbsp; <a href="../../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2Frevisions%2Fconv1-okng-round5.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="conv1-okng-round5.md">한국어</a> &nbsp;·&nbsp; <a href="../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2Frevisions%2Fconv1-okng-round5.md">웹에서 보기 ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 <a id="-고정-100회-학습과-종료-정책-비교--공개-코드-5차"></a>
@@ -15,8 +14,6 @@
 <summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
 
 <a id="reading-level-1"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner
 
@@ -32,7 +29,7 @@
 
 ### LEVEL 1 · Conv1 실험의 분할·수치·공개 차수
 
-**같은 학습을 100회까지 이어 가면서 이전 정책이라면 언제 멈췄을지 함께 기록하는 비교를 준비했습니다.**
+같은 학습을 100회까지 이어 가면서 이전 정책이라면 언제 멈췄을지 함께 기록하는 비교를 준비했습니다.
 
 준비와 실제 학습 완료는 다릅니다.
 
@@ -43,7 +40,6 @@
 | <a id="layout18-table-1-row-3"></a> **고정한 조건** | 원본 목록·정확한 분할·모델·초기 seed·학습 전용 증강·클래스당 5000개·배치·AdamW·검증 손실 기반 학습률 감소를 유지합니다.<br>기준 manifest·원본 목록 해시가 실제 입력과 다르면 중단합니다. |
 | <a id="layout18-table-1-row-4"></a> **검증과 관측 범위** | CPU 단위·통합 검사와 실제 GPU 배치 연결은 실행·제어 동작의 검사입니다.<br>최종 직접 검사 수는 별도 검증 기록에서 확인하며 새 실험의 최종 성능이나 전체 10조건 학습 완료를 사전에 보고하지 않습니다. |
 | <a id="layout18-table-1-row-5"></a> **공개와 공통 안내** | `source_class`는 원본 범주 폴더 라벨이며 병원·환자·스캐너 ID가 아닙니다.<br>의료 영상·특징맵 PNG·원본 목록·가중치·운영 기록·접속 정보·개인 계획서는 제외합니다. 전체 흐름은 [프로젝트 첫 화면](../../README.md)에서 확인합니다. |
-
 
 <a id="semantic-lung-fixed100-level-1"></a>
 
@@ -62,15 +58,12 @@
 
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md)
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
 
 <a id="reading-level-2"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 2 - Explorer
 
@@ -86,7 +79,7 @@
 
 ### LEVEL 2 · Conv1 실험의 분할·수치·공개 차수
 
-**같은 학습 경로의 앞부분에서 고른 모델과 전체 100회에서 고른 모델을 비교합니다.**
+같은 학습 경로의 앞부분에서 고른 모델과 전체 100회에서 고른 모델을 비교합니다.
 
 관찰용 종료는 실제 학습을 멈추지 않습니다.
 
@@ -97,7 +90,6 @@
 | <a id="layout18-table-5-row-3"></a> **고정한 조건** | 원본 목록·정확한 분할·모델·초기 seed·학습 전용 증강·클래스당 5000개·배치·AdamW·검증 손실 기반 학습률 감소를 유지합니다.<br>기준 manifest·원본 목록 해시가 실제 입력과 다르면 중단합니다. |
 | <a id="layout18-table-5-row-4"></a> **검증과 관측 범위** | CPU 단위·통합 검사와 실제 GPU 배치 연결은 실행·제어 동작의 검사입니다.<br>최종 직접 검사 수는 별도 검증 기록에서 확인하며 새 실험의 최종 성능이나 전체 10조건 학습 완료를 사전에 보고하지 않습니다. |
 | <a id="layout18-table-5-row-5"></a> **공개와 공통 안내** | `source_class`는 원본 범주 폴더 라벨이며 병원·환자·스캐너 ID가 아닙니다.<br>의료 영상·특징맵 PNG·원본 목록·가중치·운영 기록·접속 정보·개인 계획서는 제외합니다. 전체 흐름은 [프로젝트 첫 화면](../../README.md)에서 확인합니다. |
-
 
 <a id="semantic-lung-fixed100-level-2"></a>
 
@@ -116,15 +108,12 @@
 
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md)
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
 
 <a id="reading-level-3"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 3 - Practitioner
 
@@ -152,12 +141,11 @@
 | <a id="layout18-table-9-row-4"></a> **검증과 관측 범위** | CPU 단위·통합 검사와 실제 GPU 배치 연결은 실행·제어 동작의 검사입니다.<br>최종 직접 검사 수는 별도 검증 기록에서 확인하며 새 실험의 최종 성능이나 전체 10조건 학습 완료를 사전에 보고하지 않습니다. |
 | <a id="layout18-table-9-row-5"></a> **공개와 공통 안내** | `source_class`는 원본 범주 폴더 라벨이며 병원·환자·스캐너 ID가 아닙니다.<br>의료 영상·특징맵 PNG·원본 목록·가중치·운영 기록·접속 정보·개인 계획서는 제외합니다. 전체 흐름은 [프로젝트 첫 화면](../../README.md)에서 확인합니다. |
 
-
 <a id="semantic-lung-fixed100-level-3"></a>
 
 ### LEVEL 3·고정 100회와 관찰용 조기 종료 비교
 
-**자신의 기준 manifest와 두 해시를 설정한 후 원본 목록/분할 일치 검사를 통과해야 학습을 준비할 수 있습니다.**
+자신의 기준 manifest와 두 해시를 설정한 후 원본 목록/분할 일치 검사를 통과해야 학습을 준비할 수 있습니다.
 
 중단 후 재개는 관찰용 상태·optimizer/scheduler·난수 상태까지 이어야합니다. 완료 전에는 대기를 표시하고 완료 뒤 같은 시험에서 두 모델의 혼동 행렬·정답 수·원비율을 대조합니다.
 
@@ -170,15 +158,12 @@
 
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md)
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
 
 <a id="reading-level-4"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 4 - Advanced
 
@@ -194,7 +179,7 @@
 
 ### LEVEL 4 · Conv1 실험의 분할·수치·공개 차수
 
-**기준 분할 동일성·관찰용 종료 상태·최저 검증 모델 보존을 학습 루프와 연결합니다.**
+기준 분할 동일성·관찰용 종료 상태·최저 검증 모델 보존을 학습 루프와 연결합니다.
 
 재개 시 가중치뿐 아니라 optimizer·scheduler·RNG·관찰 상태도 보존합니다.
 
@@ -206,12 +191,11 @@
 | <a id="layout18-table-13-row-4"></a> **검증과 관측 범위** | CPU 단위·통합 검사와 실제 GPU 배치 연결은 실행·제어 동작의 검사입니다.<br>최종 직접 검사 수는 별도 검증 기록에서 확인하며 새 실험의 최종 성능이나 전체 10조건 학습 완료를 사전에 보고하지 않습니다. |
 | <a id="layout18-table-13-row-5"></a> **공개와 공통 안내** | `source_class`는 원본 범주 폴더 라벨이며 병원·환자·스캐너 ID가 아닙니다.<br>의료 영상·특징맵 PNG·원본 목록·가중치·운영 기록·접속 정보·개인 계획서는 제외합니다. 전체 흐름은 [프로젝트 첫 화면](../../README.md)에서 확인합니다. |
 
-
 <a id="semantic-lung-fixed100-level-4"></a>
 
 ### LEVEL 4·고정 100회와 관찰용 조기 종료 비교
 
-**고정 epoch 학습 루프와 관찰용 종료 상태기를 분리하고 최저 검증 모델을 각 구간에 보존합니다.**
+고정 epoch 학습 루프와 관찰용 종료 상태기를 분리하고 최저 검증 모델을 각 구간에 보존합니다.
 
 기준 분할 해시는 사용자 실제 입력으로 채우며 불일치를 우회하지 않습니다. 서버는 수치 범위뿐 아니라 혼동행렬과 정답 수의 의미 일관성을 검사하고 새 run 없는 대기 상태에서 결과 요청을 보내지 않습니다.
 
@@ -224,15 +208,12 @@
 
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md)
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 5 · Expert — 근거·프로토콜·한계 검토</strong></summary>
 
 <a id="reading-level-5"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 5 - Expert
 
@@ -252,12 +233,11 @@
 | <a id="layout18-table-17-row-4"></a> **검증과 관측 범위** | CPU 단위·통합 검사와 실제 GPU 배치 연결은 실행·제어 동작의 검사입니다.<br>최종 직접 검사 수는 별도 검증 기록에서 확인하며 새 실험의 최종 성능이나 전체 10조건 학습 완료를 사전에 보고하지 않습니다. |
 | <a id="layout18-table-17-row-5"></a> **공개와 공통 안내** | `source_class`는 원본 범주 폴더 라벨이며 병원·환자·스캐너 ID가 아닙니다.<br>의료 영상·특징맵 PNG·원본 목록·가중치·운영 기록·접속 정보·개인 계획서는 제외합니다. 전체 흐름은 [프로젝트 첫 화면](../../README.md)에서 확인합니다. |
 
-
 <a id="semantic-lung-fixed100-level-5"></a>
 
 ### LEVEL 5·고정 100회와 관찰용 조기 종료 비교
 
-**같은 학습 경로의 구간 선택 비교여서 독립적인 두 학습이나 새 외부 검증으로 해석하지 않습니다.**
+같은 학습 경로의 구간 선택 비교여서 독립적인 두 학습이나 새 외부 검증으로 해석하지 않습니다.
 
 이미 사용한 시험 셋 재이용과 원본 환자 ID 부재를 한계로 남깁니다. 첫째 자리 반올림은 표시 정책이며 저장 값·baseline을 바꾸지 않고 예제해시 부재를 기존 값으로 임의 채우지 않습니다.
 
@@ -280,8 +260,6 @@
 
 <a id="무엇을-비교하나요"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 비교 조건
 
  같은 원본과 분할 →  같은 모델·초기값·학습 표본 →  강도마다 100회 학습 →  종료 정책에 따른 두 모델 비교 순서입니다.
@@ -297,8 +275,6 @@
 
 이미 사용한 분할과 시험셋을 다시 이용하므로 탐색적 종료 정책 비교이며 새 독립 임상 검증이 아닙니다.
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 수치와 화면
 
 **백분율 요약은 소수 첫째 자리까지 반올림합니다.**
@@ -308,8 +284,6 @@
 새 실행 기록이 아직 없으면 대기 상태를 표시하고 결과 요청을 보내지 않습니다. 인증된 결과 API는 수치 타입·유한성·범위뿐 아니라 혼동 행렬과 정답 수·정확도의 일관성을 대조합니다.
 
 다른 실행이나 모순된 값은 결과로 표시하지 않습니다. 이 검사는 모든 미래 결함을 방지한다는 보장이 아닙니다.
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 실행에 필요한 자체 자료
 
@@ -324,8 +298,6 @@
 특징맵 저장 도구는 [이전 공개 4차의 도구](../../Conv1%20블러%20OK-NG%20실험/4차/생성%20도구/사용방법.md)를 재사용할 수 있습니다. `--experiment-root`, `--output-root`, `--reference-root`, `--run-id`를 새 실험의 실제 값으로 명시합니다.
 
 새 실험의 특징맵 사진을 이미 생성했다는 뜻은 아닙니다.
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 공개 파일과 검증 범위
 
@@ -345,8 +317,6 @@ CPU 단위·통합 검사와 실제 GPU 배치 연결 검사는 실행 연결과
 | :--- | ---: | :--- |
 | <a id="layout18-table-20-row-1"></a> web/fonts/NanumGothic-Bold.ttf | 2073868 | f96298f9fb18e364d2370f4c3ce948ac67a2b61af992d7234bc15c42b033c674 |
 
-
 <a id="layout18-table-12-row-1"></a><a id="layout18-table-16-row-1"></a><a id="layout18-table-4-row-1"></a><a id="layout18-table-8-row-1"></a>
 
 </details>
-

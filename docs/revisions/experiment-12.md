@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../../README.md"><img src="../../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="experiment-12.md">한국어</a> &nbsp; · &nbsp; <a href="../../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2Frevisions%2Fexperiment-12.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="experiment-12.md">한국어</a> &nbsp;·&nbsp; <a href="../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2Frevisions%2Fexperiment-12.md">웹에서 보기 ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 <a id="-stage1엣지--특징맵-자체에-블러"></a>
@@ -15,8 +14,6 @@
 <summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
 
 <a id="reading-level-1"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner
 
@@ -44,7 +41,6 @@
 | <a id="layout18-table-1-row-6"></a> **자료 연결** | [이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 입력 변환·모델 구성과 원고 보고값은 [공통 프로젝트 안내](../../README.md)에서 해당 자료로 이동합니다. |
 | <a id="layout18-table-1-row-7"></a> **읽기 범위** | 이 차수의 [전체 상세](#purpose)와 [파일 구성](#files)을 확인합니다. 다른 차수의 사실은 공통 안내 링크에서 별도로 읽습니다. |
 
-
 <a id="semantic-lung-feature-level-1"></a>
 
 ### LEVEL 1 · 입력 변환·분리 모델·특징 블러의 차이
@@ -53,9 +49,7 @@
 
 이 차수의 목적·구현·조건·관측과 한계는 [위의 같은 차수 표](#layout18-table-1-row-1)에서 함께 비교합니다. 다른 변환 방식과 자료 차수의 설명은 [프로젝트 공통 안내](../../README.md)에서 해당 문서로 이동합니다.
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md)
-
 
 </details>
 
@@ -63,8 +57,6 @@
 <summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
 
 <a id="reading-level-2"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 2 - Explorer
 
@@ -92,7 +84,6 @@
 | <a id="layout18-table-7-row-6"></a> **자료 연결** | [이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 입력 변환·모델 구성과 원고 보고값은 [공통 프로젝트 안내](../../README.md)에서 해당 자료로 이동합니다. |
 | <a id="layout18-table-7-row-7"></a> **읽기 범위** | 이 차수의 [전체 상세](#purpose)와 [파일 구성](#files)을 확인합니다. 다른 차수의 사실은 공통 안내 링크에서 별도로 읽습니다. |
 
-
 <a id="semantic-lung-feature-level-2"></a>
 
 ### LEVEL 2 · 입력 변환·분리 모델·특징 블러의 차이
@@ -101,9 +92,7 @@
 
 이 차수의 목적·구현·조건·관측과 한계는 [위의 같은 차수 표](#layout18-table-7-row-1)에서 함께 비교합니다. 다른 변환 방식과 자료 차수의 설명은 [프로젝트 공통 안내](../../README.md)에서 해당 문서로 이동합니다.
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md)
-
 
 </details>
 
@@ -111,8 +100,6 @@
 <summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
 
 <a id="reading-level-3"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 3 - Practitioner
 
@@ -140,7 +127,6 @@
 | <a id="layout18-table-13-row-6"></a> **자료 연결** | [이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 입력 변환·모델 구성과 원고 보고값은 [공통 프로젝트 안내](../../README.md)에서 해당 자료로 이동합니다. |
 | <a id="layout18-table-13-row-7"></a> **읽기 범위** | 이 차수의 [전체 상세](#purpose)와 [파일 구성](#files)을 확인합니다. 다른 차수의 사실은 공통 안내 링크에서 별도로 읽습니다. |
 
-
 <a id="semantic-lung-feature-level-3"></a>
 
 ### LEVEL 3 · 입력 변환·분리 모델·특징 블러의 차이
@@ -149,9 +135,7 @@
 
 이 차수의 목적·구현·조건·관측과 한계는 [위의 같은 차수 표](#layout18-table-13-row-1)에서 함께 비교합니다. 다른 변환 방식과 자료 차수의 설명은 [프로젝트 공통 안내](../../README.md)에서 해당 문서로 이동합니다.
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md)
-
 
 </details>
 
@@ -159,8 +143,6 @@
 <summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
 
 <a id="reading-level-4"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 4 - Advanced
 
@@ -188,7 +170,6 @@
 | <a id="layout18-table-19-row-6"></a> **자료 연결** | [이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 입력 변환·모델 구성과 원고 보고값은 [공통 프로젝트 안내](../../README.md)에서 해당 자료로 이동합니다. |
 | <a id="layout18-table-19-row-7"></a> **읽기 범위** | 이 차수의 [전체 상세](#purpose)와 [파일 구성](#files)을 확인합니다. 다른 차수의 사실은 공통 안내 링크에서 별도로 읽습니다. |
 
-
 <a id="semantic-lung-feature-level-4"></a>
 
 ### LEVEL 4 · 입력 변환·분리 모델·특징 블러의 차이
@@ -197,9 +178,7 @@
 
 이 차수의 목적·구현·조건·관측과 한계는 [위의 같은 차수 표](#layout18-table-19-row-1)에서 함께 비교합니다. 다른 변환 방식과 자료 차수의 설명은 [프로젝트 공통 안내](../../README.md)에서 해당 문서로 이동합니다.
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md)
-
 
 </details>
 
@@ -207,8 +186,6 @@
 <summary><strong>LEVEL 5 · Expert — 근거·프로토콜·한계 검토</strong></summary>
 
 <a id="reading-level-5"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 5 - Expert
 
@@ -228,7 +205,6 @@
 | <a id="layout18-table-25-row-6"></a> **자료 연결** | [이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 입력 변환·모델 구성과 원고 보고값은 [공통 프로젝트 안내](../../README.md)에서 해당 자료로 이동합니다. |
 | <a id="layout18-table-25-row-7"></a> **읽기 범위** | 이 차수의 [전체 상세](#purpose)와 [파일 구성](#files)을 확인합니다. 다른 차수의 사실은 공통 안내 링크에서 별도로 읽습니다. |
 
-
 <a id="semantic-lung-feature-level-5"></a>
 
 ### LEVEL 5 · 입력 변환·분리 모델·특징 블러의 차이
@@ -236,7 +212,6 @@
 <a id="layout18-table-26-row-1"></a><a id="layout18-table-26-row-2"></a><a id="layout18-table-26-row-3"></a><a id="layout18-table-26-row-4"></a>
 
 이 차수의 목적·구현·조건·관측과 한계는 [위의 같은 차수 표](#layout18-table-25-row-1)에서 함께 비교합니다. 다른 변환 방식과 자료 차수의 설명은 [프로젝트 공통 안내](../../README.md)에서 해당 문서로 이동합니다.
-
 
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)
 
@@ -252,8 +227,6 @@ ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_c
 
 <a id="-이-단계에서-하는-일"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 연구 목적
 
 **이 단계의 핵심은 pool1_pool 특징 블러입니다.**
@@ -265,8 +238,6 @@ ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_c
 <a name="features"></a>
 
 <a id="-주요-기능과-처리-방식"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 방법과 구현
 
@@ -281,12 +252,9 @@ ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_c
 | <a id="layout18-table-27-row-7"></a> 테스트 의사 라벨 | 테스트 예측의 최대 확률이 0.88 이상인 영상을 예측 라벨로 학습 자료에 추가하는 후속 경로가 있습니다. |
 | <a id="layout18-table-27-row-8"></a> 추가 분석 | 특징 SSIM·cosine과 선택적 디코더 복원의 PSNR/SSIM 경로를 제공합니다.<br>설정과 저장된 결과를 구분합니다. |
 
-
 <a name="flow"></a>
 
 <a id="-입력--처리--출력"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 입력·처리·출력
 
@@ -300,14 +268,11 @@ ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_c
 
 <a id="-파일과-핵심-처리"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 파일별 역할
 
 | 파일 | 이용 방법 |
 | :--- | :--- |
 | <a id="layout18-table-29-row-1"></a> [블러 스테이지 1 엣지/stage1_edge_feature_blur_resnet50.ipynb](../../%EB%B8%94%EB%9F%AC%20%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80%201%20%EC%97%A3%EC%A7%80/stage1_edge_feature_blur_resnet50.ipynb) | 설정·함수·실행 셀 |
-
 
 <a id="-함수셀로-찾아가기"></a>
 
@@ -321,12 +286,9 @@ ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_c
 | :--- | :--- |
 | <a id="layout18-table-30-row-1"></a> [블러 스테이지 1 엣지/stage1_edge_feature_blur_resnet50.ipynb](../../%EB%B8%94%EB%9F%AC%20%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80%201%20%EC%97%A3%EC%A7%80/stage1_edge_feature_blur_resnet50.ipynb) | 셀 6: `gpu_status` · `GPUMonitorCallback` · `__init__` · `on_epoch_end`<br>셀 8: `condition_key` · `condition_label` · `condition_label_from_key` · `set_reproducible` · `list_class_dirs` · `list_image_files` · `_box_line`<br>셀 10: `prepare_split` · `oversample_train`<br>셀 12: `_deterministic` · `get_paths_labels` · `load_image` · `augment_train` · `mixup_batch` · `cutmix_batch` · `apply_mixup_cutmix` · `_apply`<br>셀 14: `focal_loss` · `loss_fn` · `CosineAnnealingWarmRestart` · `__init__` · `on_epoch_begin` · `SWACallback` · `__init__` · `on_epoch_end`<br>셀 16: `_gaussian_kernel_2d` · `FeatureGaussianBlur` · `__init__` · `call` · `get_config` · `is_collapse_sigma` · `build_edge_model` · `build_cloud_model`<br>셀 18: `diagnose_fit` · `print_fold_result` · `AdvancedMonitorCallback` · `__init__` · `on_epoch_end` · `OverfitControlCallback` · `__init__` · `on_epoch_end` |
 
-
 <a name="setup"></a>
 
 <a id="️-환경과-설정"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 실행 환경과 설정
 
@@ -352,8 +314,6 @@ ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_c
 
 <a id="-준비와-사용-순서"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 실행 순서
 
 1.
@@ -368,8 +328,6 @@ ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_c
 
 <a id="-결과를-읽는-방법"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 결과와 해석
 
 σ32·64·128·256은 전역 평균 분기로 처리됩니다. REUSE_COLLAPSED_RESULTS를 켜면 같은 분기의 결과를 재사용합니다.
@@ -381,8 +339,6 @@ ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_c
 <a name="limits"></a>
 
 <a id="️-알려진-제약과-확인-지점"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 제약과 확인 사항
 
@@ -398,12 +354,9 @@ ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_c
 | <a id="layout18-table-32-row-8"></a> 입력 스케일 | load_image는 float32 변환으로 0~255 입력을 유지합니다.<br>ImageNet 사전 학습과 연결할 때 전처리 가정을 확인합니다. |
 | <a id="layout18-table-32-row-9"></a> 복원 코드 의존성 | 선택적 디코더는 Conv2D를 사용하지만 해당 이름의 import/정의가 필요합니다.<br>공격 실험을 실행하기 전에 의존성을 확인합니다. |
 
-
 <a name="changes"></a>
 
 <a id="-이전-단계와의-변화"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 직전 단계와 비교
 
@@ -424,15 +377,12 @@ ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_c
 | <a id="layout18-table-33-row-2"></a> [원본자료/블러 스테이지 1 엣지/stage1_edge_feature_blur_resnet50.ipynb](../../%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%9F%AC%20%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80%201%20%EC%97%A3%EC%A7%80/stage1_edge_feature_blur_resnet50.ipynb) | .ipynb | 136774 | `31f78836099ec69365232e8a30071e8b6f4ed0bb70491b29f2b08a6dcfcb51e1` |
 | <a id="layout18-table-33-row-3"></a> [원본자료/블러 스테이지 1 엣지/stage1_feature_blur_resnet50_outputs/results/all_stage1_feature_blur_results_resnet50_stage1_feature_blur_resnet50_v1.json](../../%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%9F%AC%20%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80%201%20%EC%97%A3%EC%A7%80/stage1_feature_blur_resnet50_outputs/results/all_stage1_feature_blur_results_resnet50_stage1_feature_blur_resnet50_v1.json) | .json | 7731 | `74122d318190860fb214e01725ce4bc8d81e1abe533c67be64beb5224dd7f802` |
 
-
 </details>
 
 ---
 
 [프로젝트](../../README.md) · [전체 차수](../REVISION_INDEX.md) · [자료 폴더](../../%EB%B8%94%EB%9F%AC%20%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80%201%20%EC%97%A3%EC%A7%80)
 
-
 <a id="layout18-table-12-row-1"></a><a id="layout18-table-12-row-2"></a><a id="layout18-table-12-row-3"></a><a id="layout18-table-12-row-4"></a><a id="layout18-table-12-row-5"></a><a id="layout18-table-12-row-6"></a><a id="layout18-table-12-row-7"></a><a id="layout18-table-12-row-8"></a><a id="layout18-table-12-row-9"></a><a id="layout18-table-15-row-1"></a><a id="layout18-table-15-row-2"></a><a id="layout18-table-15-row-3"></a><a id="layout18-table-15-row-4"></a><a id="layout18-table-15-row-5"></a><a id="layout18-table-15-row-6"></a><a id="layout18-table-15-row-7"></a><a id="layout18-table-15-row-8"></a><a id="layout18-table-18-row-1"></a><a id="layout18-table-18-row-2"></a><a id="layout18-table-18-row-3"></a><a id="layout18-table-18-row-4"></a><a id="layout18-table-18-row-5"></a><a id="layout18-table-18-row-6"></a><a id="layout18-table-18-row-7"></a><a id="layout18-table-18-row-8"></a><a id="layout18-table-18-row-9"></a><a id="layout18-table-21-row-1"></a><a id="layout18-table-21-row-2"></a><a id="layout18-table-21-row-3"></a><a id="layout18-table-21-row-4"></a><a id="layout18-table-21-row-5"></a><a id="layout18-table-21-row-6"></a><a id="layout18-table-21-row-7"></a><a id="layout18-table-21-row-8"></a><a id="layout18-table-24-row-1"></a><a id="layout18-table-24-row-2"></a><a id="layout18-table-24-row-3"></a><a id="layout18-table-24-row-4"></a><a id="layout18-table-24-row-5"></a><a id="layout18-table-24-row-6"></a><a id="layout18-table-24-row-7"></a><a id="layout18-table-24-row-8"></a><a id="layout18-table-24-row-9"></a><a id="layout18-table-3-row-1"></a><a id="layout18-table-3-row-2"></a><a id="layout18-table-3-row-3"></a><a id="layout18-table-3-row-4"></a><a id="layout18-table-3-row-5"></a><a id="layout18-table-3-row-6"></a><a id="layout18-table-3-row-7"></a><a id="layout18-table-3-row-8"></a><a id="layout18-table-6-row-1"></a><a id="layout18-table-6-row-2"></a><a id="layout18-table-6-row-3"></a><a id="layout18-table-6-row-4"></a><a id="layout18-table-6-row-5"></a><a id="layout18-table-6-row-6"></a><a id="layout18-table-6-row-7"></a><a id="layout18-table-6-row-8"></a><a id="layout18-table-6-row-9"></a><a id="layout18-table-9-row-1"></a><a id="layout18-table-9-row-2"></a><a id="layout18-table-9-row-3"></a><a id="layout18-table-9-row-4"></a><a id="layout18-table-9-row-5"></a><a id="layout18-table-9-row-6"></a><a id="layout18-table-9-row-7"></a><a id="layout18-table-9-row-8"></a>
 
 </details>
-

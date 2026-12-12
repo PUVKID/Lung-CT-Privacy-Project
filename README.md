@@ -1,11 +1,10 @@
 <!-- ky-reader:start -->
-<p align="center"><img src="assets/ky/mark.svg" alt="" width="54"/></p>
 <a name="lung-ct-privacy-project"></a>
-<h1 align="center" id="project-title">Lung CT Privacy Project</h1>
-<p align="center">블러와 블록 변환이 폐 CT 분류와 정보 노출에 미치는 영향을 비교합니다.</p>
-<p align="center"><a href="README.md">한국어</a> &nbsp; · &nbsp; <a href="en/README.md">English</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md"><img src="assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md"><img src="assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md"><img src="assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md"><img src="assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md"><img src="assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="assets/ky/rule.svg" alt="" width="560"/></p>
+<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/ky/mark-static.svg"><img src="assets/ky/mark.svg" width="34" alt="" /></picture></p>
+<h1 id="project-title">Lung CT Privacy Project</h1>
+<p>블러와 블록 변환이 폐 CT 분류와 정보 노출에 미치는 영향을 비교합니다.</p>
+<p><a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="en/README.md">English</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project">웹에서 보기 ↗</a></p>
+<p><a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md">LEVEL 1 · Beginner</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md">LEVEL 2 · Explorer</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md">LEVEL 3 · Practitioner</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md">LEVEL 4 · Advanced</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md">LEVEL 5 · Expert</a></p>
 <!-- ky-reader:end -->
 
 <a id="연구-2resnet50와-정량적-트레이드-오프"></a>
@@ -14,10 +13,6 @@
 <a name="폐-ct-영상-변환과-분류-성능을-비교합니다"></a>
 
 <a id="-lung-ct-privacy-project"></a>
-
-
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 추가된 실험·개발 이력
 
@@ -28,7 +23,6 @@
 | **[16차](Conv1%20블러%20OK-NG%20실험/16차/)** | 조회 화면 소스 | [상세](Conv1%20블러%20OK-NG%20실험/16차/docs/차수설명.md) | [비교](Conv1%20블러%20OK-NG%20실험/16차/docs/차수비교.md) |
 
 12차는 이미지·유사 계보 단위 비교이며 환자 단위 임상 검증이 아닙니다. 13차는 전달 코드 대신 감사 방법을 설명하고,16차는 새학습 성과와 구분한 화면 개발입니다.
-
 
 블러·블록 변환이 폐 CT 분류 성능과 프라이버시에 미치는 영향을 비교합니다.
 
@@ -45,8 +39,6 @@
 <!-- reading-levels17:end -->
 
 <!-- fixed-model-publication-20261120:start -->
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Conv1 실제 실험 1~7차와 공개 코드의 대응
 
@@ -76,7 +68,6 @@
 
 <!-- fixed-model-publication-20261120:end -->
 
-
 분야: 컴퓨터 비전 › 딥러닝 영상 분류 › 입력·특징 변환과 프라이버시 평가
 
 `Python` `TensorFlow` `Jupyter` `논문·연구 자료`
@@ -86,8 +77,6 @@
 [핵심 구성](#input-processing-output)
 
 <a id="-연구-핵심"></a>
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 연구 요약
 
@@ -135,8 +124,6 @@
 
 <a id="-입력처리출력"></a>
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 입력·처리·출력
 
 | 구분 | 내용 |
@@ -147,8 +134,6 @@
 | **출력** | 조건별 분류 지표·Privacy Score·그래프 |
 
 <a id="-논문과-최신-자료"></a>
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 논문과 최신 자료
 
@@ -164,8 +149,6 @@
 [자료별 설명](docs/PAPERS.md) · [코드 차수와 변경 이력](docs/REVISION_INDEX.md)
 
 <a id="️-차수별-프로젝트-안내"></a>
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 전체 차수
 
@@ -194,10 +177,7 @@
 | **Conv1 블러 OK-NG 실험·4차 (강도별 결과 선택)** | [폴더](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/4%EC%B0%A8) | [설명](docs/revisions/conv1-okng-round4.md)<br>[전체 비교](docs/revision-diffs/conv1-okng-round4-%EC%97%B4%EB%9E%8C.md) |
 | **Conv1 블러 OK-NG 실험·5차 (실험 4차 고정 100회)** | [폴더](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/5%EC%B0%A8) | [설명](docs/revisions/conv1-okng-round5.md)<br>[전체 비교](docs/revision-diffs/conv1-okng-round5-%EC%97%B4%EB%9E%8C.md) |
 
-
 <a id="-프로젝트-소개"></a>
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 연구 방법
 
@@ -215,8 +195,6 @@
 
 <a id="-연구-단계와-보고-결과"></a>
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 연구 단계와 보고 결과
 
 | 구분 | 연구 1: 하계 연구 | 연구 2: ResNet50 연구 | 후속 추가 실험 |
@@ -226,7 +204,6 @@
 | <a id="layout18-table-5-row-3"></a> 변환 | 입력 영상 Blur·Block 각각 비교 | Block 10 조건, Blur 10 조건, Block →Blur 100 조합 | 입력 변환을 사용하는 분리 모델 및 Stage 1 특징맵 Gaussian Blur |
 | <a id="layout18-table-5-row-4"></a> 주요 평가 | 정확도·ROC-AUC·혼 동 행렬 | 정확도·macro OvR ROC-AUC·클래스별 Recall·MS-SSIM Privacy Score·Pareto 분석 | 특징 유사도·클래스 분리도·decoder 복원 PSNR/SSIM을 계산하는 코드 |
 | <a id="layout18-table-5-row-5"></a> 해석 범위 | 초기 비식별화 성능 비교 | 동일 평가 절차 내 조건 비교 | 논문 2 이후의 특징 변환·복원 실험 코드 |
-
 
 <a name="연구-1--efficientnetv2-s"></a>
 
@@ -279,8 +256,6 @@ Privacy Score는 `50 × (1 − MS-SSIM)`입니다. 원고에서는 전체 1,097�
 
 <a id="-기술과-처리-흐름"></a>
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 기술과 처리 흐름
 
 | 기술 | 역할과 구현 범위 |
@@ -326,8 +301,6 @@ Stage 1 실험은 이 특징에 블러를 적용한 뒤 나머지 ResNet50을 �
 
 <a id="-저장소-구성"></a>
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 저장소 구성
 
 주요 실험 경로와 하계 연구 자료의 구성은 다음과 같습니다.
@@ -366,7 +339,6 @@ Stage 1 실험은 이 특징에 블러를 적용한 뒤 나머지 ResNet50을 �
 | <a id="layout18-table-9-row-5"></a> [히트맵](%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/heatmaps.py) · [지표 그래프](%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/plot_privacy_metrics_split.py) | 입력된 결과표를 시각화 |
 | <a id="layout18-table-9-row-6"></a> [2×2 영상 합성](%ED%8F%90%EC%95%94%202%EC%B0%A8%20%EB%85%BC%EB%AC%B8/%EC%BD%94%EB%93%9C/picture2x2.ipynb) | 이미 만들어진 원본·변환 예시 영상 배치 |
 
-
 <a name="초기-앱과-ct-연구의-구분"></a>
 
 <a id="-초기-앱과-ct-연구의-구분"></a>
@@ -387,11 +359,9 @@ CT의 Benign·Malignant·Normal 3 클래스와 데이터 의미·출력 차원�
 
 <a id="-데이터평가를-해석하는-방법"></a>
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 데이터·평가를 해석하는 방법
 
-**연구 2 원고의 IQ-OTH/NCCD 데이터는 두 병원에서 수집한 110명의 영상 1,097장(Benign 120, Malignant 561, Normal 416)입니다.**
+연구 2 원고의 IQ-OTH/NCCD 데이터는 두 병원에서 수집한 110명의 영상 1,097장(Benign 120, Malignant 561, Normal 416)입니다.
 
 환자 수와 영상 수는 서로 다른 단위입니다.
 
@@ -433,8 +403,6 @@ Stage 1의 Privacy Score는 채널 평균 특징맵을 각각 정규화한 뒤 �
 
 <a id="-실행-조건과-권장-확인-순서"></a>
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 실행 조건과 권장 확인 순서
 
 논문 2는 RTX 4090 한 대, TensorFlow, 혼합 정밀도 학습 환경을 보고합니다.
@@ -459,8 +427,6 @@ python -m jupyter lab "블록+블러/block_blur_resnet50_v4_KO.ipynb"
 
 <a id="️-알려진-실행-문제와-점검-지점"></a>
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 알려진 실행 문제와 점검 지점
 
 **실험 코드는 당시 상태로 보관되어 있습니다.**
@@ -480,16 +446,13 @@ python -m jupyter lab "블록+블러/block_blur_resnet50_v4_KO.ipynb"
 | <a id="layout18-table-10-row-9"></a> 한글·글꼴·경로 오류 | 노트북별 Linux/Windows 경로와 글꼴을 확인합니다.<br>일부 셀은 apt-get 설치, 글꼴 다운로드, Matplotlib 캐시 삭제를 수행합니다. |
 | <a id="layout18-table-10-row-10"></a> 예상과 다른 보안·압축 그래프 | 일부 추가 Train의 security는 정확도나 특징 수를 뒤집은 산식입니다.<br>풀링 크기 설명과 실제 특징 수 감소 방향도 함께 확인합니다. |
 
-
 <a id="-자료와-후속-방향"></a>
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 자료와 후속 방향
 
 [연구 단계 상세](docs/RESEARCH_STAGES.md)에는 원고와 코드의 대응, 원고에서 주장하는 범위, 후속 실험을 따로 정리했습니다.
 
-**기존 PDF와 연구 2의 연락처·저자 사진을 포함한 전체 원문 PDF/HWP는 로컬에 보존합니다.**
+기존 PDF와 연구 2의 연락처·저자 사진을 포함한 전체 원문 PDF/HWP는 로컬에 보존합니다.
 
 현재 논문 항목에서는 작성·게재 상태와 연구 설명을 안내하며 미게재 원고 본문과 편집 원본은 공개하지 않습니다.
 
@@ -505,8 +468,6 @@ python -m jupyter lab "블록+블러/block_blur_resnet50_v4_KO.ipynb"
 영상의 구조 변화와 분류 성능을 함께 살피는 연구 기록입니다.
 
 <a id="-현재-첨부-문서"></a>
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 최신 문서와 변경 이력
 
@@ -526,8 +487,6 @@ python -m jupyter lab "블록+블러/block_blur_resnet50_v4_KO.ipynb"
 <a name="research-details"></a>
 
 <a id="-연구구현의-세부-흐름"></a>
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 차수별 방법과 조건
 
@@ -627,7 +586,6 @@ Privacy Score는 원본과 변환 영상의 구조적 차이에서 만든 상대
 | <a id="layout18-table-18-row-3"></a> 학습 설정 | 변형별 batch4/8과 단계별 epoch·SWA 시작 값이 다르므로 설정 셀을 확인합니다. |
 | <a id="layout18-table-18-row-4"></a> 수정 도구 | 노트북 생성·콜백·반복 학습·과적합 제어를 수정하는 보조 스크립트가 있습니다. |
 
-
 | 입력·실행 조건 | 내용 |
 | :---: | :--- |
 | **입력 크기** | 512 |
@@ -664,7 +622,6 @@ Privacy Score는 원본과 변환 영상의 구조적 차이에서 만든 상대
 | <a id="layout18-table-21-row-2"></a> 조합 생성 | build_block_blur_notebook.mjs가 Blur 노트북을 바탕으로 Block →Blur100 조합의 설정·함수를 구성합니다. |
 | <a id="layout18-table-21-row-3"></a> 입력 확인 | replaceOrThrow가 대상 문자열이 없으면 중단하도록 구성돼 있습니다. |
 | <a id="layout18-table-21-row-4"></a> 복원 | rollback_original_notebooks.mjs가 보관본과 지정 셀을 이용해 이전 구성을 복원합니다. |
-
 
 | 입력·실행 조건 | 내용 |
 | :---: | :--- |
@@ -703,7 +660,6 @@ SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건�
 | <a id="layout18-table-24-row-3"></a> 집계 | long·방법별 요약·조합 pivot·best_conditions의 4CSV를 제공합니다. |
 | <a id="layout18-table-24-row-4"></a> 점검 결과 | 각 조건 n_images =3이며 동일 변환과 항등 조건의 값 대응을 읽습니다. |
 
-
 | 입력·실행 조건 | 내용 |
 | :---: | :--- |
 | **입력 수** | 각 조건 3장 |
@@ -740,7 +696,6 @@ ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 
 | <a id="layout18-table-27-row-2"></a> 지표 계산 | privacy_score_ssim_psnr_updated가 MS-SSIM과 점 수식을 계산합니다. |
 | <a id="layout18-table-27-row-3"></a> 그림 코드 | heatmaps_windows·paper_figures_resnet50·plot_privacy_metrics_split 등이 표와 그림을 구성합니다. |
 | <a id="layout18-table-27-row-4"></a> 원고 연결 | 연구 2 최종 PDF/HWP와 코드의 조건·그림을 대조합니다. |
-
 
 | 입력·실행 조건 | 내용 |
 | :---: | :--- |
@@ -782,7 +737,6 @@ ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 
 | <a id="layout18-table-30-row-6"></a> 평가·저장 | 조건별 정확도·ROC-AUC·클래스별 Recall·혼동행렬과 모델·그래프 출력을 구분합니다. |
 | <a id="layout18-table-30-row-7"></a> 테스트 의사 라벨 | 테스트 예측의 최대 확률이 0.88 이상인 영상을 예측 라벨로 학습 자료에 추가하는 후속 경로가 있습니다. |
 
-
 | 입력·실행 조건 | 내용 |
 | :---: | :--- |
 | **이미지·배치** | 512×512·batch8 |
@@ -812,7 +766,6 @@ ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 
 | <a id="layout18-table-32-row-5"></a> 예시 그래프 | 실제 결과·학습 이력이 없으면 _dummy_results 또는 _dummy_histories 계열로 예시 값을 만드는 그래프 셀이 있습니다.<br>그래프가 그려졌다는 사실만으로 학습 결과로 인용하지 않습니다. |
 | <a id="layout18-table-32-row-6"></a> 입력 스케일 | load_image는 float32 변환으로 0~255 입력을 유지합니다.<br>ImageNet 사전 학습과 연결할 때 전처리 가정을 확인합니다. |
 
-
 [파일 구성·핵심 정의·사용 순서](docs/revisions/experiment-6.md) · [이 단계 전체 비교](docs/revision-diffs/experiment-6-%EC%97%B4%EB%9E%8C.md)
 
 <a id="-블록-2차--위치-재배열과-resnet50"></a>
@@ -835,7 +788,6 @@ ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 
 | <a id="layout18-table-33-row-5"></a> 분류 헤드 | GAP와 GMP를 연결하고 Dense512 →BatchNorm·ReLU·Dropout0.35 →Dense256 →BatchNorm·ReLU·Dropout0.25 →softmax로 분류합니다. |
 | <a id="layout18-table-33-row-6"></a> 평가·저장 | 조건별 정확도·ROC-AUC·클래스별 Recall·혼동행렬과 모델·그래프 출력을 구분합니다. |
 | <a id="layout18-table-33-row-7"></a> 테스트 의사 라벨 | 테스트 예측의 최대 확률이 0.88 이상인 영상을 예측 라벨로 학습 자료에 추가하는 후속 경로가 있습니다. |
-
 
 | 입력·실행 조건 | 내용 |
 | :---: | :--- |
@@ -867,7 +819,6 @@ ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 
 | <a id="layout18-table-35-row-6"></a> 예시 그래프 | 실제 결과·학습 이력이 없으면 _dummy_results 또는 _dummy_histories 계열로 예시 값을 만드는 그래프 셀이 있습니다.<br>그래프가 그려졌다는 사실만으로 학습 결과로 인용하지 않습니다. |
 | <a id="layout18-table-35-row-7"></a> 입력 스케일 | load_image는 float32 변환으로 0~255 입력을 유지합니다.<br>ImageNet 사전 학습과 연결할 때 전처리 가정을 확인합니다. |
 
-
 [파일 구성·핵심 정의·사용 순서](docs/revisions/experiment-7.md) · [이 단계 전체 비교](docs/revision-diffs/experiment-7-%EC%97%B4%EB%9E%8C.md)
 
 <a id="️-조합기본--입력-blockblur100조건"></a>
@@ -890,7 +841,6 @@ ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 
 | <a id="layout18-table-36-row-5"></a> 분류 헤드 | GAP와 GMP를 연결하고 Dense512 →BatchNorm·ReLU·Dropout0.35 →Dense256 →BatchNorm·ReLU·Dropout0.25 →softmax로 분류합니다. |
 | <a id="layout18-table-36-row-6"></a> 평가·저장 | 조건별 정확도·ROC-AUC·클래스별 Recall·혼동행렬과 모델·그래프 출력을 구분합니다. |
 | <a id="layout18-table-36-row-7"></a> 테스트 의사 라벨 | 테스트 예측의 최대 확률이 0.88 이상인 영상을 예측 라벨로 학습 자료에 추가하는 후속 경로가 있습니다. |
-
 
 | 입력·실행 조건 | 내용 |
 | :---: | :--- |
@@ -921,7 +871,6 @@ ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 
 | <a id="layout18-table-38-row-5"></a> 예시 그래프 | 실제 결과·학습 이력이 없으면 _dummy_results 또는 _dummy_histories 계열로 예시 값을 만드는 그래프 셀이 있습니다.<br>그래프가 그려졌다는 사실만으로 학습 결과로 인용하지 않습니다. |
 | <a id="layout18-table-38-row-6"></a> 입력 스케일 | load_image는 float32 변환으로 0~255 입력을 유지합니다.<br>ImageNet 사전 학습과 연결할 때 전처리 가정을 확인합니다. |
 
-
 [파일 구성·핵심 정의·사용 순서](docs/revisions/experiment-8.md) · [이 단계 전체 비교](docs/revision-diffs/experiment-8-%EC%97%B4%EB%9E%8C.md)
 
 <a id="️-블러엣지--입력-블러와-분리-모델"></a>
@@ -944,7 +893,6 @@ ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 
 | <a id="layout18-table-39-row-5"></a> 분류 헤드 | GAP와 GMP를 연결하고 Dense512 →BatchNorm·ReLU·Dropout0.35 →Dense256 →BatchNorm·ReLU·Dropout0.25 →softmax로 분류합니다. |
 | <a id="layout18-table-39-row-6"></a> 평가·저장 | 조건별 정확도·ROC-AUC·클래스별 Recall·혼동행렬과 모델·그래프 출력을 구분합니다. |
 | <a id="layout18-table-39-row-7"></a> 테스트 의사 라벨 | 테스트 예측의 최대 확률이 0.88 이상인 영상을 예측 라벨로 학습 자료에 추가하는 후속 경로가 있습니다. |
-
 
 | 입력·실행 조건 | 내용 |
 | :---: | :--- |
@@ -979,7 +927,6 @@ ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 
 | <a id="layout18-table-41-row-8"></a> 예시 그래프 | 실제 결과·학습 이력이 없으면 _dummy_results 또는 _dummy_histories 계열로 예시 값을 만드는 그래프 셀이 있습니다.<br>그래프가 그려졌다는 사실만으로 학습 결과로 인용하지 않습니다. |
 | <a id="layout18-table-41-row-9"></a> 입력 스케일 | load_image는 float32 변환으로 0~255 입력을 유지합니다.<br>ImageNet 사전 학습과 연결할 때 전처리 가정을 확인합니다. |
 
-
 [파일 구성·핵심 정의·사용 순서](docs/revisions/experiment-9.md) · [이 단계 전체 비교](docs/revision-diffs/experiment-9-%EC%97%B4%EB%9E%8C.md)
 
 <a id="-블록엣지--입력-재배열과-분리-모델"></a>
@@ -1002,7 +949,6 @@ ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 
 | <a id="layout18-table-42-row-5"></a> 분류 헤드 | GAP와 GMP를 연결하고 Dense512 →BatchNorm·ReLU·Dropout0.35 →Dense256 →BatchNorm·ReLU·Dropout0.25 →softmax로 분류합니다. |
 | <a id="layout18-table-42-row-6"></a> 평가·저장 | 조건별 정확도·ROC-AUC·클래스별 Recall·혼동행렬과 모델·그래프 출력을 구분합니다. |
 | <a id="layout18-table-42-row-7"></a> 테스트 의사 라벨 | 테스트 예측의 최대 확률이 0.88 이상인 영상을 예측 라벨로 학습 자료에 추가하는 후속 경로가 있습니다. |
-
 
 | 입력·실행 조건 | 내용 |
 | :---: | :--- |
@@ -1036,7 +982,6 @@ ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 
 | <a id="layout18-table-44-row-7"></a> 예시 그래프 | 실제 결과·학습 이력이 없으면 _dummy_results 또는 _dummy_histories 계열로 예시 값을 만드는 그래프 셀이 있습니다.<br>그래프가 그려졌다는 사실만으로 학습 결과로 인용하지 않습니다. |
 | <a id="layout18-table-44-row-8"></a> 입력 스케일 | load_image는 float32 변환으로 0~255 입력을 유지합니다.<br>ImageNet 사전 학습과 연결할 때 전처리 가정을 확인합니다. |
 
-
 [파일 구성·핵심 정의·사용 순서](docs/revisions/experiment-10.md) · [이 단계 전체 비교](docs/revision-diffs/experiment-10-%EC%97%B4%EB%9E%8C.md)
 
 <a id="️-조합엣지--입력-100조합과-분리-모델"></a>
@@ -1059,7 +1004,6 @@ ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 
 | <a id="layout18-table-45-row-5"></a> 분류 헤드 | GAP와 GMP를 연결하고 Dense512 →BatchNorm·ReLU·Dropout0.35 →Dense256 →BatchNorm·ReLU·Dropout0.25 →softmax로 분류합니다. |
 | <a id="layout18-table-45-row-6"></a> 평가·저장 | 조건별 정확도·ROC-AUC·클래스별 Recall·혼동행렬과 모델·그래프 출력을 구분합니다. |
 | <a id="layout18-table-45-row-7"></a> 테스트 의사 라벨 | 테스트 예측의 최대 확률이 0.88 이상인 영상을 예측 라벨로 학습 자료에 추가하는 후속 경로가 있습니다. |
-
 
 | 입력·실행 조건 | 내용 |
 | :---: | :--- |
@@ -1092,7 +1036,6 @@ ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 
 | <a id="layout18-table-47-row-6"></a> 예시 그래프 | 실제 결과·학습 이력이 없으면 _dummy_results 또는 _dummy_histories 계열로 예시 값을 만드는 그래프 셀이 있습니다.<br>그래프가 그려졌다는 사실만으로 학습 결과로 인용하지 않습니다. |
 | <a id="layout18-table-47-row-7"></a> 입력 스케일 | load_image는 float32 변환으로 0~255 입력을 유지합니다.<br>ImageNet 사전 학습과 연결할 때 전처리 가정을 확인합니다. |
 
-
 [파일 구성·핵심 정의·사용 순서](docs/revisions/experiment-11.md) · [이 단계 전체 비교](docs/revision-diffs/experiment-11-%EC%97%B4%EB%9E%8C.md)
 
 <a id="-stage1엣지--특징맵-자체에-블러"></a>
@@ -1116,7 +1059,6 @@ ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_c
 | <a id="layout18-table-48-row-6"></a> 평가·저장 | 조건별 정확도·ROC-AUC·클래스별 Recall·혼동행렬과 모델·그래프 출력을 구분합니다. |
 | <a id="layout18-table-48-row-7"></a> 테스트 의사 라벨 | 테스트 예측의 최대 확률이 0.88 이상인 영상을 예측 라벨로 학습 자료에 추가하는 후속 경로가 있습니다. |
 | <a id="layout18-table-48-row-8"></a> 추가 분석 | 특징 SSIM·cosine과 선택적 디코더 복원의 PSNR/SSIM 경로를 제공합니다.<br>설정과 저장된 결과를 구분합니다. |
-
 
 | 입력·실행 조건 | 내용 |
 | :---: | :--- |
@@ -1152,7 +1094,6 @@ ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_c
 | <a id="layout18-table-50-row-8"></a> 입력 스케일 | load_image는 float32 변환으로 0~255 입력을 유지합니다.<br>ImageNet 사전 학습과 연결할 때 전처리 가정을 확인합니다. |
 | <a id="layout18-table-50-row-9"></a> 복원 코드 의존성 | 선택적 디코더는 Conv2D를 사용하지만 해당 이름의 import/정의가 필요합니다.<br>공격 실험을 실행하기 전에 의존성을 확인합니다. |
 
-
 [파일 구성·핵심 정의·사용 순서](docs/revisions/experiment-12.md) · [이 단계 전체 비교](docs/revision-diffs/experiment-12-%EC%97%B4%EB%9E%8C.md)
 
 <a id="️-원본-실험--조직영상-화면과-학습-노트북"></a>
@@ -1172,7 +1113,6 @@ Streamlit 화면은 업로드 영상을 224×224로 전 처리해 Model.h5의 �
 | <a id="layout18-table-51-row-2"></a> 5 라벨 화면 | 대장선암·대장 정상·폐선암·폐 정상·폐 편평상피암의 예측 확률을 표시합니다. |
 | <a id="layout18-table-51-row-3"></a> 그래프 | 예측 확률을 텍스트와 원형 그래프로 보여 줍니다. |
 | <a id="layout18-table-51-row-4"></a> 학습 사본 | Train.ipynb의 MobileNetV2 3 클래스·224·batch16·10epoch와 화면의 5 라벨을 구분합니다. |
-
 
 | 입력·실행 조건 | 내용 |
 | :---: | :--- |
@@ -1211,7 +1151,6 @@ EfficientNetV2-S·MobileNetV2·ResNet50의 서로 다른 학습 셀과 SSIM/MS-S
 | <a id="layout18-table-54-row-3"></a> 유사도 코드 | SSIM·PSNR·MS-SSIM과 DSSIM 기반 점수의 여러 버전을 보관합니다. |
 | <a id="layout18-table-54-row-4"></a> 도표 | 저장된 분류 JSON과 유사도 CSV에서 막대·히트맵·논문 그림을 구성합니다. |
 
-
 | 입력·실행 조건 | 내용 |
 | :---: | :--- |
 | **입력 크기** | 코드별 224 또는 512 |
@@ -1240,7 +1179,7 @@ Train.ipynb에는 정확도나 특징 수의 비율로 만든 security 표현도
 
 ### 블러 1차·저장된 10 조 건 분류 결과
 
-**입력 변환 조건별 정확도·ROC-AUC·클래스별 Recall·혼동 행렬을 보관한 결과 JSON입니다.**
+입력 변환 조건별 정확도·ROC-AUC·클래스별 Recall·혼동 행렬을 보관한 결과 JSON입니다.
 
 저장 결과와 그래프 입력을 대조할 수 있습니다.
 
@@ -1279,7 +1218,7 @@ per_class_acc는 혼동 행렬의 해당 행 정답 비율과 대응하므로 �
 
 ### 블록 1차·저장된 10 조 건 분류 결과
 
-**입력 변환 조건별 정확도·ROC-AUC·클래스별 Recall·혼동 행렬을 보관한 결과 JSON입니다.**
+입력 변환 조건별 정확도·ROC-AUC·클래스별 Recall·혼동 행렬을 보관한 결과 JSON입니다.
 
 저장 결과와 그래프 입력을 대조할 수 있습니다.
 
@@ -1313,10 +1252,7 @@ per_class_acc는 혼동 행렬의 해당 행 정답 비율과 대응하므로 �
 
 </details>
 
-
 <!-- independent-privacy-publication:start -->
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 실제 8차·독립 학습과 제안 점수
 
@@ -1338,9 +1274,6 @@ per_class_acc는 혼동 행렬의 해당 행 정답 비율과 대응하므로 �
 
 <!-- independent-privacy-publication:end -->
 
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 새 SCI 준비 구현 · 실제17차
 
 | 실제 차수 | 자료 | 상세 | 비교 | 상태 |
@@ -1348,8 +1281,6 @@ per_class_acc는 혼동 행렬의 해당 행 정답 비율과 대응하므로 �
 | **17차** | [소스](Conv1%20블러%20OK-NG%20실험/17차/) | [다섯 수준](docs/revisions/conv1-okng-round17.md#user-content-reading-level-1) | [공개 파일 비교](docs/revision-diffs/conv1-okng-round17.md) | 자료·코드 준비, GPU 미실행 |
 
 9~16차의 로컬 이력과 기존12차 실행은 보존합니다. 이번 공개 묶음은17차 SCI 구현이며, 기존 공개8차에 새 번호만 붙인 실험이 아닙니다.
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 현재 코드 준비 묶음
 

@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../../../README.md"><img src="../../../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="UI_%ED%99%94%EB%A9%B4_%EA%B3%84%EC%95%BD.md">한국어</a> &nbsp; · &nbsp; <a href="../../../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=Conv1+%EB%B8%94%EB%9F%AC+OK-NG+%EC%8B%A4%ED%97%98%2F8%EC%B0%A8%2Fdocs%2FUI_%ED%99%94%EB%A9%B4_%EA%B3%84%EC%95%BD.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="../../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md"><img src="../../../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="../../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md"><img src="../../../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="../../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md"><img src="../../../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="../../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md"><img src="../../../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="../../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md"><img src="../../../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../../../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../../../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="UI_%ED%99%94%EB%A9%B4_%EA%B3%84%EC%95%BD.md">한국어</a> &nbsp;·&nbsp; <a href="../../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=Conv1+%EB%B8%94%EB%9F%AC+OK-NG+%EC%8B%A4%ED%97%98%2F8%EC%B0%A8%2Fdocs%2FUI_%ED%99%94%EB%A9%B4_%EA%B3%84%EC%95%BD.md">웹에서 보기 ↗</a></p>
+<p><a href="../../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md">LEVEL 1</a> &nbsp;·&nbsp; <a href="../../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md">LEVEL 2</a> &nbsp;·&nbsp; <a href="../../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md">LEVEL 3</a> &nbsp;·&nbsp; <a href="../../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md">LEVEL 4</a> &nbsp;·&nbsp; <a href="../../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # 8차 화면과 결과 연결 계약
@@ -25,8 +24,6 @@
 
 같은 첫 합성곱과 같은 강도는 후단 학습이 달라도 같은 특징을 만들 수 있습니다.
 
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 점수 읽기
 
 **분류 정확도**와 **원본 찾기·복원 저항 점수(100점)**를 나란히 표시합니다.
@@ -45,8 +42,6 @@
 
 표준 지표·보호 확률·차등 프라이버시 보장을 뜻하지 않으며 문헌상 신규성·독창성은 검증되지 않았습니다.
 
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 조회와 인증 경계
 
 | 조회 | 읽는 검증 자료 | 공개 응답에서 제외 |
@@ -60,11 +55,9 @@
 
 요청 간 검증 캐시는 사용하지 않습니다. 학습 서버나 실제 연구 결과를 이 화면 검사에서 기동·생성하지 않습니다.
 
-<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 화면 검증 범위
 
-**실측 0점·강도 변경 시 곡선/정확도/점수의 종속 전환·새 실행 시 이전 결과 제거는 Node VM의 실제 app.js 실행으로 검사합니다.**
+실측 0점·강도 변경 시 곡선/정확도/점수의 종속 전환·새 실행 시 이전 결과 제거는 Node VM의 실제 app.js 실행으로 검사합니다.
 
 HTTP API는 합성 파일과 임시 루프백 서버로 인증·입력·모델·점수·PNG 변조 경계를 검사합니다. 라이트/다크·모션 제어와 나눔고딕 Bold700을 유지합니다.
 

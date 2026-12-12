@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../../README.md"><img src="../../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="conv1-okng-round17.md">한국어</a> &nbsp; · &nbsp; <a href="../../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2Frevisions%2Fconv1-okng-round17.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="conv1-okng-round17.md">한국어</a> &nbsp;·&nbsp; <a href="../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2Frevisions%2Fconv1-okng-round17.md">웹에서 보기 ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # 17차 · 환자 분할 기반 폐결절 입력 블러 연구
@@ -21,8 +20,6 @@
 
 화면의 원본 시험·늘린 시험·검증을 바꾸면 그 집합의 수치만 보여 주며 없으면 미측정이라고 씁니다.
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 1 - Beginner
 
 **이번에는 사진을 처음에 한 번만 늘려 저장합니다.**
@@ -36,7 +33,7 @@
 정상 사진을 OK에 합쳤던 과거 차수와 자료가 다릅니다.
 
 | 순서 | 하는 일 | 왜 필요한가요? |
-| :---: | :--- | :--- |
+| ---: | :--- | :--- |
 | **1** | 공식 LUNA25 자료의 2,120명·6,163결절을 준비 | 사진 파일을 복사했다고 새 사람이 생기지는 않아요 |
 | **2** | 사람별로 학습 1,484명/4,353결절, 검증 318명/937결절, 시험 318명/873결절로 나눔 | 같은 사람이 배우는 쪽과 시험 쪽에 섞이지 않게 해요 |
 | **3** | 결절 중심 50×50mm를 512×512칸으로, 밝기는 HU−1000~400으로 고정 | 사진 크기와 밝기 범위를 맞춰요 |
@@ -88,11 +85,9 @@ Rust가 실제로 숫자를 포장하고 다시 푼 뒤 분류와 공격을 합�
 
 셔플 라벨은 원본별로 고정하고 사본에 전파합니다. 원본 시험 873·증강 시험 2000·원본 검증 937·균형 검증 2000을 API와 화면에서 구분합니다.
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 2 - Explorer
 
-**고정 기본 셋 14,000행은 환자 분할 뒤 각 클래스 학습 5,000/검증 1,000/시험 1,000으로 한 번만 만듭니다.**
+고정 기본 셋 14,000행은 환자 분할 뒤 각 클래스 학습 5,000/검증 1,000/시험 1,000으로 한 번만 만듭니다.
 
 단계마다 실제 사본을 만들어 그 강도의 blur를 한 번 적용하므로 구성 차이와 누적 블러를 통제합니다.
 
@@ -148,8 +143,6 @@ GPU 측정은 아직 없습니다. 12차 40 조건 종료 후에만 17차 실행
 raw-space 역복원은 raw_guess→Gaussian→특징→dtype 전방 값을 전달 특징에 맞춥니다. train_mean/flat_0.5 초기값과 iterate는 관측 목적과 TV만으로 선택하며 공격군 선정은 validation 전용입니다. dtype 역전파는 STE 근사입니다.
 
 원본 source_id 순열을 사본에 전파하고 원본 분포/증강 후 행 분포를 저장합니다. 선택한 평가 집합에 연결·멤버십이 없으면 다른 시험 값으로 채우지 않습니다.
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 3 - Practitioner
 
@@ -212,8 +205,6 @@ CSTL은 환자/결절 대응까지 준비되지 않아 보류입니다. 외부 �
 
 셔플 source 매핑 전체는 비공개 파일로 보존하고 화면에는 집계만 냅니다. API의 validation_original/test_generated 및 membership_generated 연결을 추가해 평가 분모 혼용을 제거했습니다.
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 4 - Advanced
 
 고정 표본 모듈이 환자 분할 이후 source_id·canonical·고정 증강 seed를 결합하고 14,000 기본 파일을 생성합니다. sigma 폴더에는 물리 raw 사본과 DCTfloat32관측 TIFF를 저장하며 완료 marker·불완료 검증·tamper 거부를 사용합니다.
@@ -270,8 +261,6 @@ CSTL은 대응 미완료로 blocked입니다. 자연인 교차 기관 중복이�
 고정 두 starts 및 모든 iterate 중 관측 목적 최소를 선택하고 원본 test MSE는 최종 평가에만 사용합니다. source_id 단위 라벨 순열은 원본 라벨 빈도를 보존하며 복제 가중치 때문에 증강 후 행 빈도 보존은 주장하지 않습니다.
 
 평가 API는 original/generated와 validation/original_validation을 명시적으로 구분합니다. linking float-layer와 membership output threat를 dtype별 복원으로 확대하지 않습니다.
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 5 - Expert
 
@@ -332,9 +321,6 @@ Histo306/88serial은 픽셀 대조·XML bbox 중심·CSV index/3D folder 연결 
 
 </details>
 
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 연결 공격·저장 결과·진행 표시 후속
 
 | 수준 | 추가 동작과 한계 |
@@ -349,8 +335,6 @@ Histo306/88serial은 픽셀 대조·XML bbox 중심·CSV index/3D folder 연결 
 
 앞선 공격·셔플 수리의 검사 근거와 이번 연결·캐시·진행 표시 검사는 구분합니다. 이번 3건의 검사 범위는 바로 위 후속 표와 수정 상세를 참조합니다.
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 전체 재검증 후속
 
 | 수준 | 이번 변경과 근거 |
@@ -362,8 +346,6 @@ Histo306/88serial은 픽셀 대조·XML bbox 중심·CSV index/3D folder 연결 
 | **LEVEL 5 - Expert** | 검사 fixture의 구 schema/함수/selector/경로 가정을 현재 SCI 계약으로 옮겼으며 기존 checkpoint/threat 표시 assert2를 복구했습니다. run_protection→server whitelist→photoSettings에 실제 선정 SHA/가정을 연결했습니다.<br>검증은 CPU/Rust/HTTP/VM 및 6469 영상 읽기이며 실제 GPU 전체·14k물리생성·실브라우저는 미수행입니다. |
 
 선행 절의 개별 검사 수는 이전 수정의 근거이며, 최신 전체 검사는 위 29 파일과 실제 자료 읽기 범위로 해석합니다.
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 중단 후 최적 모델 재개 보완 (2026-11-27)
 

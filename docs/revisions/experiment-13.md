@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../../README.md"><img src="../../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="experiment-13.md">한국어</a> &nbsp; · &nbsp; <a href="../../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2Frevisions%2Fexperiment-13.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="experiment-13.md">한국어</a> &nbsp;·&nbsp; <a href="../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2Frevisions%2Fexperiment-13.md">웹에서 보기 ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 <a id="️-원본-실험--조직영상-화면과-학습-노트북"></a>
@@ -15,8 +14,6 @@
 <summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
 
 <a id="reading-level-1"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner
 
@@ -40,9 +37,7 @@
 | <a id="layout18-table-1-row-2"></a> **구현** | **전처리**: preprocess_image가 영상을 224×224로 맞추고 255로 나누어 배치 차원을 추가합니다.<br>**5 라벨 화면**: 대장선암·대장 정상·폐선암·폐 정상·폐 편평상피암의 예측 확률을 표시합니다.<br>**그래프**: 예측 확률을 텍스트와 원형 그래프로 보여 줍니다.<br>**학습 사본**: Train.ipynb의 MobileNetV2 3 클래스·224·batch16·10epoch와 화면의 5 라벨을 구분합니다. |
 | <a id="layout18-table-1-row-3"></a> **조건·관측과 해석·한계·자료 연결** | **환경**: Streamlit·TensorFlow·NumPy·Matplotlib<br>**입력 크기**: 224×224<br>**모델**: 화면은 Model.h5와 5 라벨<br>**학습 노트북**: 3 클래스 MobileNetV2·별도 모델 대응 확인<br>화면의 확률은 지정한 모델의 출력입니다. 5 라벨 화면과 3 클래스 학습 파일은 같은 모델이라는 근거가 필요합니다.<br>이 초기 조직영상 코드는 후속 CT 비식별화 실험과 입력·모델이 다릅니다. 실제 진단 결과를 제공하는 자료로 해석하지 않습니다.<br>**모델 불일치**: 5 라벨 화면과 3 클래스 학습의 모델·라벨 대응을 먼저 확인합니다.<br>**입력 범위**: 조직 영상과 CT를 구분합니다.<br>**사용 목적**: 연구용 예측 화면이며 임상 진단 승인 자료가 아닙니다.<br>[이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 입력 변환·모델 구성과 원고 보고값은 [공통 프로젝트 안내](../../README.md)에서 해당 자료로 이동합니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md)
-
 
 </details>
 
@@ -50,8 +45,6 @@
 <summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
 
 <a id="reading-level-2"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 2 - Explorer
 
@@ -75,9 +68,7 @@
 | <a id="layout18-table-6-row-2"></a> **구현** | **전처리**: preprocess_image가 영상을 224×224로 맞추고 255로 나누어 배치 차원을 추가합니다.<br>**5 라벨 화면**: 대장선암·대장 정상·폐선암·폐 정상·폐 편평상피암의 예측 확률을 표시합니다.<br>**그래프**: 예측 확률을 텍스트와 원형 그래프로 보여 줍니다.<br>**학습 사본**: Train.ipynb의 MobileNetV2 3 클래스·224·batch16·10epoch와 화면의 5 라벨을 구분합니다. |
 | <a id="layout18-table-6-row-3"></a> **조건·관측과 해석·한계·자료 연결** | **환경**: Streamlit·TensorFlow·NumPy·Matplotlib<br>**입력 크기**: 224×224<br>**모델**: 화면은 Model.h5와 5 라벨<br>**학습 노트북**: 3 클래스 MobileNetV2·별도 모델 대응 확인<br>화면의 확률은 지정한 모델의 출력입니다. 5 라벨 화면과 3 클래스 학습 파일은 같은 모델이라는 근거가 필요합니다.<br>이 초기 조직영상 코드는 후속 CT 비식별화 실험과 입력·모델이 다릅니다. 실제 진단 결과를 제공하는 자료로 해석하지 않습니다.<br>**모델 불일치**: 5 라벨 화면과 3 클래스 학습의 모델·라벨 대응을 먼저 확인합니다.<br>**입력 범위**: 조직 영상과 CT를 구분합니다.<br>**사용 목적**: 연구용 예측 화면이며 임상 진단 승인 자료가 아닙니다.<br>[이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 입력 변환·모델 구성과 원고 보고값은 [공통 프로젝트 안내](../../README.md)에서 해당 자료로 이동합니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md)
-
 
 </details>
 
@@ -85,8 +76,6 @@
 <summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
 
 <a id="reading-level-3"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 3 - Practitioner
 
@@ -110,9 +99,7 @@
 | <a id="layout18-table-11-row-2"></a> **구현** | **전처리**: preprocess_image가 영상을 224×224로 맞추고 255로 나누어 배치 차원을 추가합니다.<br>**5 라벨 화면**: 대장선암·대장 정상·폐선암·폐 정상·폐 편평상피암의 예측 확률을 표시합니다.<br>**그래프**: 예측 확률을 텍스트와 원형 그래프로 보여 줍니다.<br>**학습 사본**: Train.ipynb의 MobileNetV2 3 클래스·224·batch16·10epoch와 화면의 5 라벨을 구분합니다. |
 | <a id="layout18-table-11-row-3"></a> **조건·관측과 해석·한계·자료 연결** | **환경**: Streamlit·TensorFlow·NumPy·Matplotlib<br>**입력 크기**: 224×224<br>**모델**: 화면은 Model.h5와 5 라벨<br>**학습 노트북**: 3 클래스 MobileNetV2·별도 모델 대응 확인<br>화면의 확률은 지정한 모델의 출력입니다. 5 라벨 화면과 3 클래스 학습 파일은 같은 모델이라는 근거가 필요합니다.<br>이 초기 조직영상 코드는 후속 CT 비식별화 실험과 입력·모델이 다릅니다. 실제 진단 결과를 제공하는 자료로 해석하지 않습니다.<br>**모델 불일치**: 5 라벨 화면과 3 클래스 학습의 모델·라벨 대응을 먼저 확인합니다.<br>**입력 범위**: 조직 영상과 CT를 구분합니다.<br>**사용 목적**: 연구용 예측 화면이며 임상 진단 승인 자료가 아닙니다.<br>[이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 입력 변환·모델 구성과 원고 보고값은 [공통 프로젝트 안내](../../README.md)에서 해당 자료로 이동합니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md)
-
 
 </details>
 
@@ -120,8 +107,6 @@
 <summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
 
 <a id="reading-level-4"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 4 - Advanced
 
@@ -145,9 +130,7 @@
 | <a id="layout18-table-16-row-2"></a> **구현** | **전처리**: preprocess_image가 영상을 224×224로 맞추고 255로 나누어 배치 차원을 추가합니다.<br>**5 라벨 화면**: 대장선암·대장 정상·폐선암·폐 정상·폐 편평상피암의 예측 확률을 표시합니다.<br>**그래프**: 예측 확률을 텍스트와 원형 그래프로 보여 줍니다.<br>**학습 사본**: Train.ipynb의 MobileNetV2 3 클래스·224·batch16·10epoch와 화면의 5 라벨을 구분합니다. |
 | <a id="layout18-table-16-row-3"></a> **조건·관측과 해석·한계·자료 연결** | **환경**: Streamlit·TensorFlow·NumPy·Matplotlib<br>**입력 크기**: 224×224<br>**모델**: 화면은 Model.h5와 5 라벨<br>**학습 노트북**: 3 클래스 MobileNetV2·별도 모델 대응 확인<br>화면의 확률은 지정한 모델의 출력입니다. 5 라벨 화면과 3 클래스 학습 파일은 같은 모델이라는 근거가 필요합니다.<br>이 초기 조직영상 코드는 후속 CT 비식별화 실험과 입력·모델이 다릅니다. 실제 진단 결과를 제공하는 자료로 해석하지 않습니다.<br>**모델 불일치**: 5 라벨 화면과 3 클래스 학습의 모델·라벨 대응을 먼저 확인합니다.<br>**입력 범위**: 조직 영상과 CT를 구분합니다.<br>**사용 목적**: 연구용 예측 화면이며 임상 진단 승인 자료가 아닙니다.<br>[이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 입력 변환·모델 구성과 원고 보고값은 [공통 프로젝트 안내](../../README.md)에서 해당 자료로 이동합니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md)
-
 
 </details>
 
@@ -155,8 +138,6 @@
 <summary><strong>LEVEL 5 · Expert — 근거·프로토콜·한계 검토</strong></summary>
 
 <a id="reading-level-5"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 5 - Expert
 
@@ -172,7 +153,6 @@
 | <a id="layout18-table-21-row-2"></a> **구현** | **전처리**: preprocess_image가 영상을 224×224로 맞추고 255로 나누어 배치 차원을 추가합니다.<br>**5 라벨 화면**: 대장선암·대장 정상·폐선암·폐 정상·폐 편평상피암의 예측 확률을 표시합니다.<br>**그래프**: 예측 확률을 텍스트와 원형 그래프로 보여 줍니다.<br>**학습 사본**: Train.ipynb의 MobileNetV2 3 클래스·224·batch16·10epoch와 화면의 5 라벨을 구분합니다. |
 | <a id="layout18-table-21-row-3"></a> **조건·관측과 해석·한계·자료 연결** | **환경**: Streamlit·TensorFlow·NumPy·Matplotlib<br>**입력 크기**: 224×224<br>**모델**: 화면은 Model.h5와 5 라벨<br>**학습 노트북**: 3 클래스 MobileNetV2·별도 모델 대응 확인<br>화면의 확률은 지정한 모델의 출력입니다. 5 라벨 화면과 3 클래스 학습 파일은 같은 모델이라는 근거가 필요합니다.<br>이 초기 조직영상 코드는 후속 CT 비식별화 실험과 입력·모델이 다릅니다. 실제 진단 결과를 제공하는 자료로 해석하지 않습니다.<br>**모델 불일치**: 5 라벨 화면과 3 클래스 학습의 모델·라벨 대응을 먼저 확인합니다.<br>**입력 범위**: 조직 영상과 CT를 구분합니다.<br>**사용 목적**: 연구용 예측 화면이며 임상 진단 승인 자료가 아닙니다.<br>[이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 입력 변환·모델 구성과 원고 보고값은 [공통 프로젝트 안내](../../README.md)에서 해당 자료로 이동합니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)
 
 <!-- reading-levels17:end -->
@@ -187,8 +167,6 @@ Streamlit 화면은 업로드 영상을 224×224로 전 처리해 Model.h5의 �
 
 <a id="-이-단계에서-하는-일"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 연구 목적
 
 **입력 화면·전처리·분류 모델·클래스 순서를 연결해 읽는 초기 코드 자료입니다.**
@@ -199,8 +177,6 @@ CT의 ResNet50 변환 실험과 별도 목적의 원본 구성입니다.
 
 <a id="-주요-기능과-처리-방식"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 방법과 구현
 
 | 구성 | 실제 역할 |
@@ -210,12 +186,9 @@ CT의 ResNet50 변환 실험과 별도 목적의 원본 구성입니다.
 | <a id="layout18-table-22-row-3"></a> 그래프 | 예측 확률을 텍스트와 원형 그래프로 보여 줍니다. |
 | <a id="layout18-table-22-row-4"></a> 학습 사본 | Train.ipynb의 MobileNetV2 3 클래스·224·batch16·10epoch와 화면의 5 라벨을 구분합니다. |
 
-
 <a name="flow"></a>
 
 <a id="-입력--처리--출력"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 입력·처리·출력
 
@@ -228,8 +201,6 @@ CT의 ResNet50 변환 실험과 별도 목적의 원본 구성입니다.
 <a name="files"></a>
 
 <a id="-파일과-핵심-처리"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 파일별 역할
 
@@ -250,12 +221,9 @@ CT의 ResNet50 변환 실험과 별도 목적의 원본 구성입니다.
 | :--- | :--- |
 | <a id="layout18-table-25-row-1"></a> [원본 실험/Lung Cancer/main.py](../../%EC%9B%90%EB%B3%B8%20%EC%8B%A4%ED%97%98/Lung%20Cancer/main.py) | 소스: `preprocess_image` · `predict_cancer` · `plot_pie_chart` |
 
-
 <a name="setup"></a>
 
 <a id="️-환경과-설정"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 실행 환경과 설정
 
@@ -270,8 +238,6 @@ CT의 ResNet50 변환 실험과 별도 목적의 원본 구성입니다.
 
 <a id="-준비와-사용-순서"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 실행 순서
 
 1. main.py의 모델 경로와 라벨 순서를 확인합니다.
@@ -283,8 +249,6 @@ CT의 ResNet50 변환 실험과 별도 목적의 원본 구성입니다.
 
 <a id="-결과를-읽는-방법"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 결과와 해석
 
 화면의 확률은 지정한 모델의 출력입니다. 5 라벨 화면과 3 클래스 학습 파일은 같은 모델이라는 근거가 필요합니다.
@@ -294,8 +258,6 @@ CT의 ResNet50 변환 실험과 별도 목적의 원본 구성입니다.
 <a name="limits"></a>
 
 <a id="️-알려진-제약과-확인-지점"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 제약과 확인 사항
 
@@ -308,8 +270,6 @@ CT의 ResNet50 변환 실험과 별도 목적의 원본 구성입니다.
 <a name="changes"></a>
 
 <a id="-이전-단계와의-변화"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 직전 단계와 비교
 
@@ -494,7 +454,6 @@ CT의 ResNet50 변환 실험과 별도 목적의 원본 구성입니다.
 
 **종류**
 
-
 **바이트**
 
 1068
@@ -563,15 +522,12 @@ CT의 ResNet50 변환 실험과 별도 목적의 원본 구성입니다.
 
 `1deeddc5d7501f2de854781c480081ff2eebfd07bd5ff7ddfa77981cbe2a3bde`
 
-
 </details>
 
 ---
 
 [프로젝트](../../README.md) · [전체 차수](../REVISION_INDEX.md) · [자료 폴더](../../%EC%9B%90%EB%B3%B8%20%EC%8B%A4%ED%97%98/Lung%20Cancer)
 
-
 <a id="layout18-table-12-row-1"></a><a id="layout18-table-12-row-2"></a><a id="layout18-table-12-row-3"></a><a id="layout18-table-12-row-4"></a><a id="layout18-table-17-row-1"></a><a id="layout18-table-17-row-2"></a><a id="layout18-table-17-row-3"></a><a id="layout18-table-17-row-4"></a><a id="layout18-table-2-row-1"></a><a id="layout18-table-2-row-2"></a><a id="layout18-table-2-row-3"></a><a id="layout18-table-2-row-4"></a><a id="layout18-table-7-row-1"></a><a id="layout18-table-7-row-2"></a><a id="layout18-table-7-row-3"></a><a id="layout18-table-7-row-4"></a>
 
 </details>
-

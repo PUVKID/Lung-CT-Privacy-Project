@@ -19,8 +19,6 @@
 </details>
 <!-- reading-levels17:end -->
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 연구 1 — EfficientNetV2-S 하계 연구
 
 - **학술대회:** 한국 컴퓨터 교육 학회 제 58회 2026 하계 학술 대회.
@@ -30,8 +28,6 @@
 - **평가·보고:** 정확도·ROC-AUC·혼동행렬. 원본 92.5%, σ32 53.3%, Block32 79.2%, Block1 52.9%는 원고 보고값입니다.
 - **코드 연결:** [하계 그래프](../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EA%B7%B8%EB%9E%98%ED%94%84/Blur_Block_1%EC%B0%A8_%EA%B7%B8%EB%9E%98%ED%94%84_white.ipynb), [추가 학습 모음](../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/Train.ipynb)의 EfficientNetV2-S 셀. 그래프 입력 JSON과 해당 셀의 학습 설정이 최종 원고 결과를 완전히 재현하는지는 검증하지 않았습니다.
 - **한계·다음 단계:** 정확도 감소를 프라이버시 보호율로 대체할 수 없습니다. 원고는 ResNet50 비교 및 엣지 기반 처리로의 확장을 제안합니다.
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 연구 2 — ResNet50 프라이버시·정확도 비교
 
@@ -49,8 +45,6 @@
 - **한계:** 테스트 의사 라벨을 사용한 transductive 평가, 증강 파생 영상의 fold 교차 가능성, 환자 그룹 분할의 추가 검증 필요, 조건별 단일 실행, 외부 기관 검증 부재를 함께 고려해야 합니다.  
   MS-SSIM 점수는 실제 복원·재식별 공격이나 사람의 인식 여부를 직접 측정하지 않습니다.  
   분류 결과표를 다시 그리는 것은 학습 재현이 아닙니다.
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 후속 추가 실험 — edge/cloud 분리와 특징맵 블러
 
@@ -74,8 +68,6 @@ Stage 1은 σ0·1·2·4·8·16·32·64·128·256을 지정하지만 큰 σ에서
 
 가중치 누락 시 ImageNet 대체, 체크포인트 저장 순서와 예시 데이터 대체 경로도 검토해야 합니다.
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 초기 코드와 그래프 자료의 경계
 
 `원본 실험/Lung Cancer`의 5 라벨 Streamlit 화면, 같은 폴더의 3 클래스 MobileNetV2 학습, 추가 Train의 조직 영상 5 클래스 학습은 별개입니다.
@@ -89,15 +81,11 @@ Stage 1은 σ0·1·2·4·8·16·32·64·128·256을 지정하지만 큰 σ에서
 일부 학습 노트북의 그래프 경로에는 결과·이력·GPU 기록이 없을 때 예시 데이터를 만드는 분기가 있습니다.  
 도표 출처와 실제 결과 파일을 확인한 뒤 논문 수치와 연결해야 합니다.
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 공개본과 재현 상태
 
 3쪽·19쪽의 연구 원고와 단계별 코드를 함께 정리했습니다.  
 문법·import·경로 문제와 필요한 환경은 [실행 안내](../README.md)에 설명합니다.  
 재현 실험에는 데이터·가중치·학습 로그를 준비하고 분할·평가·공격 조건을 고정해야 합니다.
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 현재 원문과 원본 폴더 차수
 

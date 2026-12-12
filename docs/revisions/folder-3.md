@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../../README.md"><img src="../../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="folder-3.md">한국어</a> &nbsp; · &nbsp; <a href="../../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2Frevisions%2Ffolder-3.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="folder-3.md">한국어</a> &nbsp;·&nbsp; <a href="../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2Frevisions%2Ffolder-3.md">웹에서 보기 ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 <a id="-자료-3차--privacy-score의-소규모-계산-확인"></a>
@@ -15,8 +14,6 @@
 <summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
 
 <a id="reading-level-1"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner
 
@@ -43,9 +40,7 @@
 | <a id="layout18-table-1-row-3"></a> **조건** | **입력 수**: 각 조건 3장<br>**조건 수**: 블록 2·블러 2·조합 4<br>**크기·시드**: 512·42<br>**지표**: SSIM·PSNR·DSSIM 기반점수 |
 | <a id="layout18-table-1-row-4"></a> **관측과 해석·한계·자료 연결** | 저장 표에서 Block32와 B32 +σ0는 같은 점수 35.3667978… 이 고 항등 조건은 0입니다. 이는 3장 입력에 대한 계산 확인 값입니다.<br>계산 경로를 확인한 소규모 자료이지 임상·공격 저항성 평가나 전체 1,097장 논문 결과를 대신하지 않습니다.<br>**표본**: 3장 결과를 전체 논문 수치로 일반화하지 않습니다.<br>**점수 식**: 이 자료는 SSIM이며 최종 MS-SSIM 기반 점수와 구분합니다.<br>**원영상**: 의료 원본·비교 이미지 자체는 포함하지 않습니다.<br>[이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 자료 차수의 구현·관측은 [자료 1차](folder-1.md#user-content-reading-level-1) · [자료 2차](folder-2.md#user-content-reading-level-1) · [자료 4차](folder-4.md#user-content-reading-level-1)에서 별도로 확인합니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md)
-
 
 </details>
 
@@ -53,8 +48,6 @@
 <summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
 
 <a id="reading-level-2"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 2 - Explorer
 
@@ -81,9 +74,7 @@
 | <a id="layout18-table-6-row-3"></a> **조건** | **입력 수**: 각 조건 3장<br>**조건 수**: 블록 2·블러 2·조합 4<br>**크기·시드**: 512·42<br>**지표**: SSIM·PSNR·DSSIM 기반점수 |
 | <a id="layout18-table-6-row-4"></a> **관측과 해석·한계·자료 연결** | 저장 표에서 Block32와 B32 +σ0는 같은 점수 35.3667978… 이 고 항등 조건은 0입니다. 이는 3장 입력에 대한 계산 확인 값입니다.<br>계산 경로를 확인한 소규모 자료이지 임상·공격 저항성 평가나 전체 1,097장 논문 결과를 대신하지 않습니다.<br>**표본**: 3장 결과를 전체 논문 수치로 일반화하지 않습니다.<br>**점수 식**: 이 자료는 SSIM이며 최종 MS-SSIM 기반 점수와 구분합니다.<br>**원영상**: 의료 원본·비교 이미지 자체는 포함하지 않습니다.<br>[이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 자료 차수의 구현·관측은 [자료 1차](folder-1.md#user-content-reading-level-2) · [자료 2차](folder-2.md#user-content-reading-level-2) · [자료 4차](folder-4.md#user-content-reading-level-2)에서 별도로 확인합니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md)
-
 
 </details>
 
@@ -91,8 +82,6 @@
 <summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
 
 <a id="reading-level-3"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 3 - Practitioner
 
@@ -119,9 +108,7 @@
 | <a id="layout18-table-11-row-3"></a> **조건** | **입력 수**: 각 조건 3장<br>**조건 수**: 블록 2·블러 2·조합 4<br>**크기·시드**: 512·42<br>**지표**: SSIM·PSNR·DSSIM 기반점수 |
 | <a id="layout18-table-11-row-4"></a> **관측과 해석·한계·자료 연결** | 저장 표에서 Block32와 B32 +σ0는 같은 점수 35.3667978… 이 고 항등 조건은 0입니다. 이는 3장 입력에 대한 계산 확인 값입니다.<br>계산 경로를 확인한 소규모 자료이지 임상·공격 저항성 평가나 전체 1,097장 논문 결과를 대신하지 않습니다.<br>**표본**: 3장 결과를 전체 논문 수치로 일반화하지 않습니다.<br>**점수 식**: 이 자료는 SSIM이며 최종 MS-SSIM 기반 점수와 구분합니다.<br>**원영상**: 의료 원본·비교 이미지 자체는 포함하지 않습니다.<br>[이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 자료 차수의 구현·관측은 [자료 1차](folder-1.md#user-content-reading-level-3) · [자료 2차](folder-2.md#user-content-reading-level-3) · [자료 4차](folder-4.md#user-content-reading-level-3)에서 별도로 확인합니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md)
-
 
 </details>
 
@@ -129,8 +116,6 @@
 <summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
 
 <a id="reading-level-4"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 4 - Advanced
 
@@ -157,9 +142,7 @@
 | <a id="layout18-table-16-row-3"></a> **조건** | **입력 수**: 각 조건 3장<br>**조건 수**: 블록 2·블러 2·조합 4<br>**크기·시드**: 512·42<br>**지표**: SSIM·PSNR·DSSIM 기반점수 |
 | <a id="layout18-table-16-row-4"></a> **관측과 해석·한계·자료 연결** | 저장 표에서 Block32와 B32 +σ0는 같은 점수 35.3667978… 이 고 항등 조건은 0입니다. 이는 3장 입력에 대한 계산 확인 값입니다.<br>계산 경로를 확인한 소규모 자료이지 임상·공격 저항성 평가나 전체 1,097장 논문 결과를 대신하지 않습니다.<br>**표본**: 3장 결과를 전체 논문 수치로 일반화하지 않습니다.<br>**점수 식**: 이 자료는 SSIM이며 최종 MS-SSIM 기반 점수와 구분합니다.<br>**원영상**: 의료 원본·비교 이미지 자체는 포함하지 않습니다.<br>[이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 자료 차수의 구현·관측은 [자료 1차](folder-1.md#user-content-reading-level-4) · [자료 2차](folder-2.md#user-content-reading-level-4) · [자료 4차](folder-4.md#user-content-reading-level-4)에서 별도로 확인합니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md)
-
 
 </details>
 
@@ -167,8 +150,6 @@
 <summary><strong>LEVEL 5 · Expert — 근거·프로토콜·한계 검토</strong></summary>
 
 <a id="reading-level-5"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 5 - Expert
 
@@ -187,7 +168,6 @@
 | <a id="layout18-table-21-row-3"></a> **조건** | **입력 수**: 각 조건 3장<br>**조건 수**: 블록 2·블러 2·조합 4<br>**크기·시드**: 512·42<br>**지표**: SSIM·PSNR·DSSIM 기반점수 |
 | <a id="layout18-table-21-row-4"></a> **관측과 해석·한계·자료 연결** | 저장 표에서 Block32와 B32 +σ0는 같은 점수 35.3667978… 이 고 항등 조건은 0입니다. 이는 3장 입력에 대한 계산 확인 값입니다.<br>계산 경로를 확인한 소규모 자료이지 임상·공격 저항성 평가나 전체 1,097장 논문 결과를 대신하지 않습니다.<br>**표본**: 3장 결과를 전체 논문 수치로 일반화하지 않습니다.<br>**점수 식**: 이 자료는 SSIM이며 최종 MS-SSIM 기반 점수와 구분합니다.<br>**원영상**: 의료 원본·비교 이미지 자체는 포함하지 않습니다.<br>[이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 자료 차수의 구현·관측은 [자료 1차](folder-1.md) · [자료 2차](folder-2.md) · [자료 4차](folder-4.md)에서 별도로 확인합니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)
 
 <!-- reading-levels17:end -->
@@ -202,19 +182,15 @@ SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건�
 
 <a id="-이-단계에서-하는-일"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 연구 목적
 
-**블록 2 조건·블러 2 조건·조합 4 조건을 대상으로 계산한 CSV·통합 표·비의료 도표를 읽습니다.**
+블록 2 조건·블러 2 조건·조합 4 조건을 대상으로 계산한 CSV·통합 표·비의료 도표를 읽습니다.
 
 의료 원영상의 비교 그림은 첨부하지 않습니다.
 
 <a name="features"></a>
 
 <a id="-주요-기능과-처리-방식"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 방법과 구현
 
@@ -225,12 +201,9 @@ SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건�
 | <a id="layout18-table-22-row-3"></a> 집계 | long·방법별 요약·조합 pivot·best_conditions의 4CSV를 제공합니다. |
 | <a id="layout18-table-22-row-4"></a> 점검 결과 | 각 조건 n_images =3이며 동일 변환과 항등 조건의 값 대응을 읽습니다. |
 
-
 <a name="flow"></a>
 
 <a id="-입력--처리--출력"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 입력·처리·출력
 
@@ -244,8 +217,6 @@ SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건�
 
 <a id="-파일과-핵심-처리"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 파일별 역할
 
 | 파일 | 이용 방법 |
@@ -255,7 +226,6 @@ SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건�
 | <a id="layout18-table-24-row-3"></a> [자료차수/3차/tables/privacy_scores_summary_by_method.csv](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/3%EC%B0%A8/tables/privacy_scores_summary_by_method.csv) | 원정밀도 표 |
 | <a id="layout18-table-24-row-4"></a> [자료차수/3차/tables/privacy_scores_combo_pivot.csv](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/3%EC%B0%A8/tables/privacy_scores_combo_pivot.csv) | 원정밀도 표 |
 | <a id="layout18-table-24-row-5"></a> [자료차수/3차/tables/privacy_scores_best_conditions.csv](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/3%EC%B0%A8/tables/privacy_scores_best_conditions.csv) | 원정밀도 표 |
-
 
 <a id="-함수셀로-찾아가기"></a>
 
@@ -269,12 +239,9 @@ SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건�
 | :--- | :--- |
 | <a id="layout18-table-25-row-1"></a> [자료차수/3차/_smoke_privacy_score.ipynb](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/3%EC%B0%A8/_smoke_privacy_score.ipynb) | 셀 6: `path_exists` · `candidate_train_dirs` · `should_ignore` · `count_images_under`<br>셀 8: `collect_image_table`<br>셀 10: `setup_matplotlib_font` · `load_rgb_image` · `block_scramble` · `apply_gaussian_blur` · `apply_transform`<br>셀 12: `compute_pair_metrics` · `load_image_records` · `iter_records` · `evaluate_condition` · `condition_name` · `format_sigma`<br>셀 18: `save_fig`<br>셀 20: `save_table_png`<br>셀 22: `parse_condition` |
 
-
 <a name="setup"></a>
 
 <a id="️-환경과-설정"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 실행 환경과 설정
 
@@ -289,8 +256,6 @@ SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건�
 
 <a id="-준비와-사용-순서"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 실행 순서
 
 1. long CSV의 condition·method·n_images·ssim_mean·privacy_score 열을 확인합니다.
@@ -302,11 +267,9 @@ SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건�
 
 <a id="-결과를-읽는-방법"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 결과와 해석
 
-**저장 표에서 Block32와 B32 +σ0는 같은 점수 35.3667978… 이 고 항등 조건은 0입니다.**
+저장 표에서 Block32와 B32 +σ0는 같은 점수 35.3667978… 이 고 항등 조건은 0입니다.
 
 이는 3장 입력에 대한 계산 확인 값입니다.
 
@@ -315,8 +278,6 @@ SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건�
 <a name="limits"></a>
 
 <a id="️-알려진-제약과-확인-지점"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 제약과 확인 사항
 
@@ -329,8 +290,6 @@ SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건�
 <a name="changes"></a>
 
 <a id="-이전-단계와의-변화"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 직전 단계와 비교
 
@@ -364,15 +323,12 @@ SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건�
 | <a id="layout18-table-28-row-17"></a> [원본자료/3차/privacy_score_outputs/privacy_score_results.xlsx](../../%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/3%EC%B0%A8/privacy_score_outputs/privacy_score_results.xlsx) | .xlsx | 8330 | `a90c2676448a700ef65836cd2f3427030c95e4864870268f1bd3d7eda144b4f1` |
 | <a id="layout18-table-28-row-18"></a> [원본자료/3차/privacy_score_outputs/tables/selected_images.csv](../../%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/3%EC%B0%A8/privacy_score_outputs/tables/selected_images.csv) | .csv | 406 | `13a874a2d948b964c171ab3a6927e78882c262a245940933a5285454de846a71` |
 
-
 </details>
 
 ---
 
 [프로젝트](../../README.md) · [전체 차수](../REVISION_INDEX.md) · [자료 폴더](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/3%EC%B0%A8/tables) · [폴더 2차](folder-2.md) · [폴더 4차](folder-4.md)
 
-
 <a id="layout18-table-12-row-1"></a><a id="layout18-table-12-row-2"></a><a id="layout18-table-12-row-3"></a><a id="layout18-table-12-row-4"></a><a id="layout18-table-17-row-1"></a><a id="layout18-table-17-row-2"></a><a id="layout18-table-17-row-3"></a><a id="layout18-table-17-row-4"></a><a id="layout18-table-2-row-1"></a><a id="layout18-table-2-row-2"></a><a id="layout18-table-2-row-3"></a><a id="layout18-table-2-row-4"></a><a id="layout18-table-7-row-1"></a><a id="layout18-table-7-row-2"></a><a id="layout18-table-7-row-3"></a><a id="layout18-table-7-row-4"></a>
 
 </details>
-

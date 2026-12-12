@@ -1,14 +1,13 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../README.md"><img src="../../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="../../README.md">한국어 홈</a> &nbsp; · &nbsp; <a href="lung12-results.md">English</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=en%2Fdocs%2Flung12-results.md"><strong>Open explorer ↗</strong></a></p>
-<p align="center"><a href="levels/level1.md"><img src="../../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="levels/level2.md"><img src="../../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="levels/level3.md"><img src="../../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="levels/level4.md"><img src="../../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="levels/level5.md"><img src="../../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../README.md">Overview</a> &nbsp;·&nbsp; <a href="../../README.md">한국어 홈</a> &nbsp;·&nbsp; <a href="lung12-results.md">English</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=en%2Fdocs%2Flung12-results.md">Open explorer ↗</a></p>
+<p><a href="levels/level1.md">LEVEL 1</a> &nbsp;·&nbsp; <a href="levels/level2.md">LEVEL 2</a> &nbsp;·&nbsp; <a href="levels/level3.md">LEVEL 3</a> &nbsp;·&nbsp; <a href="levels/level4.md">LEVEL 4</a> &nbsp;·&nbsp; <a href="levels/level5.md">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # Round 12 · Saved aggregate results
 
 [CSV: exact stored precision](../../Conv1%20블러%20OK-NG%20실험/12차/results/summary.csv)
 
-**These are image/similarity-lineage evaluations, not independent-patient clinical validation.**
+These are image/similarity-lineage evaluations, not independent-patient clinical validation.
 
 Each method has 20 conditions. The 40 conditions share the study data; they are not 40 independent cohorts.
 
@@ -56,8 +55,6 @@ Grouping uses source hashes and 64×64 similarity(RMSE≤5), not patient identif
 | **full_finetune** | 128 | 95.731707% | 0.99092262 | 95.967742% |
 | **full_finetune** | 192 | 76.219512% | 0.84866071 | 75.806452% |
 | **full_finetune** | 256 | 66.463415% | 0.74434524 | 65.322581% |
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Reconstruction-derived indices
 

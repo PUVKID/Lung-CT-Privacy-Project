@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../../README.md"><img src="../../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="README.md">한국어</a> &nbsp; · &nbsp; <a href="../../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=Conv1+%EB%B8%94%EB%9F%AC+OK-NG+%EC%8B%A4%ED%97%98%2F17%EC%B0%A8%2FREADME.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md"><img src="../../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md"><img src="../../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md"><img src="../../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md"><img src="../../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md"><img src="../../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=Conv1+%EB%B8%94%EB%9F%AC+OK-NG+%EC%8B%A4%ED%97%98%2F17%EC%B0%A8%2FREADME.md">웹에서 보기 ↗</a></p>
+<p><a href="../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md">LEVEL 1</a> &nbsp;·&nbsp; <a href="../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md">LEVEL 2</a> &nbsp;·&nbsp; <a href="../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md">LEVEL 3</a> &nbsp;·&nbsp; <a href="../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md">LEVEL 4</a> &nbsp;·&nbsp; <a href="../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # 17차 · 폐결절 블러의 분류 성능과 복원 저항성
@@ -26,8 +25,6 @@ LUNA25의 환자별 분할과 결절 중심 단면을 사용해 블러 강도마
 | **선정** | 고정 검증 OK/NG각 1,000개(총 2,000행)의 손실로 선정. 원본 검증 937개 별도 보고. 최대 200·최소 30·patience25 |
 | **블러** | 입력에 Gaussian 한 번. output pixel 기준 sigma이며 1pixel=50/512mm |
 | **특징** | Conv1/stem/layer1~4 × FP32/FP16/INT8, 실제 Rust encode/decode 후 분류·공격 |
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 준비와 실행
 
@@ -62,12 +59,9 @@ python -B -X utf8 SCI실행.py --run --device cuda
 
 외부 자료는 다운로드만으로 완료하지 않습니다. 공식 분류 라벨과 환자·결절 대응을 검토한 mapping, 교차 코호트 검토문이 있을 때만 prepare의 `--histo-mapping`, `--cstl-mapping`, `--cross-review`를 지정합니다. 검토 자료의 영상별 목록은 공개하지 않습니다. LUNA-only 준비 뒤 외부 자료를 추가하려면 GPU/run binding 전에 새 manifest를 확정합니다. Histo의 128px 중심 crop은 BMP 밝기 영역이며 LUNA의 50mm/HU 입력과 같은 물리 영역이 아닙니다.
 
-
 Python에 PyTorch·torchvision·NumPy·SciPy·Pillow·psutil·scikit-learn, 화면에 Node.js가 필요합니다. 물리 volume 외부 경로에는 SimpleITK가 별도로 필요합니다. Rust 전송 엔진은 소스로 제공하며 `빌드.py`의 기존 Windows MSVC/Rust/SDK 위치를 자신의 지원 환경에 맞게 준비해야 합니다. 실행 파일은 포함하지 않았습니다. 환경 자동 설치나 권한 변경을 수행하는 패키지가 아닙니다.
 
 현재 연구 운영용 `require_previous_experiment_complete`는 이전 12차의 전체 40 조건 완료를 확인하고 GPU 시작을 막습니다. 다른 환경에서 곧바로 범용 학습을 실행할 수 있는 설치 패키지로 검증하지 않았습니다. 실제 연구에서는 12차가 모두 끝난 다음 새 17차를 시작합니다. 현재 진행 중인 다른 실험을 검증을 위해 중단하지 않습니다.
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 지표와 해석
 
@@ -85,11 +79,9 @@ Python에 PyTorch·torchvision·NumPy·SciPy·Pillow·psutil·scikit-learn, 화�
 
 결절 위치가 제공된 분류 연구이며 자동 검출·임상 진단 성능이 아닙니다. 공식 라벨을 모든 사례의 동일 병리 확진으로 바꾸어 설명하지 않습니다. 고정 결절 패치에도 주변 조직 단서가 남을 수 있어 중앙/주변/거친 단서 진단과 train-only 라벨 셔플 대조를 분리합니다.
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 확인 범위
 
-**현재 공격·셔플 수리는 신규 6·영향 3·최종진단 1 검사로, 화면 변경은 신규 1·관련 2 검사로 확인했습니다.**
+현재 공격·셔플 수리는 신규 6·영향 3·최종진단 1 검사로, 화면 변경은 신규 1·관련 2 검사로 확인했습니다.
 
 독립 검토에서는 실제 ResNet50의 6층×3정밀도 원본 공격 경계를 축소 CPU로 확인했습니다. 변경 없는 데이터 10·Rust18 근거는 재사용하며 과거 엔진 9/UI 2와 고정표본 9·bind1은 선행 범위로 구분합니다.
 
@@ -98,8 +90,6 @@ Python에 PyTorch·torchvision·NumPy·SciPy·Pillow·psutil·scikit-learn, 화�
 현재 차수는 미측정이며 수치를 만들어 채우지 않습니다.
 
 [다섯 읽기 수준과 구현 설명](../../docs/revisions/conv1-okng-round17.md#user-content-reading-level-5) · [공개 파일 비교](../../docs/revision-diffs/conv1-okng-round17.md) · [저장소 첫 화면](../../README.md)
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 한 번 생성한 표본과 강도별 사본
 
@@ -111,13 +101,9 @@ Python에 PyTorch·torchvision·NumPy·SciPy·Pillow·psutil·scikit-learn, 화�
 
 계산용은 Gaussian의 float32 결과 TIFF이며 PNG는 보기용입니다. 분류와 복원 공격은 같은 저장 노출 값을 사용하고 모델 안에서 다시 블러하지 않습니다. 추가 8bit 양자화로 보호 성능이 달라지는 것을 피합니다. 원본 검증 937·원본 시험 873개는 고정 균형 평가와 따로 보존합니다. [전체 저장·계보 설계](docs/고정표본과_강도별사본_설계.md)를 참고합니다. 대량 파일 생성은 정식 시작 때 실행하며 이번 코드 수정의 작은 합성 검사와 구분합니다.
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 복원 공격·라벨 셔플·화면 평가 집합 보완
 
 블러 전 원본 후보에 Gaussian과 특징 추출·전송 정밀도 변환을 적용해 관측 특징과 맞추는 원본 공간 공격을 추가했습니다. 기존 관측 공간·DCT·학습 디코더·선형 공격은 유지하며 두 고정 초기값의 선택에 시험 정답은 사용하지 않습니다. FP16/INT8 역전파는 STE 근사입니다. 라벨 셔플은 원본 source_id 단위로 하여 사본마다 같은 라벨을 쓰고 원본/증강 후 분포를 따로 기록합니다. 원본·증강 시험, 균형·원본 검증은 API와 화면에서 각각 연결하며 없는 지표는 다른 집합 값으로 대체하지 않습니다. 연결은 float 층 특징, 멤버십은 분류 출력 평가로 전송 정밀도별 복원 공격과 구분합니다. [상세 방법](docs/복원공격과_평가집합_수정.md). 실제 GPU 성능은 아직 미측정입니다.
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 연결 공격·캐시·공격 진행 후속 수정
 
@@ -128,8 +114,6 @@ Python에 PyTorch·torchvision·NumPy·SciPy·Pillow·psutil·scikit-learn, 화�
 | **진행 표시** | 디코더·복원·연결·멤버십·셔플의 실제 처리 수 | 분류 회차·정확도와 구분, 미래 완료 수를 만들지 않음 |
 
 [수정 상세](docs/연결공격_캐시_진행표시_수정.md). 이번 변경은 CPU 신규 4/API·화면 함수 1, 영향 CPU 8/기존 UI 2 및 별도 보완검토의 범위입니다. 앞 절의 공격 6/영향 3/후속 1 기록은 선행 수정의 근거이며 이번 소스의 전체 실행 검증이 아닙니다. 실제 GPU 전체·새 데이터 생성·브라우저 조작 검증은 별도입니다. 운영 원본README와 달리 이 공개README는 기존 공개 명령·example설정·포터블실행 안내를 보존합니다.
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 전체 재검증과 사진 설명 보완
 
@@ -143,8 +127,6 @@ Python에 PyTorch·torchvision·NumPy·SciPy·Pillow·psutil·scikit-learn, 화�
 앞선 절의 검사 숫자는 선행 수정의 당시 근거입니다. 이번에는 전체 29 검사 파일을 기준으로 결과를 정리했으며, 모델학습·분할·점수 산식을 변경하지 않았습니다.
 
 이전 엔진용 canonical769/164/164 검사는 이제 명시적인 합성fixture이며 새 LUNA 실제 자료 검증으로 표현하지 않습니다. 실제 자료 읽기 검사는 별도로 수행했습니다.
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 2026-11-27 중단 후 최적 모델 재개 보완
 

@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../../README.md"><img src="../../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="conv1-okng-round2.md">한국어</a> &nbsp; · &nbsp; <a href="../../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2Frevisions%2Fconv1-okng-round2.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="conv1-okng-round2.md">한국어</a> &nbsp;·&nbsp; <a href="../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2Frevisions%2Fconv1-okng-round2.md">웹에서 보기 ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # 2차 변경 기록
@@ -13,8 +12,6 @@
 <summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
 
 <a id="reading-level-1"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner
 
@@ -30,7 +27,7 @@
 
 ### LEVEL 1 · Conv1 실험의 분할·수치·공개 차수
 
-**1차 뒤 학습을 언제 멈출지, 어느 모델을 남길지와 자료를 나누는 방법을 보완했습니다.**
+1차 뒤 학습을 언제 멈출지, 어느 모델을 남길지와 자료를 나누는 방법을 보완했습니다.
 
 설정 변경만으로 좋은 성능을 얻었다고 말하지 않습니다.
 
@@ -42,9 +39,7 @@
 | <a id="layout18-table-1-row-4"></a> **당시 구현 검사** | **단위·통합 검사 43개**를 통과했고 실제 512픽셀·batch 8·BF16 학습 20번과 검증 164장 연결을 확인했습니다.<br>학습 769장(84·292·393), 검증/시험 각 164장(18·62·84), 원본 1097장·완전 중복 그룹 1054개·유사 그룹 820개·최대 26장입니다.<br>완성된 epoch나 연구 성능을 뜻하지 않습니다. |
 | <a id="layout18-table-1-row-5"></a> **공개와 직전 비교** | [직전 1차 설명](conv1-okng-round1.md#user-content-reading-level-1)과 [동일 파일별 1차 대비 비교](../revision-diffs/conv1-okng-round2-vs-round1-%EC%97%B4%EB%9E%8C.md)를 구분해 연결합니다.<br>설정 예제·코드·글꼴/라이선스는 공개하고 의료 영상·영상별 목록·가중치·운영 로그·접속 정보·개인 지침은 제외합니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md)
-
 
 </details>
 
@@ -52,8 +47,6 @@
 <summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
 
 <a id="reading-level-2"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 2 - Explorer
 
@@ -79,9 +72,7 @@
 | <a id="layout18-table-2-row-4"></a> **당시 구현 검사** | **단위·통합 검사 43개**를 통과했고 실제 512픽셀·batch 8·BF16 학습 20번과 검증 164장 연결을 확인했습니다.<br>학습 769장(84·292·393), 검증/시험 각 164장(18·62·84), 원본 1097장·완전 중복 그룹 1054개·유사 그룹 820개·최대 26장입니다.<br>완성된 epoch나 연구 성능을 뜻하지 않습니다. |
 | <a id="layout18-table-2-row-5"></a> **공개와 직전 비교** | [직전 1차 설명](conv1-okng-round1.md#user-content-reading-level-2)과 [동일 파일별 1차 대비 비교](../revision-diffs/conv1-okng-round2-vs-round1-%EC%97%B4%EB%9E%8C.md)를 구분해 연결합니다.<br>설정 예제·코드·글꼴/라이선스는 공개하고 의료 영상·영상별 목록·가중치·운영 로그·접속 정보·개인 지침은 제외합니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md)
-
 
 </details>
 
@@ -89,8 +80,6 @@
 <summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
 
 <a id="reading-level-3"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 3 - Practitioner
 
@@ -116,9 +105,7 @@
 | <a id="layout18-table-3-row-4"></a> **당시 구현 검사** | **단위·통합 검사 43개**를 통과했고 실제 512픽셀·batch 8·BF16 학습 20번과 검증 164장 연결을 확인했습니다.<br>학습 769장(84·292·393), 검증/시험 각 164장(18·62·84), 원본 1097장·완전 중복 그룹 1054개·유사 그룹 820개·최대 26장입니다.<br>완성된 epoch나 연구 성능을 뜻하지 않습니다. |
 | <a id="layout18-table-3-row-5"></a> **공개와 직전 비교** | [직전 1차 설명](conv1-okng-round1.md#user-content-reading-level-3)과 [동일 파일별 1차 대비 비교](../revision-diffs/conv1-okng-round2-vs-round1-%EC%97%B4%EB%9E%8C.md)를 구분해 연결합니다.<br>설정 예제·코드·글꼴/라이선스는 공개하고 의료 영상·영상별 목록·가중치·운영 로그·접속 정보·개인 지침은 제외합니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md)
-
 
 </details>
 
@@ -126,8 +113,6 @@
 <summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
 
 <a id="reading-level-4"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 4 - Advanced
 
@@ -153,9 +138,7 @@
 | <a id="layout18-table-4-row-4"></a> **당시 구현 검사** | **단위·통합 검사 43개**를 통과했고 실제 512픽셀·batch 8·BF16 학습 20번과 검증 164장 연결을 확인했습니다.<br>학습 769장(84·292·393), 검증/시험 각 164장(18·62·84), 원본 1097장·완전 중복 그룹 1054개·유사 그룹 820개·최대 26장입니다.<br>완성된 epoch나 연구 성능을 뜻하지 않습니다. |
 | <a id="layout18-table-4-row-5"></a> **공개와 직전 비교** | [직전 1차 설명](conv1-okng-round1.md#user-content-reading-level-4)과 [동일 파일별 1차 대비 비교](../revision-diffs/conv1-okng-round2-vs-round1-%EC%97%B4%EB%9E%8C.md)를 구분해 연결합니다.<br>설정 예제·코드·글꼴/라이선스는 공개하고 의료 영상·영상별 목록·가중치·운영 로그·접속 정보·개인 지침은 제외합니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md)
-
 
 </details>
 
@@ -163,8 +146,6 @@
 <summary><strong>LEVEL 5 · Expert — 근거·프로토콜·한계 검토</strong></summary>
 
 <a id="reading-level-5"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 5 - Expert
 
@@ -190,7 +171,6 @@ FP32 평가·FP64 손실·로짓 순위 지표의 수치적 목적과 환자 독
 | <a id="layout18-table-5-row-4"></a> **당시 구현 검사** | **단위·통합 검사 43개**를 통과했고 실제 512픽셀·batch 8·BF16 학습 20번과 검증 164장 연결을 확인했습니다.<br>학습 769장(84·292·393), 검증/시험 각 164장(18·62·84), 원본 1097장·완전 중복 그룹 1054개·유사 그룹 820개·최대 26장입니다.<br>완성된 epoch나 연구 성능을 뜻하지 않습니다. |
 | <a id="layout18-table-5-row-5"></a> **공개와 직전 비교** | [직전 1차 설명](conv1-okng-round1.md)과 [동일 파일별 1차 대비 비교](../revision-diffs/conv1-okng-round2-vs-round1-%EC%97%B4%EB%9E%8C.md)를 구분해 연결합니다.<br>설정 예제·코드·글꼴/라이선스는 공개하고 의료 영상·영상별 목록·가중치·운영 로그·접속 정보·개인 지침은 제외합니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)
 
 <!-- reading-levels17:end -->
@@ -208,8 +188,6 @@ FP32 평가·FP64 손실·로짓 순위 지표의 수치적 목적과 환자 독
 
 의료 원본·영상별 자료·가중치·운영 로그·접속정보·개인 지침은 공개하지 않습니다. 새 논문 원고는 없습니다.
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 구현 검증
 
 **2차 전체 단위·통합 검사 43개가 통과했습니다.**
@@ -222,8 +200,6 @@ FP32 평가·FP64 손실·로짓 순위 지표의 수치적 목적과 환자 독
 
 공개 반영 전에는 구현자와 다른 검증자가 최종 소스와 요구 사항을 다시 대조하고 전체 검사를 실행합니다. 검토문과 운영 영수증은 비공개 로컬 기록에 별도로 보존합니다.
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 차수와 비교
 
 [1차](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/1%EC%B0%A8)를 보존하고 별도 2차를 추가했습니다.
@@ -234,16 +210,12 @@ FP32 평가·FP64 손실·로짓 순위 지표의 수치적 목적과 환자 독
 
 비교 파일 자신의 재귀 비교는 제외합니다.
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 바이너리
 
 | 경로 | 바이트 | SHA-256 |
 | :--- | ---: | :--- |
 | <a id="layout18-table-6-row-1"></a> Conv1 블러 OK-NG 실험/2차/web/fonts/NanumGothic-Bold.ttf | 2073868 | f96298f9fb18e364d2370f4c3ce948ac67a2b61af992d7234bc15c42b033c674 |
 
-
 [동일 파일별 1차 대비 차이](../revision-diffs/conv1-okng-round2-vs-round1-%EC%97%B4%EB%9E%8C.md)도 제공합니다.
 
 </details>
-

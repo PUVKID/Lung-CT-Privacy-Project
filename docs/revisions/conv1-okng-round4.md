@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../../README.md"><img src="../../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="conv1-okng-round4.md">한국어</a> &nbsp; · &nbsp; <a href="../../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2Frevisions%2Fconv1-okng-round4.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="conv1-okng-round4.md">한국어</a> &nbsp;·&nbsp; <a href="../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2Frevisions%2Fconv1-okng-round4.md">웹에서 보기 ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 <a id="-블러-강도별-결과-선택--공개-코드-4차"></a>
@@ -15,8 +14,6 @@
 <summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
 
 <a id="reading-level-1"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner
 
@@ -32,7 +29,7 @@
 
 ### LEVEL 1 · 단계별 특징맵과 강도 선택 화면
 
-**강도를 고르면 사진뿐 아니라 학습 곡선과 시험 수치도 함께 바뀌도록 고쳤습니다.**
+강도를 고르면 사진뿐 아니라 학습 곡선과 시험 수치도 함께 바뀌도록 고쳤습니다.
 
 아직 결과가 없으면 마지막 결과를 대신 보여 주지 않습니다.
 
@@ -45,9 +42,7 @@
 | <a id="layout18-table-1-row-5"></a> **이 차수의 수치 표시** | 백분율은 소수 둘째 자리까지 버림 표시하고 원비율·전체 자릿수를 함께 제공합니다.<br>미완료·누락·다른 실행·잘못된 결과는 대기 또는 미측정으로 표시합니다. 이 기록은 해당 차수 당시의 표시 방식입니다. |
 | <a id="layout18-table-1-row-6"></a> **당시 검사와 한계** | **전체 명세 52개(대시보드 25개)**, Node 문법·지연 응답 회귀·실제 10강도 응답 원값 대조 기록입니다.<br>초기 모의 DOM 누락 등 2건의 실패와 후속 중첩 객체 결함·수리를 보존합니다. 임상 성능이나 전체 무오류 보장이 아닙니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md)
-
 
 </details>
 
@@ -55,8 +50,6 @@
 <summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
 
 <a id="reading-level-2"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 2 - Explorer
 
@@ -85,9 +78,7 @@
 | <a id="layout18-table-3-row-5"></a> **이 차수의 수치 표시** | 백분율은 소수 둘째 자리까지 버림 표시하고 원비율·전체 자릿수를 함께 제공합니다.<br>미완료·누락·다른 실행·잘못된 결과는 대기 또는 미측정으로 표시합니다. 이 기록은 해당 차수 당시의 표시 방식입니다. |
 | <a id="layout18-table-3-row-6"></a> **당시 검사와 한계** | **전체 명세 52개(대시보드 25개)**, Node 문법·지연 응답 회귀·실제 10강도 응답 원값 대조 기록입니다.<br>초기 모의 DOM 누락 등 2건의 실패와 후속 중첩 객체 결함·수리를 보존합니다. 임상 성능이나 전체 무오류 보장이 아닙니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md)
-
 
 </details>
 
@@ -95,8 +86,6 @@
 <summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
 
 <a id="reading-level-3"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 3 - Practitioner
 
@@ -125,9 +114,7 @@
 | <a id="layout18-table-5-row-5"></a> **이 차수의 수치 표시** | 백분율은 소수 둘째 자리까지 버림 표시하고 원비율·전체 자릿수를 함께 제공합니다.<br>미완료·누락·다른 실행·잘못된 결과는 대기 또는 미측정으로 표시합니다. 이 기록은 해당 차수 당시의 표시 방식입니다. |
 | <a id="layout18-table-5-row-6"></a> **당시 검사와 한계** | **전체 명세 52개(대시보드 25개)**, Node 문법·지연 응답 회귀·실제 10강도 응답 원값 대조 기록입니다.<br>초기 모의 DOM 누락 등 2건의 실패와 후속 중첩 객체 결함·수리를 보존합니다. 임상 성능이나 전체 무오류 보장이 아닙니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md)
-
 
 </details>
 
@@ -135,8 +122,6 @@
 <summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
 
 <a id="reading-level-4"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 4 - Advanced
 
@@ -152,7 +137,7 @@
 
 ### LEVEL 4 · 단계별 특징맵과 강도 선택 화면
 
-**인증된 읽기 전용 API의 데이터 검증과 클라이언트 요청 취소·응답 순서 제어를 함께 읽습니다.**
+인증된 읽기 전용 API의 데이터 검증과 클라이언트 요청 취소·응답 순서 제어를 함께 읽습니다.
 
 실제 학습 코드·설정·결과·체크포인트는 이 화면 수정의 대상이 아닙니다.
 
@@ -165,9 +150,7 @@
 | <a id="layout18-table-7-row-5"></a> **이 차수의 수치 표시** | 백분율은 소수 둘째 자리까지 버림 표시하고 원비율·전체 자릿수를 함께 제공합니다.<br>미완료·누락·다른 실행·잘못된 결과는 대기 또는 미측정으로 표시합니다. 이 기록은 해당 차수 당시의 표시 방식입니다. |
 | <a id="layout18-table-7-row-6"></a> **당시 검사와 한계** | **전체 명세 52개(대시보드 25개)**, Node 문법·지연 응답 회귀·실제 10강도 응답 원값 대조 기록입니다.<br>초기 모의 DOM 누락 등 2건의 실패와 후속 중첩 객체 결함·수리를 보존합니다. 임상 성능이나 전체 무오류 보장이 아닙니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md)
-
 
 </details>
 
@@ -175,8 +158,6 @@
 <summary><strong>LEVEL 5 · Expert — 근거·프로토콜·한계 검토</strong></summary>
 
 <a id="reading-level-5"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 5 - Expert
 
@@ -197,7 +178,6 @@
 | <a id="layout18-table-9-row-5"></a> **이 차수의 수치 표시** | 백분율은 소수 둘째 자리까지 버림 표시하고 원비율·전체 자릿수를 함께 제공합니다.<br>미완료·누락·다른 실행·잘못된 결과는 대기 또는 미측정으로 표시합니다. 이 기록은 해당 차수 당시의 표시 방식입니다. |
 | <a id="layout18-table-9-row-6"></a> **당시 검사와 한계** | **전체 명세 52개(대시보드 25개)**, Node 문법·지연 응답 회귀·실제 10강도 응답 원값 대조 기록입니다.<br>초기 모의 DOM 누락 등 2건의 실패와 후속 중첩 객체 결함·수리를 보존합니다. 임상 성능이나 전체 무오류 보장이 아닙니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)
 
 <!-- reading-levels17:end -->
@@ -207,8 +187,6 @@
 상단의 마지막 실행 상태와 사용자가 고른 결과를 구분해 표시합니다.
 
 이 자료는 학습 2차를 읽는 대시보드의 로컬 수정 3차를 공개 코드 4차로 보존한 묶음입니다. 새로운 학습 실험 3·4차를 시작한 변경이 아닙니다. 이전 공개 1~3차와 그 설명·비교 자료를 유지합니다.
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 바뀐 동작
 
@@ -223,8 +201,6 @@
 
 등록된 강도는 0·1·2·4·8·16·32·64·128·256입니다. 결과를 살펴보는 선택 기능이며 시험 수치를 이용해 학습 조건을 정하는 기능은 아닙니다. 실제 학습 코드·설정·분할·기록·결과·체크포인트는 수정하지 않습니다.
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 수치를 올림하지 않고 확인하기
 
 **정확도 요약은 백분율 소수 둘째 자리까지 표시하고 이후 자리는 버립니다.**
@@ -235,8 +211,6 @@
 
 AUC·손실·학습률과 사진 생성 설정의 수치는 저장된 숫자의 문자열을 표시합니다. 학습 곡선 아래 표에서도 회차별 원값을 확인합니다. 미측정과 AUC 정의 불가를 구분하고 표시 목적 때문에 결과 파일의 값이나 시험 결과를 바꾸지 않습니다.
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 실제 변경 파일
 
 - `dashboard.py`: 인증된 읽기 전용 `/api/sigma-results/<강도>`에서 현재 실행과 일치하는 숫자만 제공합니다. 등록된 강도·경로 경계·파일 크기·결과 식별자와 수치의 타입·유한성·범위를 검사합니다. 정확도·AUC는 0~1, 손실·학습률은 음 수가 아닌 유한 수, 회차·갱신 횟수·영상 수는 불리언과 구분한 정수로 확인합니다. 원본 경로·개별 예측·가중치를 반환하지 않습니다.
@@ -245,11 +219,9 @@ AUC·손실·학습률과 사진 생성 설정의 수치는 저장된 숫자의 
 - `web/index.html`, `web/style.css`: 선택 결과 안내와 회차 표시, 키보드로 누를 수 있는 강도 버튼과 선택 상태를 추가했습니다.
 - `tests/test_dashboard.py`, `tests/test_sigma_selection.mjs`: 10 강도·인증과 경계·누락 및 잘못된 결과·실행 전환·역순 응답·버튼 재사용을 검사합니다.
 
-**공개 4차는 공개 3차의 코드·자원을 복사하고 위 7개 파일과 설명을 갱신한 사본입니다.**
+공개 4차는 공개 3차의 코드·자원을 복사하고 위 7개 파일과 설명을 갱신한 사본입니다.
 
 학습 소스와 설정 예제·의존성·특징맵 생성 도구는 이전 공개 본과 같습니다. 실제 학습 폴더를 이 공개 사본으로 교체하지 않습니다.
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 검사와 한계
 
@@ -277,8 +249,6 @@ AUC·손실·학습률과 사진 생성 설정의 수치는 저장된 숫자의 
 
 환자 ID가 없어 영상 단위 예비 실험이라는 한계도 유지됩니다.
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 전체 비교와 복사 자원
 
 [이번 공개 변경 전체](../revision-diffs/conv1-okng-round4-%EC%97%B4%EB%9E%8C.md)와 [같은 파일별 공개 3차 대비 비교](../revision-diffs/conv1-okng-round4-vs-round3-%EC%97%B4%EB%9E%8C.md)를 제공합니다.
@@ -290,4 +260,3 @@ AUC·손실·학습률과 사진 생성 설정의 수치는 저장된 숫자의 
 | <a id="layout18-table-11-row-1"></a> web/fonts/NanumGothic-Bold.ttf | 2073868 | f96298f9fb18e364d2370f4c3ce948ac67a2b61af992d7234bc15c42b033c674 |
 
 </details>
-

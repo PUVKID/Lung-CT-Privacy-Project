@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../README.md"><img src="../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="REVISION_INDEX.md">한국어</a> &nbsp; · &nbsp; <a href="../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2FREVISION_INDEX.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md"><img src="../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md"><img src="../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md"><img src="../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md"><img src="../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md"><img src="../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="REVISION_INDEX.md">한국어</a> &nbsp;·&nbsp; <a href="../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2FREVISION_INDEX.md">웹에서 보기 ↗</a></p>
+<p><a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md">LEVEL 1</a> &nbsp;·&nbsp; <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md">LEVEL 2</a> &nbsp;·&nbsp; <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md">LEVEL 3</a> &nbsp;·&nbsp; <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md">LEVEL 4</a> &nbsp;·&nbsp; <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 <a id="️-차수별-프로젝트-안내"></a>
@@ -24,8 +23,6 @@
 <!-- reading-levels17:end -->
 
 <!-- fixed-model-publication-20261120:start -->
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Conv1 실제 차수의 대응과 새 자료
 
@@ -52,7 +49,6 @@
 
 <!-- fixed-model-publication-20261120:end -->
 
-
 연구 원고·실험 코드·발표 자료의 목적과 사용 순서를 단계별로 살펴봅니다.
 
 [프로젝트 전체 소개](../README.md)
@@ -77,14 +73,11 @@
 | **[블러 · 1차 실험](revisions/experiment-original-blur.md)** | <a id="layout18-table-1-row-16-field-1"></a>입력 변환 조건별 정확도·ROC-AUC·클래스별 Recall·혼동 행렬을 보관한 결과 JSON입니다.<br>저장 결과와 그래프 입력을 대조할 수 있습니다. | [폴더](../%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%9F%AC/1%EC%B0%A8%20%EC%8B%A4%ED%97%98/%EB%B8%94%EB%9F%AC%201/%EB%B8%94%EB%9F%AC%EB%A7%81%20%EA%B2%B0%EA%B3%BC) | [전체 비교](revision-diffs/experiment-original-blur.diff) |
 | **[블록 · 1차 실험](revisions/experiment-original-block.md)** | <a id="layout18-table-1-row-17-field-1"></a>입력 변환 조건별 정확도·ROC-AUC·클래스별 Recall·혼동 행렬을 보관한 결과 JSON입니다.<br>저장 결과와 그래프 입력을 대조할 수 있습니다. | [폴더](../%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%A1%9D/1%EC%B0%A8%20%EC%8B%A4%ED%97%98/%EB%B8%94%EB%A1%9D%201/%EB%B6%88%EB%A1%9D%20%EA%B2%B0%EA%B3%BC) | [전체 비교](revision-diffs/experiment-original-block.diff) |
 
-
 <a id="-자료-이용"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 자료 이용
 
-**각 상세 설명은 입력·처리·출력과 파일 구성, 설정·사용법 및 결과 해석을 연결합니다.**
+각 상세 설명은 입력·처리·출력과 파일 구성, 설정·사용법 및 결과 해석을 연결합니다.
 
 원고는 연구별 최신 전체 문서로, 코드와 실험 기록은 해당 단계의 자료로 연결합니다.
 
@@ -93,8 +86,6 @@
 [안내 변경 기록](changes/2026-11-03-%EC%B0%A8%EC%88%98%EB%B3%84%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%95%88%EB%82%B4.md)
 
 <a id="-conv1-okng-예비실험"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Conv1 OK/NG 예비실험
 
@@ -106,10 +97,7 @@
 | **Conv1 블러 OK-NG 실험·4차 (강도별 결과 선택)** | [폴더](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/4%EC%B0%A8) | [설명](revisions/conv1-okng-round4.md) | [전체 비교](revision-diffs/conv1-okng-round4-%EC%97%B4%EB%9E%8C.md) |
 | **Conv1 블러 OK-NG 실험·5차 (실험 4차 고정 100회)** | [폴더](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/5%EC%B0%A8) | [설명](revisions/conv1-okng-round5.md) | [전체 비교](revision-diffs/conv1-okng-round5-%EC%97%B4%EB%9E%8C.md) |
 
-
 <!-- independent-privacy-publication:start -->
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 실제 8차·독립 학습과 제안 점수
 
@@ -131,9 +119,6 @@
 
 <!-- independent-privacy-publication:end -->
 
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 새 SCI 준비 구현 · 실제17차
 
 | 실제 차수 | 자료 | 상세 | 비교 | 상태 |
@@ -141,8 +126,6 @@
 | **17차** | [소스](../Conv1%20블러%20OK-NG%20실험/17차/) | [다섯 수준](revisions/conv1-okng-round17.md#user-content-reading-level-1) | [공개 파일 비교](revision-diffs/conv1-okng-round17.md) | 자료·코드 준비, GPU 미실행 |
 
 9~16차의 로컬 이력과 기존12차 실행은 보존합니다. 이번 공개 묶음은17차 SCI 구현이며, 기존 공개8차에 새 번호만 붙인 실험이 아닙니다.
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 현재 코드 준비 묶음
 
@@ -153,8 +136,6 @@
 최종은 현재17차의 코드 준비 묶음입니다. 로컬 코드ZIP에는 비공개 운영 자료가 있어 ZIP 자체는 공개하지 않으며, 검토한 소스·예제·집계 설명만 게시합니다.
 
 GPU 실험 최종 결과를 뜻하지 않습니다.
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 추가 차수
 

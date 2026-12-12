@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../../README.md"><img src="../../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="folder-2.md">한국어</a> &nbsp; · &nbsp; <a href="../../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2Frevisions%2Ffolder-2.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="folder-2.md">한국어</a> &nbsp;·&nbsp; <a href="../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2Frevisions%2Ffolder-2.md">웹에서 보기 ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 <a id="️-자료-2차--실험-방식-정렬과-조합-노트북-생성"></a>
@@ -15,8 +14,6 @@
 <summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
 
 <a id="reading-level-1"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner
 
@@ -41,9 +38,7 @@
 | <a id="layout18-table-1-row-3"></a> **조건** | **실행기**: Node.js<br>**입력**: 스크립트에 지정된 원본·보관 노트북<br>**출력**: 수정·생성된 ipynb<br>**주의**: 입력 경로·셀 번호·치환 문자열을 먼저 확인 |
 | <a id="layout18-table-1-row-4"></a> **관측과 해석·한계·자료 연결** | 도구의 실행 결과는 노트북 코드의 변경입니다. 학습이나 새 성능 평가의 완료를 의미하지 않습니다.<br>공통 모니터 필드와 그래프의 호환성, 변환 순서와 원본 복원 범위를 구별해 읽습니다.<br>**경로**: 도구에 지정된 경로와 실행 위치를 확인합니다.<br>**원문 변경**: 노트북을 직접 다시 쓰므로 원본과 작업 사본을 구분합니다.<br>**정확한 치환**: 예상 셀이 다른 버전이면 치환 전 조건부터 확인합니다.<br>[이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 자료 차수의 구현·관측은 [자료 1차](folder-1.md#user-content-reading-level-1) · [자료 3차](folder-3.md#user-content-reading-level-1) · [자료 4차](folder-4.md#user-content-reading-level-1)에서 별도로 확인합니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md)
-
 
 </details>
 
@@ -51,8 +46,6 @@
 <summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
 
 <a id="reading-level-2"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 2 - Explorer
 
@@ -77,9 +70,7 @@
 | <a id="layout18-table-6-row-3"></a> **조건** | **실행기**: Node.js<br>**입력**: 스크립트에 지정된 원본·보관 노트북<br>**출력**: 수정·생성된 ipynb<br>**주의**: 입력 경로·셀 번호·치환 문자열을 먼저 확인 |
 | <a id="layout18-table-6-row-4"></a> **관측과 해석·한계·자료 연결** | 도구의 실행 결과는 노트북 코드의 변경입니다. 학습이나 새 성능 평가의 완료를 의미하지 않습니다.<br>공통 모니터 필드와 그래프의 호환성, 변환 순서와 원본 복원 범위를 구별해 읽습니다.<br>**경로**: 도구에 지정된 경로와 실행 위치를 확인합니다.<br>**원문 변경**: 노트북을 직접 다시 쓰므로 원본과 작업 사본을 구분합니다.<br>**정확한 치환**: 예상 셀이 다른 버전이면 치환 전 조건부터 확인합니다.<br>[이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 자료 차수의 구현·관측은 [자료 1차](folder-1.md#user-content-reading-level-2) · [자료 3차](folder-3.md#user-content-reading-level-2) · [자료 4차](folder-4.md#user-content-reading-level-2)에서 별도로 확인합니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md)
-
 
 </details>
 
@@ -87,8 +78,6 @@
 <summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
 
 <a id="reading-level-3"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 3 - Practitioner
 
@@ -113,9 +102,7 @@
 | <a id="layout18-table-11-row-3"></a> **조건** | **실행기**: Node.js<br>**입력**: 스크립트에 지정된 원본·보관 노트북<br>**출력**: 수정·생성된 ipynb<br>**주의**: 입력 경로·셀 번호·치환 문자열을 먼저 확인 |
 | <a id="layout18-table-11-row-4"></a> **관측과 해석·한계·자료 연결** | 도구의 실행 결과는 노트북 코드의 변경입니다. 학습이나 새 성능 평가의 완료를 의미하지 않습니다.<br>공통 모니터 필드와 그래프의 호환성, 변환 순서와 원본 복원 범위를 구별해 읽습니다.<br>**경로**: 도구에 지정된 경로와 실행 위치를 확인합니다.<br>**원문 변경**: 노트북을 직접 다시 쓰므로 원본과 작업 사본을 구분합니다.<br>**정확한 치환**: 예상 셀이 다른 버전이면 치환 전 조건부터 확인합니다.<br>[이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 자료 차수의 구현·관측은 [자료 1차](folder-1.md#user-content-reading-level-3) · [자료 3차](folder-3.md#user-content-reading-level-3) · [자료 4차](folder-4.md#user-content-reading-level-3)에서 별도로 확인합니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md)
-
 
 </details>
 
@@ -123,8 +110,6 @@
 <summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
 
 <a id="reading-level-4"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 4 - Advanced
 
@@ -149,9 +134,7 @@
 | <a id="layout18-table-16-row-3"></a> **조건** | **실행기**: Node.js<br>**입력**: 스크립트에 지정된 원본·보관 노트북<br>**출력**: 수정·생성된 ipynb<br>**주의**: 입력 경로·셀 번호·치환 문자열을 먼저 확인 |
 | <a id="layout18-table-16-row-4"></a> **관측과 해석·한계·자료 연결** | 도구의 실행 결과는 노트북 코드의 변경입니다. 학습이나 새 성능 평가의 완료를 의미하지 않습니다.<br>공통 모니터 필드와 그래프의 호환성, 변환 순서와 원본 복원 범위를 구별해 읽습니다.<br>**경로**: 도구에 지정된 경로와 실행 위치를 확인합니다.<br>**원문 변경**: 노트북을 직접 다시 쓰므로 원본과 작업 사본을 구분합니다.<br>**정확한 치환**: 예상 셀이 다른 버전이면 치환 전 조건부터 확인합니다.<br>[이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 자료 차수의 구현·관측은 [자료 1차](folder-1.md#user-content-reading-level-4) · [자료 3차](folder-3.md#user-content-reading-level-4) · [자료 4차](folder-4.md#user-content-reading-level-4)에서 별도로 확인합니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md)
-
 
 </details>
 
@@ -159,8 +142,6 @@
 <summary><strong>LEVEL 5 · Expert — 근거·프로토콜·한계 검토</strong></summary>
 
 <a id="reading-level-5"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 5 - Expert
 
@@ -177,7 +158,6 @@
 | <a id="layout18-table-21-row-3"></a> **조건** | **실행기**: Node.js<br>**입력**: 스크립트에 지정된 원본·보관 노트북<br>**출력**: 수정·생성된 ipynb<br>**주의**: 입력 경로·셀 번호·치환 문자열을 먼저 확인 |
 | <a id="layout18-table-21-row-4"></a> **관측과 해석·한계·자료 연결** | 도구의 실행 결과는 노트북 코드의 변경입니다. 학습이나 새 성능 평가의 완료를 의미하지 않습니다.<br>공통 모니터 필드와 그래프의 호환성, 변환 순서와 원본 복원 범위를 구별해 읽습니다.<br>**경로**: 도구에 지정된 경로와 실행 위치를 확인합니다.<br>**원문 변경**: 노트북을 직접 다시 쓰므로 원본과 작업 사본을 구분합니다.<br>**정확한 치환**: 예상 셀이 다른 버전이면 치환 전 조건부터 확인합니다.<br>[이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 자료 차수의 구현·관측은 [자료 1차](folder-1.md) · [자료 3차](folder-3.md) · [자료 4차](folder-4.md)에서 별도로 확인합니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)
 
 <!-- reading-levels17:end -->
@@ -192,8 +172,6 @@
 
 <a id="-이-단계에서-하는-일"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 연구 목적
 
 **노트북을 직접 학습하는 코드와 노트북의 셀 내용을 수정하는 도구를 구분합니다.**
@@ -204,8 +182,6 @@
 
 <a id="-주요-기능과-처리-방식"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 방법과 구현
 
 | 구성 | 실제 역할 |
@@ -215,12 +191,9 @@
 | <a id="layout18-table-22-row-3"></a> 입력 확인 | replaceOrThrow가 대상 문자열이 없으면 중단하도록 구성돼 있습니다. |
 | <a id="layout18-table-22-row-4"></a> 복원 | rollback_original_notebooks.mjs가 보관본과 지정 셀을 이용해 이전 구성을 복원합니다. |
 
-
 <a name="flow"></a>
 
 <a id="-입력--처리--출력"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 입력·처리·출력
 
@@ -233,8 +206,6 @@
 <a name="files"></a>
 
 <a id="-파일과-핵심-처리"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 파일별 역할
 
@@ -258,12 +229,9 @@
 | <a id="layout18-table-25-row-2"></a> [자료차수/2차/build_block_blur_notebook.mjs](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/2%EC%B0%A8/build_block_blur_notebook.mjs) | 소스: `getSource` · `setSource` · `replaceOrThrow` · `condition_key` · `condition_label` · `condition_short_label` · `condition_label_from_key` · `set_reproducible` |
 | <a id="layout18-table-25-row-3"></a> [자료차수/2차/rollback_original_notebooks.mjs](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/2%EC%B0%A8/rollback_original_notebooks.mjs) | 소스: `getSource` · `setSource` · `replaceOrThrow` |
 
-
 <a name="setup"></a>
 
 <a id="️-환경과-설정"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 실행 환경과 설정
 
@@ -278,8 +246,6 @@
 
 <a id="-준비와-사용-순서"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 실행 순서
 
 1. paths·sourcePath·outputPath의 실제 파일을 확인합니다.
@@ -290,8 +256,6 @@
 <a name="results"></a>
 
 <a id="-결과를-읽는-방법"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 결과와 해석
 
@@ -305,8 +269,6 @@
 
 <a id="️-알려진-제약과-확인-지점"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 제약과 확인 사항
 
 | 상황 | 확인할 내용 |
@@ -318,8 +280,6 @@
 <a name="changes"></a>
 
 <a id="-이전-단계와의-변화"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 직전 단계와 비교
 
@@ -338,15 +298,12 @@
 | <a id="layout18-table-28-row-2"></a> [자료차수/2차/build_block_blur_notebook.mjs](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/2%EC%B0%A8/build_block_blur_notebook.mjs) | .mjs | 29388 | `bd77b870fe40d0a6318b49f210ae38b533401eb0b874c253277c6f673b86d70a` |
 | <a id="layout18-table-28-row-3"></a> [자료차수/2차/rollback_original_notebooks.mjs](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/2%EC%B0%A8/rollback_original_notebooks.mjs) | .mjs | 3358 | `c311e74df31a801231b391e4a692cc870e31f3ec950b9eb1fedd7169bbeb5c29` |
 
-
 </details>
 
 ---
 
 [프로젝트](../../README.md) · [전체 차수](../REVISION_INDEX.md) · [자료 폴더](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/2%EC%B0%A8) · [1차](folder-1.md) · [폴더 3차](folder-3.md)
 
-
 <a id="layout18-table-12-row-1"></a><a id="layout18-table-12-row-2"></a><a id="layout18-table-12-row-3"></a><a id="layout18-table-12-row-4"></a><a id="layout18-table-17-row-1"></a><a id="layout18-table-17-row-2"></a><a id="layout18-table-17-row-3"></a><a id="layout18-table-17-row-4"></a><a id="layout18-table-2-row-1"></a><a id="layout18-table-2-row-2"></a><a id="layout18-table-2-row-3"></a><a id="layout18-table-2-row-4"></a><a id="layout18-table-7-row-1"></a><a id="layout18-table-7-row-2"></a><a id="layout18-table-7-row-3"></a><a id="layout18-table-7-row-4"></a>
 
 </details>
-

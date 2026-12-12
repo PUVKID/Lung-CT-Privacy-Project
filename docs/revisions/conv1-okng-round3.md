@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../../README.md"><img src="../../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="conv1-okng-round3.md">한국어</a> &nbsp; · &nbsp; <a href="../../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2Frevisions%2Fconv1-okng-round3.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="conv1-okng-round3.md">한국어</a> &nbsp;·&nbsp; <a href="../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2Frevisions%2Fconv1-okng-round3.md">웹에서 보기 ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 <a id="-특징맵-전체-구성과-대시보드--공개-코드-3차"></a>
@@ -15,8 +14,6 @@
 <summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
 
 <a id="reading-level-1"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner
 
@@ -45,9 +42,7 @@
 | <a id="layout18-table-1-row-5"></a> **표시·공개 경계** | 완료된 조건의 18장 묶음이 모두 준비되어야 사진을 표시합니다.<br>실제 CT·특징맵 PNG·가중치·영상별 목록·실행 기록은 공개하지 않으며 원본 경로와 인증정보를 HTTP 응답에 넣지 않습니다. |
 | <a id="layout18-table-1-row-6"></a> **검증과 한계** | 생성 도구는 전체 PNG 경로 180개·조건별 18개·실행/원본/체크포인트 해시·유한 텐서·이미지 크기를 대조합니다.<br>대표 사진의 대표성·전체 학습 완료·임상 성능을 보장하지 않으며 환자 ID 부재의 한계가 유지됩니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md)
-
 
 </details>
 
@@ -55,8 +50,6 @@
 <summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
 
 <a id="reading-level-2"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 2 - Explorer
 
@@ -72,7 +65,7 @@
 
 ### LEVEL 2 · 단계별 특징맵과 강도 선택 화면
 
-**원본 범주 3개와 처리 단계 6개를 강도별로 묶고 한 그림에 여러 채널의 반응을 보여 줍니다.**
+원본 범주 3개와 처리 단계 6개를 강도별로 묶고 한 그림에 여러 채널의 반응을 보여 줍니다.
 
 완료된 모델로 실제 특징을 계산하며 과거 PNG를 현재 결과로 복사하지 않습니다.
 
@@ -85,9 +78,7 @@
 | <a id="layout18-table-3-row-5"></a> **표시·공개 경계** | 완료된 조건의 18장 묶음이 모두 준비되어야 사진을 표시합니다.<br>실제 CT·특징맵 PNG·가중치·영상별 목록·실행 기록은 공개하지 않으며 원본 경로와 인증정보를 HTTP 응답에 넣지 않습니다. |
 | <a id="layout18-table-3-row-6"></a> **검증과 한계** | 생성 도구는 전체 PNG 경로 180개·조건별 18개·실행/원본/체크포인트 해시·유한 텐서·이미지 크기를 대조합니다.<br>대표 사진의 대표성·전체 학습 완료·임상 성능을 보장하지 않으며 환자 ID 부재의 한계가 유지됩니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md)
-
 
 </details>
 
@@ -95,8 +86,6 @@
 <summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
 
 <a id="reading-level-3"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 3 - Practitioner
 
@@ -112,7 +101,7 @@
 
 ### LEVEL 3 · 단계별 특징맵과 강도 선택 화면
 
-**완료된 조건의 최적 체크포인트를 읽고 생성 도구에 네 경로·실행 인자를 명시합니다.**
+완료된 조건의 최적 체크포인트를 읽고 생성 도구에 네 경로·실행 인자를 명시합니다.
 
 조건별 18장 묶음의 준비 여부를 확인한 뒤 화면에 표시합니다.
 
@@ -125,9 +114,7 @@
 | <a id="layout18-table-5-row-5"></a> **표시·공개 경계** | 완료된 조건의 18장 묶음이 모두 준비되어야 사진을 표시합니다.<br>실제 CT·특징맵 PNG·가중치·영상별 목록·실행 기록은 공개하지 않으며 원본 경로와 인증정보를 HTTP 응답에 넣지 않습니다. |
 | <a id="layout18-table-5-row-6"></a> **검증과 한계** | 생성 도구는 전체 PNG 경로 180개·조건별 18개·실행/원본/체크포인트 해시·유한 텐서·이미지 크기를 대조합니다.<br>대표 사진의 대표성·전체 학습 완료·임상 성능을 보장하지 않으며 환자 ID 부재의 한계가 유지됩니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md)
-
 
 </details>
 
@@ -135,8 +122,6 @@
 <summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
 
 <a id="reading-level-4"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 4 - Advanced
 
@@ -165,9 +150,7 @@
 | <a id="layout18-table-7-row-5"></a> **표시·공개 경계** | 완료된 조건의 18장 묶음이 모두 준비되어야 사진을 표시합니다.<br>실제 CT·특징맵 PNG·가중치·영상별 목록·실행 기록은 공개하지 않으며 원본 경로와 인증정보를 HTTP 응답에 넣지 않습니다. |
 | <a id="layout18-table-7-row-6"></a> **검증과 한계** | 생성 도구는 전체 PNG 경로 180개·조건별 18개·실행/원본/체크포인트 해시·유한 텐서·이미지 크기를 대조합니다.<br>대표 사진의 대표성·전체 학습 완료·임상 성능을 보장하지 않으며 환자 ID 부재의 한계가 유지됩니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md)
-
 
 </details>
 
@@ -176,15 +159,13 @@
 
 <a id="reading-level-5"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## LEVEL 5 - Expert
 
 <a id="semantic-lung-view-level-5"></a>
 
 ### LEVEL 5 · 단계별 특징맵과 강도 선택 화면
 
-**학습 분할에서 범주별 정렬 첫 사진을 고르는 규칙은 재현 가능한 선택 규칙이며 통계적 대표성의 근거가 아닙니다.**
+학습 분할에서 범주별 정렬 첫 사진을 고르는 규칙은 재현 가능한 선택 규칙이며 통계적 대표성의 근거가 아닙니다.
 
 CPU FP32 생성 조건과 학습 정밀도, 임상 성능을 구분합니다.
 
@@ -197,7 +178,6 @@ CPU FP32 생성 조건과 학습 정밀도, 임상 성능을 구분합니다.
 | <a id="layout18-table-9-row-5"></a> **표시·공개 경계** | 완료된 조건의 18장 묶음이 모두 준비되어야 사진을 표시합니다.<br>실제 CT·특징맵 PNG·가중치·영상별 목록·실행 기록은 공개하지 않으며 원본 경로와 인증정보를 HTTP 응답에 넣지 않습니다. |
 | <a id="layout18-table-9-row-6"></a> **검증과 한계** | 생성 도구는 전체 PNG 경로 180개·조건별 18개·실행/원본/체크포인트 해시·유한 텐서·이미지 크기를 대조합니다.<br>대표 사진의 대표성·전체 학습 완료·임상 성능을 보장하지 않으며 환자 ID 부재의 한계가 유지됩니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)
 
 <!-- reading-levels17:end -->
@@ -205,8 +185,6 @@ CPU FP32 생성 조건과 학습 정밀도, 임상 성능을 구분합니다.
 **학습 2차의 결과를 읽는 시각화 소프트웨어**를 보완했습니다. 새로운 학습 차수를 시작한 변경이 아닙니다. 학습 코드·설정·분할·실행 식별자와 체크포인트는 그대로 사용합니다.
 
 화면에서는  몸속 사진 →  선·무늬 찾기 →  찾은 무늬를 부드럽게 →  두 상자로 분류 순서로 먼저 설명합니다. 이해를 돕는 비유이며 의학적 진단을 뜻하지 않습니다. 64 채널·잔차 블록 같은 실제 기술 조건은 상세 설정에서 그대로 확인합니다.
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 달라진 표시와 저장 방식
 
@@ -237,11 +215,9 @@ CPU FP32 생성 조건과 학습 정밀도, 임상 성능을 구분합니다.
 
 참고 자료의 고유 이름과 철자는 경로 대응을 위해 보존합니다.
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 사진 아래 설명을 읽는 방법
 
-**그림에는 추출 지점·텐서 크기·패널 구성·실제 체크포인트와 연결되는 정보를 표시합니다.**
+그림에는 추출 지점·텐서 크기·패널 구성·실제 체크포인트와 연결되는 정보를 표시합니다.
 
 사진 아래에는 해당 단계의 역할과 색의 의미를 설명합니다. 원본 입력의 회색은 픽셀 밝기입니다.
 
@@ -259,8 +235,6 @@ CPU FP32 생성 조건과 학습 정밀도, 임상 성능을 구분합니다.
 
 설정은 서버가 허용한 항목만 제공하며 원본 CT 파일 경로나 인증정보는 보내지 않습니다.
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 변경 파일과 실행 경계
 
 - `dashboard.py`: 완료 상태·실행 식별자·18장 묶음·정해진 파일 경로를 대조해 인증된 요청에 특징맵을 제공합니다.
@@ -276,19 +250,15 @@ CPU FP32 생성 조건과 학습 정밀도, 임상 성능을 구분합니다.
 
 참고 PNG와 실제 CT·특징맵 PNG·가중치·영상별 목록·실행 기록은 공개 저장소에 포함하지 않습니다.
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 검증과 해석 범위
 
-**출력 도구는 전체 PNG 경로 180개, 조건별 결과 18개, 실행·원본·체크포인트 해시, 유한 텐서와 이미지 크기를 대조합니다.**
+출력 도구는 전체 PNG 경로 180개, 조건별 결과 18개, 실행·원본·체크포인트 해시, 유한 텐서와 이미지 크기를 대조합니다.
 
 저장 순서는 학습 분할에서 범주별 상대 경로 정렬 첫 원본을 선택하며, 이 대표 사진을 전체 데이터나 환자의 대표성으로 일반화하지 않습니다. 완료되지 않은 조건의 결과를 미리 만들지 않습니다.
 
 직접 수행한 검사와 독립 검토의 상세 결과는 별도 검증 기록에서 관리합니다. 전체 학습 완료와 임상 성능을 소프트웨어 검사 통과로 대신하지 않습니다. 원본 환자 ID가 없어 영상 단위 예비 실험이라는 한계가 유지됩니다.
 
 새 논문 원고와 기존 공개 논문·PDF의 수정은 이번 묶음에 없습니다.
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 전체 파일 비교
 
@@ -305,4 +275,3 @@ CPU FP32 생성 조건과 학습 정밀도, 임상 성능을 구분합니다.
 | <a id="layout18-table-11-row-1"></a> web/fonts/NanumGothic-Bold.ttf | 2073868 | f96298f9fb18e364d2370f4c3ce948ac67a2b61af992d7234bc15c42b033c674 |
 
 </details>
-

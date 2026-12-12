@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../../README.md"><img src="../../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="experiment-14.md">한국어</a> &nbsp; · &nbsp; <a href="../../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2Frevisions%2Fexperiment-14.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="experiment-14.md">한국어</a> &nbsp;·&nbsp; <a href="../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2Frevisions%2Fexperiment-14.md">웹에서 보기 ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 <a id="-추가-실험--학습유사도도표-코드-모음"></a>
@@ -15,8 +14,6 @@
 <summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
 
 <a id="reading-level-1"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner
 
@@ -40,9 +37,7 @@
 | <a id="layout18-table-1-row-2"></a> **구현** | **Train.ipynb**: 셀 0은 조직 영상 5 클래스, 셀 1·2는 EfficientNetV2-S의 CT 블록·블러, 셀 3~5는 MobileNetV2와 풀링 비교입니다.<br>**ResNet50 사본**: 단독·조합·edge·Stage1 특징 블러 노트북을 각각 구분합니다.<br>**유사도 코드**: SSIM·PSNR·MS-SSIM과 DSSIM 기반 점수의 여러 버전을 보관합니다.<br>**도표**: 저장된 분류 JSON과 유사도 CSV에서 막대·히트맵·논문 그림을 구성합니다. |
 | <a id="layout18-table-1-row-3"></a> **조건·관측과 해석·한계·자료 연결** | **입력 크기**: 코드별 224 또는 512<br>**점수 식**: SSIM과 MS-SSIM 기반 변형을 구분<br>**모델**: 조직영상·CT 모델과 클래스 수를 각 셀에서 확인<br>**실행**: 선택한 입력·가중치·패키지·GPU를 준비<br>Train.ipynb에는 정확도나 특징 수의 비율로 만든 security 표현도 있습니다. 이 값은 실제 공격 저항성 평가와 다릅니다.<br>첫 학습 셀 끝의 Markdown 백틱과 사본별 문법·설정 차이를 확인해야 합니다. 후속 논문 보고값과 여러 실험 코드를 한 번의 동일 실행으로 합치지 않습니다.<br>**셀 독립성**: 입력 종류·모델·클래스가 달라 모든 셀을 같은 학습으로 연속 실행하지 않습니다.<br>**점수 정의**: 유사도·정확도·특징 수 비율로 만든 값은 서로 다른 지표입니다.<br>**문법**: Train 첫 셀 끝의 백틱과 각 노트북의 구문을 확인합니다.<br>[이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 입력 변환·모델 구성과 원고 보고값은 [공통 프로젝트 안내](../../README.md)에서 해당 자료로 이동합니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md)
-
 
 </details>
 
@@ -50,8 +45,6 @@
 <summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
 
 <a id="reading-level-2"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 2 - Explorer
 
@@ -75,9 +68,7 @@
 | <a id="layout18-table-6-row-2"></a> **구현** | **Train.ipynb**: 셀 0은 조직 영상 5 클래스, 셀 1·2는 EfficientNetV2-S의 CT 블록·블러, 셀 3~5는 MobileNetV2와 풀링 비교입니다.<br>**ResNet50 사본**: 단독·조합·edge·Stage1 특징 블러 노트북을 각각 구분합니다.<br>**유사도 코드**: SSIM·PSNR·MS-SSIM과 DSSIM 기반 점수의 여러 버전을 보관합니다.<br>**도표**: 저장된 분류 JSON과 유사도 CSV에서 막대·히트맵·논문 그림을 구성합니다. |
 | <a id="layout18-table-6-row-3"></a> **조건·관측과 해석·한계·자료 연결** | **입력 크기**: 코드별 224 또는 512<br>**점수 식**: SSIM과 MS-SSIM 기반 변형을 구분<br>**모델**: 조직영상·CT 모델과 클래스 수를 각 셀에서 확인<br>**실행**: 선택한 입력·가중치·패키지·GPU를 준비<br>Train.ipynb에는 정확도나 특징 수의 비율로 만든 security 표현도 있습니다. 이 값은 실제 공격 저항성 평가와 다릅니다.<br>첫 학습 셀 끝의 Markdown 백틱과 사본별 문법·설정 차이를 확인해야 합니다. 후속 논문 보고값과 여러 실험 코드를 한 번의 동일 실행으로 합치지 않습니다.<br>**셀 독립성**: 입력 종류·모델·클래스가 달라 모든 셀을 같은 학습으로 연속 실행하지 않습니다.<br>**점수 정의**: 유사도·정확도·특징 수 비율로 만든 값은 서로 다른 지표입니다.<br>**문법**: Train 첫 셀 끝의 백틱과 각 노트북의 구문을 확인합니다.<br>[이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 입력 변환·모델 구성과 원고 보고값은 [공통 프로젝트 안내](../../README.md)에서 해당 자료로 이동합니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md)
-
 
 </details>
 
@@ -85,8 +76,6 @@
 <summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
 
 <a id="reading-level-3"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 3 - Practitioner
 
@@ -110,9 +99,7 @@
 | <a id="layout18-table-11-row-2"></a> **구현** | **Train.ipynb**: 셀 0은 조직 영상 5 클래스, 셀 1·2는 EfficientNetV2-S의 CT 블록·블러, 셀 3~5는 MobileNetV2와 풀링 비교입니다.<br>**ResNet50 사본**: 단독·조합·edge·Stage1 특징 블러 노트북을 각각 구분합니다.<br>**유사도 코드**: SSIM·PSNR·MS-SSIM과 DSSIM 기반 점수의 여러 버전을 보관합니다.<br>**도표**: 저장된 분류 JSON과 유사도 CSV에서 막대·히트맵·논문 그림을 구성합니다. |
 | <a id="layout18-table-11-row-3"></a> **조건·관측과 해석·한계·자료 연결** | **입력 크기**: 코드별 224 또는 512<br>**점수 식**: SSIM과 MS-SSIM 기반 변형을 구분<br>**모델**: 조직영상·CT 모델과 클래스 수를 각 셀에서 확인<br>**실행**: 선택한 입력·가중치·패키지·GPU를 준비<br>Train.ipynb에는 정확도나 특징 수의 비율로 만든 security 표현도 있습니다. 이 값은 실제 공격 저항성 평가와 다릅니다.<br>첫 학습 셀 끝의 Markdown 백틱과 사본별 문법·설정 차이를 확인해야 합니다. 후속 논문 보고값과 여러 실험 코드를 한 번의 동일 실행으로 합치지 않습니다.<br>**셀 독립성**: 입력 종류·모델·클래스가 달라 모든 셀을 같은 학습으로 연속 실행하지 않습니다.<br>**점수 정의**: 유사도·정확도·특징 수 비율로 만든 값은 서로 다른 지표입니다.<br>**문법**: Train 첫 셀 끝의 백틱과 각 노트북의 구문을 확인합니다.<br>[이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 입력 변환·모델 구성과 원고 보고값은 [공통 프로젝트 안내](../../README.md)에서 해당 자료로 이동합니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md)
-
 
 </details>
 
@@ -120,8 +107,6 @@
 <summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
 
 <a id="reading-level-4"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 4 - Advanced
 
@@ -145,9 +130,7 @@
 | <a id="layout18-table-16-row-2"></a> **구현** | **Train.ipynb**: 셀 0은 조직 영상 5 클래스, 셀 1·2는 EfficientNetV2-S의 CT 블록·블러, 셀 3~5는 MobileNetV2와 풀링 비교입니다.<br>**ResNet50 사본**: 단독·조합·edge·Stage1 특징 블러 노트북을 각각 구분합니다.<br>**유사도 코드**: SSIM·PSNR·MS-SSIM과 DSSIM 기반 점수의 여러 버전을 보관합니다.<br>**도표**: 저장된 분류 JSON과 유사도 CSV에서 막대·히트맵·논문 그림을 구성합니다. |
 | <a id="layout18-table-16-row-3"></a> **조건·관측과 해석·한계·자료 연결** | **입력 크기**: 코드별 224 또는 512<br>**점수 식**: SSIM과 MS-SSIM 기반 변형을 구분<br>**모델**: 조직영상·CT 모델과 클래스 수를 각 셀에서 확인<br>**실행**: 선택한 입력·가중치·패키지·GPU를 준비<br>Train.ipynb에는 정확도나 특징 수의 비율로 만든 security 표현도 있습니다. 이 값은 실제 공격 저항성 평가와 다릅니다.<br>첫 학습 셀 끝의 Markdown 백틱과 사본별 문법·설정 차이를 확인해야 합니다. 후속 논문 보고값과 여러 실험 코드를 한 번의 동일 실행으로 합치지 않습니다.<br>**셀 독립성**: 입력 종류·모델·클래스가 달라 모든 셀을 같은 학습으로 연속 실행하지 않습니다.<br>**점수 정의**: 유사도·정확도·특징 수 비율로 만든 값은 서로 다른 지표입니다.<br>**문법**: Train 첫 셀 끝의 백틱과 각 노트북의 구문을 확인합니다.<br>[이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 입력 변환·모델 구성과 원고 보고값은 [공통 프로젝트 안내](../../README.md)에서 해당 자료로 이동합니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md)
-
 
 </details>
 
@@ -155,8 +138,6 @@
 <summary><strong>LEVEL 5 · Expert — 근거·프로토콜·한계 검토</strong></summary>
 
 <a id="reading-level-5"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 5 - Expert
 
@@ -172,7 +153,6 @@
 | <a id="layout18-table-21-row-2"></a> **구현** | **Train.ipynb**: 셀 0은 조직 영상 5 클래스, 셀 1·2는 EfficientNetV2-S의 CT 블록·블러, 셀 3~5는 MobileNetV2와 풀링 비교입니다.<br>**ResNet50 사본**: 단독·조합·edge·Stage1 특징 블러 노트북을 각각 구분합니다.<br>**유사도 코드**: SSIM·PSNR·MS-SSIM과 DSSIM 기반 점수의 여러 버전을 보관합니다.<br>**도표**: 저장된 분류 JSON과 유사도 CSV에서 막대·히트맵·논문 그림을 구성합니다. |
 | <a id="layout18-table-21-row-3"></a> **조건·관측과 해석·한계·자료 연결** | **입력 크기**: 코드별 224 또는 512<br>**점수 식**: SSIM과 MS-SSIM 기반 변형을 구분<br>**모델**: 조직영상·CT 모델과 클래스 수를 각 셀에서 확인<br>**실행**: 선택한 입력·가중치·패키지·GPU를 준비<br>Train.ipynb에는 정확도나 특징 수의 비율로 만든 security 표현도 있습니다. 이 값은 실제 공격 저항성 평가와 다릅니다.<br>첫 학습 셀 끝의 Markdown 백틱과 사본별 문법·설정 차이를 확인해야 합니다. 후속 논문 보고값과 여러 실험 코드를 한 번의 동일 실행으로 합치지 않습니다.<br>**셀 독립성**: 입력 종류·모델·클래스가 달라 모든 셀을 같은 학습으로 연속 실행하지 않습니다.<br>**점수 정의**: 유사도·정확도·특징 수 비율로 만든 값은 서로 다른 지표입니다.<br>**문법**: Train 첫 셀 끝의 백틱과 각 노트북의 구문을 확인합니다.<br>[이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>다른 입력 변환·모델 구성과 원고 보고값은 [공통 프로젝트 안내](../../README.md)에서 해당 자료로 이동합니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)
 
 <!-- reading-levels17:end -->
@@ -187,19 +167,15 @@ EfficientNetV2-S·MobileNetV2·ResNet50의 **서로 다른** 학습 셀과 SSIM/
 
 <a id="-이-단계에서-하는-일"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 연구 목적
 
-**모델·입력 종류·크기·점수식·변환 위치가 다른 코드를 목적에 맞게 선택해 읽습니다.**
+모델·입력 종류·크기·점수식·변환 위치가 다른 코드를 목적에 맞게 선택해 읽습니다.
 
 모든 셀을 하나의 연속된 학습으로 실행하는 구성은 아닙니다.
 
 <a name="features"></a>
 
 <a id="-주요-기능과-처리-방식"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 방법과 구현
 
@@ -210,12 +186,9 @@ EfficientNetV2-S·MobileNetV2·ResNet50의 **서로 다른** 학습 셀과 SSIM/
 | <a id="layout18-table-22-row-3"></a> 유사도 코드 | SSIM·PSNR·MS-SSIM과 DSSIM 기반 점수의 여러 버전을 보관합니다. |
 | <a id="layout18-table-22-row-4"></a> 도표 | 저장된 분류 JSON과 유사도 CSV에서 막대·히트맵·논문 그림을 구성합니다. |
 
-
 <a name="flow"></a>
 
 <a id="-입력--처리--출력"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 입력·처리·출력
 
@@ -229,8 +202,6 @@ EfficientNetV2-S·MobileNetV2·ResNet50의 **서로 다른** 학습 셀과 SSIM/
 
 <a id="-파일과-핵심-처리"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 파일별 역할
 
 | 파일 | 이용 방법 |
@@ -239,7 +210,6 @@ EfficientNetV2-S·MobileNetV2·ResNet50의 **서로 다른** 학습 셀과 SSIM/
 | <a id="layout18-table-24-row-2"></a> [추가 학습모델과 실험/privacy_score_ssim_psnr_updated.ipynb](../../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/privacy_score_ssim_psnr_updated.ipynb) | 설정·함수·실행 셀 |
 | <a id="layout18-table-24-row-3"></a> [추가 학습모델과 실험/privacy_score_quantitative_docker_vscode.ipynb](../../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/privacy_score_quantitative_docker_vscode.ipynb) | 설정·함수·실행 셀 |
 | <a id="layout18-table-24-row-4"></a> [추가 학습모델과 실험/paper_figures_resnet50.ipynb](../../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/paper_figures_resnet50.ipynb) | 설정·함수·실행 셀 |
-
 
 <a id="-함수셀로-찾아가기"></a>
 
@@ -256,12 +226,9 @@ EfficientNetV2-S·MobileNetV2·ResNet50의 **서로 다른** 학습 셀과 SSIM/
 | <a id="layout18-table-25-row-3"></a> [추가 학습모델과 실험/privacy_score_quantitative_docker_vscode.ipynb](../../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/privacy_score_quantitative_docker_vscode.ipynb) | 셀 6: `path_exists` · `candidate_train_dirs` · `should_ignore` · `count_images_under`<br>셀 8: `collect_image_table`<br>셀 10: `setup_matplotlib_font` · `load_rgb_image` · `block_scramble` · `apply_gaussian_blur` · `apply_transform`<br>셀 12: `compute_pair_metrics` · `load_image_records` · `iter_records` · `evaluate_condition` · `condition_name` · `format_sigma`<br>셀 18: `save_fig`<br>셀 20: `save_table_png`<br>셀 22: `parse_condition` |
 | <a id="layout18-table-25-row-4"></a> [추가 학습모델과 실험/paper_figures_resnet50.ipynb](../../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/paper_figures_resnet50.ipynb) | 셀 4: `_bar_colors` · `plot_clean_bar`<br>셀 6: `_try_load_json`<br>셀 12: `_try_load_privacy_csv`<br>셀 20: `encryption_strength` |
 
-
 <a name="setup"></a>
 
 <a id="️-환경과-설정"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 실행 환경과 설정
 
@@ -276,8 +243,6 @@ EfficientNetV2-S·MobileNetV2·ResNet50의 **서로 다른** 학습 셀과 SSIM/
 
 <a id="-준비와-사용-순서"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 실행 순서
 
 1.
@@ -291,11 +256,9 @@ EfficientNetV2-S·MobileNetV2·ResNet50의 **서로 다른** 학습 셀과 SSIM/
 
 <a id="-결과를-읽는-방법"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 결과와 해석
 
-**Train.ipynb에는 정확도나 특징 수의 비율로 만든 security 표현도 있습니다.**
+Train.ipynb에는 정확도나 특징 수의 비율로 만든 security 표현도 있습니다.
 
 이 값은 실제 공격 저항성 평가와 다릅니다.
 
@@ -304,8 +267,6 @@ EfficientNetV2-S·MobileNetV2·ResNet50의 **서로 다른** 학습 셀과 SSIM/
 <a name="limits"></a>
 
 <a id="️-알려진-제약과-확인-지점"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 제약과 확인 사항
 
@@ -318,8 +279,6 @@ EfficientNetV2-S·MobileNetV2·ResNet50의 **서로 다른** 학습 셀과 SSIM/
 <a name="changes"></a>
 
 <a id="-이전-단계와의-변화"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 직전 단계와 비교
 
@@ -377,15 +336,12 @@ EfficientNetV2-S·MobileNetV2·ResNet50의 **서로 다른** 학습 셀과 SSIM/
 | <a id="layout18-table-28-row-39"></a> [원본자료/추가 학습모델과 실험/privacy_score_outputs/tables/selected_images.csv](../../%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/privacy_score_outputs/tables/selected_images.csv) | .csv | 117495 | `6153b9d964ed487924ecfa96cd75fa3898ad05be54bcb28942f0925a9feee9c1` |
 | <a id="layout18-table-28-row-40"></a> [원본자료/추가 학습모델과 실험/privacy_score_outputs/tables/summary_by_type.csv](../../%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/privacy_score_outputs/tables/summary_by_type.csv) | .csv | 407 | `aca5a2d0b0ddcb21e0f1aa39d0f60cf9919eaada24dcd00d86cd0ffe653c2437` |
 
-
 </details>
 
 ---
 
 [프로젝트](../../README.md) · [전체 차수](../REVISION_INDEX.md) · [자료 폴더](../../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98)
 
-
 <a id="layout18-table-12-row-1"></a><a id="layout18-table-12-row-2"></a><a id="layout18-table-12-row-3"></a><a id="layout18-table-12-row-4"></a><a id="layout18-table-17-row-1"></a><a id="layout18-table-17-row-2"></a><a id="layout18-table-17-row-3"></a><a id="layout18-table-17-row-4"></a><a id="layout18-table-2-row-1"></a><a id="layout18-table-2-row-2"></a><a id="layout18-table-2-row-3"></a><a id="layout18-table-2-row-4"></a><a id="layout18-table-7-row-1"></a><a id="layout18-table-7-row-2"></a><a id="layout18-table-7-row-3"></a><a id="layout18-table-7-row-4"></a>
 
 </details>
-

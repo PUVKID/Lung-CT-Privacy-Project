@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../../README.md"><img src="../../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="experiment-original-blur.md">한국어</a> &nbsp; · &nbsp; <a href="../../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2Frevisions%2Fexperiment-original-blur.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="experiment-original-blur.md">한국어</a> &nbsp;·&nbsp; <a href="../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2Frevisions%2Fexperiment-original-blur.md">웹에서 보기 ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 <a id="️-블러-1차--저장된-10조건-분류-결과"></a>
@@ -15,8 +14,6 @@
 <summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
 
 <a id="reading-level-1"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner
 
@@ -40,9 +37,7 @@
 | <a id="layout18-table-1-row-2"></a> **구현** | **조건**: 실제로 저장된 σ0·1·2·4·8·16·32·64·128·256의 10 조건을 읽습니다.<br>**분류 지표**: acc·roc_auc·per_class_acc를 조건별로 담습니다.<br>**혼동 행렬**: cm과 class_names의 순서를 함께 보며 클래스별 Recall을 확인합니다.<br>**그래프 입력**: 연구 1의 그래프 노트북에서 같은 조건 명·실행의 값을 사용하는지 확인합니다. |
 | <a id="layout18-table-1-row-3"></a> **조건·관측과 해석·한계·자료 연결** | **읽기**: JSON 뷰어 또는 Python<br>**조건 수**: 10<br>**클래스 순서**: Bengin cases·Malignant cases·Normal cases<br>**기준 정확도**: 0.925<br>per_class_acc는 혼동 행렬의 해당 행 정답 비율과 대응하므로 클래스별 Recall로 읽습니다.<br>저장 JSON은 조건별 결과 기록입니다. 전체 학습을 재현하려면 원영상·가중치·분할 기록이 따로 필요하며 후속 ResNet50 원고의 결과와 구분합니다.<br>**실행 범위**: 결과 기록이며 새 학습을 진행하는 코드가 아닙니다.<br>**재현 입력**: 원영상·모델·분할·학습 기록은 별도로 필요합니다.<br>**연구 구분**: EfficientNetV2-S 하계 결과와 후속 ResNet50 결과를 혼합하지 않습니다.<br>[이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>하계 연구의 방법·논문 보고값은 [연구 1 설명](study-1.md#user-content-reading-level-1)에서 확인합니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md)
-
 
 </details>
 
@@ -50,8 +45,6 @@
 <summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
 
 <a id="reading-level-2"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 2 - Explorer
 
@@ -75,9 +68,7 @@
 | <a id="layout18-table-6-row-2"></a> **구현** | **조건**: 실제로 저장된 σ0·1·2·4·8·16·32·64·128·256의 10 조건을 읽습니다.<br>**분류 지표**: acc·roc_auc·per_class_acc를 조건별로 담습니다.<br>**혼동 행렬**: cm과 class_names의 순서를 함께 보며 클래스별 Recall을 확인합니다.<br>**그래프 입력**: 연구 1의 그래프 노트북에서 같은 조건 명·실행의 값을 사용하는지 확인합니다. |
 | <a id="layout18-table-6-row-3"></a> **조건·관측과 해석·한계·자료 연결** | **읽기**: JSON 뷰어 또는 Python<br>**조건 수**: 10<br>**클래스 순서**: Bengin cases·Malignant cases·Normal cases<br>**기준 정확도**: 0.925<br>per_class_acc는 혼동 행렬의 해당 행 정답 비율과 대응하므로 클래스별 Recall로 읽습니다.<br>저장 JSON은 조건별 결과 기록입니다. 전체 학습을 재현하려면 원영상·가중치·분할 기록이 따로 필요하며 후속 ResNet50 원고의 결과와 구분합니다.<br>**실행 범위**: 결과 기록이며 새 학습을 진행하는 코드가 아닙니다.<br>**재현 입력**: 원영상·모델·분할·학습 기록은 별도로 필요합니다.<br>**연구 구분**: EfficientNetV2-S 하계 결과와 후속 ResNet50 결과를 혼합하지 않습니다.<br>[이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>하계 연구의 방법·논문 보고값은 [연구 1 설명](study-1.md#user-content-reading-level-2)에서 확인합니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md)
-
 
 </details>
 
@@ -85,8 +76,6 @@
 <summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
 
 <a id="reading-level-3"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 3 - Practitioner
 
@@ -110,9 +99,7 @@
 | <a id="layout18-table-11-row-2"></a> **구현** | **조건**: 실제로 저장된 σ0·1·2·4·8·16·32·64·128·256의 10 조건을 읽습니다.<br>**분류 지표**: acc·roc_auc·per_class_acc를 조건별로 담습니다.<br>**혼동 행렬**: cm과 class_names의 순서를 함께 보며 클래스별 Recall을 확인합니다.<br>**그래프 입력**: 연구 1의 그래프 노트북에서 같은 조건 명·실행의 값을 사용하는지 확인합니다. |
 | <a id="layout18-table-11-row-3"></a> **조건·관측과 해석·한계·자료 연결** | **읽기**: JSON 뷰어 또는 Python<br>**조건 수**: 10<br>**클래스 순서**: Bengin cases·Malignant cases·Normal cases<br>**기준 정확도**: 0.925<br>per_class_acc는 혼동 행렬의 해당 행 정답 비율과 대응하므로 클래스별 Recall로 읽습니다.<br>저장 JSON은 조건별 결과 기록입니다. 전체 학습을 재현하려면 원영상·가중치·분할 기록이 따로 필요하며 후속 ResNet50 원고의 결과와 구분합니다.<br>**실행 범위**: 결과 기록이며 새 학습을 진행하는 코드가 아닙니다.<br>**재현 입력**: 원영상·모델·분할·학습 기록은 별도로 필요합니다.<br>**연구 구분**: EfficientNetV2-S 하계 결과와 후속 ResNet50 결과를 혼합하지 않습니다.<br>[이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>하계 연구의 방법·논문 보고값은 [연구 1 설명](study-1.md#user-content-reading-level-3)에서 확인합니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md)
-
 
 </details>
 
@@ -120,8 +107,6 @@
 <summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
 
 <a id="reading-level-4"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 4 - Advanced
 
@@ -145,9 +130,7 @@
 | <a id="layout18-table-16-row-2"></a> **구현** | **조건**: 실제로 저장된 σ0·1·2·4·8·16·32·64·128·256의 10 조건을 읽습니다.<br>**분류 지표**: acc·roc_auc·per_class_acc를 조건별로 담습니다.<br>**혼동 행렬**: cm과 class_names의 순서를 함께 보며 클래스별 Recall을 확인합니다.<br>**그래프 입력**: 연구 1의 그래프 노트북에서 같은 조건 명·실행의 값을 사용하는지 확인합니다. |
 | <a id="layout18-table-16-row-3"></a> **조건·관측과 해석·한계·자료 연결** | **읽기**: JSON 뷰어 또는 Python<br>**조건 수**: 10<br>**클래스 순서**: Bengin cases·Malignant cases·Normal cases<br>**기준 정확도**: 0.925<br>per_class_acc는 혼동 행렬의 해당 행 정답 비율과 대응하므로 클래스별 Recall로 읽습니다.<br>저장 JSON은 조건별 결과 기록입니다. 전체 학습을 재현하려면 원영상·가중치·분할 기록이 따로 필요하며 후속 ResNet50 원고의 결과와 구분합니다.<br>**실행 범위**: 결과 기록이며 새 학습을 진행하는 코드가 아닙니다.<br>**재현 입력**: 원영상·모델·분할·학습 기록은 별도로 필요합니다.<br>**연구 구분**: EfficientNetV2-S 하계 결과와 후속 ResNet50 결과를 혼합하지 않습니다.<br>[이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>하계 연구의 방법·논문 보고값은 [연구 1 설명](study-1.md#user-content-reading-level-4)에서 확인합니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md)
-
 
 </details>
 
@@ -155,8 +138,6 @@
 <summary><strong>LEVEL 5 · Expert — 근거·프로토콜·한계 검토</strong></summary>
 
 <a id="reading-level-5"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 5 - Expert
 
@@ -172,7 +153,6 @@
 | <a id="layout18-table-21-row-2"></a> **구현** | **조건**: 실제로 저장된 σ0·1·2·4·8·16·32·64·128·256의 10 조건을 읽습니다.<br>**분류 지표**: acc·roc_auc·per_class_acc를 조건별로 담습니다.<br>**혼동 행렬**: cm과 class_names의 순서를 함께 보며 클래스별 Recall을 확인합니다.<br>**그래프 입력**: 연구 1의 그래프 노트북에서 같은 조건 명·실행의 값을 사용하는지 확인합니다. |
 | <a id="layout18-table-21-row-3"></a> **조건·관측과 해석·한계·자료 연결** | **읽기**: JSON 뷰어 또는 Python<br>**조건 수**: 10<br>**클래스 순서**: Bengin cases·Malignant cases·Normal cases<br>**기준 정확도**: 0.925<br>per_class_acc는 혼동 행렬의 해당 행 정답 비율과 대응하므로 클래스별 Recall로 읽습니다.<br>저장 JSON은 조건별 결과 기록입니다. 전체 학습을 재현하려면 원영상·가중치·분할 기록이 따로 필요하며 후속 ResNet50 원고의 결과와 구분합니다.<br>**실행 범위**: 결과 기록이며 새 학습을 진행하는 코드가 아닙니다.<br>**재현 입력**: 원영상·모델·분할·학습 기록은 별도로 필요합니다.<br>**연구 구분**: EfficientNetV2-S 하계 결과와 후속 ResNet50 결과를 혼합하지 않습니다.<br>[이 차수 전체 상세](#purpose) · [실행 순서](#usage) · [결과와 해석](#results) · [프로젝트 공통 안내](../../README.md)<br>하계 연구의 방법·논문 보고값은 [연구 1 설명](study-1.md)에서 확인합니다. |
 
-
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)
 
 <!-- reading-levels17:end -->
@@ -187,8 +167,6 @@
 
 <a id="-이-단계에서-하는-일"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 연구 목적
 
 **이 자료의 기준 정확도는 0.925입니다.**
@@ -198,8 +176,6 @@
 <a name="features"></a>
 
 <a id="-주요-기능과-처리-방식"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 방법과 구현
 
@@ -214,8 +190,6 @@
 
 <a id="-입력--처리--출력"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 입력·처리·출력
 
 | 입력 | 처리 | 출력 |
@@ -228,15 +202,12 @@
 
 <a id="-파일과-핵심-처리"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 파일별 역할
 
 | 파일 | 이용 방법 |
 | :--- | :--- |
 | <a id="layout18-table-24-row-1"></a> [원본자료/블러/1차 실험/블러 1/블러링 결과/all_blur_results.json](../../%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%9F%AC/1%EC%B0%A8%20%EC%8B%A4%ED%97%98/%EB%B8%94%EB%9F%AC%201/%EB%B8%94%EB%9F%AC%EB%A7%81%20%EA%B2%B0%EA%B3%BC/all_blur_results.json) | 조건별 구조화 기록 |
 | <a id="layout18-table-24-row-2"></a> [연구 1_하계_EfficientNetV2-S/그래프/Blur_Block_1차_그래프_white.ipynb](../../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EA%B7%B8%EB%9E%98%ED%94%84/Blur_Block_1%EC%B0%A8_%EA%B7%B8%EB%9E%98%ED%94%84_white.ipynb) | 설정·함수·실행 셀 |
-
 
 <a id="-함수셀로-찾아가기"></a>
 
@@ -250,12 +221,9 @@
 | :--- | :--- |
 | <a id="layout18-table-25-row-1"></a> [연구 1_하계_EfficientNetV2-S/그래프/Blur_Block_1차_그래프_white.ipynb](../../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EA%B7%B8%EB%9E%98%ED%94%84/Blur_Block_1%EC%B0%A8_%EA%B7%B8%EB%9E%98%ED%94%84_white.ipynb) | 셀 0: `acc_color` · `draw_cm`<br>셀 1: `block_label` · `acc_color` |
 
-
 <a name="setup"></a>
 
 <a id="️-환경과-설정"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 실행 환경과 설정
 
@@ -270,8 +238,6 @@
 
 <a id="-읽고-활용하는-순서"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 원고 읽기
 
 1.
@@ -285,8 +251,6 @@ JSON에서 조건 키와 sigma 또는 block_size를 확인합니다.
 
 <a id="-결과를-읽는-방법"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 결과와 해석
 
 per_class_acc는 혼동 행렬의 해당 행 정답 비율과 대응하므로 클래스별 Recall로 읽습니다.
@@ -296,8 +260,6 @@ per_class_acc는 혼동 행렬의 해당 행 정답 비율과 대응하므로 �
 <a name="limits"></a>
 
 <a id="️-알려진-제약과-확인-지점"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 제약과 확인 사항
 
@@ -310,8 +272,6 @@ per_class_acc는 혼동 행렬의 해당 행 정답 비율과 대응하므로 �
 <a name="changes"></a>
 
 <a id="-이전-단계와의-변화"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 직전 단계와 비교
 
@@ -330,7 +290,6 @@ per_class_acc는 혼동 행렬의 해당 행 정답 비율과 대응하므로 �
 | :--- | :--- | ---: | :--- |
 | <a id="layout18-table-28-row-1"></a> [원본자료/블러/1차 실험/블러 1/블러링 결과/all_blur_results.json](../../%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%9F%AC/1%EC%B0%A8%20%EC%8B%A4%ED%97%98/%EB%B8%94%EB%9F%AC%201/%EB%B8%94%EB%9F%AC%EB%A7%81%20%EA%B2%B0%EA%B3%BC/all_blur_results.json) | .json | 4767 | `9135c38758027958d317e07479da60070f025dba0957b447d142f6bc68615a5b` |
 
-
 </details>
 
 ---
@@ -338,4 +297,3 @@ per_class_acc는 혼동 행렬의 해당 행 정답 비율과 대응하므로 �
 [프로젝트](../../README.md) · [전체 차수](../REVISION_INDEX.md) · [자료 폴더](../../%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%9F%AC/1%EC%B0%A8%20%EC%8B%A4%ED%97%98/%EB%B8%94%EB%9F%AC%201/%EB%B8%94%EB%9F%AC%EB%A7%81%20%EA%B2%B0%EA%B3%BC)
 
 </details>
-

@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../../README.md"><img src="../../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="study-1.md">한국어</a> &nbsp; · &nbsp; <a href="../../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2Frevisions%2Fstudy-1.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="#reading-level-1"><img src="../../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="#reading-level-2"><img src="../../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="#reading-level-3"><img src="../../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="#reading-level-4"><img src="../../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="#reading-level-5"><img src="../../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="study-1.md">한국어</a> &nbsp;·&nbsp; <a href="../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2Frevisions%2Fstudy-1.md">웹에서 보기 ↗</a></p>
+<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 <a id="-연구-1--efficientnetv2-s와-입력-비식별화"></a>
@@ -15,8 +14,6 @@
 <summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
 
 <a id="reading-level-1"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 1 - Beginner
 
@@ -42,15 +39,12 @@
 
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md)
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
 
 <a id="reading-level-2"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 2 - Explorer
 
@@ -78,15 +72,12 @@
 
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md)
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
 
 <a id="reading-level-3"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 3 - Practitioner
 
@@ -102,7 +93,7 @@
 
 ### LEVEL 3 · 하계 연구의 입력 변환과 보고값
 
-**하계 PDF/HWP의 방법과 결과를 먼저 읽고, 저장 JSON의 조건 명·클래스 순서·원비율을 그래프 입력과 대조하세요.**
+하계 PDF/HWP의 방법과 결과를 먼저 읽고, 저장 JSON의 조건 명·클래스 순서·원비율을 그래프 입력과 대조하세요.
 
 Blur σ0와 Block512의 기준 수치를 한 실행으로 합치지 않습니다. 발표와 대본은 원고의 결과를 설명하는 자료이며 학습용 원영상·가중치는 별도입니다.
 
@@ -114,15 +105,12 @@ Blur σ0와 Block512의 기준 수치를 한 실행으로 합치지 않습니다
 
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md)
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
 
 <a id="reading-level-4"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 4 - Advanced
 
@@ -138,7 +126,7 @@ Blur σ0와 Block512의 기준 수치를 한 실행으로 합치지 않습니다
 
 ### LEVEL 4 · 하계 연구의 입력 변환과 보고값
 
-**입력 변환과 EfficientNetV2-S 분류, 결과 JSON을 읽는 도표 노트북의 경계를 분리합니다.**
+입력 변환과 EfficientNetV2-S 분류, 결과 JSON을 읽는 도표 노트북의 경계를 분리합니다.
 
 블록 내부 정보 보존이라는 해석은 이 실험의 보고값에 한정하며 모델만 바꾼 후속 연구의 차이를 인과 효과로 단정하지 않습니다.
 
@@ -150,15 +138,12 @@ Blur σ0와 Block512의 기준 수치를 한 실행으로 합치지 않습니다
 
 [동일 수준 프로젝트 안내](../%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md)
 
-
 </details>
 
 <details>
 <summary><strong>LEVEL 5 · Expert — 근거·프로토콜·한계 검토</strong></summary>
 
 <a id="reading-level-5"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## LEVEL 5 - Expert
 
@@ -190,8 +175,6 @@ EfficientNetV2-S에서 입력 CT 영상에 Gaussian Blur와 블록 재배열을 
 
 <a id="-이-단계에서-하는-일"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 연구 목적
 
 **원본 영상의 분류 유용성과 변환 강도의 관계를 읽는 논문입니다.**
@@ -201,8 +184,6 @@ ResNet50·조합 100 조건·MS-SSIM 점수를 다루는 후속 연구 2와 모�
 <a name="features"></a>
 
 <a id="-주요-기능과-처리-방식"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 방법과 구현
 
@@ -217,8 +198,6 @@ ResNet50·조합 100 조건·MS-SSIM 점수를 다루는 후속 연구 2와 모�
 
 <a id="-입력--처리--출력"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 입력·처리·출력
 
 | 입력 | 처리 | 출력 |
@@ -231,8 +210,6 @@ ResNet50·조합 100 조건·MS-SSIM 점수를 다루는 후속 연구 2와 모�
 
 <a id="-파일과-핵심-처리"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 파일별 역할
 
 | 파일 | 이용 방법 |
@@ -242,7 +219,6 @@ ResNet50·조합 100 조건·MS-SSIM 점수를 다루는 후속 연구 2와 모�
 | <a id="layout18-table-24-row-3"></a> [연구 1_하계_EfficientNetV2-S/그래프/Blur_Block_1차_그래프_white.ipynb](../../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EA%B7%B8%EB%9E%98%ED%94%84/Blur_Block_1%EC%B0%A8_%EA%B7%B8%EB%9E%98%ED%94%84_white.ipynb) | 설정·함수·실행 셀 |
 | <a id="layout18-table-24-row-4"></a> [연구 1_하계_EfficientNetV2-S/발표자료/하계학술대회 PPT.pdf](../../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C/%ED%95%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%20PPT.pdf) | 전체 원문·도표 읽기 |
 | <a id="layout18-table-24-row-5"></a> [연구 1_하계_EfficientNetV2-S/발표자료/하계학술대회 발표 대본.pdf](../../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C/%ED%95%98%EA%B3%84%ED%95%99%EC%88%A0%EB%8C%80%ED%9A%8C%20%EB%B0%9C%ED%91%9C%20%EB%8C%80%EB%B3%B8.pdf) | 전체 원문·도표 읽기 |
-
 
 <a id="-함수셀로-찾아가기"></a>
 
@@ -256,12 +232,9 @@ ResNet50·조합 100 조건·MS-SSIM 점수를 다루는 후속 연구 2와 모�
 | :--- | :--- |
 | <a id="layout18-table-25-row-1"></a> [연구 1_하계_EfficientNetV2-S/그래프/Blur_Block_1차_그래프_white.ipynb](../../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EA%B7%B8%EB%9E%98%ED%94%84/Blur_Block_1%EC%B0%A8_%EA%B7%B8%EB%9E%98%ED%94%84_white.ipynb) | 셀 0: `acc_color` · `draw_cm`<br>셀 1: `block_label` · `acc_color` |
 
-
 <a name="setup"></a>
 
 <a id="️-환경과-설정"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 실행 환경과 설정
 
@@ -276,8 +249,6 @@ ResNet50·조합 100 조건·MS-SSIM 점수를 다루는 후속 연구 2와 모�
 
 <a id="-읽고-활용하는-순서"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 원고 읽기
 
 1.
@@ -291,8 +262,6 @@ ResNet50·조합 100 조건·MS-SSIM 점수를 다루는 후속 연구 2와 모�
 
 <a id="-결과를-읽는-방법"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 결과와 해석
 
 원고는 원본 92.5%, Blurσ32 53.3%, Block32 79.2%, Block1 52.9% 등을 보고합니다.
@@ -305,8 +274,6 @@ ResNet50·조합 100 조건·MS-SSIM 점수를 다루는 후속 연구 2와 모�
 
 <a id="️-알려진-제약과-확인-지점"></a>
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 제약과 확인 사항
 
 | 상황 | 확인할 내용 |
@@ -318,8 +285,6 @@ ResNet50·조합 100 조건·MS-SSIM 점수를 다루는 후속 연구 2와 모�
 <a name="changes"></a>
 
 <a id="-이전-단계와의-변화"></a>
-
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 직전 단계와 비교
 
@@ -350,7 +315,6 @@ ResNet50·조합 100 조건·MS-SSIM 점수를 다루는 후속 연구 2와 모�
 | <a id="layout18-table-28-row-12"></a> [작성·게재 상태](../%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md) | .hwp | 55296 | `d8d43b6b577716c444a38c1fe258184834317b69628d469d075bc1014ba21d44` |
 | <a id="layout18-table-28-row-13"></a> [연구 1_하계_EfficientNetV2-S/원문보관/그림/Blur_Block_1차_그래프_white.ipynb](../../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EC%9B%90%EB%AC%B8%EB%B3%B4%EA%B4%80/%EA%B7%B8%EB%A6%BC/Blur_Block_1%EC%B0%A8_%EA%B7%B8%EB%9E%98%ED%94%84_white.ipynb) | .ipynb | 34700 | `21207ffb5200d44de6a06b908ce7171648cf3d4a2c390c834162e357d61461ec` |
 
-
 </details>
 
 ---
@@ -358,4 +322,3 @@ ResNet50·조합 100 조건·MS-SSIM 점수를 다루는 후속 연구 2와 모�
 [프로젝트](../../README.md) · [전체 차수](../REVISION_INDEX.md) · [자료 폴더](../../%EB%85%BC%EB%AC%B8) · [연구 2 · ResNet50 후속 원고](study-2.md)
 
 </details>
-

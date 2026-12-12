@@ -1,9 +1,6 @@
 # 수준 이름과 문장 간격 정리
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
-
-**17차 후속 표의 수준 이름을 Explorer·Practitioner·Advanced 기준에 맞추고 설명의 띄어쓰기를 정리했습니다.**
+17차 후속 표의 수준 이름을 Explorer·Practitioner·Advanced 기준에 맞추고 설명의 띄어쓰기를 정리했습니다.
 
 코드·검사 수·실패 및 미측정 범위·이전 차수·배포 자산은 보존했습니다.
 

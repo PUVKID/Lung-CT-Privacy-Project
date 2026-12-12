@@ -1,11 +1,9 @@
 <!-- ky-reader:start -->
-<p align="center"><img src="../assets/ky/mark.svg" alt="" width="54"/></p>
-
-<h1 align="center" id="project-title">Lung CT Privacy Project</h1>
-<p align="center">Compare CT classification and privacy under blur and block rearrangement.</p>
-<p align="center"><a href="../README.md">한국어</a> &nbsp; · &nbsp; <a href="README.md">English</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Lung-CT-Privacy-Project"><strong>Open explorer ↗</strong></a></p>
-<p align="center"><a href="docs/levels/level1.md"><img src="../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="docs/levels/level2.md"><img src="../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="docs/levels/level3.md"><img src="../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="docs/levels/level4.md"><img src="../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="docs/levels/level5.md"><img src="../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/ky/mark-static.svg"><img src="../assets/ky/mark.svg" width="34" alt="" /></picture></p>
+<h1 id="project-title">Lung CT Privacy Project</h1>
+<p>Compare CT classification and privacy under blur and block rearrangement.</p>
+<p><a href="../README.md">한국어</a> &nbsp;·&nbsp; <a href="README.md">English</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Lung-CT-Privacy-Project">Open explorer ↗</a></p>
+<p><a href="docs/levels/level1.md">LEVEL 1 · Beginner</a> &nbsp;·&nbsp; <a href="docs/levels/level2.md">LEVEL 2 · Explorer</a> &nbsp;·&nbsp; <a href="docs/levels/level3.md">LEVEL 3 · Practitioner</a> &nbsp;·&nbsp; <a href="docs/levels/level4.md">LEVEL 4 · Advanced</a> &nbsp;·&nbsp; <a href="docs/levels/level5.md">LEVEL 5 · Expert</a></p>
 <!-- ky-reader:end -->
 
 <a id="연구-2resnet50와-정량적-트레이드-오프"></a>
@@ -15,9 +13,6 @@
 <a id="-lung-ct-privacy-project"></a>
 
 <a id="lung-ct-privacy-project"></a>
-
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Added experiment and development records
 
@@ -30,8 +25,6 @@
 Round 12 reuses image/similarity-lineage data; it is not patient-level clinical validation.
 
 Round 13 contains authored audit explanations, not received source code. Round 16 is UI development, not a new learning result.
-
-
 
 Compares the effects of blur/block transformations on lung CT classification and privacy.
 
@@ -51,11 +44,9 @@ Compares the effects of blur/block transformations on lung CT classification and
 
 <a id="conv1-실제-실험-17차와-공개-코드의-대응"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Correspondence between actual Conv1 experiments 1–7 and public code
 
-**Existing public revisions 1–5 and actual experiment numbers are separate numbering systems.**
+Existing public revisions 1–5 and actual experiment numbers are separate numbering systems.
 
 Public revision 3 is feature-visualization software for training round 2; public revision 4 repairs the selection screen in local round 3; public revision 5 contains fixed-100-epoch code for actual round 4.
 
@@ -85,7 +76,6 @@ Round 6 figures are not used to fill missing round 7 results.
 
 <!-- fixed-model-publication-20261120:end -->
 
-
 Field: Computer vision › deep-learning image classification › input/feature transformations and privacy evaluation
 
 `Python` `TensorFlow` `Jupyter` `Papers and research materials`
@@ -97,8 +87,6 @@ Field: Computer vision › deep-learning image classification › input/feature 
 <a id="-연구-핵심"></a>
 
 <a id="연구-요약"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Research overview
 
@@ -118,7 +106,7 @@ The three-page summer manuscript reports accuracy of 92.5% for originals, 53.3% 
 
 ### Study 2 · ResNet50 privacy–accuracy trade-off
 
-**Compares classification performance with image-structure dissimilarity.**
+Compares classification performance with image-structure dissimilarity.
 
 This 19-page follow-up manuscript compares 20 standalone conditions and 100 Block → Blur combinations, computing Privacy Score from input-image MS-SSIM across all 1,097 images.
 
@@ -154,8 +142,6 @@ Code computes feature SSIM/cosine and decoder-reconstruction PSNR/SSIM, but larg
 
 <a id="입력처리출력"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Input, processing, and output
 
 | Category | Content |
@@ -168,8 +154,6 @@ Code computes feature SSIM/cosine and decoder-reconstruction PSNR/SSIM, but larg
 <a id="-논문과-최신-자료"></a>
 
 <a id="논문과-최신-자료"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Papers and latest materials
 
@@ -187,8 +171,6 @@ Code computes feature SSIM/cosine and decoder-reconstruction PSNR/SSIM, but larg
 <a id="️-차수별-프로젝트-안내"></a>
 
 <a id="전체-차수"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## All revisions
 
@@ -217,12 +199,9 @@ Code computes feature SSIM/cosine and decoder-reconstruction PSNR/SSIM, but larg
 | Conv1 blur OK-NG experiment · round 4 (intensity-specific result selection) | [Folder](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/4%EC%B0%A8) | [Description](../docs/revisions/conv1-okng-round4.md)<br>[Full comparison](../docs/revision-diffs/conv1-okng-round4-%EC%97%B4%EB%9E%8C.md) |
 | Conv1 blur OK-NG experiment · round 5 (actual experiment 4, fixed 100 epochs) | [Folder](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/5%EC%B0%A8) | [Description](../docs/revisions/conv1-okng-round5.md)<br>[Full comparison](../docs/revision-diffs/conv1-okng-round5-%EC%97%B4%EB%9E%8C.md) |
 
-
 <a id="-프로젝트-소개"></a>
 
 <a id="연구-방법"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Research methods
 
@@ -244,8 +223,6 @@ Performance below consists of **values reported in the manuscripts**. Running no
 
 <a id="연구-단계와-보고-결과"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Research stages and reported results
 
 | Category | Study 1: summer study | Study 2: ResNet50 study | Subsequent additional experiments |
@@ -255,7 +232,6 @@ Performance below consists of **values reported in the manuscripts**. Running no
 | <a id="layout18-table-5-row-3"></a> Transformation | Separate comparisons of input-image Blur and Block | 10 Block conditions, 10 Blur conditions, and 100 Block → Blur combinations | Split models using input transformations and Stage 1 feature-map Gaussian Blur |
 | <a id="layout18-table-5-row-4"></a> Main evaluation | Accuracy, ROC-AUC, and confusion matrices | Accuracy, macro OvR ROC-AUC, per-class Recall, MS-SSIM Privacy Score, and Pareto analysis | Code calculating feature similarity, class separability, and decoder-reconstruction PSNR/SSIM |
 | <a id="layout18-table-5-row-5"></a> Interpretation scope | Initial comparison of de-identification performance | Condition comparisons within the same evaluation procedure | Feature-transformation/reconstruction experiment code following paper 2 |
-
 
 <a name="연구-1--efficientnetv2-s"></a>
 
@@ -316,8 +292,6 @@ Privacy Score is `50 × (1 − MS-SSIM)`. The manuscript computes it from five-s
 
 <a id="기술과-처리-흐름"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Technologies and processing flow
 
 | Technology | Role and implementation scope |
@@ -365,8 +339,6 @@ The code is not described as having completed actual network transmission, remot
 
 <a id="저장소-구성"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Repository structure
 
 Main experiment paths and summer research materials are organized as follows.
@@ -405,7 +377,6 @@ Main experiment paths and summer research materials are organized as follows.
 | <a id="layout18-table-9-row-5"></a> [Heatmaps](../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/heatmaps.py) · [Metric graphs](../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/plot_privacy_metrics_split.py) | Visualizes supplied result tables |
 | <a id="layout18-table-9-row-6"></a> [2×2 image composition](../%ED%8F%90%EC%95%94%202%EC%B0%A8%20%EB%85%BC%EB%AC%B8/%EC%BD%94%EB%93%9C/picture2x2.ipynb) | Arranges previously generated original/transformed example images |
 
-
 <a name="초기-앱과-ct-연구의-구분"></a>
 
 <a id="-초기-앱과-ct-연구의-구분"></a>
@@ -430,11 +401,9 @@ The first cell of the separate `추가 학습모델과 실험/Train.ipynb` train
 
 <a id="데이터평가를-해석하는-방법"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Interpreting data and evaluation
 
-**Study 2's IQ-OTH/NCCD data comprise 1,097 images from 110 people at two hospitals (Benign 120, Malignant 561, Normal 416).**
+Study 2's IQ-OTH/NCCD data comprise 1,097 images from 110 people at two hospitals (Benign 120, Malignant 561, Normal 416).
 
 Patient counts and image counts are different units.
 
@@ -486,8 +455,6 @@ The additional Train's `100 − accuracy` or feature-count-ratio-based `security
 
 <a id="실행-조건과-권장-확인-순서"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Execution requirements and recommended checks
 
 Paper 2 reports one RTX 4090, TensorFlow, and mixed-precision training.
@@ -516,11 +483,9 @@ python -m jupyter lab "블록+블러/block_blur_resnet50_v4_KO.ipynb"
 
 <a id="알려진-실행-문제와-점검-지점"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Known execution issues and inspection points
 
-**Experimental code is preserved in its historical state.**
+Experimental code is preserved in its historical state.
 
 Check these issues and input conditions before selecting a notebook to run.
 
@@ -537,18 +502,15 @@ Check these issues and input conditions before selecting a notebook to run.
 | <a id="layout18-table-10-row-9"></a> Korean, font, or path errors | Check each notebook's Linux/Windows paths and fonts.<br>Some cells install through apt-get, download fonts, or delete Matplotlib caches. |
 | <a id="layout18-table-10-row-10"></a> Unexpected security/compression graphs | Some additional Train security values invert accuracy or feature counts.<br>Also compare pooling-size descriptions with the actual direction of feature-count reduction. |
 
-
 <a id="-자료와-후속-방향"></a>
 
 <a id="자료와-후속-방향"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Materials and follow-up directions
 
 [Research-stage details](../docs/RESEARCH_STAGES.md) separately organize manuscript/code correspondence, manuscript claims, and follow-up experiments.
 
-**Existing PDFs and complete original PDF/HWP files, including study 2 contact details/author photographs, are preserved locally.**
+Existing PDFs and complete original PDF/HWP files, including study 2 contact details/author photographs, are preserved locally.
 
 Current paper entries explain writing/publication status and the research; unpublished manuscript bodies and editable originals are not published.
 
@@ -567,11 +529,9 @@ Research records examining structural image changes alongside classification per
 
 <a id="최신-문서와-변경-이력"></a>
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Latest documents and change history
 
-**Compares current public materials with the preceding publication.**
+Compares current public materials with the preceding publication.
 
 Stage-specific descriptions of earlier manuscripts, presentations, and code appear in the full revision table; unpublished manuscript bodies and editable originals remain local and are not published.
 
@@ -589,8 +549,6 @@ Stage-specific descriptions of earlier manuscripts, presentations, and code appe
 <a id="-연구구현의-세부-흐름"></a>
 
 <a id="차수별-방법과-조건"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Methods and conditions by revision
 
@@ -692,7 +650,6 @@ A code-material revision covering rebuilt, same_settings, and metric_matched blo
 | <a id="layout18-table-18-row-3"></a> Training settings | Check settings cells because variants differ in batch4/8, stage-specific epochs, and SWA start values. |
 | <a id="layout18-table-18-row-4"></a> Modification tools | Helper scripts modify notebook generation, callbacks, repeated training, and overfitting control. |
 
-
 | Input/execution conditions | Content |
 | :--- | :--- |
 | **Input size** | 512 |
@@ -732,7 +689,6 @@ A JavaScript helper-tool stage aligning training/monitor outputs in existing Blu
 | <a id="layout18-table-21-row-3"></a> Input checks | replaceOrThrow stops when the target string is absent. |
 | <a id="layout18-table-21-row-4"></a> Restoration | rollback_original_notebooks.mjs restores previous configurations using archived copies and specified cells. |
 
-
 | Input/execution conditions | Content |
 | :---: | :--- |
 | **Runtime** | Node.js |
@@ -769,7 +725,6 @@ A material revision checking the SSIM-to-DSSIM-based Privacy Score calculation a
 | <a id="layout18-table-24-row-2"></a> Small condition set | Uses blocks 512/32, blur σ0/2, and four combinations. |
 | <a id="layout18-table-24-row-3"></a> Aggregation | Provides 4 CSVs: long, method summaries, combination pivot, and best_conditions. |
 | <a id="layout18-table-24-row-4"></a> Check results | Each condition has n_images = 3; compare values for identical transformations and identity conditions. |
-
 
 | Input/execution conditions | Content |
 | :--- | :--- |
@@ -809,7 +764,6 @@ A material revision connecting the ResNet50 follow-up manuscript with input-tran
 | <a id="layout18-table-27-row-2"></a> Metric calculations | privacy_score_ssim_psnr_updated computes MS-SSIM and the score formula. |
 | <a id="layout18-table-27-row-3"></a> Figure code | heatmaps_windows, paper_figures_resnet50, plot_privacy_metrics_split, and related tools compose tables/figures. |
 | <a id="layout18-table-27-row-4"></a> Manuscript correspondence | Compares study 2's final PDF/HWP with code conditions/figures. |
-
 
 | Input/execution conditions | Content |
 | :--- | :--- |
@@ -851,7 +805,6 @@ A 10-condition experiment applying PIL GaussianBlur to input images. σ0 copies 
 | <a id="layout18-table-30-row-6"></a> Evaluation/storage | Distinguishes condition-specific accuracy, ROC-AUC, per-class Recall, and confusion matrices from model/graph outputs. |
 | <a id="layout18-table-30-row-7"></a> Test pseudo-labels | A subsequent path adds test images with maximum predicted probability of at least 0.88 to training data using predicted labels. |
 
-
 | Input/execution conditions | Content |
 | :--- | :--- |
 | **Image/batch** | 512×512·batch8 |
@@ -881,7 +834,6 @@ Distinguish manuscript reports from this code's saved condition-specific results
 | <a id="layout18-table-32-row-5"></a> Example graphs | When actual results/histories are absent, some graph cells generate examples through _dummy_results or _dummy_histories variants.<br>A drawn graph alone must not be cited as a training result. |
 | <a id="layout18-table-32-row-6"></a> Input scale | load_image converts to float32 while retaining 0–255 inputs.<br>Check preprocessing assumptions when connecting ImageNet pretraining. |
 
-
 [File structure, core definitions, and usage order](../docs/revisions/experiment-6.md) · [Full comparison for this stage](../docs/revision-diffs/experiment-6-%EC%97%B4%EB%9E%8C.md)
 
 <a id="-블록-2차--위치-재배열과-resnet50"></a>
@@ -906,7 +858,6 @@ Blocks no smaller than the image copy the original.
 | <a id="layout18-table-33-row-5"></a> Classification head | Concatenates GAP/GMP, then classifies through Dense512 → BatchNorm/ReLU/Dropout0.35 → Dense256 → BatchNorm/ReLU/Dropout0.25 → softmax. |
 | <a id="layout18-table-33-row-6"></a> Evaluation/storage | Distinguishes condition-specific accuracy, ROC-AUC, per-class Recall, and confusion matrices from model/graph outputs. |
 | <a id="layout18-table-33-row-7"></a> Test pseudo-labels | A subsequent path adds test images with maximum predicted probability of at least 0.88 to training data using predicted labels. |
-
 
 | Input/execution conditions | Content |
 | :--- | :--- |
@@ -938,7 +889,6 @@ Distinguish manuscript reports from this code's saved condition-specific results
 | <a id="layout18-table-35-row-6"></a> Example graphs | When actual results/histories are absent, some graph cells generate examples through _dummy_results or _dummy_histories variants.<br>A drawn graph alone must not be cited as a training result. |
 | <a id="layout18-table-35-row-7"></a> Input scale | load_image converts to float32 while retaining 0–255 inputs.<br>Check preprocessing assumptions when connecting ImageNet pretraining. |
 
-
 [File structure, core definitions, and usage order](../docs/revisions/experiment-7.md) · [Full comparison for this stage](../docs/revision-diffs/experiment-7-%EC%97%B4%EB%9E%8C.md)
 
 <a id="️-조합기본--입력-blockblur100조건"></a>
@@ -961,7 +911,6 @@ Compares 100 combinations of 10 block sizes and 10 blur intensities. Rearranges 
 | <a id="layout18-table-36-row-5"></a> Classification head | Concatenates GAP/GMP, then classifies through Dense512 → BatchNorm/ReLU/Dropout0.35 → Dense256 → BatchNorm/ReLU/Dropout0.25 → softmax. |
 | <a id="layout18-table-36-row-6"></a> Evaluation/storage | Distinguishes condition-specific accuracy, ROC-AUC, per-class Recall, and confusion matrices from model/graph outputs. |
 | <a id="layout18-table-36-row-7"></a> Test pseudo-labels | A subsequent path adds test images with maximum predicted probability of at least 0.88 to training data using predicted labels. |
-
 
 | Input/execution conditions | Content |
 | :--- | :--- |
@@ -992,7 +941,6 @@ Distinguish manuscript reports from this code's saved condition-specific results
 | <a id="layout18-table-38-row-5"></a> Example graphs | When actual results/histories are absent, some graph cells generate examples through _dummy_results or _dummy_histories variants.<br>A drawn graph alone must not be cited as a training result. |
 | <a id="layout18-table-38-row-6"></a> Input scale | load_image converts to float32 while retaining 0–255 inputs.<br>Check preprocessing assumptions when connecting ImageNet pretraining. |
 
-
 [File structure, core definitions, and usage order](../docs/revisions/experiment-8.md) · [Full comparison for this stage](../docs/revision-diffs/experiment-8-%EC%97%B4%EB%9E%8C.md)
 
 <a id="️-블러엣지--입력-블러와-분리-모델"></a>
@@ -1015,7 +963,6 @@ Blurs input images, then connects a model split into edge/cloud at ResNet50's po
 | <a id="layout18-table-39-row-5"></a> Classification head | Concatenates GAP/GMP, then classifies through Dense512 → BatchNorm/ReLU/Dropout0.35 → Dense256 → BatchNorm/ReLU/Dropout0.25 → softmax. |
 | <a id="layout18-table-39-row-6"></a> Evaluation/storage | Distinguishes condition-specific accuracy, ROC-AUC, per-class Recall, and confusion matrices from model/graph outputs. |
 | <a id="layout18-table-39-row-7"></a> Test pseudo-labels | A subsequent path adds test images with maximum predicted probability of at least 0.88 to training data using predicted labels. |
-
 
 | Input/execution conditions | Content |
 | :--- | :--- |
@@ -1050,7 +997,6 @@ Distinguish manuscript reports from this code's saved condition-specific results
 | <a id="layout18-table-41-row-8"></a> Example graphs | When actual results/histories are absent, some graph cells generate examples through _dummy_results or _dummy_histories variants.<br>A drawn graph alone must not be cited as a training result. |
 | <a id="layout18-table-41-row-9"></a> Input scale | load_image converts to float32 while retaining 0–255 inputs.<br>Check preprocessing assumptions when connecting ImageNet pretraining. |
 
-
 [File structure, core definitions, and usage order](../docs/revisions/experiment-9.md) · [Full comparison for this stage](../docs/revision-diffs/experiment-9-%EC%97%B4%EB%9E%8C.md)
 
 <a id="-블록엣지--입력-재배열과-분리-모델"></a>
@@ -1073,7 +1019,6 @@ Rearranges input blocks, then trains a model split into edge/cloud at the pool1_
 | <a id="layout18-table-42-row-5"></a> Classification head | Concatenates GAP/GMP, then classifies through Dense512 → BatchNorm/ReLU/Dropout0.35 → Dense256 → BatchNorm/ReLU/Dropout0.25 → softmax. |
 | <a id="layout18-table-42-row-6"></a> Evaluation/storage | Distinguishes condition-specific accuracy, ROC-AUC, per-class Recall, and confusion matrices from model/graph outputs. |
 | <a id="layout18-table-42-row-7"></a> Test pseudo-labels | A subsequent path adds test images with maximum predicted probability of at least 0.88 to training data using predicted labels. |
-
 
 | Input/execution conditions | Content |
 | :--- | :--- |
@@ -1107,7 +1052,6 @@ Distinguish manuscript reports from this code's saved condition-specific results
 | <a id="layout18-table-44-row-7"></a> Example graphs | When actual results/histories are absent, some graph cells generate examples through _dummy_results or _dummy_histories variants.<br>A drawn graph alone must not be cited as a training result. |
 | <a id="layout18-table-44-row-8"></a> Input scale | load_image converts to float32 while retaining 0–255 inputs.<br>Check preprocessing assumptions when connecting ImageNet pretraining. |
 
-
 [File structure, core definitions, and usage order](../docs/revisions/experiment-10.md) · [Full comparison for this stage](../docs/revision-diffs/experiment-10-%EC%97%B4%EB%9E%8C.md)
 
 <a id="️-조합엣지--입력-100조합과-분리-모델"></a>
@@ -1132,7 +1076,6 @@ The transformation location differs from Stage1 experiments inserting FeatureGau
 | <a id="layout18-table-45-row-5"></a> Classification head | Concatenates GAP/GMP, then classifies through Dense512 → BatchNorm/ReLU/Dropout0.35 → Dense256 → BatchNorm/ReLU/Dropout0.25 → softmax. |
 | <a id="layout18-table-45-row-6"></a> Evaluation/storage | Distinguishes condition-specific accuracy, ROC-AUC, per-class Recall, and confusion matrices from model/graph outputs. |
 | <a id="layout18-table-45-row-7"></a> Test pseudo-labels | A subsequent path adds test images with maximum predicted probability of at least 0.88 to training data using predicted labels. |
-
 
 | Input/execution conditions | Content |
 | :--- | :--- |
@@ -1165,7 +1108,6 @@ Distinguish manuscript reports from this code's saved condition-specific results
 | <a id="layout18-table-47-row-6"></a> Example graphs | When actual results/histories are absent, some graph cells generate examples through _dummy_results or _dummy_histories variants.<br>A drawn graph alone must not be cited as a training result. |
 | <a id="layout18-table-47-row-7"></a> Input scale | load_image converts to float32 while retaining 0–255 inputs.<br>Check preprocessing assumptions when connecting ImageNet pretraining. |
 
-
 [File structure, core definitions, and usage order](../docs/revisions/experiment-11.md) · [Full comparison for this stage](../docs/revision-diffs/experiment-11-%EC%97%B4%EB%9E%8C.md)
 
 <a id="-stage1엣지--특징맵-자체에-블러"></a>
@@ -1189,7 +1131,6 @@ Applies fixed per-channel Gaussian kernels to ResNet50 pool1_pool features with 
 | <a id="layout18-table-48-row-6"></a> Evaluation/storage | Distinguishes condition-specific accuracy, ROC-AUC, per-class Recall, and confusion matrices from model/graph outputs. |
 | <a id="layout18-table-48-row-7"></a> Test pseudo-labels | A subsequent path adds test images with maximum predicted probability of at least 0.88 to training data using predicted labels. |
 | <a id="layout18-table-48-row-8"></a> Additional analyses | Provides feature SSIM/cosine and optional decoder-reconstruction PSNR/SSIM paths.<br>Distinguish settings from saved results. |
-
 
 | Input/execution conditions | Content |
 | :--- | :--- |
@@ -1225,7 +1166,6 @@ Distinguish manuscript reports from this code's saved condition-specific results
 | <a id="layout18-table-50-row-8"></a> Input scale | load_image converts to float32 while retaining 0–255 inputs.<br>Check preprocessing assumptions when connecting ImageNet pretraining. |
 | <a id="layout18-table-50-row-9"></a> Reconstruction-code dependencies | The optional decoder uses Conv2D and requires its import/definition.<br>Check dependencies before running the attack experiment. |
 
-
 [File structure, core definitions, and usage order](../docs/revisions/experiment-12.md) · [Full comparison for this stage](../docs/revision-diffs/experiment-12-%EC%97%B4%EB%9E%8C.md)
 
 <a id="️-원본-실험--조직영상-화면과-학습-노트북"></a>
@@ -1247,7 +1187,6 @@ Its accompanying training notebook uses 3-class MobileNetV2 and must not be assu
 | <a id="layout18-table-51-row-2"></a> Five-label screen | Displays probabilities for colon adenocarcinoma, normal colon, lung adenocarcinoma, normal lung, and lung squamous-cell carcinoma. |
 | <a id="layout18-table-51-row-3"></a> Graphs | Shows prediction probabilities as text and a pie chart. |
 | <a id="layout18-table-51-row-4"></a> Training copy | Distinguish Train.ipynb's MobileNetV2 with 3 classes, 224 input, batch16, and 10 epochs from the screen's 5 labels. |
-
 
 | Input/execution conditions | Content |
 | :--- | :--- |
@@ -1288,7 +1227,6 @@ Collects distinct EfficientNetV2-S/MobileNetV2/ResNet50 training cells and SSIM/
 | <a id="layout18-table-54-row-3"></a> Similarity code | Preserves several versions of SSIM, PSNR, MS-SSIM, and DSSIM-based scores. |
 | <a id="layout18-table-54-row-4"></a> Charts | Composes bars, heatmaps, and paper figures from saved classification JSON and similarity CSV. |
 
-
 | Input/execution conditions | Content |
 | :--- | :--- |
 | **Input size** | 224 or 512 depending on code |
@@ -1323,7 +1261,7 @@ Do not combine later paper reports and multiple experiment codes into one identi
 
 ### Blur experiment 1 · saved classification results for 10 conditions
 
-**Result JSON preserving accuracy, ROC-AUC, per-class Recall, and confusion matrices by input-transformation condition.**
+Result JSON preserving accuracy, ROC-AUC, per-class Recall, and confusion matrices by input-transformation condition.
 
 Saved results can be compared with graph inputs.
 
@@ -1366,7 +1304,7 @@ Reproducing full training requires separate original images, weights, and split 
 
 ### Block experiment 1 · saved classification results for 10 conditions
 
-**Result JSON preserving accuracy, ROC-AUC, per-class Recall, and confusion matrices by input-transformation condition.**
+Result JSON preserving accuracy, ROC-AUC, per-class Recall, and confusion matrices by input-transformation condition.
 
 Saved results can be compared with graph inputs.
 
@@ -1402,12 +1340,9 @@ Reproducing full training requires separate original images, weights, and split 
 
 </details>
 
-
 <!-- independent-privacy-publication:start -->
 
 <a id="실제-8차독립-학습과-제안-점수"></a>
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Actual round 8 · independent training and a proposed score
 
