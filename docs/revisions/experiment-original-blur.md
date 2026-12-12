@@ -5,7 +5,7 @@
 
 <a id="️-블러-1차--저장된-10조건-분류-결과"></a>
 
-# 블러 1차·저장된 10 조 건 분류 결과
+# 블러 1차·저장된 10개 조건 분류 결과
 
 <!-- reading-levels17:start -->
 읽기 수준 · [LEVEL 1](#user-content-reading-level-1) · [LEVEL 2](#user-content-reading-level-2) · [LEVEL 3](#user-content-reading-level-3) · [LEVEL 4](#user-content-reading-level-4) · [LEVEL 5](#user-content-reading-level-5)

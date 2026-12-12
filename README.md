@@ -1177,7 +1177,7 @@ Train.ipynb에는 정확도나 특징 수의 비율로 만든 security 표현도
 <details>
 <summary><strong>블러 1차·저장된 10 조건 분류 결과</strong></summary>
 
-### 블러 1차·저장된 10 조 건 분류 결과
+### 블러 1차·저장된 10개 조건 분류 결과
 
 입력 변환 조건별 정확도·ROC-AUC·클래스별 Recall·혼동 행렬을 보관한 결과 JSON입니다.
 
@@ -1216,7 +1216,7 @@ per_class_acc는 혼동 행렬의 해당 행 정답 비율과 대응하므로 �
 <details>
 <summary><strong>블록 1차·저장된 10 조건 분류 결과</strong></summary>
 
-### 블록 1차·저장된 10 조 건 분류 결과
+### 블록 1차·저장된 10개 조건 분류 결과
 
 입력 변환 조건별 정확도·ROC-AUC·클래스별 Recall·혼동 행렬을 보관한 결과 JSON입니다.
 
