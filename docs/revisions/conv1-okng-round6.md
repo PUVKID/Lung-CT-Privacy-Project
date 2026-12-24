@@ -1,7 +1,12 @@
-<!-- ky-reader:start -->
-<p><a href="../../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="conv1-okng-round6.md">한국어</a> &nbsp;·&nbsp; <a href="../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2Frevisions%2Fconv1-okng-round6.md">웹에서 보기 ↗</a></p>
-<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
-<!-- ky-reader:end -->
+<!-- portfolio-doc-nav:start -->
+
+[프로젝트 개요](../../README.md) · [포트폴리오에서 보기 ↗](https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&view=doc&file=docs%2Frevisions%2Fconv1-okng-round6.md)
+
+**읽기 수준** · [1 입문](#user-content-reading-level-1) · [2 초급](#user-content-reading-level-2) · [3 중급](#user-content-reading-level-3) · [4 고급](#user-content-reading-level-4) · [5 전문가](#user-content-reading-level-5)
+
+[한국어](conv1-okng-round6.md) · [English overview](../../en/README.md)
+
+<!-- portfolio-doc-nav:end -->
 
 # 실제 6차·블러 작동과 높은 정확도의 탐색 진단
 
@@ -14,7 +19,9 @@
 
 <a id="reading-level-1"></a>
 
-## LEVEL 1 - Beginner
+<a id="level-1---beginner"></a>
+
+## 레벨 1 · 입문
 
 블러는 작동했지만, 강도마다 다시 배우는 실험과 같은 모델에 블러만 추가하는 실험은 질문이 달랐습니다. 6차는 기존 5차 결과를 읽기만하여 그 차이를 진단했습니다.
 
@@ -65,7 +72,9 @@
 
 <a id="reading-level-2"></a>
 
-## LEVEL 2 - Explorer
+<a id="level-2---explorer"></a>
+
+## 레벨 2 · 초급
 
 첫 합성곱의 특징에 블러가 실제로 적용되는지, 남은 정보와 데이터 분할의 단서가 무엇인지 나눠 확인했습니다.
 
@@ -116,7 +125,9 @@ StandardScaler와 선형 분류기는 학습 769장만으로 맞추고 검증·�
 
 <a id="reading-level-3"></a>
 
-## LEVEL 3 - Practitioner
+<a id="level-3---practitioner"></a>
+
+## 레벨 3 · 중급
 
 진단 코드는 보존한 모델과 분할을 입력으로 사용하며 새 100회 학습을 하지 않습니다.
 
@@ -167,7 +178,9 @@ StandardScaler와 선형 분류기는 학습 769장만으로 맞추고 검증·�
 
 <a id="reading-level-4"></a>
 
-## LEVEL 4 - Advanced
+<a id="level-4---advanced"></a>
+
+## 레벨 4 · 고급
 
 수식·재추론·**고정 모델** 교체·저차원 대조군을 별도 검사 경계로 구성했습니다.
 
@@ -218,7 +231,9 @@ StandardScaler와 LogisticRegression은 train769만 fit하고 validation/test는
 
 <a id="reading-level-5"></a>
 
-## LEVEL 5 - Expert
+<a id="level-5---expert"></a>
+
+## 레벨 5 · 전문가
 
 같은 test 164장을 반복 사용한 탐색 진단이며 독립 환자 성능이 아닙니다. 6차의 고정 σ0 모델은 이미 5차에서 학습한 모델이고 7차는 새 ImageNet 초기값에서 다시 학습하므로 결과를 합치지 않습니다.
 

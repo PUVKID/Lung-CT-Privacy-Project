@@ -1,7 +1,12 @@
-<!-- ky-reader:start -->
-<p><a href="../../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="conv1-okng-round17.md">한국어</a> &nbsp;·&nbsp; <a href="../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2Frevisions%2Fconv1-okng-round17.md">웹에서 보기 ↗</a></p>
-<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
-<!-- ky-reader:end -->
+<!-- portfolio-doc-nav:start -->
+
+[프로젝트 개요](../../README.md) · [포트폴리오에서 보기 ↗](https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&view=doc&file=docs%2Frevisions%2Fconv1-okng-round17.md)
+
+**읽기 수준** · [1 입문](#user-content-reading-level-1) · [2 초급](#user-content-reading-level-2) · [3 중급](#user-content-reading-level-3) · [4 고급](#user-content-reading-level-4) · [5 전문가](#user-content-reading-level-5)
+
+[한국어](conv1-okng-round17.md) · [English overview](../../en/README.md)
+
+<!-- portfolio-doc-nav:end -->
 
 # 17차 · 환자 분할 기반 폐결절 입력 블러 연구
 
@@ -20,7 +25,9 @@
 
 화면의 원본 시험·늘린 시험·검증을 바꾸면 그 집합의 수치만 보여 주며 없으면 미측정이라고 씁니다.
 
-## LEVEL 1 - Beginner
+<a id="level-1---beginner"></a>
+
+## 레벨 1 · 입문
 
 **이번에는 사진을 처음에 한 번만 늘려 저장합니다.**
 
@@ -85,7 +92,9 @@ Rust가 실제로 숫자를 포장하고 다시 푼 뒤 분류와 공격을 합�
 
 셔플 라벨은 원본별로 고정하고 사본에 전파합니다. 원본 시험 873·증강 시험 2000·원본 검증 937·균형 검증 2000을 API와 화면에서 구분합니다.
 
-## LEVEL 2 - Explorer
+<a id="level-2---explorer"></a>
+
+## 레벨 2 · 초급
 
 고정 기본 셋 14,000행은 환자 분할 뒤 각 클래스 학습 5,000/검증 1,000/시험 1,000으로 한 번만 만듭니다.
 
@@ -144,7 +153,9 @@ raw-space 역복원은 raw_guess→Gaussian→특징→dtype 전방 값을 전�
 
 원본 source_id 순열을 사본에 전파하고 원본 분포/증강 후 행 분포를 저장합니다. 선택한 평가 집합에 연결·멤버십이 없으면 다른 시험 값으로 채우지 않습니다.
 
-## LEVEL 3 - Practitioner
+<a id="level-3---practitioner"></a>
+
+## 레벨 3 · 중급
 
 SCIconfig의 고정 표본 정책과 캐시 경로를 설정하고 --prepare에서 학습 각 5000/검증 각 1000/시험 각 1000의 기본 파일을 한 번만 준비합니다. sigma 최초 진입 시에 기본 PNG 실제 복사와 float32TIFF 블러 출력을 저장합니다.
 
@@ -205,7 +216,9 @@ CSTL은 환자/결절 대응까지 준비되지 않아 보류입니다. 외부 �
 
 셔플 source 매핑 전체는 비공개 파일로 보존하고 화면에는 집계만 냅니다. API의 validation_original/test_generated 및 membership_generated 연결을 추가해 평가 분모 혼용을 제거했습니다.
 
-## LEVEL 4 - Advanced
+<a id="level-4---advanced"></a>
+
+## 레벨 4 · 고급
 
 고정 표본 모듈이 환자 분할 이후 source_id·canonical·고정 증강 seed를 결합하고 14,000 기본 파일을 생성합니다. sigma 폴더에는 물리 raw 사본과 DCTfloat32관측 TIFF를 저장하며 완료 marker·불완료 검증·tamper 거부를 사용합니다.
 
@@ -262,7 +275,9 @@ CSTL은 대응 미완료로 blocked입니다. 자연인 교차 기관 중복이�
 
 평가 API는 original/generated와 validation/original_validation을 명시적으로 구분합니다. linking float-layer와 membership output threat를 dtype별 복원으로 확대하지 않습니다.
 
-## LEVEL 5 - Expert
+<a id="level-5---expert"></a>
+
+## 레벨 5 · 전문가
 
 **현재 표집 정책은 offline fixed-copies입니다.**
 

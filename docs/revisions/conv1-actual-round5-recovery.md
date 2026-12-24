@@ -1,7 +1,12 @@
-<!-- ky-reader:start -->
-<p><a href="../../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="conv1-actual-round5-recovery.md">한국어</a> &nbsp;·&nbsp; <a href="../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2Frevisions%2Fconv1-actual-round5-recovery.md">웹에서 보기 ↗</a></p>
-<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
-<!-- ky-reader:end -->
+<!-- portfolio-doc-nav:start -->
+
+[프로젝트 개요](../../README.md) · [포트폴리오에서 보기 ↗](https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&view=doc&file=docs%2Frevisions%2Fconv1-actual-round5-recovery.md)
+
+**읽기 수준** · [1 입문](#user-content-reading-level-1) · [2 초급](#user-content-reading-level-2) · [3 중급](#user-content-reading-level-3) · [4 고급](#user-content-reading-level-4) · [5 전문가](#user-content-reading-level-5)
+
+[한국어](conv1-actual-round5-recovery.md) · [English overview](../../en/README.md)
+
+<!-- portfolio-doc-nav:end -->
 
 # 실제 5차·기존 학습 상태의 보존과 복구
 
@@ -14,7 +19,9 @@
 
 <a id="reading-level-1"></a>
 
-## LEVEL 1 - Beginner
+<a id="level-1---beginner"></a>
+
+## 레벨 1 · 입문
 
 실제 5차는 끊긴 학습을 이어 가는 복구 차수입니다. 기존 공개 폴더 `5차`는 실제 4차의 코드였으므로, 이 복구 자료는 `실제5차_학습복구`에 따로 둡니다.
 
@@ -69,7 +76,9 @@
 
 <a id="reading-level-2"></a>
 
-## LEVEL 2 - Explorer
+<a id="level-2---explorer"></a>
+
+## 레벨 2 · 초급
 
 **복구는 새 실험 설계가 아니라 저장 위치·실행 계보를 함께 옮기는 과정입니다.**
 
@@ -123,7 +132,9 @@
 
 <a id="reading-level-3"></a>
 
-## LEVEL 3 - Practitioner
+<a id="level-3---practitioner"></a>
+
+## 레벨 3 · 중급
 
 자신의 원본과 고정 기준을 준비한 뒤 configure→import→verify→감독 실행 순서로 사용합니다.
 
@@ -178,7 +189,9 @@
 
 <a id="reading-level-4"></a>
 
-## LEVEL 4 - Advanced
+<a id="level-4---advanced"></a>
+
+## 레벨 4 · 고급
 
 과학 소스와 복구 경계를 분리합니다. `tools/recovery.py`가 원본·이동 내용과 상태를 대조하고 `tools/safe_training.py`가 공간·중복 프로세스·독립 오류 로그를 확인합니다.
 
@@ -232,7 +245,9 @@ Windows venv launcher는 직접 부모 또는 실행 파일·PID가 확인되는
 
 <a id="reading-level-5"></a>
 
-## LEVEL 5 - Expert
+<a id="level-5---expert"></a>
+
+## 레벨 5 · 전문가
 
 실제 4 →5 비교와 공개 5 →실제 5 복구의 저장 경로 차이를 함께 검토해야 합니다.
 

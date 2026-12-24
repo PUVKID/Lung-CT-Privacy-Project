@@ -1,7 +1,12 @@
-<!-- ky-reader:start -->
-<p><a href="../../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="conv1-okng-round7.md">한국어</a> &nbsp;·&nbsp; <a href="../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2Frevisions%2Fconv1-okng-round7.md">웹에서 보기 ↗</a></p>
-<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
-<!-- ky-reader:end -->
+<!-- portfolio-doc-nav:start -->
+
+[프로젝트 개요](../../README.md) · [포트폴리오에서 보기 ↗](https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&view=doc&file=docs%2Frevisions%2Fconv1-okng-round7.md)
+
+**읽기 수준** · [1 입문](#user-content-reading-level-1) · [2 초급](#user-content-reading-level-2) · [3 중급](#user-content-reading-level-3) · [4 고급](#user-content-reading-level-4) · [5 전문가](#user-content-reading-level-5)
+
+[한국어](conv1-okng-round7.md) · [English overview](../../en/README.md)
+
+<!-- portfolio-doc-nav:end -->
 
 # 실제 7차·새 σ0 모델 한 개를 고정한 열 강도 평가
 
@@ -14,7 +19,9 @@
 
 <a id="reading-level-1"></a>
 
-## LEVEL 1 - Beginner
+<a id="level-1---beginner"></a>
+
+## 레벨 1 · 입문
 
 블러 없이 한 번 배운 모델을 고정한 뒤, 블러만 바꾸면 얼마나 달라지는지 살펴봅니다.
 
@@ -50,7 +57,9 @@
 
 <a id="reading-level-2"></a>
 
-## LEVEL 2 - Explorer
+<a id="level-2---explorer"></a>
+
+## 레벨 2 · 초급
 
 학습 한 번·모델 선정 한 번·열 강도 평가를 구분합니다. 6차 진단에서 관측한 적응 학습과 고정 모델의 차이를 새 실험에서 처음부터 명확히 통제합니다.
 
@@ -83,7 +92,9 @@
 
 <a id="reading-level-3"></a>
 
-## LEVEL 3 - Practitioner
+<a id="level-3---practitioner"></a>
+
+## 레벨 3 · 중급
 
 공개 설정은 실행 예제이며 원본·분할·초기 가중치를 **포함하지 않습니다**.
 
@@ -117,7 +128,9 @@
 
 <a id="reading-level-4"></a>
 
-## LEVEL 4 - Advanced
+<a id="level-4---advanced"></a>
+
+## 레벨 4 · 고급
 
 src.identity가 현재 소스·설정·분할·선정 파일·예측 CSV를 함께 묶습니다. src.training은 학습 모델 한 개와 동결 평가 모델을 분리합니다.
 
@@ -151,7 +164,9 @@ src.identity가 현재 소스·설정·분할·선정 파일·예측 CSV를 함�
 
 <a id="reading-level-5"></a>
 
-## LEVEL 5 - Expert
+<a id="level-5---expert"></a>
+
+## 레벨 5 · 전문가
 
 **7차는 기존 5차 best를 재사용하지 않는 새 실험입니다.**
 

@@ -1,7 +1,12 @@
-<!-- ky-reader:start -->
-<p><a href="../../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="conv1-okng-round8.md">한국어</a> &nbsp;·&nbsp; <a href="../../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=docs%2Frevisions%2Fconv1-okng-round8.md">웹에서 보기 ↗</a></p>
-<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
-<!-- ky-reader:end -->
+<!-- portfolio-doc-nav:start -->
+
+[프로젝트 개요](../../README.md) · [포트폴리오에서 보기 ↗](https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&view=doc&file=docs%2Frevisions%2Fconv1-okng-round8.md)
+
+**읽기 수준** · [1 입문](#user-content-reading-level-1) · [2 초급](#user-content-reading-level-2) · [3 중급](#user-content-reading-level-3) · [4 고급](#user-content-reading-level-4) · [5 전문가](#user-content-reading-level-5)
+
+[한국어](conv1-okng-round8.md) · [English overview](../../en/README.md)
+
+<!-- portfolio-doc-nav:end -->
 
 # 실제 8차·강도별 독립 100회 학습과 프라이버시 제안 점수
 
@@ -14,7 +19,9 @@
 
 <a id="reading-level-1"></a>
 
-## LEVEL 1 - Beginner
+<a id="level-1---beginner"></a>
+
+## 레벨 1 · 입문
 
 각 블러 강도에서 새로 100회 배우고, 정답을 얼마나 맞혔는지와 원본을 얼마나 되찾기 어려웠는지를 따로 봅니다.
 
@@ -62,7 +69,9 @@
 
 <a id="reading-level-2"></a>
 
-## LEVEL 2 - Explorer
+<a id="level-2---explorer"></a>
+
+## 레벨 2 · 초급
 
 학습 조건과 공격 조건을 분리해야 숫자의 의미를 읽을 수 있습니다. 8차는 열 강도에 맞춰 학습하는 실험이며 7차의 고정 모델 평가와 직접 같은 실험이라고 부르지 않습니다.
 
@@ -114,7 +123,9 @@ OK는 양성 + 정상, NG는 악성입니다.
 
 <a id="reading-level-3"></a>
 
-## LEVEL 3 - Practitioner
+<a id="level-3---practitioner"></a>
+
+## 레벨 3 · 중급
 
 **공개 코드는 자신의 비공개 입력과 고정 기준을 준비해야 실행할 수 있습니다.**
 
@@ -175,7 +186,9 @@ OK는 양성 + 정상, NG는 악성입니다.
 
 <a id="reading-level-4"></a>
 
-## LEVEL 4 - Advanced
+<a id="level-4---advanced"></a>
+
+## 레벨 4 · 고급
 
 **학습·분류·공격·조회가 각 강도의 선정 모델과 입력을 함께 검증합니다.**
 
@@ -238,7 +251,9 @@ Node VM/API 검사는 실제 hover·focus·좁은 화면 렌더링 검증과 다
 
 <a id="reading-level-5"></a>
 
-## LEVEL 5 - Expert
+<a id="level-5---expert"></a>
+
+## 레벨 5 · 전문가
 
 프로토콜 independent-sigma-privacy-v1은 열 강도의 독립 100회 학습과 gallery-residual-v1 공격을 결합합니다. σ={0,1,2,4,8,16,32,64,128,256}; 각 조건의 raw validation loss 최저 모델을 선택하며 조기 종료는 비활성입니다.
 

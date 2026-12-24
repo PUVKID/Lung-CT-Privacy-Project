@@ -1,6 +1,14 @@
 <!-- ky-reader:start -->
 <p><a href="https://puvkid.github.io/PUVKID/?lang=en#project=Lung-CT-Privacy-Project"><img alt="PUVKID" src="https://raw.githubusercontent.com/PUVKID/PUVKID/main/assets/pages-style/v1/logo.svg" width="38" /></a></p>
 <h1 id="project-title">Lung CT Privacy</h1>
+
+<!-- portfolio-doc-nav:start -->
+
+[한국어](../README.md) · [English](README.md) · [View portfolio ↗](https://puvkid.github.io/PUVKID/?lang=en#project=Lung-CT-Privacy-Project&view=rounds)
+
+**Reading levels** · [1 Beginner](docs/levels/level1.md) · [2 Explorer](docs/levels/level2.md) · [3 Practitioner](docs/levels/level3.md) · [4 Advanced](docs/levels/level4.md) · [5 Expert](docs/levels/level5.md)
+
+<!-- portfolio-doc-nav:end -->
 <p>Compare CT classification and privacy under blur and block rearrangement.</p>
 <p><a href="https://puvkid.github.io/PUVKID/?lang=en#project=Lung-CT-Privacy-Project">Open portfolio ↗</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Lung-CT-Privacy-Project&amp;view=rounds">Revisions</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Lung-CT-Privacy-Project&amp;view=docs">Documents</a> &nbsp;·&nbsp; <a href="../README.md">한국어</a> &nbsp;·&nbsp; <a href="README.md">English</a></p>
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PUVKID/PUVKID/main/assets/pages-style/v1/Lung-CT-Privacy-Project-dark.svg" /><img alt="Lung CT scans → Blur levels → Block shuffle → CT classification → Accuracy and similarity" src="https://raw.githubusercontent.com/PUVKID/PUVKID/main/assets/pages-style/v1/Lung-CT-Privacy-Project-light.svg" width="540" /></picture></p>

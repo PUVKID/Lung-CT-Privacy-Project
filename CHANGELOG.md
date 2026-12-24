@@ -2,6 +2,12 @@
 
 # 변경 기록
 
+<!-- portfolio-doc-nav:start -->
+
+[프로젝트 개요](README.md) · [포트폴리오에서 보기 ↗](https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&view=doc&file=CHANGELOG.md)
+
+<!-- portfolio-doc-nav:end -->
+
 ## 2026-11-20·실제 5차 복구·6차 진단·7차 고정 모델
 
 기존 공개 1~5차를 보존하고 실제 차수 대응과 새 자료를 추가했습니다. 7차는 새 σ0 모델 한 개의 고정 평가이며 기록 시점 최종 시험 미측정입니다. [변경 범위](docs/changes/2026-11-20-고정모델실험과진단.md) · [전체 비교](docs/changes/2026-11-20-고정모델실험과진단-전체비교.md)
