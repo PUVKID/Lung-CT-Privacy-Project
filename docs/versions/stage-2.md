@@ -27,7 +27,7 @@
 
 ResNet50에서 Block·Blur 단독 20 조건과 Block →Blur 조합 100 조건을 비교하고, 분류 정확도와 영상 유사도 기반 점수를 함께 읽는 19쪽 후속 원고입니다.
 
-[목적·구성·사용법·결과의 상세 안내](../revisions/study-2.md) · [프로젝트](../../README.md) · [전체 차수](../REVISION_INDEX.md)
+[목적·구성·사용법·결과의 상세 안내](../revisions/study-2.md) · [English](../../en/docs/research/study-2.md) · [프로젝트](../../README.md) · [전체 차수](../REVISION_INDEX.md)
 
 <a id="-이-자료를-읽는-순서"></a>
 
@@ -59,4 +59,4 @@ ResNet50에서 Block·Blur 단독 20 조건과 Block →Blur 조합 100 조건�
 
 모델 변경만으로 연구 1 대비 차이의 원인을 확정하지 않습니다.
 
-[전체 설명으로 이동](../revisions/study-2.md)
+[전체 설명으로 이동](../revisions/study-2.md) · [English](../../en/docs/research/study-2.md)

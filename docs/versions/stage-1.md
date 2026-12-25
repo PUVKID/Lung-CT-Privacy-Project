@@ -27,7 +27,7 @@
 
 EfficientNetV2-S에서 입력 CT 영상에 Gaussian Blur와 블록 재배열을 각각 적용했을 때 분류 결과가 어떻게 달라지는지 비교한 하계 3쪽 연구입니다.
 
-[목적·구성·사용법·결과의 상세 안내](../revisions/study-1.md) · [프로젝트](../../README.md) · [전체 차수](../REVISION_INDEX.md)
+[목적·구성·사용법·결과의 상세 안내](../revisions/study-1.md) · [English](../../en/docs/research/study-1.md) · [프로젝트](../../README.md) · [전체 차수](../REVISION_INDEX.md)
 
 <a id="-이-자료를-읽는-순서"></a>
 
@@ -59,4 +59,4 @@ EfficientNetV2-S에서 입력 CT 영상에 Gaussian Blur와 블록 재배열을 
 
 이 값은 하계 연구의 보고값이며 후속 연구의 수치로 대체하지 않습니다.
 
-[전체 설명으로 이동](../revisions/study-1.md)
+[전체 설명으로 이동](../revisions/study-1.md) · [English](../../en/docs/research/study-1.md)

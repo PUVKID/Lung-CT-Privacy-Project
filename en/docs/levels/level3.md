@@ -8,10 +8,20 @@
 
 # LEVEL 3 - Practitioner
 
+## Research studies and follow-up
+
+| Research material | Same-level guide |
+| --- | --- |
+| Study 1 · EfficientNetV2-S and input transformations | [English](../research/study-1.md#user-content-reading-level-3) · [한국어](../../../docs/revisions/study-1.md#user-content-reading-level-3) |
+| Study 2 · ResNet50 and the accuracy–similarity trade-off | [English](../research/study-2.md#user-content-reading-level-3) · [한국어](../../../docs/revisions/study-2.md#user-content-reading-level-3) |
+| Follow-up · Blur in the feature map | [English](../research/feature-map.md#user-content-reading-level-3) · [한국어](../../../docs/revisions/experiment-12.md#user-content-reading-level-3) |
+
+## Conv1 experiment and development records
+
 | Round | Same-level explanation |
 | :---: | :---: |
-| **12차** | [Read](../lung12.md#user-content-reading-level-3) |
-| **13차** | [Read](../lung13.md#user-content-reading-level-3) |
-| **16차** | [Read](../lung16.md#user-content-reading-level-3) |
+| **Round 12** | [Read](../lung12.md#user-content-reading-level-3) |
+| **Round 13** | [Read](../lung13.md#user-content-reading-level-3) |
+| **Round 16** | [Read](../lung16.md#user-content-reading-level-3) |
 
 [한국어](../../../docs/읽기안내/레벨3.md) · [Project home](../../README.md)

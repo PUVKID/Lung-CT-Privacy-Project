@@ -108,7 +108,7 @@ Field: Computer vision › deep-learning image classification › input/feature 
 
 Applies blur and block rearrangement separately to 512×512 CT inputs, comparing classification accuracy, ROC-AUC, and confusion matrices.
 
-The three-page summer manuscript reports accuracy of 92.5% for originals, 53.3% for σ32, and 79.2% for Block32. [Study 1 details](../docs/versions/stage-1.md)
+The three-page summer manuscript reports accuracy of 92.5% for originals, 53.3% for σ32, and 79.2% for Block32. [Study 1 details](docs/research/study-1.md) · [한국어](../docs/versions/stage-1.md)
 
 <a id="-연구-2--resnet50와-프라이버시정확도-절충"></a>
 
@@ -120,7 +120,7 @@ Compares classification performance with image-structure dissimilarity.
 
 This 19-page follow-up manuscript compares 20 standalone conditions and 100 Block → Blur combinations, computing Privacy Score from input-image MS-SSIM across all 1,097 images.
 
-Reported values for combined Block256 + σ0 are 98.17% accuracy and 49.65 points. The score is not reconstruction-attack success rate; read it alongside evaluation conditions including test pseudo-label use. [Study 2 details](../docs/versions/stage-2.md)
+Reported values for combined Block256 + σ0 are 98.17% accuracy and 49.65 points. The score is not reconstruction-attack success rate; read it alongside evaluation conditions including test pseudo-label use. [Study 2 details](docs/research/study-2.md) · [한국어](../docs/versions/stage-2.md)
 
 <a id="-후속-코드--모델-분리와-특징맵-블러"></a>
 
@@ -130,7 +130,7 @@ Reported values for combined Block256 + σ0 are 98.17% accuracy and 49.65 points
 
 Extends an edge/cloud split model retaining input transformations to a Stage 1 experiment blurring **the features themselves** at `pool1_pool`. Models are connected in one process; this is not an actual remote-transmission implementation.
 
-Code computes feature SSIM/cosine and decoder-reconstruction PSNR/SSIM, but large-σ result reuse, a missing `Conv2D` import, and fallback-weight/example-result branches remain. [Follow-up feature-map details](../docs/versions/stage-3.md) · [Complete history](../docs/VERSIONS.md)
+Code computes feature SSIM/cosine and decoder-reconstruction PSNR/SSIM, but large-σ result reuse, a missing `Conv2D` import, and fallback-weight/example-result branches remain. [Follow-up feature-map details](docs/research/feature-map.md) · [한국어](../docs/versions/stage-3.md) · [Complete history](../docs/VERSIONS.md)
 
 <a name="preview"></a>
 
@@ -186,8 +186,8 @@ Code computes feature SSIM/cosine and decoder-reconstruction PSNR/SSIM, but larg
 
 | Revision/stage | Main contents | Materials · preceding comparison |
 | :--- | :--- | :--- |
-| **[Study 1 · summer EfficientNetV2-S](../docs/revisions/study-1.md)** | <a id="layout18-table-4-row-1-field-1"></a>A three-page summer study comparing classification changes when Gaussian Blur and block rearrangement are separately applied to input CT images in EfficientNetV2-S. | [Folder](../%EB%85%BC%EB%AC%B8)<br>[Full comparison](../docs/revision-diffs/study-1-%EC%97%B4%EB%9E%8C.md) |
-| **[Study 2 · ResNet50 follow-up manuscript](../docs/revisions/study-2.md)** | <a id="layout18-table-4-row-2-field-1"></a>A 19-page follow-up manuscript comparing 20 standalone Block/Blur conditions and 100 Block → Blur combinations in ResNet50, considering classification accuracy alongside image-similarity-based scores. | [Folder](../%EB%85%BC%EB%AC%B8)<br>[Full comparison](../docs/revision-diffs/study-2-%EC%97%B4%EB%9E%8C.md) |
+| **[Study 1 · summer EfficientNetV2-S](docs/research/study-1.md) · [한국어](../docs/revisions/study-1.md)** | <a id="layout18-table-4-row-1-field-1"></a>A three-page summer study comparing classification changes when Gaussian Blur and block rearrangement are separately applied to input CT images in EfficientNetV2-S. | [Folder](../%EB%85%BC%EB%AC%B8)<br>[Full comparison](../docs/revision-diffs/study-1-%EC%97%B4%EB%9E%8C.md) |
+| **[Study 2 · ResNet50 follow-up manuscript](docs/research/study-2.md) · [한국어](../docs/revisions/study-2.md)** | <a id="layout18-table-4-row-2-field-1"></a>A 19-page follow-up manuscript comparing 20 standalone Block/Blur conditions and 100 Block → Blur combinations in ResNet50, considering classification accuracy alongside image-similarity-based scores. | [Folder](../%EB%85%BC%EB%AC%B8)<br>[Full comparison](../docs/revision-diffs/study-2-%EC%97%B4%EB%9E%8C.md) |
 | **[Revision 1](../docs/revisions/folder-1.md)** | <a id="layout18-table-4-row-3-field-1"></a>A code-material revision covering rebuilt, same_settings, and metric_matched block/blur variants alongside notebook-modification helpers. | [Folder](../1%EC%B0%A8)<br>[Full comparison](../docs/revision-diffs/folder-1-%EC%97%B4%EB%9E%8C.md) |
 | **[Folder revision 2](../docs/revisions/folder-2.md)** | <a id="layout18-table-4-row-4-field-1"></a>A JavaScript helper-tool stage aligning training/monitor outputs in existing Blur/Block notebooks and generating a Block→Blur combination notebook. | [Folder](../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/2%EC%B0%A8)<br>[Full comparison](../docs/revision-diffs/folder-2-%EC%97%B4%EB%9E%8C.md) |
 | **[Folder revision 3](../docs/revisions/folder-3.md)** | <a id="layout18-table-4-row-5-field-1"></a>A material revision checking the SSIM-to-DSSIM-based Privacy Score calculation and saved results for 3 images/8 conditions.<br>Distinct from the full paper's 1,097-image experiment. | [Folder](../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/3%EC%B0%A8/tables)<br>[Full comparison](../docs/revision-diffs/folder-3-%EC%97%B4%EB%9E%8C.md) |
@@ -198,7 +198,7 @@ Code computes feature SSIM/cosine and decoder-reconstruction PSNR/SSIM, but larg
 | **[Blur edge · base](../docs/revisions/experiment-9.md)** | <a id="layout18-table-4-row-10-field-1"></a>Blurs input images, then connects a model split into edge/cloud at ResNet50's pool1_pool boundary. | [Folder](../%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80)<br>[Full comparison](../docs/revision-diffs/experiment-9-%EC%97%B4%EB%9E%8C.md) |
 | **[Block edge · base](../docs/revisions/experiment-10.md)** | <a id="layout18-table-4-row-11-field-1"></a>Rearranges input blocks, then trains a model split into edge/cloud at the pool1_pool boundary. | [Folder](../%EB%B8%94%EB%A1%9D%20%EC%97%A3%EC%A7%80)<br>[Full comparison](../docs/revision-diffs/experiment-10-%EC%97%B4%EB%9E%8C.md) |
 | **[Block+Blur edge · base](../docs/revisions/experiment-11.md)** | <a id="layout18-table-4-row-12-field-1"></a>Connects a split model after 100 input Block → Blur combinations.<br>The transformation location differs from Stage1 experiments inserting FeatureGaussianBlur into boundary features. | [Folder](../%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80)<br>[Full comparison](../docs/revision-diffs/experiment-11-%EC%97%B4%EB%9E%8C.md) |
-| **[Blur Stage 1 edge · base](../docs/revisions/experiment-12.md)** | <a id="layout18-table-4-row-13-field-1"></a>Applies fixed per-channel Gaussian kernels to ResNet50 pool1_pool features with depthwise_conv2d. | [Folder](../%EB%B8%94%EB%9F%AC%20%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80%201%20%EC%97%A3%EC%A7%80)<br>[Full comparison](../docs/revision-diffs/experiment-12-%EC%97%B4%EB%9E%8C.md) |
+| **[Blur Stage 1 edge · base](docs/research/feature-map.md) · [한국어](../docs/revisions/experiment-12.md)** | <a id="layout18-table-4-row-13-field-1"></a>Applies fixed per-channel Gaussian kernels to ResNet50 pool1_pool features with depthwise_conv2d. | [Folder](../%EB%B8%94%EB%9F%AC%20%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80%201%20%EC%97%A3%EC%A7%80)<br>[Full comparison](../docs/revision-diffs/experiment-12-%EC%97%B4%EB%9E%8C.md) |
 | **[Original experiment · base](../docs/revisions/experiment-13.md)** | <a id="layout18-table-4-row-14-field-1"></a>The Streamlit screen preprocesses uploaded images to 224×224 and displays Model.h5 predictions for 5 tissue-image labels.<br>The accompanying training notebook uses a 3-class MobileNetV2 configuration and must not be assumed to be the same model. | [Folder](../%EC%9B%90%EB%B3%B8%20%EC%8B%A4%ED%97%98/Lung%20Cancer)<br>[Full comparison](../docs/revision-diffs/experiment-13.diff) |
 | [Additional training models and experiments · base](../docs/revisions/experiment-14.md) | <a id="layout18-table-4-row-15-field-1"></a>Collects distinct EfficientNetV2-S/MobileNetV2/ResNet50 training cells and SSIM/MS-SSIM/chart code. | [Folder](../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98)<br>[Full comparison](../docs/revision-diffs/experiment-14-%EC%97%B4%EB%9E%8C.md) |
 | **[Blur · experiment 1](../docs/revisions/experiment-original-blur.md)** | <a id="layout18-table-4-row-16-field-1"></a>Result JSON preserving accuracy, ROC-AUC, per-class Recall, and confusion matrices by input-transformation condition.<br>Saved results can be compared with graph inputs. | [Folder](../%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%9F%AC/1%EC%B0%A8%20%EC%8B%A4%ED%97%98/%EB%B8%94%EB%9F%AC%201/%EB%B8%94%EB%9F%AC%EB%A7%81%20%EA%B2%B0%EA%B3%BC)<br>[Full comparison](../docs/revision-diffs/experiment-original-blur.diff) |
@@ -601,7 +601,7 @@ Do not merge them because both represent original conditions; distinguish runs a
 | **Privacy interpretation** | Analysis concerns input transformations' classification utility, distinct from proving resistance to actual privacy attacks. |
 | **Material scope** | Original medical images and patient records are excluded. |
 
-[File structure, core definitions, and usage order](../docs/revisions/study-1.md) · [Full comparison for this stage](../docs/revision-diffs/study-1-%EC%97%B4%EB%9E%8C.md)
+[File structure, core definitions, and usage order](docs/research/study-1.md) · [한국어](../docs/revisions/study-1.md) · [Full comparison for this stage](../docs/revision-diffs/study-1-%EC%97%B4%EB%9E%8C.md)
 
 <a id="-연구-2--resnet50의-프라이버시정확도-절충"></a>
 
@@ -640,7 +640,7 @@ Privacy Score is a relative metric derived from structural differences between o
 | **Reference images** | Original medical images must be prepared separately and are not included in public attachments. |
 | **Follow-up code** | Do not mix pool1_pool feature-blur/reconstruction code with manuscript input-transformation results. |
 
-[File structure, core definitions, and usage order](../docs/revisions/study-2.md) · [Full comparison for this stage](../docs/revision-diffs/study-2-%EC%97%B4%EB%9E%8C.md)
+[File structure, core definitions, and usage order](docs/research/study-2.md) · [한국어](../docs/revisions/study-2.md) · [Full comparison for this stage](../docs/revision-diffs/study-2-%EC%97%B4%EB%9E%8C.md)
 
 <a id="-자료-1차--resnet50-비교-노트북의-설정-정리"></a>
 
@@ -1176,7 +1176,7 @@ Distinguish manuscript reports from this code's saved condition-specific results
 | <a id="layout18-table-50-row-8"></a> Input scale | load_image converts to float32 while retaining 0–255 inputs.<br>Check preprocessing assumptions when connecting ImageNet pretraining. |
 | <a id="layout18-table-50-row-9"></a> Reconstruction-code dependencies | The optional decoder uses Conv2D and requires its import/definition.<br>Check dependencies before running the attack experiment. |
 
-[File structure, core definitions, and usage order](../docs/revisions/experiment-12.md) · [Full comparison for this stage](../docs/revision-diffs/experiment-12-%EC%97%B4%EB%9E%8C.md)
+[File structure, core definitions, and usage order](docs/research/feature-map.md) · [한국어](../docs/revisions/experiment-12.md) · [Full comparison for this stage](../docs/revision-diffs/experiment-12-%EC%97%B4%EB%9E%8C.md)
 
 <a id="️-원본-실험--조직영상-화면과-학습-노트북"></a>
 

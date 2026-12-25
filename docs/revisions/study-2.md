@@ -24,6 +24,8 @@
 
 ## 레벨 1 · 입문
 
+[English · same level](../../en/docs/research/study-2.md#user-content-reading-level-1)
+
 <a id="semantic-lung-study2-level-1"></a>
 
 | 항목 | 이 차수의 내용 |
@@ -70,6 +72,8 @@ MS-SSIM은 사진의 구조가 얼마나 비슷한지 여러 크기에서 비교
 
 ## 레벨 2 · 초급
 
+[English · same level](../../en/docs/research/study-2.md#user-content-reading-level-2)
+
 <a id="semantic-lung-study2-level-2"></a>
 
 | 항목 | 이 차수의 내용 |
@@ -109,6 +113,8 @@ Block256 +σ0에서 흐림을 더했을 때 점수는 조금 늘고 정확도는
 <a id="level-3---practitioner"></a>
 
 ## 레벨 3 · 중급
+
+[English · same level](../../en/docs/research/study-2.md#user-content-reading-level-3)
 
 <a id="semantic-lung-study2-level-3"></a>
 
@@ -150,6 +156,8 @@ Block256 +σ0에서 흐림을 더했을 때 점수는 조금 늘고 정확도는
 
 ## 레벨 4 · 고급
 
+[English · same level](../../en/docs/research/study-2.md#user-content-reading-level-4)
+
 <a id="semantic-lung-study2-level-4"></a>
 
 | 항목 | 이 차수의 내용 |
@@ -187,6 +195,8 @@ Block256 +σ0에서 흐림을 더했을 때 점수는 조금 늘고 정확도는
 <a id="level-5---expert"></a>
 
 ## 레벨 5 · 전문가
+
+[English · same level](../../en/docs/research/study-2.md#user-content-reading-level-5)
 
 <a id="semantic-lung-study2-level-5"></a>
 

@@ -27,7 +27,7 @@
 
 ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_conv2d로 적용합니다.
 
-[목적·구성·사용법·결과의 상세 안내](../revisions/experiment-12.md) · [프로젝트](../../README.md) · [전체 차수](../REVISION_INDEX.md)
+[목적·구성·사용법·결과의 상세 안내](../revisions/experiment-12.md) · [English](../../en/docs/research/feature-map.md) · [프로젝트](../../README.md) · [전체 차수](../REVISION_INDEX.md)
 
 <a id="-이-자료를-읽는-순서"></a>
 
@@ -62,4 +62,4 @@ ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_c
 
 σ32·64·128·256은 전역 평균 분기로 처리됩니다. REUSE_COLLAPSED_RESULTS를 켜면 같은 분기의 결과를 재사용합니다.
 
-[전체 설명으로 이동](../revisions/experiment-12.md)
+[전체 설명으로 이동](../revisions/experiment-12.md) · [English](../../en/docs/research/feature-map.md)

@@ -164,8 +164,8 @@
 
 | 차수·단계 | 주요 내용 | 자료 · 직전 비교 |
 | :--- | :--- | :---: |
-| **[연구 1 · 하계 EfficientNetV2-S](docs/revisions/study-1.md)** | <a id="layout18-table-4-row-1-field-1"></a>EfficientNetV2-S에서 입력 CT 영상에 Gaussian Blur와 블록 재배열을 각각 적용했을 때 분류 결과가 어떻게 달라지는지 비교한 하계 3쪽 연구입니다. | [폴더](%EB%85%BC%EB%AC%B8)<br>[전체 비교](docs/revision-diffs/study-1-%EC%97%B4%EB%9E%8C.md) |
-| **[연구 2 · ResNet50 후속 원고](docs/revisions/study-2.md)** | <a id="layout18-table-4-row-2-field-1"></a>ResNet50에서 Block·Blur 단독 20 조건과 Block →Blur 조합 100 조건을 비교하고, 분류 정확도와 영상 유사도 기반 점수를 함께 읽는 19쪽 후속 원고입니다. | [폴더](%EB%85%BC%EB%AC%B8)<br>[전체 비교](docs/revision-diffs/study-2-%EC%97%B4%EB%9E%8C.md) |
+| **[연구 1 · 하계 EfficientNetV2-S](docs/revisions/study-1.md) · [English](en/docs/research/study-1.md)** | <a id="layout18-table-4-row-1-field-1"></a>EfficientNetV2-S에서 입력 CT 영상에 Gaussian Blur와 블록 재배열을 각각 적용했을 때 분류 결과가 어떻게 달라지는지 비교한 하계 3쪽 연구입니다. | [폴더](%EB%85%BC%EB%AC%B8)<br>[전체 비교](docs/revision-diffs/study-1-%EC%97%B4%EB%9E%8C.md) |
+| **[연구 2 · ResNet50 후속 원고](docs/revisions/study-2.md) · [English](en/docs/research/study-2.md)** | <a id="layout18-table-4-row-2-field-1"></a>ResNet50에서 Block·Blur 단독 20 조건과 Block →Blur 조합 100 조건을 비교하고, 분류 정확도와 영상 유사도 기반 점수를 함께 읽는 19쪽 후속 원고입니다. | [폴더](%EB%85%BC%EB%AC%B8)<br>[전체 비교](docs/revision-diffs/study-2-%EC%97%B4%EB%9E%8C.md) |
 | **[1차](docs/revisions/folder-1.md)** | <a id="layout18-table-4-row-3-field-1"></a>블록·블러의 rebuilt·same_settings·metric_matched 변형과 노트북 수정 보조 스크립트를 함께 읽는 코드 자료 차수입니다. | [폴더](1%EC%B0%A8)<br>[전체 비교](docs/revision-diffs/folder-1-%EC%97%B4%EB%9E%8C.md) |
 | **[폴더 2차](docs/revisions/folder-2.md)** | <a id="layout18-table-4-row-4-field-1"></a>기존 Blur·Block 노트북의 학습·모니터 출력을 맞추고 Block→Blur 조합 노트북을 만드는 JavaScript 보조 도구 단계입니다. | [폴더](%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/2%EC%B0%A8)<br>[전체 비교](docs/revision-diffs/folder-2-%EC%97%B4%EB%9E%8C.md) |
 | **[폴더 3차](docs/revisions/folder-3.md)** | <a id="layout18-table-4-row-5-field-1"></a>SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건의 저장 결과를 확인하는 자료 차수입니다.<br>전체 논문의 1,097장 실험과 구분합니다. | [폴더](%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/3%EC%B0%A8/tables)<br>[전체 비교](docs/revision-diffs/folder-3-%EC%97%B4%EB%9E%8C.md) |
@@ -176,7 +176,7 @@
 | **[블러 엣지 · 기본](docs/revisions/experiment-9.md)** | <a id="layout18-table-4-row-10-field-1"></a>입력 영상을 블러 처리한 뒤 ResNet50의 pool1_pool 경계에서 edge와 cloud로 나눈 모델을 연결합니다. | [폴더](%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80)<br>[전체 비교](docs/revision-diffs/experiment-9-%EC%97%B4%EB%9E%8C.md) |
 | **[블록 엣지 · 기본](docs/revisions/experiment-10.md)** | <a id="layout18-table-4-row-11-field-1"></a>입력 블록을 재배열한 뒤 pool1_pool 경계에서 edge와 cloud로 나눈 모델을 학습합니다. | [폴더](%EB%B8%94%EB%A1%9D%20%EC%97%A3%EC%A7%80)<br>[전체 비교](docs/revision-diffs/experiment-10-%EC%97%B4%EB%9E%8C.md) |
 | **[블록+블러 엣지 · 기본](docs/revisions/experiment-11.md)** | <a id="layout18-table-4-row-12-field-1"></a>입력 Block →Blur의 100 조합 뒤에 분리 모델을 연결합니다.<br>경계 특징에 FeatureGaussianBlur를 넣는 Stage1 실험과 변환 위치가 다릅니다. | [폴더](%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80)<br>[전체 비교](docs/revision-diffs/experiment-11-%EC%97%B4%EB%9E%8C.md) |
-| **[블러 스테이지 1 엣지 · 기본](docs/revisions/experiment-12.md)** | <a id="layout18-table-4-row-13-field-1"></a>ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_conv2d로 적용합니다. | [폴더](%EB%B8%94%EB%9F%AC%20%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80%201%20%EC%97%A3%EC%A7%80)<br>[전체 비교](docs/revision-diffs/experiment-12-%EC%97%B4%EB%9E%8C.md) |
+| **[블러 스테이지 1 엣지 · 기본](docs/revisions/experiment-12.md) · [English](en/docs/research/feature-map.md)** | <a id="layout18-table-4-row-13-field-1"></a>ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_conv2d로 적용합니다. | [폴더](%EB%B8%94%EB%9F%AC%20%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80%201%20%EC%97%A3%EC%A7%80)<br>[전체 비교](docs/revision-diffs/experiment-12-%EC%97%B4%EB%9E%8C.md) |
 | **[원본 실험 · 기본](docs/revisions/experiment-13.md)** | <a id="layout18-table-4-row-14-field-1"></a>Streamlit 화면은 업로드 영상을 224×224로 전 처리해 Model.h5의 조직 영상 5 라벨 예측을 표시합니다.<br>함께 있는 학습 노트북은 MobileNetV2의 3 클래스 구성이어서 그대로 같은 모델로 간주하면 안 됩니다. | [폴더](%EC%9B%90%EB%B3%B8%20%EC%8B%A4%ED%97%98/Lung%20Cancer)<br>[전체 비교](docs/revision-diffs/experiment-13.diff) |
 | **[추가 학습모델과 실험 · 기본](docs/revisions/experiment-14.md)** | <a id="layout18-table-4-row-15-field-1"></a>EfficientNetV2-S·MobileNetV2·ResNet50의 서로 다른 학습 셀과 SSIM/MS-SSIM·도표 코드를 모은 자료입니다. | [폴더](%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98)<br>[전체 비교](docs/revision-diffs/experiment-14-%EC%97%B4%EB%9E%8C.md) |
 | **[블러 · 1차 실험](docs/revisions/experiment-original-blur.md)** | <a id="layout18-table-4-row-16-field-1"></a>입력 변환 조건별 정확도·ROC-AUC·클래스별 Recall·혼동 행렬을 보관한 결과 JSON입니다.<br>저장 결과와 그래프 입력을 대조할 수 있습니다. | [폴더](%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%9F%AC/1%EC%B0%A8%20%EC%8B%A4%ED%97%98/%EB%B8%94%EB%9F%AC%201/%EB%B8%94%EB%9F%AC%EB%A7%81%20%EA%B2%B0%EA%B3%BC)<br>[전체 비교](docs/revision-diffs/experiment-original-blur.diff) |
@@ -537,7 +537,7 @@ EfficientNetV2-S에서 입력 CT 영상에 Gaussian Blur와 블록 재배열을 
 | **프라이버시 해석** | 입력 변환의 분류 유용성 분석이며 실제 개인정보 공격 저항성의 입증과 구분합니다. |
 | **자료 범위** | 의료 원영상·환자 기록은 포함하지 않습니다. |
 
-[파일 구성·핵심 정의·사용 순서](docs/revisions/study-1.md) · [이 단계 전체 비교](docs/revision-diffs/study-1-%EC%97%B4%EB%9E%8C.md)
+[파일 구성·핵심 정의·사용 순서](docs/revisions/study-1.md) · [English](en/docs/research/study-1.md) · [이 단계 전체 비교](docs/revision-diffs/study-1-%EC%97%B4%EB%9E%8C.md)
 
 <a id="-연구-2--resnet50의-프라이버시정확도-절충"></a>
 
@@ -576,7 +576,7 @@ Privacy Score는 원본과 변환 영상의 구조적 차이에서 만든 상대
 | **기준 영상** | 의료 원영상은 별도로 준비해야 하며 공개 첨부에 포함하지 않습니다. |
 | **후속 코드** | pool1_pool 특징 블러·복원 코드를 원고의 입력 변환 실험 결과와 섞지 않습니다. |
 
-[파일 구성·핵심 정의·사용 순서](docs/revisions/study-2.md) · [이 단계 전체 비교](docs/revision-diffs/study-2-%EC%97%B4%EB%9E%8C.md)
+[파일 구성·핵심 정의·사용 순서](docs/revisions/study-2.md) · [English](en/docs/research/study-2.md) · [이 단계 전체 비교](docs/revision-diffs/study-2-%EC%97%B4%EB%9E%8C.md)
 
 <a id="-자료-1차--resnet50-비교-노트북의-설정-정리"></a>
 
@@ -1104,7 +1104,7 @@ ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_c
 | <a id="layout18-table-50-row-8"></a> 입력 스케일 | load_image는 float32 변환으로 0~255 입력을 유지합니다.<br>ImageNet 사전 학습과 연결할 때 전처리 가정을 확인합니다. |
 | <a id="layout18-table-50-row-9"></a> 복원 코드 의존성 | 선택적 디코더는 Conv2D를 사용하지만 해당 이름의 import/정의가 필요합니다.<br>공격 실험을 실행하기 전에 의존성을 확인합니다. |
 
-[파일 구성·핵심 정의·사용 순서](docs/revisions/experiment-12.md) · [이 단계 전체 비교](docs/revision-diffs/experiment-12-%EC%97%B4%EB%9E%8C.md)
+[파일 구성·핵심 정의·사용 순서](docs/revisions/experiment-12.md) · [English](en/docs/research/feature-map.md) · [이 단계 전체 비교](docs/revision-diffs/experiment-12-%EC%97%B4%EB%9E%8C.md)
 
 <a id="️-원본-실험--조직영상-화면과-학습-노트북"></a>
 

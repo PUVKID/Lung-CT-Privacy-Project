@@ -24,6 +24,8 @@
 
 ## 레벨 1 · 입문
 
+[English · same level](../../en/docs/research/study-1.md#user-content-reading-level-1)
+
 <a id="semantic-lung-study1-level-1"></a>
 
 | 항목 | 이 차수의 내용 |
@@ -56,6 +58,8 @@
 <a id="level-2---explorer"></a>
 
 ## 레벨 2 · 초급
+
+[English · same level](../../en/docs/research/study-1.md#user-content-reading-level-2)
 
 <a id="semantic-lung-study1-level-2"></a>
 
@@ -92,6 +96,8 @@
 
 ## 레벨 3 · 중급
 
+[English · same level](../../en/docs/research/study-1.md#user-content-reading-level-3)
+
 <a id="semantic-lung-study1-level-3"></a>
 
 | 항목 | 이 차수의 내용 |
@@ -127,6 +133,8 @@ Blur σ0와 Block512의 기준 수치를 한 실행으로 합치지 않습니다
 
 ## 레벨 4 · 고급
 
+[English · same level](../../en/docs/research/study-1.md#user-content-reading-level-4)
+
 <a id="semantic-lung-study1-level-4"></a>
 
 | 항목 | 이 차수의 내용 |
@@ -161,6 +169,8 @@ Blur σ0와 Block512의 기준 수치를 한 실행으로 합치지 않습니다
 <a id="level-5---expert"></a>
 
 ## 레벨 5 · 전문가
+
+[English · same level](../../en/docs/research/study-1.md#user-content-reading-level-5)
 
 <a id="semantic-lung-study1-level-5"></a>
 
