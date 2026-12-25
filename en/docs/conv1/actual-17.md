@@ -8,7 +8,7 @@
 
 ## LEVEL 1 · Beginner
 
-Round 17 is a code preparation record for a LUNA25 study with patient-based grouping.
+Round 17 is a code preparation record for a LUNA25 study with patient-based grouping. The preparation checks covered 6,469 images: 6,163 from LUNA25 and 306 from Histo. The Histo count follows the exclusion of two images whose identifiers were ambiguous.
 
 [Same level in Korean](../../../docs/revisions/conv1-okng-round17.md#user-content-reading-level-1) · [Earlier experiment series](actual-8.md#user-content-reading-level-1)
 
