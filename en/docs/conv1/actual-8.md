@@ -8,7 +8,7 @@
 
 ## LEVEL 1 · Beginner
 
-Round 8 plans an independent 100-epoch training run for each of ten strengths before moving on.
+Round 8 plans a separate 100-epoch training run for each of ten blur strengths. As of November 20, 2026, the zero-blur run was still training. Classification accuracy and the proposed privacy score had yet to be measured.
 
 [Same level in Korean](../../../docs/revisions/conv1-okng-round8.md#user-content-reading-level-1) · [Previous record](actual-7.md#user-content-reading-level-1) · [Later preparation record (17)](actual-17.md#user-content-reading-level-1)
 
