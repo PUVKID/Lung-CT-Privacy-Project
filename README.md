@@ -62,13 +62,13 @@
 
 | 실제 차수 | 핵심 변경 | 자료 · 상세 · 직전 비교 |
 | :--- | :--- | :--- |
-| **실제 1차** | 35회 상한·완전 중복 분리의 첫 예비 실험 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/1%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round1.md) · [직전 비교](docs/revision-diffs/conv1-okng-round1-%EC%97%B4%EB%9E%8C.md) |
-| **실제 2차** | 100회 상한·유사 그룹·정밀 평가 보완 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/2%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round2.md) · [직전 비교](docs/revision-diffs/conv1-okng-round2-%EC%97%B4%EB%9E%8C.md) |
-| **실제 3차·학습 2차 화면 수리** | 학습 2차의 강도 선택 화면 수정·새 학습 없음 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/4%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round4.md) · [직전 비교](docs/revision-diffs/conv1-okng-round4-%EC%97%B4%EB%9E%8C.md) |
-| **실제 4차** | 강도마다 100회 학습·관찰용 종료 모델 비교 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/5%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round5.md) · [직전 비교](docs/revision-diffs/conv1-okng-round5-%EC%97%B4%EB%9E%8C.md) |
-| **실제 5차** | 과학 조건을 유지한 학습 상태 보존과 복구 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/%EC%8B%A4%EC%A0%9C5%EC%B0%A8_%ED%95%99%EC%8A%B5%EB%B3%B5%EA%B5%AC) · [상세](docs/revisions/conv1-actual-round5-recovery.md) · [직전 비교](docs/revision-diffs/conv1-actual-round5-recovery.md) |
-| **실제 6차** | 블러 수식·적응 학습·고정 모델 차이 진단 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/6%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round6.md) · [직전 비교](docs/revision-diffs/conv1-okng-round6.md) |
-| **실제 7차** | 새 σ0 모델 한 개 고정·열 강도 추가 학습 없이 평가 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/7%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round7.md) · [직전 비교](docs/revision-diffs/conv1-okng-round7.md) |
+| **실제 1차** | 35회 상한·완전 중복 분리의 첫 예비 실험 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/1%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round1.md) · [English](en/docs/conv1/actual-1.md) · [직전 비교](docs/revision-diffs/conv1-okng-round1-%EC%97%B4%EB%9E%8C.md) |
+| **실제 2차** | 100회 상한·유사 그룹·정밀 평가 보완 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/2%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round2.md) · [English](en/docs/conv1/actual-2.md) · [직전 비교](docs/revision-diffs/conv1-okng-round2-%EC%97%B4%EB%9E%8C.md) |
+| **실제 3차·학습 2차 화면 수리** | 학습 2차의 강도 선택 화면 수정·새 학습 없음 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/4%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round4.md) · [English](en/docs/conv1/actual-3.md) · [직전 비교](docs/revision-diffs/conv1-okng-round4-%EC%97%B4%EB%9E%8C.md) |
+| **실제 4차** | 강도마다 100회 학습·관찰용 종료 모델 비교 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/5%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round5.md) · [English](en/docs/conv1/actual-4.md) · [직전 비교](docs/revision-diffs/conv1-okng-round5-%EC%97%B4%EB%9E%8C.md) |
+| **실제 5차** | 과학 조건을 유지한 학습 상태 보존과 복구 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/%EC%8B%A4%EC%A0%9C5%EC%B0%A8_%ED%95%99%EC%8A%B5%EB%B3%B5%EA%B5%AC) · [상세](docs/revisions/conv1-actual-round5-recovery.md) · [English](en/docs/conv1/actual-5.md) · [직전 비교](docs/revision-diffs/conv1-actual-round5-recovery.md) |
+| **실제 6차** | 블러 수식·적응 학습·고정 모델 차이 진단 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/6%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round6.md) · [English](en/docs/conv1/actual-6.md) · [직전 비교](docs/revision-diffs/conv1-okng-round6.md) |
+| **실제 7차** | 새 σ0 모델 한 개 고정·열 강도 추가 학습 없이 평가 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/7%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round7.md) · [English](en/docs/conv1/actual-7.md) · [직전 비교](docs/revision-diffs/conv1-okng-round7.md) |
 
 실제 6차는 기존 5차 모델과 **같은 test 164장**을 읽은 탐색 진단입니다.
 
@@ -181,11 +181,11 @@
 | **[추가 학습모델과 실험 · 기본](docs/revisions/experiment-14.md)** | <a id="layout18-table-4-row-15-field-1"></a>EfficientNetV2-S·MobileNetV2·ResNet50의 서로 다른 학습 셀과 SSIM/MS-SSIM·도표 코드를 모은 자료입니다. | [폴더](%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98)<br>[전체 비교](docs/revision-diffs/experiment-14-%EC%97%B4%EB%9E%8C.md) |
 | **[블러 · 1차 실험](docs/revisions/experiment-original-blur.md)** | <a id="layout18-table-4-row-16-field-1"></a>입력 변환 조건별 정확도·ROC-AUC·클래스별 Recall·혼동 행렬을 보관한 결과 JSON입니다.<br>저장 결과와 그래프 입력을 대조할 수 있습니다. | [폴더](%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%9F%AC/1%EC%B0%A8%20%EC%8B%A4%ED%97%98/%EB%B8%94%EB%9F%AC%201/%EB%B8%94%EB%9F%AC%EB%A7%81%20%EA%B2%B0%EA%B3%BC)<br>[전체 비교](docs/revision-diffs/experiment-original-blur.diff) |
 | **[블록 · 1차 실험](docs/revisions/experiment-original-block.md)** | <a id="layout18-table-4-row-17-field-1"></a>입력 변환 조건별 정확도·ROC-AUC·클래스별 Recall·혼동 행렬을 보관한 결과 JSON입니다.<br>저장 결과와 그래프 입력을 대조할 수 있습니다. | [폴더](%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%A1%9D/1%EC%B0%A8%20%EC%8B%A4%ED%97%98/%EB%B8%94%EB%A1%9D%201/%EB%B6%88%EB%A1%9D%20%EA%B2%B0%EA%B3%BC)<br>[전체 비교](docs/revision-diffs/experiment-original-block.diff) |
-| **Conv1 블러 OK-NG 실험·1차** | [폴더](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/1%EC%B0%A8) | [설명](docs/revisions/conv1-okng-round1.md)<br>[전체 비교](docs/revision-diffs/conv1-okng-round1-%EC%97%B4%EB%9E%8C.md) |
-| **Conv1 블러 OK-NG 실험·2차** | [폴더](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/2%EC%B0%A8) | [설명](docs/revisions/conv1-okng-round2.md)<br>[전체 비교](docs/revision-diffs/conv1-okng-round2-%EC%97%B4%EB%9E%8C.md) |
-| **Conv1 블러 OK-NG 실험·3차 (시각화)** | [폴더](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/3%EC%B0%A8) | [설명](docs/revisions/conv1-okng-round3.md)<br>[전체 비교](docs/revision-diffs/conv1-okng-round3-%EC%97%B4%EB%9E%8C.md) |
-| **Conv1 블러 OK-NG 실험·4차 (강도별 결과 선택)** | [폴더](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/4%EC%B0%A8) | [설명](docs/revisions/conv1-okng-round4.md)<br>[전체 비교](docs/revision-diffs/conv1-okng-round4-%EC%97%B4%EB%9E%8C.md) |
-| **Conv1 블러 OK-NG 실험·5차 (실험 4차 고정 100회)** | [폴더](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/5%EC%B0%A8) | [설명](docs/revisions/conv1-okng-round5.md)<br>[전체 비교](docs/revision-diffs/conv1-okng-round5-%EC%97%B4%EB%9E%8C.md) |
+| **Conv1 블러 OK-NG 실험·1차** | [폴더](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/1%EC%B0%A8) | [설명](docs/revisions/conv1-okng-round1.md) · [English](en/docs/conv1/actual-1.md)<br>[전체 비교](docs/revision-diffs/conv1-okng-round1-%EC%97%B4%EB%9E%8C.md) |
+| **Conv1 블러 OK-NG 실험·2차** | [폴더](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/2%EC%B0%A8) | [설명](docs/revisions/conv1-okng-round2.md) · [English](en/docs/conv1/actual-2.md)<br>[전체 비교](docs/revision-diffs/conv1-okng-round2-%EC%97%B4%EB%9E%8C.md) |
+| **Conv1 블러 OK-NG 실험·3차 (시각화)** | [폴더](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/3%EC%B0%A8) | [설명](docs/revisions/conv1-okng-round3.md) · [English](en/docs/conv1/code-3.md)<br>[전체 비교](docs/revision-diffs/conv1-okng-round3-%EC%97%B4%EB%9E%8C.md) |
+| **Conv1 블러 OK-NG 실험·4차 (강도별 결과 선택)** | [폴더](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/4%EC%B0%A8) | [설명](docs/revisions/conv1-okng-round4.md) · [English](en/docs/conv1/actual-3.md)<br>[전체 비교](docs/revision-diffs/conv1-okng-round4-%EC%97%B4%EB%9E%8C.md) |
+| **Conv1 블러 OK-NG 실험·5차 (실험 4차 고정 100회)** | [폴더](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/5%EC%B0%A8) | [설명](docs/revisions/conv1-okng-round5.md) · [English](en/docs/conv1/actual-4.md)<br>[전체 비교](docs/revision-diffs/conv1-okng-round5-%EC%97%B4%EB%9E%8C.md) |
 
 <a id="-프로젝트-소개"></a>
 
@@ -1270,7 +1270,7 @@ per_class_acc는 혼동 행렬의 해당 행 정답 비율과 대응하므로 �
 
 | 차수 | 동작·현재 결과 | 자료 · 상세 · 직전 비교 |
 | :---: | :--- | :--- |
-| **실제 8차** | 열 강도 각각 100회 → 분류·공격 완료 → 다음 강도. σ0 학습 중·분류 성적과 점수 미측정 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/8%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round8.md) · [직전 비교](docs/revision-diffs/conv1-okng-round8.md) |
+| **실제 8차** | 열 강도 각각 100회 → 분류·공격 완료 → 다음 강도. σ0 학습 중·분류 성적과 점수 미측정 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/8%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round8.md) · [English](en/docs/conv1/actual-8.md) · [직전 비교](docs/revision-diffs/conv1-okng-round8.md) |
 
 점수는 **gallery-residual-v1**, 알려진 인코더·원본 후보 모음에서의 연구용 잔여 척도입니다.
 
@@ -1288,7 +1288,7 @@ per_class_acc는 혼동 행렬의 해당 행 정답 비율과 대응하므로 �
 
 | 실제 차수 | 자료 | 상세 | 비교 | 상태 |
 | :---: | :---: | :---: | :---: | :---: |
-| **17차** | [소스](Conv1%20블러%20OK-NG%20실험/17차/) | [다섯 수준](docs/revisions/conv1-okng-round17.md#user-content-reading-level-1) | [공개 파일 비교](docs/revision-diffs/conv1-okng-round17.md) | 자료·코드 준비, GPU 미실행 |
+| **17차** | [소스](Conv1%20블러%20OK-NG%20실험/17차/) | [다섯 수준](docs/revisions/conv1-okng-round17.md#user-content-reading-level-1) · [English](en/docs/conv1/actual-17.md#user-content-reading-level-1) | [공개 파일 비교](docs/revision-diffs/conv1-okng-round17.md) | 자료·코드 준비, GPU 미실행 |
 
 9~16차의 로컬 이력과 기존12차 실행은 보존합니다. 이번 공개 묶음은17차 SCI 구현이며, 기존 공개8차에 새 번호만 붙인 실험이 아닙니다.
 
@@ -1296,7 +1296,7 @@ per_class_acc는 혼동 행렬의 해당 행 정답 비율과 대응하므로 �
 
 | 묶음 | 폴더 | 설명 | 비교 |
 | :---: | :---: | :---: | :---: |
-| **최종** | [공개 코드 준비본](Conv1%20블러%20OK-NG%20실험/17차/) | [범위·미측정 상태](docs/revisions/conv1-okng-round17.md#user-content-reading-level-5) | [전체 비교](docs/revision-diffs/conv1-okng-round17.md) |
+| **최종** | [공개 코드 준비본](Conv1%20블러%20OK-NG%20실험/17차/) | [범위·미측정 상태](docs/revisions/conv1-okng-round17.md#user-content-reading-level-5) · [English](en/docs/conv1/actual-17.md#user-content-reading-level-5) | [전체 비교](docs/revision-diffs/conv1-okng-round17.md) |
 
 최종은 현재17차의 코드 준비 묶음입니다. 로컬 코드ZIP에는 비공개 운영 자료가 있어 ZIP 자체는 공개하지 않으며, 검토한 소스·예제·집계 설명만 게시합니다.
 

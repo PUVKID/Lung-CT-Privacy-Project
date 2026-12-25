@@ -18,6 +18,21 @@
 
 ## Conv1 experiment and development records
 
+| Public record | Same-level guide |
+| --- | --- |
+| Actual round 1 · Preliminary Conv1 classifier | [English](../conv1/actual-1.md#user-content-reading-level-2) · [한국어](../../../docs/revisions/conv1-okng-round1.md#user-content-reading-level-2) |
+| Actual round 2 · Similarity grouping and evaluation checks | [English](../conv1/actual-2.md#user-content-reading-level-2) · [한국어](../../../docs/revisions/conv1-okng-round2.md#user-content-reading-level-2) |
+| Public code revision 3 · Visualizing round 2 | [English](../conv1/code-3.md#user-content-reading-level-2) · [한국어](../../../docs/revisions/conv1-okng-round3.md#user-content-reading-level-2) |
+| Actual round 3 · Round 2 dashboard repair | [English](../conv1/actual-3.md#user-content-reading-level-2) · [한국어](../../../docs/revisions/conv1-okng-round4.md#user-content-reading-level-2) |
+| Actual round 4 · Fixed-length training comparison | [English](../conv1/actual-4.md#user-content-reading-level-2) · [한국어](../../../docs/revisions/conv1-okng-round5.md#user-content-reading-level-2) |
+| Actual round 5 · Training-record recovery | [English](../conv1/actual-5.md#user-content-reading-level-2) · [한국어](../../../docs/revisions/conv1-actual-round5-recovery.md#user-content-reading-level-2) |
+| Actual round 6 · Why evaluation results differ | [English](../conv1/actual-6.md#user-content-reading-level-2) · [한국어](../../../docs/revisions/conv1-okng-round6.md#user-content-reading-level-2) |
+| Actual round 7 · One fixed model at ten strengths | [English](../conv1/actual-7.md#user-content-reading-level-2) · [한국어](../../../docs/revisions/conv1-okng-round7.md#user-content-reading-level-2) |
+| Actual round 8 · Training separately for each strength | [English](../conv1/actual-8.md#user-content-reading-level-2) · [한국어](../../../docs/revisions/conv1-okng-round8.md#user-content-reading-level-2) |
+| Actual round 17 · Patient-split research preparation | [English](../conv1/actual-17.md#user-content-reading-level-2) · [한국어](../../../docs/revisions/conv1-okng-round17.md#user-content-reading-level-2) |
+
+### Later published rounds with separate evidence
+
 | Round | Same-level explanation |
 | :---: | :---: |
 | **Round 12** | [Read](../lung12.md#user-content-reading-level-2) |

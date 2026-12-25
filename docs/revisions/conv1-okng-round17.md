@@ -19,6 +19,8 @@
 
 <a id="reading-level-1"></a>
 
+[English · same level](../../en/docs/conv1/actual-17.md#user-content-reading-level-1)
+
 **원래 사진을 되찾는 공격도 더해 봅니다.**
 
 원본 후보를 흐리게 하고 같은 특징이 나오는지 맞추므로, 흐린 사진까지만 찾는 공격과 구분합니다. 같은 원본에서 늘린 사진에는 셔플 진단의 정답도 같게 붙입니다.
@@ -88,6 +90,8 @@ Rust가 실제로 숫자를 포장하고 다시 푼 뒤 분류와 공격을 합�
 
 <a id="reading-level-2"></a>
 
+[English · same level](../../en/docs/conv1/actual-17.md#user-content-reading-level-2)
+
 기존 공격은 남기고 블러 전 원본을 추정하는 두 초기값의 공격을 추가했습니다. 어느 초기값이 좋은지는 전달 특징과 TV 목적만으로 고르며 시험 정답으로 고르지 않습니다.
 
 셔플 라벨은 원본별로 고정하고 사본에 전파합니다. 원본 시험 873·증강 시험 2000·원본 검증 937·균형 검증 2000을 API와 화면에서 구분합니다.
@@ -148,6 +152,8 @@ GPU 측정은 아직 없습니다. 12차 40 조건 종료 후에만 17차 실행
 <summary><strong>LEVEL 3 · Practitioner</strong></summary>
 
 <a id="reading-level-3"></a>
+
+[English · same level](../../en/docs/conv1/actual-17.md#user-content-reading-level-3)
 
 raw-space 역복원은 raw_guess→Gaussian→특징→dtype 전방 값을 전달 특징에 맞춥니다. train_mean/flat_0.5 초기값과 iterate는 관측 목적과 TV만으로 선택하며 공격군 선정은 validation 전용입니다. dtype 역전파는 STE 근사입니다.
 
@@ -212,6 +218,8 @@ CSTL은 환자/결절 대응까지 준비되지 않아 보류입니다. 외부 �
 
 <a id="reading-level-4"></a>
 
+[English · same level](../../en/docs/conv1/actual-17.md#user-content-reading-level-4)
+
 기존 observed-space 후보에 raw_blur_aware_tv 공격군을 추가했습니다. preblurred 우회 대신 model.blur(raw_guess)를 명시하고 dtype forward는 FeatureCodec와 일치시킵니다. float/양자화의 역전파 STE와 최종 관측 목적 기반 선택은 원본 GT와 분리합니다.
 
 셔플 source 매핑 전체는 비공개 파일로 보존하고 화면에는 집계만 냅니다. API의 validation_original/test_generated 및 membership_generated 연결을 추가해 평가 분모 혼용을 제거했습니다.
@@ -268,6 +276,8 @@ CSTL은 대응 미완료로 blocked입니다. 자연인 교차 기관 중복이�
 <summary><strong>LEVEL 5 · Expert</strong></summary>
 
 <a id="reading-level-5"></a>
+
+[English · same level](../../en/docs/conv1/actual-17.md#user-content-reading-level-5)
 
 새 공격의 변수는 raw ROI이며 목적은 ||Q_d(f_l(B_sigma(x)))-z||²+lambda·TV(x)입니다. Q_d forward의 dtype/동적 scale은 전달 경로와 같고 gradient는 identity STE 근사입니다.
 

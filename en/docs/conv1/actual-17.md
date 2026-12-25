@@ -1,0 +1,45 @@
+# Conv1 · Actual round 17 · Patient-split research preparation
+
+[Project overview](../../README.md) · [한국어](../../../docs/revisions/conv1-okng-round17.md) · [Recorded comparison](../../../docs/revision-diffs/conv1-okng-round17.md)
+
+[1 Beginner](#user-content-reading-level-1) · [2 Explorer](#user-content-reading-level-2) · [3 Practitioner](#user-content-reading-level-3) · [4 Advanced](#user-content-reading-level-4) · [5 Expert](#user-content-reading-level-5)
+
+<a id="reading-level-1"></a>
+
+## LEVEL 1 · Beginner
+
+Round 17 is a code preparation record for a LUNA25 study with patient-based grouping.
+
+[Same level in Korean](../../../docs/revisions/conv1-okng-round17.md#user-content-reading-level-1) · [Earlier experiment series](actual-8.md#user-content-reading-level-1)
+
+<a id="reading-level-2"></a>
+
+## LEVEL 2 · Explorer
+
+The design defines two ResNet50 paths and twenty blur settings for each, for 40 conditions. The folder records the proposed data and model boundaries.
+
+[Same level in Korean](../../../docs/revisions/conv1-okng-round17.md#user-content-reading-level-2) · [Earlier experiment series](actual-8.md#user-content-reading-level-2)
+
+<a id="reading-level-3"></a>
+
+## LEVEL 3 · Practitioner
+
+The read-only dashboard links a condition to its own run and separates validation, original test and expanded test results. Conditions without measurements remain unfilled.
+
+[Same level in Korean](../../../docs/revisions/conv1-okng-round17.md#user-content-reading-level-3) · [Earlier experiment series](actual-8.md#user-content-reading-level-3)
+
+<a id="reading-level-4"></a>
+
+## LEVEL 4 · Advanced
+
+Read the CPU, Rust, HTTP and synthetic checks under their stated boundaries. Recovery checkpoints and display controls are implementation evidence.
+
+[Same level in Korean](../../../docs/revisions/conv1-okng-round17.md#user-content-reading-level-4) · [Earlier experiment series](actual-8.md#user-content-reading-level-4)
+
+<a id="reading-level-5"></a>
+
+## LEVEL 5 · Expert
+
+The published scope is source, examples and aggregate descriptions. GPU performance and long-run recovery had not been measured in this record; individual data and weights remain outside the public bundle.
+
+[Same level in Korean](../../../docs/revisions/conv1-okng-round17.md#user-content-reading-level-5) · [Earlier experiment series](actual-8.md#user-content-reading-level-5)

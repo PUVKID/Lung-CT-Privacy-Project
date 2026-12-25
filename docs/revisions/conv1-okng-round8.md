@@ -23,6 +23,8 @@
 
 ## 레벨 1 · 입문
 
+[English · same level](../../en/docs/conv1/actual-8.md#user-content-reading-level-1)
+
 각 블러 강도에서 새로 100회 배우고, 정답을 얼마나 맞혔는지와 원본을 얼마나 되찾기 어려웠는지를 따로 봅니다.
 
 블러는 모델이 사진에서 추출한 선·무늬의 반응을 흐리는 처리입니다. 7차는 블러 없이 배운 모델 하나를 고정했지만, 8차는 강도마다 새 모델을 배웁니다.
@@ -72,6 +74,8 @@
 <a id="level-2---explorer"></a>
 
 ## 레벨 2 · 초급
+
+[English · same level](../../en/docs/conv1/actual-8.md#user-content-reading-level-2)
 
 학습 조건과 공격 조건을 분리해야 숫자의 의미를 읽을 수 있습니다. 8차는 열 강도에 맞춰 학습하는 실험이며 7차의 고정 모델 평가와 직접 같은 실험이라고 부르지 않습니다.
 
@@ -126,6 +130,8 @@ OK는 양성 + 정상, NG는 악성입니다.
 <a id="level-3---practitioner"></a>
 
 ## 레벨 3 · 중급
+
+[English · same level](../../en/docs/conv1/actual-8.md#user-content-reading-level-3)
 
 **공개 코드는 자신의 비공개 입력과 고정 기준을 준비해야 실행할 수 있습니다.**
 
@@ -189,6 +195,8 @@ OK는 양성 + 정상, NG는 악성입니다.
 <a id="level-4---advanced"></a>
 
 ## 레벨 4 · 고급
+
+[English · same level](../../en/docs/conv1/actual-8.md#user-content-reading-level-4)
 
 **학습·분류·공격·조회가 각 강도의 선정 모델과 입력을 함께 검증합니다.**
 
@@ -254,6 +262,8 @@ Node VM/API 검사는 실제 hover·focus·좁은 화면 렌더링 검증과 다
 <a id="level-5---expert"></a>
 
 ## 레벨 5 · 전문가
+
+[English · same level](../../en/docs/conv1/actual-8.md#user-content-reading-level-5)
 
 프로토콜 independent-sigma-privacy-v1은 열 강도의 독립 100회 학습과 gallery-residual-v1 공격을 결합합니다. σ={0,1,2,4,8,16,32,64,128,256}; 각 조건의 raw validation loss 최저 모델을 선택하며 조기 종료는 비활성입니다.
 
