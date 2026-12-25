@@ -8,6 +8,10 @@
 
 # LEVEL 1 - Beginner
 
+## Follow the research question
+
+The first studies apply blur or block rearrangement to CT images before classification. The Conv1 follow-up applies blur after the model’s first convolution. Classification checks whether the label stays correct. Reconstruction checks how much of an image can be recovered under the stated setup. Read those outcomes separately.
+
 ## Research studies and follow-up
 
 | Research material | Same-level guide |

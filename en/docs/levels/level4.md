@@ -8,6 +8,10 @@
 
 # LEVEL 4 - Advanced
 
+## Track the public revision and the experiment separately
+
+Public code revision 3 visualizes actual Round 2. Actual Round 3 is a repair to that dashboard, recorded in public revision 4. Public revision 5 describes actual Round 4’s checkpoint policy, while the actual Round 5 checkpoint resumption has its own public record. Open the round’s own result or recovery record before attributing any measurement to it.
+
 ## Research studies and follow-up
 
 | Research material | Same-level guide |

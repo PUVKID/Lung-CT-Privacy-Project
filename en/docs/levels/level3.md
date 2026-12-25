@@ -8,6 +8,10 @@
 
 # LEVEL 3 - Practitioner
 
+## Check the denominator and the artifact
+
+Round 6 compares existing models on the same 164 test images. In the Round 12 split-learning record, source-image evaluation has 164 test images and similarity-group evaluation has 124 groups formed by image similarity, without patient IDs. The shared count of 164 does not by itself establish that the two records use identical data. Record the round, transformation, selected checkpoint and evaluation unit before comparing scores. Round 13 audits saved results; Round 16 presents them in a read-only viewer.
+
 ## Research studies and follow-up
 
 | Research material | Same-level guide |

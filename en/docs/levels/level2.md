@@ -8,6 +8,16 @@
 
 # LEVEL 2 - Explorer
 
+## Identify where the blur is applied
+
+| Comparison | What changes |
+| --- | --- |
+| Input transformations | Study 1 and Study 2 transform the image before it enters the classifier. |
+| Fixed Conv1 model | The selected weights stay fixed while evaluation changes the feature-map blur strength. |
+| Separate training at each strength | Each strength has its own training run, which can adapt to that representation. |
+
+Use the record’s date and status to tell a measured outcome from a planned comparison.
+
 ## Research studies and follow-up
 
 | Research material | Same-level guide |

@@ -8,6 +8,10 @@
 
 # LEVEL 5 - Expert
 
+## Separate image-level findings from patient-level evidence
+
+The earlier image and similarity-group comparisons cannot establish patient-level performance. Round 17 prepares a patient-separated LUNA25 study and documents a distinct external Histo evaluation set. Its public preparation and dashboard checks leave unmeasured conditions empty. The public preparation record supplies no completed patient-level performance result. Image similarity, reconstruction and classification each describe a specific test setup; none alone establishes a general privacy guarantee.
+
 ## Research studies and follow-up
 
 | Research material | Same-level guide |
