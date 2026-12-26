@@ -249,7 +249,7 @@ Performance below consists of **values reported in the manuscripts**. Running no
 
 <a id="-연구-1--efficientnetv2-s"></a>
 
-<a id="연구-1--efficientnetv2-s"></a>
+
 
 ### Study 1 · EfficientNetV2-S
 
@@ -393,7 +393,7 @@ Main experiment paths and summer research materials are organized as follows.
 
 <a id="-초기-앱과-ct-연구의-구분"></a>
 
-<a id="초기-앱과-ct-연구의-구분"></a>
+
 
 ### Distinguishing the early app from CT research
 
