@@ -248,7 +248,7 @@
 
 [목적](#purpose) · [기능](#features) · [입출력](#flow) · [구성](#files) · [준비](#setup) · [사용법](#usage) · [결과](#results) · [제약](#limits) · [변경](#changes)
 
-<a name="purpose"></a>
+<div id="purpose"></div>
 
 <a id="-이-단계에서-하는-일"></a>
 
@@ -258,7 +258,7 @@
 
 파일별 batch·블러 강도 결정·경로·콜백의 차이를 먼저 확인해 실행할 노트북을 선택합니다.
 
-<a name="features"></a>
+<div id="features"></div>
 
 <a id="-주요-기능과-처리-방식"></a>
 
@@ -271,7 +271,7 @@
 | <a id="layout18-table-27-row-3"></a> 학습 설정 | 변형별 batch4/8과 단계별 epoch·SWA 시작 값이 다르므로 설정 셀을 확인합니다. |
 | <a id="layout18-table-27-row-4"></a> 수정 도구 | 노트북 생성·콜백·반복 학습·과적합 제어를 수정하는 보조 스크립트가 있습니다. |
 
-<a name="flow"></a>
+<div id="flow"></div>
 
 <a id="-입력--처리--출력"></a>
 
@@ -283,7 +283,7 @@
 | **보정용 영상** | SSIM/PSNR 기반 sigma 탐색 | 블록과 비교할 블러 강도 |
 | **노트북 원본** | 지정 셀·문자열 수정 | 다른 설정의 노트북 |
 
-<a name="files"></a>
+<div id="files"></div>
 
 <a id="-파일과-핵심-처리"></a>
 
@@ -311,7 +311,7 @@
 | <a id="layout18-table-30-row-3"></a> [자료차수/1차/create_metric_matched_notebooks.js](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/1%EC%B0%A8/create_metric_matched_notebooks.js) | 소스: `asText` · `asSourceArray` · `setCell` · `set_reproducible` · `list_class_dirs` · `list_image_files` · `set_reproducible` · `list_class_dirs` |
 | <a id="layout18-table-30-row-4"></a> [자료차수/1차/fix_training_repeat_overfit.py](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/1%EC%B0%A8/fix_training_repeat_overfit.py) | 소스: `cell_text` · `set_cell_text` · `replace_once` · `patch_notebook` · `OverfitControlCallback` · `__init__` · `on_epoch_end` |
 
-<a name="setup"></a>
+<div id="setup"></div>
 
 <a id="️-환경과-설정"></a>
 
@@ -324,7 +324,7 @@
 | **비교 목적** | same_settings와 metric_matched 구분 |
 | **수정 도구** | Python 및 Node.js·실제 notebook 경로 |
 
-<a name="usage"></a>
+<div id="usage"></div>
 
 <a id="-준비와-사용-순서"></a>
 
@@ -337,7 +337,7 @@
 3. 실험 입력·저장 경로와 분할·증강 순서를 확인합니다.
 4. 수정 스크립트는 대상 파일을 다시 쓰므로 별도 사본에서 입력·치환 대상을 확인한 뒤 사용합니다.
 
-<a name="results"></a>
+<div id="results"></div>
 
 <a id="-결과를-읽는-방법"></a>
 
@@ -349,7 +349,7 @@
 
 영상 유사도를 맞추는 보정은 분류 성능이나 프라이버시가 동등하다는 보장이 아닙니다. 보정에 사용하는 자료와 시험 자료의 관계도 확인해야 합니다.
 
-<a name="limits"></a>
+<div id="limits"></div>
 
 <a id="️-알려진-제약과-확인-지점"></a>
 
@@ -361,7 +361,7 @@
 | **파일 쓰기** | 보조 도구는 지정 노트북을 덮어쓸 수 있으므로 사본과 경로를 준비합니다. |
 | **평가 기준** | 유사도 매칭과 독립 분류 시험을 구분합니다. |
 
-<a name="changes"></a>
+<div id="changes"></div>
 
 <a id="-이전-단계와의-변화"></a>
 

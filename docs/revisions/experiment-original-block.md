@@ -178,7 +178,7 @@
 
 [목적](#purpose) · [기능](#features) · [입출력](#flow) · [구성](#files) · [준비](#setup) · [사용법](#usage) · [결과](#results) · [제약](#limits) · [변경](#changes)
 
-<a name="purpose"></a>
+<div id="purpose"></div>
 
 <a id="-이-단계에서-하는-일"></a>
 
@@ -188,7 +188,7 @@
 
 블러와 블록의 기준 실행 값은 서로 구분합니다.
 
-<a name="features"></a>
+<div id="features"></div>
 
 <a id="-주요-기능과-처리-방식"></a>
 
@@ -201,7 +201,7 @@
 | **혼동 행렬** | cm과 class_names의 순서를 함께 보며 클래스별 Recall을 확인합니다. |
 | **그래프 입력** | 연구 1의 그래프 노트북에서 같은 조건 명·실행의 값을 사용하는지 확인합니다. |
 
-<a name="flow"></a>
+<div id="flow"></div>
 
 <a id="-입력--처리--출력"></a>
 
@@ -213,7 +213,7 @@
 | **혼동행렬** | 행별 정답 수와 대각선 비율 확인 | 클래스별 Recall |
 | **지표와 조건** | 표·그래프 대응 | 강도별 비교 |
 
-<a name="files"></a>
+<div id="files"></div>
 
 <a id="-파일과-핵심-처리"></a>
 
@@ -236,7 +236,7 @@
 | :--- | :--- |
 | <a id="layout18-table-25-row-1"></a> [연구 1_하계_EfficientNetV2-S/그래프/Blur_Block_1차_그래프_white.ipynb](../../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EA%B7%B8%EB%9E%98%ED%94%84/Blur_Block_1%EC%B0%A8_%EA%B7%B8%EB%9E%98%ED%94%84_white.ipynb) | 셀 0: `acc_color` · `draw_cm`<br>셀 1: `block_label` · `acc_color` |
 
-<a name="setup"></a>
+<div id="setup"></div>
 
 <a id="️-환경과-설정"></a>
 
@@ -249,7 +249,7 @@
 | **클래스 순서** | Bengin cases·Malignant cases·Normal cases |
 | **기준 정확도** | 0.9291666666666667 |
 
-<a name="usage"></a>
+<div id="usage"></div>
 
 <a id="-읽고-활용하는-순서"></a>
 
@@ -262,7 +262,7 @@ JSON에서 조건 키와 sigma 또는 block_size를 확인합니다.
 3. cm의 행·열 순서를 class_names에 맞춰 읽습니다.
 4. 그래프·논문과 비교할 때 저장 실행·조건·반올림을 함께 확인합니다.
 
-<a name="results"></a>
+<div id="results"></div>
 
 <a id="-결과를-읽는-방법"></a>
 
@@ -272,7 +272,7 @@ per_class_acc는 혼동 행렬의 해당 행 정답 비율과 대응하므로 �
 
 저장 JSON은 조건별 결과 기록입니다. 전체 학습을 재현하려면 원영상·가중치·분할 기록이 따로 필요하며 후속 ResNet50 원고의 결과와 구분합니다.
 
-<a name="limits"></a>
+<div id="limits"></div>
 
 <a id="️-알려진-제약과-확인-지점"></a>
 
@@ -284,7 +284,7 @@ per_class_acc는 혼동 행렬의 해당 행 정답 비율과 대응하므로 �
 | **재현 입력** | 원영상·모델·분할·학습 기록은 별도로 필요합니다. |
 | **연구 구분** | EfficientNetV2-S 하계 결과와 후속 ResNet50 결과를 혼합하지 않습니다. |
 
-<a name="changes"></a>
+<div id="changes"></div>
 
 <a id="-이전-단계와의-변화"></a>
 

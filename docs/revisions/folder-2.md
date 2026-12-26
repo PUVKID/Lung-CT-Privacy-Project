@@ -183,7 +183,7 @@
 
 [목적](#purpose) · [기능](#features) · [입출력](#flow) · [구성](#files) · [준비](#setup) · [사용법](#usage) · [결과](#results) · [제약](#limits) · [변경](#changes)
 
-<a name="purpose"></a>
+<div id="purpose"></div>
 
 <a id="-이-단계에서-하는-일"></a>
 
@@ -193,7 +193,7 @@
 
 이 스크립트들은 파일을 읽고 지정 문자열을 치환한 뒤 다시 저장합니다.
 
-<a name="features"></a>
+<div id="features"></div>
 
 <a id="-주요-기능과-처리-방식"></a>
 
@@ -206,7 +206,7 @@
 | <a id="layout18-table-22-row-3"></a> 입력 확인 | replaceOrThrow가 대상 문자열이 없으면 중단하도록 구성돼 있습니다. |
 | <a id="layout18-table-22-row-4"></a> 복원 | rollback_original_notebooks.mjs가 보관본과 지정 셀을 이용해 이전 구성을 복원합니다. |
 
-<a name="flow"></a>
+<div id="flow"></div>
 
 <a id="-입력--처리--출력"></a>
 
@@ -218,7 +218,7 @@
 | **지정 문자열·새 함수** | 존재 확인과 치환 | 설정이 맞춰진 ipynb |
 | **보관본** | 복사·선택 셀 복원 | 이전 구성 |
 
-<a name="files"></a>
+<div id="files"></div>
 
 <a id="-파일과-핵심-처리"></a>
 
@@ -244,7 +244,7 @@
 | <a id="layout18-table-25-row-2"></a> [자료차수/2차/build_block_blur_notebook.mjs](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/2%EC%B0%A8/build_block_blur_notebook.mjs) | 소스: `getSource` · `setSource` · `replaceOrThrow` · `condition_key` · `condition_label` · `condition_short_label` · `condition_label_from_key` · `set_reproducible` |
 | <a id="layout18-table-25-row-3"></a> [자료차수/2차/rollback_original_notebooks.mjs](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/2%EC%B0%A8/rollback_original_notebooks.mjs) | 소스: `getSource` · `setSource` · `replaceOrThrow` |
 
-<a name="setup"></a>
+<div id="setup"></div>
 
 <a id="️-환경과-설정"></a>
 
@@ -257,7 +257,7 @@
 | **출력** | 수정·생성된 ipynb |
 | **주의** | 입력 경로·셀 번호·치환 문자열을 먼저 확인 |
 
-<a name="usage"></a>
+<div id="usage"></div>
 
 <a id="-준비와-사용-순서"></a>
 
@@ -268,7 +268,7 @@
 3. 원본을 별도 보관하고 출력 대상이 실행 중인 노트북이 아닌지 확인합니다.
 4. 생성·수정 뒤 JSON·셀 소스와 전체 차이를 비교하고 이후 학습은 별도로 준비합니다.
 
-<a name="results"></a>
+<div id="results"></div>
 
 <a id="-결과를-읽는-방법"></a>
 
@@ -280,7 +280,7 @@
 
 공통 모니터 필드와 그래프의 호환성, 변환 순서와 원본 복원 범위를 구별해 읽습니다.
 
-<a name="limits"></a>
+<div id="limits"></div>
 
 <a id="️-알려진-제약과-확인-지점"></a>
 
@@ -292,7 +292,7 @@
 | **원문 변경** | 노트북을 직접 다시 쓰므로 원본과 작업 사본을 구분합니다. |
 | **정확한 치환** | 예상 셀이 다른 버전이면 치환 전 조건부터 확인합니다. |
 
-<a name="changes"></a>
+<div id="changes"></div>
 
 <a id="-이전-단계와의-변화"></a>
 

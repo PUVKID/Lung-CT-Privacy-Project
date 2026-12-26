@@ -178,7 +178,7 @@ EfficientNetV2-S·MobileNetV2·ResNet50의 **서로 다른** 학습 셀과 SSIM/
 
 [목적](#purpose) · [기능](#features) · [입출력](#flow) · [구성](#files) · [준비](#setup) · [사용법](#usage) · [결과](#results) · [제약](#limits) · [변경](#changes)
 
-<a name="purpose"></a>
+<div id="purpose"></div>
 
 <a id="-이-단계에서-하는-일"></a>
 
@@ -188,7 +188,7 @@ EfficientNetV2-S·MobileNetV2·ResNet50의 **서로 다른** 학습 셀과 SSIM/
 
 모든 셀을 하나의 연속된 학습으로 실행하는 구성은 아닙니다.
 
-<a name="features"></a>
+<div id="features"></div>
 
 <a id="-주요-기능과-처리-방식"></a>
 
@@ -201,7 +201,7 @@ EfficientNetV2-S·MobileNetV2·ResNet50의 **서로 다른** 학습 셀과 SSIM/
 | <a id="layout18-table-22-row-3"></a> 유사도 코드 | SSIM·PSNR·MS-SSIM과 DSSIM 기반 점수의 여러 버전을 보관합니다. |
 | <a id="layout18-table-22-row-4"></a> 도표 | 저장된 분류 JSON과 유사도 CSV에서 막대·히트맵·논문 그림을 구성합니다. |
 
-<a name="flow"></a>
+<div id="flow"></div>
 
 <a id="-입력--처리--출력"></a>
 
@@ -213,7 +213,7 @@ EfficientNetV2-S·MobileNetV2·ResNet50의 **서로 다른** 학습 셀과 SSIM/
 | **원본·변환 영상** | SSIM·PSNR·MS-SSIM 계산 | 정의가 다른 유사도 지표 |
 | **저장 결과** | 조건 대조와 도표 작성 | 표·그림 |
 
-<a name="files"></a>
+<div id="files"></div>
 
 <a id="-파일과-핵심-처리"></a>
 
@@ -241,7 +241,7 @@ EfficientNetV2-S·MobileNetV2·ResNet50의 **서로 다른** 학습 셀과 SSIM/
 | <a id="layout18-table-25-row-3"></a> [추가 학습모델과 실험/privacy_score_quantitative_docker_vscode.ipynb](../../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/privacy_score_quantitative_docker_vscode.ipynb) | 셀 6: `path_exists` · `candidate_train_dirs` · `should_ignore` · `count_images_under`<br>셀 8: `collect_image_table`<br>셀 10: `setup_matplotlib_font` · `load_rgb_image` · `block_scramble` · `apply_gaussian_blur` · `apply_transform`<br>셀 12: `compute_pair_metrics` · `load_image_records` · `iter_records` · `evaluate_condition` · `condition_name` · `format_sigma`<br>셀 18: `save_fig`<br>셀 20: `save_table_png`<br>셀 22: `parse_condition` |
 | <a id="layout18-table-25-row-4"></a> [추가 학습모델과 실험/paper_figures_resnet50.ipynb](../../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/paper_figures_resnet50.ipynb) | 셀 4: `_bar_colors` · `plot_clean_bar`<br>셀 6: `_try_load_json`<br>셀 12: `_try_load_privacy_csv`<br>셀 20: `encryption_strength` |
 
-<a name="setup"></a>
+<div id="setup"></div>
 
 <a id="️-환경과-설정"></a>
 
@@ -254,7 +254,7 @@ EfficientNetV2-S·MobileNetV2·ResNet50의 **서로 다른** 학습 셀과 SSIM/
 | **모델** | 조직영상·CT 모델과 클래스 수를 각 셀에서 확인 |
 | **실행** | 선택한 입력·가중치·패키지·GPU를 준비 |
 
-<a name="usage"></a>
+<div id="usage"></div>
 
 <a id="-준비와-사용-순서"></a>
 
@@ -267,7 +267,7 @@ EfficientNetV2-S·MobileNetV2·ResNet50의 **서로 다른** 학습 셀과 SSIM/
 3. 설치·데이터 생성·학습·파일 쓰기 셀을 구분합니다.
 4. 지표식과 캐시·출력 파일을 읽고 같은 조건의 결과만 비교합니다.
 
-<a name="results"></a>
+<div id="results"></div>
 
 <a id="-결과를-읽는-방법"></a>
 
@@ -279,7 +279,7 @@ Train.ipynb에는 정확도나 특징 수의 비율로 만든 security 표현도
 
 첫 학습 셀 끝의 Markdown 백틱과 사본별 문법·설정 차이를 확인해야 합니다. 후속 논문 보고값과 여러 실험 코드를 한 번의 동일 실행으로 합치지 않습니다.
 
-<a name="limits"></a>
+<div id="limits"></div>
 
 <a id="️-알려진-제약과-확인-지점"></a>
 
@@ -291,7 +291,7 @@ Train.ipynb에는 정확도나 특징 수의 비율로 만든 security 표현도
 | **점수 정의** | 유사도·정확도·특징 수 비율로 만든 값은 서로 다른 지표입니다. |
 | **문법** | Train 첫 셀 끝의 백틱과 각 노트북의 구문을 확인합니다. |
 
-<a name="changes"></a>
+<div id="changes"></div>
 
 <a id="-이전-단계와의-변화"></a>
 

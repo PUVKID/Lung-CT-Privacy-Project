@@ -238,7 +238,7 @@
 
 [목적](#purpose) · [기능](#features) · [입출력](#flow) · [구성](#files) · [준비](#setup) · [사용법](#usage) · [결과](#results) · [제약](#limits) · [변경](#changes)
 
-<a name="purpose"></a>
+<div id="purpose"></div>
 
 <a id="-이-단계에서-하는-일"></a>
 
@@ -248,7 +248,7 @@
 
 변환 원본에서 train/test를 먼저 나누고 학습 쪽을 증강합니다. 같은 블러 강도에서 블록 크기를 바꾸거나 같은 블록 크기에서 블러 강도를 바꿔 읽습니다.
 
-<a name="features"></a>
+<div id="features"></div>
 
 <a id="-주요-기능과-처리-방식"></a>
 
@@ -264,7 +264,7 @@
 | <a id="layout18-table-27-row-6"></a> 평가·저장 | 조건별 정확도·ROC-AUC·클래스별 Recall·혼동행렬과 모델·그래프 출력을 구분합니다. |
 | <a id="layout18-table-27-row-7"></a> 테스트 의사 라벨 | 테스트 예측의 최대 확률이 0.88 이상인 영상을 예측 라벨로 학습 자료에 추가하는 후속 경로가 있습니다. |
 
-<a name="flow"></a>
+<div id="flow"></div>
 
 <a id="-입력--처리--출력"></a>
 
@@ -276,7 +276,7 @@
 | **입력 또는 특징** | 설정한 변환과 모델 학습 | 조건별 예측 |
 | **예측·특징·자원 기록** | 분류 지표·그림·모델 저장 | 조건 비교 결과 |
 
-<a name="files"></a>
+<div id="files"></div>
 
 <a id="-파일과-핵심-처리"></a>
 
@@ -298,7 +298,7 @@
 | :--- | :--- |
 | <a id="layout18-table-30-row-1"></a> [블록+블러/block_blur_resnet50_v4_KO.ipynb](../../%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC/block_blur_resnet50_v4_KO.ipynb) | 셀 6: `gpu_status` · `GPUMonitorCallback` · `__init__` · `on_epoch_end`<br>셀 8: `condition_key` · `condition_label` · `condition_short_label` · `condition_label_from_key` · `set_reproducible` · `list_class_dirs` · `list_image_files`<br>셀 10: `block_scramble` · `generate_block_dataset` · `apply_gaussian_blur` · `generate_blur_dataset` · `generate_combined_dataset`<br>셀 12: `oversample_train`<br>셀 14: `prepare_split`<br>셀 16: `_deterministic` · `get_paths_labels` · `load_image` · `augment_train` · `mixup_batch` · `cutmix_batch` · `apply_mixup` · `apply_cutmix`<br>셀 18: `focal_loss` · `loss_fn` · `CosineAnnealingWarmRestart` · `__init__` · `on_epoch_begin` · `SWACallback` · `__init__` · `on_epoch_end` |
 
-<a name="setup"></a>
+<div id="setup"></div>
 
 <a id="️-환경과-설정"></a>
 
@@ -320,7 +320,7 @@
 | **후속 재학습** | 학습률 3e-5·label smoothing0.05 |
 | **중단·체크포인트** | val_loss 조기 중단·최선 가중치·과적합 제어·SWA/TTA 경로 |
 
-<a name="usage"></a>
+<div id="usage"></div>
 
 <a id="-준비와-사용-순서"></a>
 
@@ -334,7 +334,7 @@
 4. 기존 결과의 재사용 조건을 확인한 뒤 필요한 조건을 선택합니다.
 5. 조건별 JSON과 혼동 행렬·ROC-AUC·Recall을 같은 분모와 클래스 순서로 비교합니다.
 
-<a name="results"></a>
+<div id="results"></div>
 
 <a id="-결과를-읽는-방법"></a>
 
@@ -344,7 +344,7 @@
 
 원고 보고값과 이 코드의 조건별 저장 결과를 구분합니다. 변환 위치·분할·시드와 실제 결과 파일이 같은지 확인합니다.
 
-<a name="limits"></a>
+<div id="limits"></div>
 
 <a id="️-알려진-제약과-확인-지점"></a>
 
@@ -359,7 +359,7 @@
 | <a id="layout18-table-32-row-5"></a> 예시 그래프 | 실제 결과·학습 이력이 없으면 _dummy_results 또는 _dummy_histories 계열로 예시 값을 만드는 그래프 셀이 있습니다.<br>그래프가 그려졌다는 사실만으로 학습 결과로 인용하지 않습니다. |
 | <a id="layout18-table-32-row-6"></a> 입력 스케일 | load_image는 float32 변환으로 0~255 입력을 유지합니다.<br>ImageNet 사전 학습과 연결할 때 전처리 가정을 확인합니다. |
 
-<a name="changes"></a>
+<div id="changes"></div>
 
 <a id="-이전-단계와의-변화"></a>
 

@@ -196,7 +196,7 @@ EfficientNetV2-S에서 입력 CT 영상에 Gaussian Blur와 블록 재배열을 
 
 [목적](#purpose) · [기능](#features) · [입출력](#flow) · [구성](#files) · [준비](#setup) · [사용법](#usage) · [결과](#results) · [제약](#limits) · [변경](#changes)
 
-<a name="purpose"></a>
+<div id="purpose"></div>
 
 <a id="-이-단계에서-하는-일"></a>
 
@@ -206,7 +206,7 @@ EfficientNetV2-S에서 입력 CT 영상에 Gaussian Blur와 블록 재배열을 
 
 ResNet50·조합 100 조건·MS-SSIM 점수를 다루는 후속 연구 2와 모델·문제·원고 구성을 구분합니다.
 
-<a name="features"></a>
+<div id="features"></div>
 
 <a id="-주요-기능과-처리-방식"></a>
 
@@ -219,7 +219,7 @@ ResNet50·조합 100 조건·MS-SSIM 점수를 다루는 후속 연구 2와 모�
 | **지표 읽기** | 정확도·ROC-AUC·클래스별 Recall과 혼동 행렬을 함께 봅니다. |
 | **발표 연결** | 완성 발표 19장·전체 대본 9 쪽·그래프 노트북을 같은 연구의 설명 자료로 연결합니다. |
 
-<a name="flow"></a>
+<div id="flow"></div>
 
 <a id="-입력--처리--출력"></a>
 
@@ -231,7 +231,7 @@ ResNet50·조합 100 조건·MS-SSIM 점수를 다루는 후속 연구 2와 모�
 | **조건별 영상** | EfficientNetV2-S 분류 | 분류 예측과 평가 지표 |
 | **지표와 혼동행렬** | 강도별 성능 변화 비교 | 비식별화와 유용성의 관계 |
 
-<a name="files"></a>
+<div id="files"></div>
 
 <a id="-파일과-핵심-처리"></a>
 
@@ -257,7 +257,7 @@ ResNet50·조합 100 조건·MS-SSIM 점수를 다루는 후속 연구 2와 모�
 | :--- | :--- |
 | <a id="layout18-table-25-row-1"></a> [연구 1_하계_EfficientNetV2-S/그래프/Blur_Block_1차_그래프_white.ipynb](../../%EC%97%B0%EA%B5%AC1_%ED%95%98%EA%B3%84_EfficientNetV2-S/%EA%B7%B8%EB%9E%98%ED%94%84/Blur_Block_1%EC%B0%A8_%EA%B7%B8%EB%9E%98%ED%94%84_white.ipynb) | 셀 0: `acc_color` · `draw_cm`<br>셀 1: `block_label` · `acc_color` |
 
-<a name="setup"></a>
+<div id="setup"></div>
 
 <a id="️-환경과-설정"></a>
 
@@ -270,7 +270,7 @@ ResNet50·조합 100 조건·MS-SSIM 점수를 다루는 후속 연구 2와 모�
 | **조건** | Blur10·Block10 단독 비교 |
 | **결과 자료** | 조건별 JSON·그래프 노트북·발표/대본 |
 
-<a name="usage"></a>
+<div id="usage"></div>
 
 <a id="-읽고-활용하는-순서"></a>
 
@@ -283,7 +283,7 @@ ResNet50·조합 100 조건·MS-SSIM 점수를 다루는 후속 연구 2와 모�
 3. 그래프 노트북과 저장 JSON에서 원본·조건별 값의 대응을 확인합니다.
 4. 발표 PDF와 전체 대본은 논문의 결과를 전달하는 흐름으로 함께 읽습니다.
 
-<a name="results"></a>
+<div id="results"></div>
 
 <a id="-결과를-읽는-방법"></a>
 
@@ -295,7 +295,7 @@ ResNet50·조합 100 조건·MS-SSIM 점수를 다루는 후속 연구 2와 모�
 
 저장된 Block512의 정확도 0.929166…와 Blur σ0의 0.925는 서로 다른 실행의 기준 값입니다. 같은 원본 조건이라는 이유로 합치지 않고 실행과 지표를 구분해 읽습니다.
 
-<a name="limits"></a>
+<div id="limits"></div>
 
 <a id="️-알려진-제약과-확인-지점"></a>
 
@@ -307,7 +307,7 @@ ResNet50·조합 100 조건·MS-SSIM 점수를 다루는 후속 연구 2와 모�
 | **프라이버시 해석** | 입력 변환의 분류 유용성 분석이며 실제 개인정보 공격 저항성의 입증과 구분합니다. |
 | **자료 범위** | 의료 원영상·환자 기록은 포함하지 않습니다. |
 
-<a name="changes"></a>
+<div id="changes"></div>
 
 <a id="-이전-단계와의-변화"></a>
 

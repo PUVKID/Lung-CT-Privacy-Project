@@ -229,7 +229,7 @@ ResNet50에서 Block·Blur 단독 20 조건과 Block →Blur 조합 100 조건�
 
 [목적](#purpose) · [기능](#features) · [입출력](#flow) · [구성](#files) · [준비](#setup) · [사용법](#usage) · [결과](#results) · [제약](#limits) · [변경](#changes)
 
-<a name="purpose"></a>
+<div id="purpose"></div>
 
 <a id="-이-단계에서-하는-일"></a>
 
@@ -239,7 +239,7 @@ ResNet50에서 Block·Blur 단독 20 조건과 Block →Blur 조합 100 조건�
 
 영상 입력 변환과 특징맵 변환의 후속 코드도 구분합니다.
 
-<a name="features"></a>
+<div id="features"></div>
 
 <a id="-주요-기능과-처리-방식"></a>
 
@@ -252,7 +252,7 @@ ResNet50에서 Block·Blur 단독 20 조건과 Block →Blur 조합 100 조건�
 | **영상 유사도** | 입력 1,097장에 대한 MS-SSIM과 Privacy Score를 정리합니다. |
 | **절충 분석** | 정확도와 구조 변화의 두 축에서 조건을 선택하는 Pareto 결과를 읽습니다. |
 
-<a name="flow"></a>
+<div id="flow"></div>
 
 <a id="-입력--처리--출력"></a>
 
@@ -264,7 +264,7 @@ ResNet50에서 Block·Blur 단독 20 조건과 Block →Blur 조합 100 조건�
 | **조건별 영상** | ResNet50 분류와 원본/변환 유사도 계산 | 정확도·MS-SSIM |
 | **두 지표** | Privacy Score·Pareto 비교 | 조건 선택의 장단점 |
 
-<a name="files"></a>
+<div id="files"></div>
 
 <a id="-파일과-핵심-처리"></a>
 
@@ -288,7 +288,7 @@ ResNet50에서 Block·Blur 단독 20 조건과 Block →Blur 조합 100 조건�
 | :--- | :--- |
 | <a id="layout18-table-25-row-1"></a> [자료차수/4차/코드/privacy_score_ssim_psnr_updated.ipynb](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/4%EC%B0%A8/%EC%BD%94%EB%93%9C/privacy_score_ssim_psnr_updated.ipynb) | 셀 9: `save_condition_sample`<br>셀 11: `block_scramble` · `apply_gaussian_blur`<br>셀 13: `_is_image_file` · `_is_ignored_path` · `collect_image_files` · `load_original_images`<br>셀 15: `_to_gray` · `_downsample_avg2x2` · `_ssim_l_cs` · `compute_ms_ssim` · `compute_ssim_psnr_msssim` · `privacy_score_from_ms_ssim` · `evaluate_condition`<br>셀 21: `combo_fn`<br>셀 25: `_save` · `_annotate_bars`<br>셀 38: `_combo_transform` |
 
-<a name="setup"></a>
+<div id="setup"></div>
 
 <a id="️-환경과-설정"></a>
 
@@ -301,7 +301,7 @@ ResNet50에서 Block·Blur 단독 20 조건과 Block →Blur 조합 100 조건�
 | **유사도 입력** | 원고의 전체 1,097장 |
 | **점수식** | Privacy Score=((1−MS-SSIM)/2)×100 |
 
-<a name="usage"></a>
+<div id="usage"></div>
 
 <a id="-읽고-활용하는-순서"></a>
 
@@ -314,7 +314,7 @@ ResNet50에서 Block·Blur 단독 20 조건과 Block →Blur 조합 100 조건�
 3. MS-SSIM 계산과 Privacy Score 변환식을 확인합니다.
 4. 정확도·점수의 산점도와 Pareto 조건을 함께 보며 선택 근거를 읽습니다.
 
-<a name="results"></a>
+<div id="results"></div>
 
 <a id="-결과를-읽는-방법"></a>
 
@@ -326,7 +326,7 @@ ResNet50에서 Block·Blur 단독 20 조건과 Block →Blur 조합 100 조건�
 
 Privacy Score는 원본과 변환 영상의 구조적 차이에서 만든 상대 지표입니다. 복원 공격·신원 재식별·암호 학적 안전성을 직접 측정한 값과 구분합니다.
 
-<a name="limits"></a>
+<div id="limits"></div>
 
 <a id="️-알려진-제약과-확인-지점"></a>
 
@@ -338,7 +338,7 @@ Privacy Score는 원본과 변환 영상의 구조적 차이에서 만든 상대
 | **기준 영상** | 의료 원영상은 별도로 준비해야 하며 공개 첨부에 포함하지 않습니다. |
 | **후속 코드** | pool1_pool 특징 블러·복원 코드를 원고의 입력 변환 실험 결과와 섞지 않습니다. |
 
-<a name="changes"></a>
+<div id="changes"></div>
 
 <a id="-이전-단계와의-변화"></a>
 

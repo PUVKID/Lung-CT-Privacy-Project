@@ -178,7 +178,7 @@ Streamlit 화면은 업로드 영상을 224×224로 전 처리해 Model.h5의 �
 
 [목적](#purpose) · [기능](#features) · [입출력](#flow) · [구성](#files) · [준비](#setup) · [사용법](#usage) · [결과](#results) · [제약](#limits) · [변경](#changes)
 
-<a name="purpose"></a>
+<div id="purpose"></div>
 
 <a id="-이-단계에서-하는-일"></a>
 
@@ -188,7 +188,7 @@ Streamlit 화면은 업로드 영상을 224×224로 전 처리해 Model.h5의 �
 
 CT의 ResNet50 변환 실험과 별도 목적의 원본 구성입니다.
 
-<a name="features"></a>
+<div id="features"></div>
 
 <a id="-주요-기능과-처리-방식"></a>
 
@@ -201,7 +201,7 @@ CT의 ResNet50 변환 실험과 별도 목적의 원본 구성입니다.
 | <a id="layout18-table-22-row-3"></a> 그래프 | 예측 확률을 텍스트와 원형 그래프로 보여 줍니다. |
 | <a id="layout18-table-22-row-4"></a> 학습 사본 | Train.ipynb의 MobileNetV2 3 클래스·224·batch16·10epoch와 화면의 5 라벨을 구분합니다. |
 
-<a name="flow"></a>
+<div id="flow"></div>
 
 <a id="-입력--처리--출력"></a>
 
@@ -213,7 +213,7 @@ CT의 ResNet50 변환 실험과 별도 목적의 원본 구성입니다.
 | **Model.h5** | 예측 벡터와 5 라벨 연결 | 클래스별 확률 |
 | **예측 확률** | 텍스트·원형 그래프 | 연구용 화면 |
 
-<a name="files"></a>
+<div id="files"></div>
 
 <a id="-파일과-핵심-처리"></a>
 
@@ -236,7 +236,7 @@ CT의 ResNet50 변환 실험과 별도 목적의 원본 구성입니다.
 | :--- | :--- |
 | <a id="layout18-table-25-row-1"></a> [원본 실험/Lung Cancer/main.py](../../%EC%9B%90%EB%B3%B8%20%EC%8B%A4%ED%97%98/Lung%20Cancer/main.py) | 소스: `preprocess_image` · `predict_cancer` · `plot_pie_chart` |
 
-<a name="setup"></a>
+<div id="setup"></div>
 
 <a id="️-환경과-설정"></a>
 
@@ -249,7 +249,7 @@ CT의 ResNet50 변환 실험과 별도 목적의 원본 구성입니다.
 | **모델** | 화면은 Model.h5와 5 라벨 |
 | **학습 노트북** | 3 클래스 MobileNetV2·별도 모델 대응 확인 |
 
-<a name="usage"></a>
+<div id="usage"></div>
 
 <a id="-준비와-사용-순서"></a>
 
@@ -260,7 +260,7 @@ CT의 ResNet50 변환 실험과 별도 목적의 원본 구성입니다.
 3. 환경과 일치하는 모델을 준비하고 해당 폴더에서 Streamlit 앱을 엽니다.
 4. 업로드 영상의 전처리와 확률 표시를 읽으며 학습 노트북의 모델과 혼합하지 않습니다.
 
-<a name="results"></a>
+<div id="results"></div>
 
 <a id="-결과를-읽는-방법"></a>
 
@@ -270,7 +270,7 @@ CT의 ResNet50 변환 실험과 별도 목적의 원본 구성입니다.
 
 이 초기 조직영상 코드는 후속 CT 비식별화 실험과 입력·모델이 다릅니다. 실제 진단 결과를 제공하는 자료로 해석하지 않습니다.
 
-<a name="limits"></a>
+<div id="limits"></div>
 
 <a id="️-알려진-제약과-확인-지점"></a>
 
@@ -282,7 +282,7 @@ CT의 ResNet50 변환 실험과 별도 목적의 원본 구성입니다.
 | **입력 범위** | 조직 영상과 CT를 구분합니다. |
 | **사용 목적** | 연구용 예측 화면이며 임상 진단 승인 자료가 아닙니다. |
 
-<a name="changes"></a>
+<div id="changes"></div>
 
 <a id="-이전-단계와의-변화"></a>
 

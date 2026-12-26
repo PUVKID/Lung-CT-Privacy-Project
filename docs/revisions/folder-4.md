@@ -233,7 +233,7 @@ ResNet50 후속 원고와 입력 변환·유사도·도표 코드를 연결해 �
 
 [목적](#purpose) · [기능](#features) · [입출력](#flow) · [구성](#files) · [준비](#setup) · [사용법](#usage) · [결과](#results) · [제약](#limits) · [변경](#changes)
 
-<a name="purpose"></a>
+<div id="purpose"></div>
 
 <a id="-이-단계에서-하는-일"></a>
 
@@ -243,7 +243,7 @@ ResNet50 후속 원고와 입력 변환·유사도·도표 코드를 연결해 �
 
 학습·지표 계산·그림 작성의 코드 역할을 구분해 살펴봅니다.
 
-<a name="features"></a>
+<div id="features"></div>
 
 <a id="-주요-기능과-처리-방식"></a>
 
@@ -256,7 +256,7 @@ ResNet50 후속 원고와 입력 변환·유사도·도표 코드를 연결해 �
 | <a id="layout18-table-27-row-3"></a> 그림 코드 | heatmaps_windows·paper_figures_resnet50·plot_privacy_metrics_split 등이 표와 그림을 구성합니다. |
 | <a id="layout18-table-27-row-4"></a> 원고 연결 | 연구 2 최종 PDF/HWP와 코드의 조건·그림을 대조합니다. |
 
-<a name="flow"></a>
+<div id="flow"></div>
 
 <a id="-입력--처리--출력"></a>
 
@@ -268,7 +268,7 @@ ResNet50 후속 원고와 입력 변환·유사도·도표 코드를 연결해 �
 | **결과표** | 히트맵·막대·분리 지표 그림 | 원고 도표 |
 | **최종 원고** | 방법·보고값과코드대조 | 연구 2 읽기 |
 
-<a name="files"></a>
+<div id="files"></div>
 
 <a id="-파일과-핵심-처리"></a>
 
@@ -295,7 +295,7 @@ ResNet50 후속 원고와 입력 변환·유사도·도표 코드를 연결해 �
 | <a id="layout18-table-30-row-2"></a> [자료차수/4차/코드/paper_figures_resnet50.ipynb](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/4%EC%B0%A8/%EC%BD%94%EB%93%9C/paper_figures_resnet50.ipynb) | 셀 4: `_bar_colors` · `plot_clean_bar`<br>셀 6: `_try_load_json`<br>셀 12: `_try_load_privacy_csv`<br>셀 20: `encryption_strength` |
 | <a id="layout18-table-30-row-3"></a> [자료차수/4차/코드/heatmaps_windows.ipynb](../../%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/4%EC%B0%A8/%EC%BD%94%EB%93%9C/heatmaps_windows.ipynb) | 셀 4: `draw_heatmap` |
 
-<a name="setup"></a>
+<div id="setup"></div>
 
 <a id="️-환경과-설정"></a>
 
@@ -308,7 +308,7 @@ ResNet50 후속 원고와 입력 변환·유사도·도표 코드를 연결해 �
 | **입력** | 의료 원영상·가중치는 별도 준비 |
 | **빈 파일** | pareto_scatter.ipynb는 0바이트 |
 
-<a name="usage"></a>
+<div id="usage"></div>
 
 <a id="-준비와-사용-순서"></a>
 
@@ -321,7 +321,7 @@ ResNet50 후속 원고와 입력 변환·유사도·도표 코드를 연결해 �
 3. 입력 경로·CSV/JSON 열·조건 순서를 확인합니다.
 4. 빈 pareto_scatter.ipynb는 실행 코드로 사용하지 않고 다른 도표 코드의 실제 내용을 확인합니다.
 
-<a name="results"></a>
+<div id="results"></div>
 
 <a id="-결과를-읽는-방법"></a>
 
@@ -333,7 +333,7 @@ ResNet50 후속 원고와 입력 변환·유사도·도표 코드를 연결해 �
 
 0바이트 pareto_scatter.ipynb는 내용 없는 원본 파일입니다. 실제 산점도·지표 계산 기능은 내용이 있는 대응 노트북을 확인해야 합니다.
 
-<a name="limits"></a>
+<div id="limits"></div>
 
 <a id="️-알려진-제약과-확인-지점"></a>
 
@@ -345,7 +345,7 @@ ResNet50 후속 원고와 입력 변환·유사도·도표 코드를 연결해 �
 | **자료 범위** | 개인 실행기록과 의료 원영상은 포함하지 않습니다. |
 | **번호 구분** | 자료 4차는 코드·자료 보관 구분이며 네 번째 연구 논문을 뜻하지 않습니다. |
 
-<a name="changes"></a>
+<div id="changes"></div>
 
 <a id="-이전-단계와의-변화"></a>
 
