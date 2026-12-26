@@ -199,7 +199,7 @@ Code computes feature SSIM/cosine and decoder-reconstruction PSNR/SSIM, but larg
 | **[Block+Blur · base](../docs/revisions/experiment-8.md)** | <a id="layout18-table-4-row-9-field-1"></a>Compares 100 combinations of 10 block sizes and 10 blur intensities.<br>Rearranges input blocks before applying Gaussian Blur. | [Folder](../%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC)<br>[Full comparison](../docs/revision-diffs/experiment-8-%EC%97%B4%EB%9E%8C.md) |
 | **[Blur edge · base](../docs/revisions/experiment-9.md)** | <a id="layout18-table-4-row-10-field-1"></a>Blurs input images, then connects a model split into edge/cloud at ResNet50's pool1_pool boundary. | [Folder](../%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80)<br>[Full comparison](../docs/revision-diffs/experiment-9-%EC%97%B4%EB%9E%8C.md) |
 | **[Block edge · base](../docs/revisions/experiment-10.md)** | <a id="layout18-table-4-row-11-field-1"></a>Rearranges input blocks, then trains a model split into edge/cloud at the pool1_pool boundary. | [Folder](../%EB%B8%94%EB%A1%9D%20%EC%97%A3%EC%A7%80)<br>[Full comparison](../docs/revision-diffs/experiment-10-%EC%97%B4%EB%9E%8C.md) |
-| **[Block+Blur edge · base](../docs/revisions/experiment-11.md)** | <a id="layout18-table-4-row-12-field-1"></a>Connects a split model after 100 input Block → Blur combinations.<br>The transformation location differs from Stage1 experiments inserting FeatureGaussianBlur into boundary features. | [Folder](../%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80)<br>[Full comparison](../docs/revision-diffs/experiment-11-%EC%97%B4%EB%9E%8C.md) |
+| **[Block+Blur edge · base](../docs/revisions/experiment-11.md)** | <a id="layout18-table-4-row-12-field-1"></a>Connects a split model after 100 input Block → Blur combinations.<br>The transformation location differs from Stage 1 experiments inserting FeatureGaussianBlur into boundary features. | [Folder](../%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80)<br>[Full comparison](../docs/revision-diffs/experiment-11-%EC%97%B4%EB%9E%8C.md) |
 | **[Blur Stage 1 edge · base](docs/research/feature-map.md) · [한국어](../docs/revisions/experiment-12.md)** | <a id="layout18-table-4-row-13-field-1"></a>Applies fixed per-channel Gaussian kernels to ResNet50 pool1_pool features with depthwise_conv2d. | [Folder](../%EB%B8%94%EB%9F%AC%20%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80%201%20%EC%97%A3%EC%A7%80)<br>[Full comparison](../docs/revision-diffs/experiment-12-%EC%97%B4%EB%9E%8C.md) |
 | **[Original experiment · base](../docs/revisions/experiment-13.md)** | <a id="layout18-table-4-row-14-field-1"></a>The Streamlit screen preprocesses uploaded images to 224×224 and displays Model.h5 predictions for 5 tissue-image labels.<br>The accompanying training notebook uses a 3-class MobileNetV2 configuration and must not be assumed to be the same model. | [Folder](../%EC%9B%90%EB%B3%B8%20%EC%8B%A4%ED%97%98/Lung%20Cancer)<br>[Full comparison](../docs/revision-diffs/experiment-13.diff) |
 | [Additional training models and experiments · base](../docs/revisions/experiment-14.md) | <a id="layout18-table-4-row-15-field-1"></a>Collects distinct EfficientNetV2-S/MobileNetV2/ResNet50 training cells and SSIM/MS-SSIM/chart code. | [Folder](../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98)<br>[Full comparison](../docs/revision-diffs/experiment-14-%EC%97%B4%EB%9E%8C.md) |
@@ -1077,11 +1077,11 @@ Distinguish manuscript reports from this code's saved condition-specific results
 
 Connects a split model after 100 input Block → Blur combinations.
 
-The transformation location differs from Stage1 experiments inserting FeatureGaussianBlur into boundary features.
+The transformation location differs from Stage 1 experiments inserting FeatureGaussianBlur into boundary features.
 
 | Component | Processing |
 | :--- | :--- |
-| <a id="layout18-table-45-row-1"></a> Transformation location | Connects a split model after 100 input Block → Blur combinations.<br>The transformation location differs from Stage1 experiments inserting FeatureGaussianBlur into boundary features. |
+| <a id="layout18-table-45-row-1"></a> Transformation location | Connects a split model after 100 input Block → Blur combinations.<br>The transformation location differs from Stage 1 experiments inserting FeatureGaussianBlur into boundary features. |
 | <a id="layout18-table-45-row-2"></a> Model connection | Connects edge/cloud in the same TensorFlow process. |
 | <a id="layout18-table-45-row-3"></a> Splitting/augmentation | Splits train/test from transformed originals first, then augments the training side. |
 | <a id="layout18-table-45-row-4"></a> Inputs and augmentation | Reads three-channel JPEGs as 512×512 float32.<br>Training applies horizontal/vertical flips, brightness, contrast, and noise, distinct from evaluation inputs. |
@@ -1127,7 +1127,7 @@ Distinguish manuscript reports from this code's saved condition-specific results
 </details>
 
 <details>
-<summary><strong>Stage1 edge · blurring feature maps themselves</strong></summary>
+<summary><strong>Stage 1 edge · blurring feature maps themselves</strong></summary>
 
 <a id="stage1-엣지특징맵-자체에-블러"></a>
 
@@ -1235,7 +1235,7 @@ Collects distinct EfficientNetV2-S/MobileNetV2/ResNet50 training cells and SSIM/
 | Component | Processing |
 | :--- | :--- |
 | <a id="layout18-table-54-row-1"></a> Train.ipynb | Cell 0 covers five tissue classes; cells 1/2 cover EfficientNetV2-S CT block/blur; cells 3–5 compare MobileNetV2 and pooling. |
-| <a id="layout18-table-54-row-2"></a> ResNet50 copies | Distinguish standalone, combination, edge, and Stage1 feature-blur notebooks. |
+| <a id="layout18-table-54-row-2"></a> ResNet50 copies | Distinguish standalone, combination, edge, and Stage 1 feature-blur notebooks. |
 | <a id="layout18-table-54-row-3"></a> Similarity code | Preserves several versions of SSIM, PSNR, MS-SSIM, and DSSIM-based scores. |
 | <a id="layout18-table-54-row-4"></a> Charts | Composes bars, heatmaps, and paper figures from saved classification JSON and similarity CSV. |
 
