@@ -20,7 +20,7 @@ Compare classification and reconstruction after blurring an image. **Correct cla
 | Input | Processing | Observation |
 | :--- | :--- | :--- |
 | **Lung CT source** | 20 independent input-blur strengths | Each transform starts from the source |
-| **ResNet50** | Conv1 split versus connected training | 2 methods×20 strengths=40 conditions |
+| **ResNet50** | Conv1 split versus connected training | 2 methods × 20 blur strengths = 40 conditions |
 | **Exposed image/features** | Compare original-reconstruction attacks | Read accuracy alongside reconstruction error |
 
 **The saved run reports 40 completed conditions.** There are 40 reports in each category: classification, selection, and reconstruction. Documentation does not rerun training. Repeated/generated images are not new patients.
@@ -33,11 +33,11 @@ Compare classification and reconstruction after blurring an image. **Correct cla
 
 | Split | Size | Meaning |
 | :--- | :--- | :--- |
-| **Originals** | 1,097 images | OK 536(benign 120+normal 416), NG 561 |
+| **Originals** | 1,097 images | OK: 536 images (120 benign + 416 normal); NG: 561 images |
 | **Similarity lineages** | 820 groups | Exact hashes/64×64 RMSE≤5; no patient IDs |
-| **Train** | 7,006 generated /769 sources /573 groups | Generated OK 3,503·NG 3,503 |
-| **Validation** | 1,497 generated /164 sources /123 groups | Generated OK 748·NG 749 |
-| **Test** | 1,497 generated /164 sources /124 groups | Generated OK 749·NG 748 |
+| **Train** | 7,006 generated images · 769 source images · 573 groups | Generated OK 3,503·NG 3,503 |
+| **Validation** | 1,497 generated images · 164 source images · 123 groups | Generated OK 748·NG 749 |
+| **Test** | 1,497 generated images · 164 source images · 124 groups | Generated OK 749·NG 748 |
 | **Split overlap** | 0 source IDs /0 source groups | Lineage overlap only; does not prove patient independence |
 
 | Comparison | Setting |

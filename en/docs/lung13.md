@@ -53,7 +53,7 @@ Individual predictions and checkpoints remain private. Matching logits generate 
 | 2 | Invalid inputs, unsupported protocol or execution error |
 | 3 | Required conditions not yet complete |
 
-The historical 17 complete/23 incomplete/exit 3 observation is time-specific. It does not override the later 40-condition completion of round 12.
+The earlier run recorded 17 completed conditions, 23 incomplete conditions, and exit code 3. Round 12 later recorded completion of all 40 conditions.
 
 <div id="reading-level-4"></div>
 
@@ -72,7 +72,7 @@ The historical 17 complete/23 incomplete/exit 3 observation is time-specific. It
 | **Lineage case 1** | Separate original/generated scope |
 | **Lineage case 2** | Preserve method/source identity |
 
-The existing six regressions plus two lineage regressions are historical eight-pass evidence, not new executions performed during publication.
+The earlier record shows that six regression checks and two lineage regression checks passed. Preparing this document did not rerun the original code.
 
 <div id="reading-level-5"></div>
 
