@@ -28,9 +28,9 @@
 
 | Round | Scope | Explanation | Comparison |
 | :---: | :--- | :---: | :---: |
-| **[12차](../Conv1%20블러%20OK-NG%20실험/12차/)** | Completed 40-condition run | [Details](docs/lung12.md) | [Compare](../Conv1%20블러%20OK-NG%20실험/12차/docs/차수비교.md) |
-| **[13차](../Conv1%20블러%20OK-NG%20실험/13차/)** | Audit-method documentation | [Details](docs/lung13.md) | [Compare](../Conv1%20블러%20OK-NG%20실험/13차/docs/차수비교.md) |
-| **[16차](../Conv1%20블러%20OK-NG%20실험/16차/)** | Read-only dashboard source | [Details](docs/lung16.md) | [Compare](../Conv1%20블러%20OK-NG%20실험/16차/docs/차수비교.md) |
+| **[12](../Conv1%20블러%20OK-NG%20실험/12차/)** | Completed 40-condition run | [Details](docs/lung12.md) | [Compare (Korean)](../Conv1%20블러%20OK-NG%20실험/12차/docs/차수비교.md) |
+| **[13](../Conv1%20블러%20OK-NG%20실험/13차/)** | Audit-method documentation | [Details](docs/lung13.md) | [Compare (Korean)](../Conv1%20블러%20OK-NG%20실험/13차/docs/차수비교.md) |
+| **[16](../Conv1%20블러%20OK-NG%20실험/16차/)** | Read-only dashboard source | [Details](docs/lung16.md) | [Compare (Korean)](../Conv1%20블러%20OK-NG%20실험/16차/docs/차수비교.md) |
 
 Round 12 reuses image/similarity-lineage data; it is not patient-level clinical validation.
 
