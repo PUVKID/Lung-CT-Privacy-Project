@@ -48,7 +48,7 @@ Compare classification and reconstruction after blurring an image. **Correct cla
 | **Input** | 512×512 grayscale→3 channels→independent DCT Gaussian blur→normalization |
 | **Targets** | OK=benign+normal; NG=malignant |
 
-**The 40 conditions reuse the study split.** Source-image evaluation has 164 test images and similarity-group evaluation has 124 groups; the denominators must remain separate.
+**The 40 conditions reuse the study split.** For each condition, source-image results use 164 test images as the denominator, and similarity-group results use 124 groups.
 
 <div id="reading-level-3"></div>
 
