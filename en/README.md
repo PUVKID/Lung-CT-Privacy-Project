@@ -136,13 +136,13 @@ Code computes feature SSIM/cosine and decoder-reconstruction PSNR/SSIM, but larg
 
 <a name="preview"></a>
 
-![Original research figure](../assets/%EC%97%B0%EA%B5%AC%EA%B7%B8%EB%A6%BC/ResNet50_%EC%A0%95%ED%99%95%EB%8F%84_%ED%9E%88%ED%8A%B8%EB%A7%B5.png)
+![ResNet50 accuracy heatmap (%), with Gaussian blur strength on the horizontal axis and block size in pixels on the vertical axis](../assets/%EC%97%B0%EA%B5%AC%EA%B7%B8%EB%A6%BC/ResNet50_%EC%A0%95%ED%99%95%EB%8F%84_%ED%9E%88%ED%8A%B8%EB%A7%B5.png)
 
 **Original research figure** — page 12 of the revision 2 ResNet50 manuscript: aggregate accuracy by block size and blur intensity. The linked chart contains no original medical images. Cell numbers are manuscript accuracies displayed as integers, at different precision from the decimal values reported below.
 
 [Writing/publication status](../docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md)
 
-![Original research figure](../assets/%EC%97%B0%EA%B5%AC%EA%B7%B8%EB%A6%BC/%ED%95%98%EA%B3%84_%EB%B8%94%EB%9F%AC_%EC%A0%95%ED%99%95%EB%8F%84.png)
+![EfficientNetV2-S accuracy by blur strength: 92.5% at σ=0 and 45.0% at σ=64](../assets/%EC%97%B0%EA%B5%AC%EA%B7%B8%EB%A6%BC/%ED%95%98%EA%B3%84_%EB%B8%94%EB%9F%AC_%EC%A0%95%ED%99%95%EB%8F%84.png)
 
 **Original research figure** — page 2 of the revision 1 EfficientNetV2-S summer manuscript: accuracy by blur intensity. This is a separately saved original graph.
 

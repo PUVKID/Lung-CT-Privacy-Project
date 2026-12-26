@@ -118,13 +118,13 @@
 
 <a name="preview"></a>
 
-![연구 원본 그림](assets/%EC%97%B0%EA%B5%AC%EA%B7%B8%EB%A6%BC/ResNet50_%EC%A0%95%ED%99%95%EB%8F%84_%ED%9E%88%ED%8A%B8%EB%A7%B5.png)
+![ResNet50 분류 정확도 히트맵. 가로축은 가우시안 블러 강도, 세로축은 블록 크기, 셀은 정확도(%)](assets/%EC%97%B0%EA%B5%AC%EA%B7%B8%EB%A6%BC/ResNet50_%EC%A0%95%ED%99%95%EB%8F%84_%ED%9E%88%ED%8A%B8%EB%A7%B5.png)
 
 **연구 원본 그림** — 2차 ResNet50 연구 원고 12쪽: 블록 크기와 블러 강도에 따른 정확도 집계 그래프입니다. 연결한 도표에는 의료 원영상이 없습니다. 셀 숫자는 원고에서 정수로 표시한 정확도이며, 아래 표의 소수점 보고값과 표시 정밀도가 다릅니다.
 
 [작성·게재 상태](docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md)
 
-![연구 원본 그림](assets/%EC%97%B0%EA%B5%AC%EA%B7%B8%EB%A6%BC/%ED%95%98%EA%B3%84_%EB%B8%94%EB%9F%AC_%EC%A0%95%ED%99%95%EB%8F%84.png)
+![EfficientNetV2-S 정확도 막대그래프. 블러 σ=0에서 92.5%, σ=64에서 45.0%](assets/%EC%97%B0%EA%B5%AC%EA%B7%B8%EB%A6%BC/%ED%95%98%EA%B3%84_%EB%B8%94%EB%9F%AC_%EC%A0%95%ED%99%95%EB%8F%84.png)
 
 **연구 원본 그림** — 1차 EfficientNetV2-S 하계 연구 원고 2쪽: 블러 강도별 정확도 비교입니다. 별도로 저장한 원본 그래프입니다.
 

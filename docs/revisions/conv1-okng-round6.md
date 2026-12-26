@@ -291,7 +291,7 @@ DC64개 고정 분류의 test 원비율은 0.7073170731707317, AUC0.774702380952
 
 <div align="center">
 
-![같은164장으로 읽는 학습 방식 비교](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/6%EC%B0%A8/%EA%B2%B0%EA%B3%BC/%ED%95%99%EC%8A%B5%EB%B0%A9%EC%8B%9D%EC%97%90_%EB%94%B0%EB%A5%B8_%EB%B8%94%EB%9F%AC_%EC%98%81%ED%96%A5.png)
+![동일한 시험 영상 164장에서 블러 강도별 두 학습 방식의 정확도를 비교한 그래프](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/6%EC%B0%A8/%EA%B2%B0%EA%B3%BC/%ED%95%99%EC%8A%B5%EB%B0%A9%EC%8B%9D%EC%97%90_%EB%94%B0%EB%A5%B8_%EB%B8%94%EB%9F%AC_%EC%98%81%ED%96%A5.png)
 
 </div>
 
