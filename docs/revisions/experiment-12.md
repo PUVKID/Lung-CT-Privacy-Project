@@ -33,7 +33,7 @@
 | **목적** | ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_conv2d로 적용합니다. |
 | **변경** | pool1_pool 특징 블러의 구현과 평가 경로를 다루는 단계입니다.<br>변환 위치·모델 연결·분할 순서는 위 구성과 같으며, 기존 전체 비교에서 설정·함수·주석을 포함한 차이를 읽을 수 있습니다. |
 | **조건** | **이미지·배치**: 512×512·batch8<br>**재현 설정**: seed42·7fold·test 비율 0.10<br>**학습 설정**: 설정 셀의 단계별 epoch·SWA 시작 40·TTA20<br>**입력**: 별도 CT 데이터와 클래스 폴더<br>**변환 조건**: 특징 σ 10개<br>**최대 epoch**: EPOCHS_S1=80·EPOCHS_S2=200<br>**학습 증강**: 밝기 최대 0.25×255·대비 0.75~1.25·Gaussian 잡음 표준편차 5<br>**TTA 증강**: 좌우 반전·밝기 최대 0.15×255·대비 0.85~1.15<br>**fold**: StratifiedKFold·shuffle·seed42·클래스 가중치<br>**손실**: focal_loss: gamma2·학습 label smoothing0.02<br>**최적화**: AdamW·weight decay1e-4·학습률 1e-4<br>**후속 재학습**: 학습률 3e-5·label smoothing0.05<br>**중단·체크포인트**: val_loss 조기 중단·최선 가중치·과적합 제어·SWA/TTA 경로<br>**분리 모델의 fit**: 최대 EPOCHS_S1 +EPOCHS_S2 =280epoch로 연결 학습<br>**선택적 복원 디코더**: AdamW 학습률 5e-4·weight decay1e-5·MAE 손실 |
-| **동작** | 1.<br>설정 셀에서 입력·작업·결과 경로와 변환 조건을 확인합니다. |
+| **동작** | 설정 셀에서 입력·작업·결과 경로와 변환 조건을 확인합니다. |
 | **결과** | σ32·64·128·256은 전역 평균 분기로 처리됩니다.<br>REUSE_COLLAPSED_RESULTS를 켜면 같은 분기의 결과를 재사용합니다. |
 
 ### LEVEL 1 · 노트북 학습·평가의 연결과 실패 조건
@@ -80,7 +80,7 @@
 | **목적** | ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_conv2d로 적용합니다. |
 | **변경** | pool1_pool 특징 블러의 구현과 평가 경로를 다루는 단계입니다.<br>변환 위치·모델 연결·분할 순서는 위 구성과 같으며, 기존 전체 비교에서 설정·함수·주석을 포함한 차이를 읽을 수 있습니다. |
 | **조건** | **이미지·배치**: 512×512·batch8<br>**재현 설정**: seed42·7fold·test 비율 0.10<br>**학습 설정**: 설정 셀의 단계별 epoch·SWA 시작 40·TTA20<br>**입력**: 별도 CT 데이터와 클래스 폴더<br>**변환 조건**: 특징 σ 10개<br>**최대 epoch**: EPOCHS_S1=80·EPOCHS_S2=200<br>**학습 증강**: 밝기 최대 0.25×255·대비 0.75~1.25·Gaussian 잡음 표준편차 5<br>**TTA 증강**: 좌우 반전·밝기 최대 0.15×255·대비 0.85~1.15<br>**fold**: StratifiedKFold·shuffle·seed42·클래스 가중치<br>**손실**: focal_loss: gamma2·학습 label smoothing0.02<br>**최적화**: AdamW·weight decay1e-4·학습률 1e-4<br>**후속 재학습**: 학습률 3e-5·label smoothing0.05<br>**중단·체크포인트**: val_loss 조기 중단·최선 가중치·과적합 제어·SWA/TTA 경로<br>**분리 모델의 fit**: 최대 EPOCHS_S1 +EPOCHS_S2 =280epoch로 연결 학습<br>**선택적 복원 디코더**: AdamW 학습률 5e-4·weight decay1e-5·MAE 손실 |
-| **동작** | 1.<br>설정 셀에서 입력·작업·결과 경로와 변환 조건을 확인합니다. |
+| **동작** | 설정 셀에서 입력·작업·결과 경로와 변환 조건을 확인합니다. |
 | **결과** | σ32·64·128·256은 전역 평균 분기로 처리됩니다.<br>REUSE_COLLAPSED_RESULTS를 켜면 같은 분기의 결과를 재사용합니다. |
 
 ### LEVEL 2 · 노트북 학습·평가의 연결과 실패 조건
@@ -127,7 +127,7 @@
 | **목적** | ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_conv2d로 적용합니다. |
 | **변경** | pool1_pool 특징 블러의 구현과 평가 경로를 다루는 단계입니다.<br>변환 위치·모델 연결·분할 순서는 위 구성과 같으며, 기존 전체 비교에서 설정·함수·주석을 포함한 차이를 읽을 수 있습니다. |
 | **조건** | **이미지·배치**: 512×512·batch8<br>**재현 설정**: seed42·7fold·test 비율 0.10<br>**학습 설정**: 설정 셀의 단계별 epoch·SWA 시작 40·TTA20<br>**입력**: 별도 CT 데이터와 클래스 폴더<br>**변환 조건**: 특징 σ 10개<br>**최대 epoch**: EPOCHS_S1=80·EPOCHS_S2=200<br>**학습 증강**: 밝기 최대 0.25×255·대비 0.75~1.25·Gaussian 잡음 표준편차 5<br>**TTA 증강**: 좌우 반전·밝기 최대 0.15×255·대비 0.85~1.15<br>**fold**: StratifiedKFold·shuffle·seed42·클래스 가중치<br>**손실**: focal_loss: gamma2·학습 label smoothing0.02<br>**최적화**: AdamW·weight decay1e-4·학습률 1e-4<br>**후속 재학습**: 학습률 3e-5·label smoothing0.05<br>**중단·체크포인트**: val_loss 조기 중단·최선 가중치·과적합 제어·SWA/TTA 경로<br>**분리 모델의 fit**: 최대 EPOCHS_S1 +EPOCHS_S2 =280epoch로 연결 학습<br>**선택적 복원 디코더**: AdamW 학습률 5e-4·weight decay1e-5·MAE 손실 |
-| **동작** | 1.<br>설정 셀에서 입력·작업·결과 경로와 변환 조건을 확인합니다. |
+| **동작** | 설정 셀에서 입력·작업·결과 경로와 변환 조건을 확인합니다. |
 | **결과** | σ32·64·128·256은 전역 평균 분기로 처리됩니다.<br>REUSE_COLLAPSED_RESULTS를 켜면 같은 분기의 결과를 재사용합니다. |
 
 ### LEVEL 3 · 노트북 학습·평가의 연결과 실패 조건
@@ -174,7 +174,7 @@
 | **목적** | ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_conv2d로 적용합니다. |
 | **변경** | pool1_pool 특징 블러의 구현과 평가 경로를 다루는 단계입니다.<br>변환 위치·모델 연결·분할 순서는 위 구성과 같으며, 기존 전체 비교에서 설정·함수·주석을 포함한 차이를 읽을 수 있습니다. |
 | **조건** | **이미지·배치**: 512×512·batch8<br>**재현 설정**: seed42·7fold·test 비율 0.10<br>**학습 설정**: 설정 셀의 단계별 epoch·SWA 시작 40·TTA20<br>**입력**: 별도 CT 데이터와 클래스 폴더<br>**변환 조건**: 특징 σ 10개<br>**최대 epoch**: EPOCHS_S1=80·EPOCHS_S2=200<br>**학습 증강**: 밝기 최대 0.25×255·대비 0.75~1.25·Gaussian 잡음 표준편차 5<br>**TTA 증강**: 좌우 반전·밝기 최대 0.15×255·대비 0.85~1.15<br>**fold**: StratifiedKFold·shuffle·seed42·클래스 가중치<br>**손실**: focal_loss: gamma2·학습 label smoothing0.02<br>**최적화**: AdamW·weight decay1e-4·학습률 1e-4<br>**후속 재학습**: 학습률 3e-5·label smoothing0.05<br>**중단·체크포인트**: val_loss 조기 중단·최선 가중치·과적합 제어·SWA/TTA 경로<br>**분리 모델의 fit**: 최대 EPOCHS_S1 +EPOCHS_S2 =280epoch로 연결 학습<br>**선택적 복원 디코더**: AdamW 학습률 5e-4·weight decay1e-5·MAE 손실 |
-| **동작** | 1.<br>설정 셀에서 입력·작업·결과 경로와 변환 조건을 확인합니다. |
+| **동작** | 설정 셀에서 입력·작업·결과 경로와 변환 조건을 확인합니다. |
 | **결과** | σ32·64·128·256은 전역 평균 분기로 처리됩니다.<br>REUSE_COLLAPSED_RESULTS를 켜면 같은 분기의 결과를 재사용합니다. |
 
 ### LEVEL 4 · 노트북 학습·평가의 연결과 실패 조건

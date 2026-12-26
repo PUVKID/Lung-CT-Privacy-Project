@@ -31,7 +31,7 @@
 | **목적** | 입력 변환 조건별 정확도·ROC-AUC·클래스별 Recall·혼동 행렬을 보관한 결과 JSON입니다.<br>저장 결과와 그래프 입력을 대조할 수 있습니다. |
 | **변경** | 입력 변환의 기존 결과를 보관한 자료입니다.<br>각 조건의 전체 값·혼동행렬과 그래프를 연결합니다. |
 | **조건** | **읽기**: JSON 뷰어 또는 Python<br>**조건 수**: 10<br>**클래스 순서**: Bengin cases·Malignant cases·Normal cases<br>**기준 정확도**: 0.925 |
-| **동작** | 1.<br>JSON에서 조건 키와 sigma 또는 block_size를 확인합니다. |
+| **동작** | JSON에서 조건 키와 sigma 또는 block_size를 확인합니다. |
 | **결과** | per_class_acc는 혼동 행렬의 해당 행 정답 비율과 대응하므로 클래스별 Recall로 읽습니다. |
 
 ### LEVEL 1 · 하계 연구의 입력 변환과 보고값
@@ -64,7 +64,7 @@
 | **목적** | 입력 변환 조건별 정확도·ROC-AUC·클래스별 Recall·혼동 행렬을 보관한 결과 JSON입니다.<br>저장 결과와 그래프 입력을 대조할 수 있습니다. |
 | **변경** | 입력 변환의 기존 결과를 보관한 자료입니다.<br>각 조건의 전체 값·혼동행렬과 그래프를 연결합니다. |
 | **조건** | **읽기**: JSON 뷰어 또는 Python<br>**조건 수**: 10<br>**클래스 순서**: Bengin cases·Malignant cases·Normal cases<br>**기준 정확도**: 0.925 |
-| **동작** | 1.<br>JSON에서 조건 키와 sigma 또는 block_size를 확인합니다. |
+| **동작** | JSON에서 조건 키와 sigma 또는 block_size를 확인합니다. |
 | **결과** | per_class_acc는 혼동 행렬의 해당 행 정답 비율과 대응하므로 클래스별 Recall로 읽습니다. |
 
 ### LEVEL 2 · 하계 연구의 입력 변환과 보고값
@@ -97,7 +97,7 @@
 | **목적** | 입력 변환 조건별 정확도·ROC-AUC·클래스별 Recall·혼동 행렬을 보관한 결과 JSON입니다.<br>저장 결과와 그래프 입력을 대조할 수 있습니다. |
 | **변경** | 입력 변환의 기존 결과를 보관한 자료입니다.<br>각 조건의 전체 값·혼동행렬과 그래프를 연결합니다. |
 | **조건** | **읽기**: JSON 뷰어 또는 Python<br>**조건 수**: 10<br>**클래스 순서**: Bengin cases·Malignant cases·Normal cases<br>**기준 정확도**: 0.925 |
-| **동작** | 1.<br>JSON에서 조건 키와 sigma 또는 block_size를 확인합니다. |
+| **동작** | JSON에서 조건 키와 sigma 또는 block_size를 확인합니다. |
 | **결과** | per_class_acc는 혼동 행렬의 해당 행 정답 비율과 대응하므로 클래스별 Recall로 읽습니다. |
 
 ### LEVEL 3 · 하계 연구의 입력 변환과 보고값
@@ -130,7 +130,7 @@
 | **목적** | 입력 변환 조건별 정확도·ROC-AUC·클래스별 Recall·혼동 행렬을 보관한 결과 JSON입니다.<br>저장 결과와 그래프 입력을 대조할 수 있습니다. |
 | **변경** | 입력 변환의 기존 결과를 보관한 자료입니다.<br>각 조건의 전체 값·혼동행렬과 그래프를 연결합니다. |
 | **조건** | **읽기**: JSON 뷰어 또는 Python<br>**조건 수**: 10<br>**클래스 순서**: Bengin cases·Malignant cases·Normal cases<br>**기준 정확도**: 0.925 |
-| **동작** | 1.<br>JSON에서 조건 키와 sigma 또는 block_size를 확인합니다. |
+| **동작** | JSON에서 조건 키와 sigma 또는 block_size를 확인합니다. |
 | **결과** | per_class_acc는 혼동 행렬의 해당 행 정답 비율과 대응하므로 클래스별 Recall로 읽습니다. |
 
 ### LEVEL 4 · 하계 연구의 입력 변환과 보고값
