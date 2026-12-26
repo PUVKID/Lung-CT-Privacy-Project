@@ -148,7 +148,7 @@ Code computes feature SSIM/cosine and decoder-reconstruction PSNR/SSIM, but larg
 
 [Writing/publication status](../docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md)
 
-<a name="input-processing-output"></a>
+<div id="input-processing-output"></div>
 
 <a id="-입력처리출력"></a>
 
@@ -345,7 +345,7 @@ Stage 1 blurs these features before connecting the rest of ResNet50. Names `edge
 
 The code is not described as having completed actual network transmission, remote deployment, or device-specific latency measurements.
 
-<a name="repository-structure"></a>
+<div id="repository-structure"></div>
 
 <a id="-저장소-구성"></a>
 
@@ -407,7 +407,7 @@ Do not connect these weights to the five-label app merely by renaming the file.
 
 The first cell of the separate `추가 학습모델과 실험/Train.ipynb` trains five tissue-image classes from `lung_colon_image_set`; distinguish it from subsequent EfficientNetV2-S/MobileNetV2 CT experiment cells as well.
 
-<a name="data-settings"></a>
+<div id="data-settings"></div>
 
 <a id="-데이터평가를-해석하는-방법"></a>
 
@@ -461,7 +461,7 @@ Some of the ten conditions share the same training results.
 
 The additional Train's `100 − accuracy` or feature-count-ratio-based `security` values are likewise not measured attack resistance.
 
-<a name="quick-start"></a>
+<div id="quick-start"></div>
 
 <a id="-실행-조건과-권장-확인-순서"></a>
 

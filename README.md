@@ -86,7 +86,7 @@
 
 [핵심 구성](#input-processing-output)
 
-<a id="-연구-핵심"></a>
+<div id="-연구-핵심"></div>
 
 ## 연구 요약
 
@@ -130,9 +130,9 @@
 
 [작성·게재 상태](docs/%EB%85%BC%EB%AC%B8%EC%83%81%ED%83%9C.md)
 
-<a name="input-processing-output"></a>
+<div id="input-processing-output"></div>
 
-<a id="-입력처리출력"></a>
+<div id="-입력처리출력"></div>
 
 ## 입력·처리·출력
 
@@ -143,7 +143,7 @@
 | **처리** | EfficientNetV2-S·ResNet50 분류, 블러·블록 변환, 구조 유사도 비교 |
 | **출력** | 조건별 분류 지표·Privacy Score·그래프 |
 
-<a id="-논문과-최신-자료"></a>
+<div id="-논문과-최신-자료"></div>
 
 ## 논문과 최신 자료
 
@@ -158,7 +158,7 @@
 
 [자료별 설명](docs/PAPERS.md) · [코드 차수와 변경 이력](docs/REVISION_INDEX.md)
 
-<a id="️-차수별-프로젝트-안내"></a>
+<div id="️-차수별-프로젝트-안내"></div>
 
 ## 전체 차수
 
@@ -187,7 +187,7 @@
 | **Conv1 블러 OK-NG 실험·4차 (강도별 결과 선택)** | [폴더](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/4%EC%B0%A8) | [설명](docs/revisions/conv1-okng-round4.md) · [English](en/docs/conv1/actual-3.md)<br>[전체 비교](docs/revision-diffs/conv1-okng-round4-%EC%97%B4%EB%9E%8C.md) |
 | **Conv1 블러 OK-NG 실험·5차 (실험 4차 고정 100회)** | [폴더](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/5%EC%B0%A8) | [설명](docs/revisions/conv1-okng-round5.md) · [English](en/docs/conv1/actual-4.md)<br>[전체 비교](docs/revision-diffs/conv1-okng-round5-%EC%97%B4%EB%9E%8C.md) |
 
-<a id="-프로젝트-소개"></a>
+<div id="-프로젝트-소개"></div>
 
 ## 연구 방법
 
@@ -203,7 +203,7 @@
 
 아래 성능은 **원고에 보고된 값**입니다. 노트북 실행에는 데이터와 모델 가중치가 필요합니다.
 
-<a id="-연구-단계와-보고-결과"></a>
+<div id="-연구-단계와-보고-결과"></div>
 
 ## 연구 단계와 보고 결과
 
@@ -264,7 +264,7 @@ Gaussian Blur와 시드 기반 블록 재배열을 각각 적용하여 형태 �
 
 Privacy Score는 `50 × (1 − MS-SSIM)`입니다. 원고에서는 전체 1,097장의 원본·변환 영상에 대한 5개 스케일 구조 유사도로 산출합니다. 공격 성공률·재식별 확률·암호학적 안전성·차등 프라이버시 보증값이 아닙니다. 원고는 실제 복원 공격과 사람의 지각 평가를 후속 과제로 남깁니다.
 
-<a id="-기술과-처리-흐름"></a>
+<div id="-기술과-처리-흐름"></div>
 
 ## 기술과 처리 흐름
 
@@ -307,9 +307,9 @@ Stage 1 실험은 이 특징에 블러를 적용한 뒤 나머지 ResNet50을 �
 
 실제 네트워크 전송·원격 배포·기기별 지연 측정을 완료한 코드로 설명하지 않습니다.
 
-<a name="repository-structure"></a>
+<div id="repository-structure"></div>
 
-<a id="-저장소-구성"></a>
+<div id="-저장소-구성"></div>
 
 ## 저장소 구성
 
@@ -365,9 +365,9 @@ CT의 Benign·Malignant·Normal 3 클래스와 데이터 의미·출력 차원�
 
 별도 `추가 학습모델과 실험/Train.ipynb`의 첫 셀은 `lung_colon_image_set` 조직 영상 5 클래스 학습이며, 이후 셀의 EfficientNetV2-S·MobileNetV2 CT 실험과도 구분해야 합니다.
 
-<a name="data-settings"></a>
+<div id="data-settings"></div>
 
-<a id="-데이터평가를-해석하는-방법"></a>
+<div id="-데이터평가를-해석하는-방법"></div>
 
 ## 데이터·평가를 해석하는 방법
 
@@ -409,9 +409,9 @@ Stage 1의 Privacy Score는 채널 평균 특징맵을 각각 정규화한 뒤 �
 
 추가 Train의 `100 − accuracy` 또는 특징 수 비율 기반 `security` 값 역시 공격 저항성 실측값이 아닙니다.
 
-<a name="quick-start"></a>
+<div id="quick-start"></div>
 
-<a id="-실행-조건과-권장-확인-순서"></a>
+<div id="-실행-조건과-권장-확인-순서"></div>
 
 ## 실행 조건과 권장 확인 순서
 
@@ -435,7 +435,7 @@ Python·TensorFlow/Keras·CUDA·드라이버 조합, AdamW 등 API, NumPy·Pillo
 python -m jupyter lab "블록+블러/block_blur_resnet50_v4_KO.ipynb"
 ```
 
-<a id="️-알려진-실행-문제와-점검-지점"></a>
+<div id="️-알려진-실행-문제와-점검-지점"></div>
 
 ## 알려진 실행 문제와 점검 지점
 
@@ -456,7 +456,7 @@ python -m jupyter lab "블록+블러/block_blur_resnet50_v4_KO.ipynb"
 | <a id="layout18-table-10-row-9"></a> 한글·글꼴·경로 오류 | 노트북별 Linux/Windows 경로와 글꼴을 확인합니다.<br>일부 셀은 apt-get 설치, 글꼴 다운로드, Matplotlib 캐시 삭제를 수행합니다. |
 | <a id="layout18-table-10-row-10"></a> 예상과 다른 보안·압축 그래프 | 일부 추가 Train의 security는 정확도나 특징 수를 뒤집은 산식입니다.<br>풀링 크기 설명과 실제 특징 수 감소 방향도 함께 확인합니다. |
 
-<a id="-자료와-후속-방향"></a>
+<div id="-자료와-후속-방향"></div>
 
 ## 자료와 후속 방향
 
@@ -477,7 +477,7 @@ python -m jupyter lab "블록+블러/block_blur_resnet50_v4_KO.ipynb"
 **Kwak Yunsuk**
 영상의 구조 변화와 분류 성능을 함께 살피는 연구 기록입니다.
 
-<a id="-현재-첨부-문서"></a>
+<div id="-현재-첨부-문서"></div>
 
 ## 최신 문서와 변경 이력
 
@@ -496,7 +496,7 @@ python -m jupyter lab "블록+블러/block_blur_resnet50_v4_KO.ipynb"
 
 <a name="research-details"></a>
 
-<a id="-연구구현의-세부-흐름"></a>
+<div id="-연구구현의-세부-흐름"></div>
 
 ## 차수별 방법과 조건
 
