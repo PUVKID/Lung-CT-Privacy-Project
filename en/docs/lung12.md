@@ -3,7 +3,9 @@
 <p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
-# 12차 · Input blur, split learning and reconstruction
+# Round 12 · Input blur, split learning and reconstruction
+
+<div id="12차--input-blur-split-learning-and-reconstruction"></div>
 
 [한국어](../../Conv1%20블러%20OK-NG%20실험/12차/docs/차수설명.md)
 

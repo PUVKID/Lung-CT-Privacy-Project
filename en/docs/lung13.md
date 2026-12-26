@@ -3,7 +3,9 @@
 <p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
-# 13차 · Read-only auditing of round 12 results
+# Round 13 · Read-only auditing of round 12 results
+
+<div id="13차--read-only-auditing-of-round-12-results"></div>
 
 [한국어](../../Conv1%20블러%20OK-NG%20실험/13차/docs/차수설명.md)
 
