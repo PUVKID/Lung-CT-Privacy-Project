@@ -17,7 +17,7 @@
 [자료](../../Conv1%20블러%20OK-NG%20실험/17차/) · [전체 비교](../revision-diffs/conv1-okng-round17.md) · [전체 차수](../REVISION_INDEX.md)
 
 <details open>
-<summary><strong>LEVEL 1 · Beginner</strong></summary>
+<summary><strong>레벨 1 · 입문</strong></summary>
 
 <a id="reading-level-1"></a>
 
@@ -88,7 +88,7 @@ Rust가 실제로 숫자를 포장하고 다시 푼 뒤 분류와 공격을 합�
 </details>
 
 <details>
-<summary><strong>LEVEL 2 · Explorer</strong></summary>
+<summary><strong>레벨 2 · 초급</strong></summary>
 
 <a id="reading-level-2"></a>
 
@@ -151,7 +151,7 @@ GPU 측정은 아직 없습니다. 12차 40 조건 종료 후에만 17차 실행
 </details>
 
 <details>
-<summary><strong>LEVEL 3 · Practitioner</strong></summary>
+<summary><strong>레벨 3 · 중급</strong></summary>
 
 <a id="reading-level-3"></a>
 
@@ -216,7 +216,7 @@ CSTL은 환자/결절 대응까지 준비되지 않아 보류입니다. 외부 �
 </details>
 
 <details>
-<summary><strong>LEVEL 4 · Advanced</strong></summary>
+<summary><strong>레벨 4 · 고급</strong></summary>
 
 <a id="reading-level-4"></a>
 
@@ -275,7 +275,7 @@ CSTL은 대응 미완료로 blocked입니다. 자연인 교차 기관 중복이�
 </details>
 
 <details>
-<summary><strong>LEVEL 5 · Expert</strong></summary>
+<summary><strong>레벨 5 · 전문가</strong></summary>
 
 <a id="reading-level-5"></a>
 

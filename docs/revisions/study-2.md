@@ -16,7 +16,7 @@
 읽기 수준 · [LEVEL 1](#user-content-reading-level-1) · [LEVEL 2](#user-content-reading-level-2) · [LEVEL 3](#user-content-reading-level-3) · [LEVEL 4](#user-content-reading-level-4) · [LEVEL 5](#user-content-reading-level-5)
 
 <details open>
-<summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
+<summary><strong>레벨 1 · 입문 — 목적과 동작부터</strong></summary>
 
 <a id="reading-level-1"></a>
 
@@ -64,7 +64,7 @@ MS-SSIM은 사진의 구조가 얼마나 비슷한지 여러 크기에서 비교
 </details>
 
 <details>
-<summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
+<summary><strong>레벨 2 · 초급 — 구성과 연결 원리</strong></summary>
 
 <a id="reading-level-2"></a>
 
@@ -106,7 +106,7 @@ Block256 +σ0에서 흐림을 더했을 때 점수는 조금 늘고 정확도는
 </details>
 
 <details>
-<summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
+<summary><strong>레벨 3 · 중급 — 준비·실행·결과 확인</strong></summary>
 
 <a id="reading-level-3"></a>
 
@@ -148,7 +148,7 @@ Block256 +σ0에서 흐림을 더했을 때 점수는 조금 늘고 정확도는
 </details>
 
 <details>
-<summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
+<summary><strong>레벨 4 · 고급 — 구현·설계·실패 처리</strong></summary>
 
 <a id="reading-level-4"></a>
 
@@ -188,7 +188,7 @@ Block256 +σ0에서 흐림을 더했을 때 점수는 조금 늘고 정확도는
 </details>
 
 <details>
-<summary><strong>LEVEL 5 · Expert — 근거·프로토콜·한계 검토</strong></summary>
+<summary><strong>레벨 5 · 전문가 — 근거·프로토콜·한계 검토</strong></summary>
 
 <a id="reading-level-5"></a>
 

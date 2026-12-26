@@ -15,7 +15,7 @@
 실제 실험 차수와 기존 공개 코드 번호를 구분합니다. [프로젝트 첫 화면](../../README.md) · [실제 자료](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/6%EC%B0%A8) · [직전 전체 비교](../revision-diffs/conv1-okng-round6.md)
 
 <details open>
-<summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
+<summary><strong>레벨 1 · 입문 — 목적과 동작부터</strong></summary>
 
 <div id="reading-level-1"></div>
 
@@ -70,7 +70,7 @@
 </details>
 
 <details>
-<summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
+<summary><strong>레벨 2 · 초급 — 구성과 연결 원리</strong></summary>
 
 <div id="reading-level-2"></div>
 
@@ -125,7 +125,7 @@ StandardScaler와 선형 분류기는 학습 769장만으로 맞추고 검증·�
 </details>
 
 <details>
-<summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
+<summary><strong>레벨 3 · 중급 — 준비·실행·결과 확인</strong></summary>
 
 <div id="reading-level-3"></div>
 
@@ -180,7 +180,7 @@ StandardScaler와 선형 분류기는 학습 769장만으로 맞추고 검증·�
 </details>
 
 <details>
-<summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
+<summary><strong>레벨 4 · 고급 — 구현·설계·실패 처리</strong></summary>
 
 <div id="reading-level-4"></div>
 
@@ -235,7 +235,7 @@ StandardScaler와 LogisticRegression은 train769만 fit하고 validation/test는
 </details>
 
 <details>
-<summary><strong>LEVEL 5 · Expert — 근거·프로토콜·한계 검토</strong></summary>
+<summary><strong>레벨 5 · 전문가 — 근거·프로토콜·한계 검토</strong></summary>
 
 <div id="reading-level-5"></div>
 
