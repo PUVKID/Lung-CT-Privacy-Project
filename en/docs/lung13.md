@@ -1,6 +1,6 @@
 <!-- ky-reader:start -->
 <p><a href="../README.md">Overview</a> &nbsp;·&nbsp; <a href="../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/13%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md">한국어</a> &nbsp;·&nbsp; <a href="lung13.md">English</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=en%2Fdocs%2Flung13.md">Open explorer ↗</a></p>
-<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
+<p><a href="#user-content-reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # Round 13 · Read-only auditing of round 12 results
@@ -9,7 +9,7 @@
 
 [한국어](../../Conv1%20블러%20OK-NG%20실험/13차/docs/차수설명.md)
 
-<a id="reading-level-1"></a>
+<div id="reading-level-1"></div>
 
 ## LEVEL 1 - Beginner
 
@@ -25,7 +25,7 @@ It reads saved results for consistency. Received code is excluded until its sepa
 | **Mixed run/sigma/method** | Match result lineage |
 | **Missing inputs** | Stop and describe missing scope |
 
-<a id="reading-level-2"></a>
+<div id="reading-level-2"></div>
 
 ## LEVEL 2 - Explorer
 
@@ -40,7 +40,7 @@ It reads saved results for consistency. Received code is excluded until its sepa
 
 Individual predictions and checkpoints remain private. Matching logits generate a warning, not a definitive copying accusation.
 
-<a id="reading-level-3"></a>
+<div id="reading-level-3"></div>
 
 ## LEVEL 3 - Practitioner
 
@@ -55,7 +55,7 @@ Individual predictions and checkpoints remain private. Matching logits generate 
 
 The historical 17 complete/23 incomplete/exit 3 observation is time-specific. It does not override the later 40-condition completion of round 12.
 
-<a id="reading-level-4"></a>
+<div id="reading-level-4"></div>
 
 ## LEVEL 4 - Advanced
 
@@ -74,7 +74,7 @@ The historical 17 complete/23 incomplete/exit 3 observation is time-specific. It
 
 The existing six regressions plus two lineage regressions are historical eight-pass evidence, not new executions performed during publication.
 
-<a id="reading-level-5"></a>
+<div id="reading-level-5"></div>
 
 ## LEVEL 5 - Expert
 

@@ -5,7 +5,7 @@
 
 # 실제 5차 학습 복구
 
-[LEVEL 1 - Beginner](../../docs/revisions/conv1-actual-round5-recovery.md#reading-level-1) · [LEVEL 2 - Explorer](../../docs/revisions/conv1-actual-round5-recovery.md#reading-level-2) · [LEVEL 3 - Practitioner](../../docs/revisions/conv1-actual-round5-recovery.md#reading-level-3) · [LEVEL 4 - Advanced](../../docs/revisions/conv1-actual-round5-recovery.md#reading-level-4) · [LEVEL 5 - Expert](../../docs/revisions/conv1-actual-round5-recovery.md#reading-level-5)
+[LEVEL 1 - Beginner](../../docs/revisions/conv1-actual-round5-recovery.md#user-content-reading-level-1) · [LEVEL 2 - Explorer](../../docs/revisions/conv1-actual-round5-recovery.md#user-content-reading-level-2) · [LEVEL 3 - Practitioner](../../docs/revisions/conv1-actual-round5-recovery.md#user-content-reading-level-3) · [LEVEL 4 - Advanced](../../docs/revisions/conv1-actual-round5-recovery.md#user-content-reading-level-4) · [LEVEL 5 - Expert](../../docs/revisions/conv1-actual-round5-recovery.md#user-content-reading-level-5)
 
 **기존 공개 5차(실제 4차)와 구분하는 실제 5차 복구 코드입니다.**
 

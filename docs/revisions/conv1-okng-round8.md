@@ -17,7 +17,7 @@
 <details open>
 <summary><strong>LEVEL 1 · Beginner — 목적과 동작부터</strong></summary>
 
-<a id="reading-level-1"></a>
+<div id="reading-level-1"></div>
 
 <a id="level-1---beginner"></a>
 
@@ -69,7 +69,7 @@
 <details>
 <summary><strong>LEVEL 2 · Explorer — 구성과 연결 원리</strong></summary>
 
-<a id="reading-level-2"></a>
+<div id="reading-level-2"></div>
 
 <a id="level-2---explorer"></a>
 
@@ -125,7 +125,7 @@ OK는 양성 + 정상, NG는 악성입니다.
 <details>
 <summary><strong>LEVEL 3 · Practitioner — 준비·실행·결과 확인</strong></summary>
 
-<a id="reading-level-3"></a>
+<div id="reading-level-3"></div>
 
 <a id="level-3---practitioner"></a>
 
@@ -190,7 +190,7 @@ OK는 양성 + 정상, NG는 악성입니다.
 <details>
 <summary><strong>LEVEL 4 · Advanced — 구현·설계·실패 처리</strong></summary>
 
-<a id="reading-level-4"></a>
+<div id="reading-level-4"></div>
 
 <a id="level-4---advanced"></a>
 
@@ -257,7 +257,7 @@ Node VM/API 검사는 실제 hover·focus·좁은 화면 렌더링 검증과 다
 <details>
 <summary><strong>LEVEL 5 · Expert — 근거·프로토콜·한계 검토</strong></summary>
 
-<a id="reading-level-5"></a>
+<div id="reading-level-5"></div>
 
 <a id="level-5---expert"></a>
 

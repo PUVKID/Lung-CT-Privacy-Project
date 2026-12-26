@@ -8,7 +8,7 @@
 
 <!-- portfolio-doc-nav:end -->
 
-[LEVEL 1 - Beginner](../../docs/revisions/conv1-okng-round8.md#reading-level-1) · [LEVEL 2 - Explorer](../../docs/revisions/conv1-okng-round8.md#reading-level-2) · [LEVEL 3 - Practitioner](../../docs/revisions/conv1-okng-round8.md#reading-level-3) · [LEVEL 4 - Advanced](../../docs/revisions/conv1-okng-round8.md#reading-level-4) · [LEVEL 5 - Expert](../../docs/revisions/conv1-okng-round8.md#reading-level-5)
+[LEVEL 1 - Beginner](../../docs/revisions/conv1-okng-round8.md#user-content-reading-level-1) · [LEVEL 2 - Explorer](../../docs/revisions/conv1-okng-round8.md#user-content-reading-level-2) · [LEVEL 3 - Practitioner](../../docs/revisions/conv1-okng-round8.md#user-content-reading-level-3) · [LEVEL 4 - Advanced](../../docs/revisions/conv1-okng-round8.md#user-content-reading-level-4) · [LEVEL 5 - Expert](../../docs/revisions/conv1-okng-round8.md#user-content-reading-level-5)
 
 열 블러 강도 각각 새 100회 학습 뒤 최저 검증 손실 모델을 선택하고 분류와 원본 후보 공격을 모두 계산한 다음 다음 강도로 진행합니다. **2026-11-20 확인 시점 σ0 학습 중이며 분류 성적과 점수는 미측정**입니다.
 

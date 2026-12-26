@@ -8,7 +8,7 @@
 
 <!-- portfolio-doc-nav:end -->
 
-[LEVEL 1 - Beginner](../../docs/revisions/conv1-okng-round7.md#reading-level-1) · [LEVEL 2 - Explorer](../../docs/revisions/conv1-okng-round7.md#reading-level-2) · [LEVEL 3 - Practitioner](../../docs/revisions/conv1-okng-round7.md#reading-level-3) · [LEVEL 4 - Advanced](../../docs/revisions/conv1-okng-round7.md#reading-level-4) · [LEVEL 5 - Expert](../../docs/revisions/conv1-okng-round7.md#reading-level-5)
+[LEVEL 1 - Beginner](../../docs/revisions/conv1-okng-round7.md#user-content-reading-level-1) · [LEVEL 2 - Explorer](../../docs/revisions/conv1-okng-round7.md#user-content-reading-level-2) · [LEVEL 3 - Practitioner](../../docs/revisions/conv1-okng-round7.md#user-content-reading-level-3) · [LEVEL 4 - Advanced](../../docs/revisions/conv1-okng-round7.md#user-content-reading-level-4) · [LEVEL 5 - Expert](../../docs/revisions/conv1-okng-round7.md#user-content-reading-level-5)
 
 새 ImageNet 초기값에서 σ0 만 100회 학습하고 최저 검증 손실 모델 하나를 고정해 열 블러 강도를 추가 학습 없이 평가합니다.
 

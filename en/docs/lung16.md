@@ -1,6 +1,6 @@
 <!-- ky-reader:start -->
 <p><a href="../README.md">Overview</a> &nbsp;·&nbsp; <a href="../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/16%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md">한국어</a> &nbsp;·&nbsp; <a href="lung16.md">English</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=en%2Fdocs%2Flung16.md">Open explorer ↗</a></p>
-<p><a href="#reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#reading-level-5">LEVEL 5</a></p>
+<p><a href="#user-content-reading-level-1">LEVEL 1</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-2">LEVEL 2</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-3">LEVEL 3</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-4">LEVEL 4</a> &nbsp;·&nbsp; <a href="#user-content-reading-level-5">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 # Round 16 · Read-only experiment dashboard
@@ -9,7 +9,7 @@
 
 [한국어](../../Conv1%20블러%20OK-NG%20실험/16차/docs/차수설명.md)
 
-<a id="reading-level-1"></a>
+<div id="reading-level-1"></div>
 
 ## LEVEL 1 - Beginner
 
@@ -25,7 +25,7 @@ Themes, typography and spacing are organized while measured results remain disti
 | **Astryx CSS/tokens** | Apply light/dark rules | Consistent controls |
 | **GET/HEAD requests** | Read-only whitelist | No experiment mutation |
 
-<a id="reading-level-2"></a>
+<div id="reading-level-2"></div>
 
 ## LEVEL 2 - Explorer
 
@@ -40,7 +40,7 @@ Themes, typography and spacing are organized while measured results remain disti
 
 This is not a direct React-component application. Official CSS and a vanilla adapter are used; Rust belongs to the theme-token generation path.
 
-<a id="reading-level-3"></a>
+<div id="reading-level-3"></div>
 
 ## LEVEL 3 - Practitioner
 
@@ -57,7 +57,7 @@ Medical images, snapshots and individual predictions are not included.
 
 Missing private inputs remain missing; no fabricated experiment points or substitute images are supplied.
 
-<a id="reading-level-4"></a>
+<div id="reading-level-4"></div>
 
 ## LEVEL 4 - Advanced
 
@@ -73,7 +73,7 @@ Missing private inputs remain missing; no fabricated experiment points or substi
 
 Existing services and research processes are not modified. UI responsiveness is not training-throughput evidence.
 
-<a id="reading-level-5"></a>
+<div id="reading-level-5"></div>
 
 ## LEVEL 5 - Expert
 

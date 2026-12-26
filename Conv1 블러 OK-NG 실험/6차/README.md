@@ -8,7 +8,7 @@
 
 <!-- portfolio-doc-nav:end -->
 
-[LEVEL 1 - Beginner](../../docs/revisions/conv1-okng-round6.md#reading-level-1) · [LEVEL 2 - Explorer](../../docs/revisions/conv1-okng-round6.md#reading-level-2) · [LEVEL 3 - Practitioner](../../docs/revisions/conv1-okng-round6.md#reading-level-3) · [LEVEL 4 - Advanced](../../docs/revisions/conv1-okng-round6.md#reading-level-4) · [LEVEL 5 - Expert](../../docs/revisions/conv1-okng-round6.md#reading-level-5)
+[LEVEL 1 - Beginner](../../docs/revisions/conv1-okng-round6.md#user-content-reading-level-1) · [LEVEL 2 - Explorer](../../docs/revisions/conv1-okng-round6.md#user-content-reading-level-2) · [LEVEL 3 - Practitioner](../../docs/revisions/conv1-okng-round6.md#user-content-reading-level-3) · [LEVEL 4 - Advanced](../../docs/revisions/conv1-okng-round6.md#user-content-reading-level-4) · [LEVEL 5 - Expert](../../docs/revisions/conv1-okng-round6.md#user-content-reading-level-5)
 
 **기존 5차 결과와 같은 test 164장을 재사용한 탐색적 진단입니다.**
 
