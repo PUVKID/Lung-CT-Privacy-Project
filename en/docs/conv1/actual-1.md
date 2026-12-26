@@ -4,7 +4,7 @@
 
 [1 Beginner](#user-content-reading-level-1) · [2 Explorer](#user-content-reading-level-2) · [3 Practitioner](#user-content-reading-level-3) · [4 Advanced](#user-content-reading-level-4) · [5 Expert](#user-content-reading-level-5)
 
-<a id="reading-level-1"></a>
+<div id="reading-level-1"></div>
 
 ## LEVEL 1 · Beginner
 
@@ -12,7 +12,7 @@ The first local trial combines benign and normal into OK and uses malignant for 
 
 [Same level in Korean](../../../docs/revisions/conv1-okng-round1.md#user-content-reading-level-1) · [Next record](actual-2.md#user-content-reading-level-1)
 
-<a id="reading-level-2"></a>
+<div id="reading-level-2"></div>
 
 ## LEVEL 2 · Explorer
 
@@ -20,7 +20,7 @@ The documented preliminary plan caps training at 35 epochs. Its train-time augme
 
 [Same level in Korean](../../../docs/revisions/conv1-okng-round1.md#user-content-reading-level-2) · [Next record](actual-2.md#user-content-reading-level-2)
 
-<a id="reading-level-3"></a>
+<div id="reading-level-3"></div>
 
 ## LEVEL 3 · Practitioner
 
@@ -28,7 +28,7 @@ The 5,000 samples per class per epoch are online training draws. For evaluation,
 
 [Same level in Korean](../../../docs/revisions/conv1-okng-round1.md#user-content-reading-level-3) · [Next record](actual-2.md#user-content-reading-level-3)
 
-<a id="reading-level-4"></a>
+<div id="reading-level-4"></div>
 
 ## LEVEL 4 · Advanced
 
@@ -36,7 +36,7 @@ The record reports 33 unit and integration checks and 500 read/write replacement
 
 [Same level in Korean](../../../docs/revisions/conv1-okng-round1.md#user-content-reading-level-4) · [Next record](actual-2.md#user-content-reading-level-4)
 
-<a id="reading-level-5"></a>
+<div id="reading-level-5"></div>
 
 ## LEVEL 5 · Expert
 

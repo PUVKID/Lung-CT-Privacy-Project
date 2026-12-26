@@ -4,7 +4,7 @@
 
 [1 Beginner](#user-content-reading-level-1) · [2 Explorer](#user-content-reading-level-2) · [3 Practitioner](#user-content-reading-level-3) · [4 Advanced](#user-content-reading-level-4) · [5 Expert](#user-content-reading-level-5)
 
-<a id="reading-level-1"></a>
+<div id="reading-level-1"></div>
 
 ## LEVEL 1 · Beginner
 
@@ -12,7 +12,7 @@ The follow-up study examines how transformed CT inputs affect classification acc
 
 [Same level in Korean](../../../docs/revisions/study-2.md#user-content-reading-level-1) · [Previous research stage](study-1.md#user-content-reading-level-1) · [Next research stage](feature-map.md#user-content-reading-level-1)
 
-<a id="reading-level-2"></a>
+<div id="reading-level-2"></div>
 
 ## LEVEL 2 · Explorer
 
@@ -20,7 +20,7 @@ The manuscript describes 20 standalone conditions and 100 combined conditions. T
 
 [Same level in Korean](../../../docs/revisions/study-2.md#user-content-reading-level-2) · [Previous research stage](study-1.md#user-content-reading-level-2) · [Next research stage](feature-map.md#user-content-reading-level-2)
 
-<a id="reading-level-3"></a>
+<div id="reading-level-3"></div>
 
 ## LEVEL 3 · Practitioner
 
@@ -28,7 +28,7 @@ The manuscript describes 110 people and 1,097 images, with 109 held-out images f
 
 [Same level in Korean](../../../docs/revisions/study-2.md#user-content-reading-level-3) · [Previous research stage](study-1.md#user-content-reading-level-3) · [Next research stage](feature-map.md#user-content-reading-level-3)
 
-<a id="reading-level-4"></a>
+<div id="reading-level-4"></div>
 
 ## LEVEL 4 · Advanced
 
@@ -36,7 +36,7 @@ The manuscript reports 98.17% accuracy and a 49.65-point similarity-derived scor
 
 [Same level in Korean](../../../docs/revisions/study-2.md#user-content-reading-level-4) · [Previous research stage](study-1.md#user-content-reading-level-4) · [Next research stage](feature-map.md#user-content-reading-level-4)
 
-<a id="reading-level-5"></a>
+<div id="reading-level-5"></div>
 
 ## LEVEL 5 · Expert
 

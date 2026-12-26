@@ -4,7 +4,7 @@
 
 [1 Beginner](#user-content-reading-level-1) · [2 Explorer](#user-content-reading-level-2) · [3 Practitioner](#user-content-reading-level-3) · [4 Advanced](#user-content-reading-level-4) · [5 Expert](#user-content-reading-level-5)
 
-<a id="reading-level-1"></a>
+<div id="reading-level-1"></div>
 
 ## LEVEL 1 · Beginner
 
@@ -12,7 +12,7 @@ The sixth round compares models trained at each strength with one fixed model as
 
 [Same level in Korean](../../../docs/revisions/conv1-okng-round6.md#user-content-reading-level-1) · [Previous record](actual-5.md#user-content-reading-level-1) · [Next record](actual-7.md#user-content-reading-level-1)
 
-<a id="reading-level-2"></a>
+<div id="reading-level-2"></div>
 
 ## LEVEL 2 · Explorer
 
@@ -20,7 +20,7 @@ The two settings ask different questions. A model trained on a changed represent
 
 [Same level in Korean](../../../docs/revisions/conv1-okng-round6.md#user-content-reading-level-2) · [Previous record](actual-5.md#user-content-reading-level-2) · [Next record](actual-7.md#user-content-reading-level-2)
 
-<a id="reading-level-3"></a>
+<div id="reading-level-3"></div>
 
 ## LEVEL 3 · Practitioner
 
@@ -28,7 +28,7 @@ For σ4, the recorded accuracy is 164/164 for the separately trained model and 8
 
 [Same level in Korean](../../../docs/revisions/conv1-okng-round6.md#user-content-reading-level-3) · [Previous record](actual-5.md#user-content-reading-level-3) · [Next record](actual-7.md#user-content-reading-level-3)
 
-<a id="reading-level-4"></a>
+<div id="reading-level-4"></div>
 
 ## LEVEL 4 · Advanced
 
@@ -36,7 +36,7 @@ The brightness and outer-region checks expose possible sources of predictive inf
 
 [Same level in Korean](../../../docs/revisions/conv1-okng-round6.md#user-content-reading-level-4) · [Previous record](actual-5.md#user-content-reading-level-4) · [Next record](actual-7.md#user-content-reading-level-4)
 
-<a id="reading-level-5"></a>
+<div id="reading-level-5"></div>
 
 ## LEVEL 5 · Expert
 
