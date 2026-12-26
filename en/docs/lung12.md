@@ -13,7 +13,7 @@
 
 ## LEVEL 1 - Beginner
 
-[LEVEL 1 · Project guide](levels/level1.md)
+[LEVEL 1 · Project guide](levels/level1.md) · [Same level in Korean](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/12%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-1)
 
 Compare classification and reconstruction after blurring an image. **Correct classification and resistance to reconstruction answer different questions.**
 
@@ -23,13 +23,13 @@ Compare classification and reconstruction after blurring an image. **Correct cla
 | **ResNet50** | Conv1 split versus connected training | 2 methods×20 strengths=40 conditions |
 | **Exposed image/features** | Compare original-reconstruction attacks | Read accuracy alongside reconstruction error |
 
-**The saved run reports 40 completed conditions.** Forty classification, selection and reconstruction reports are present. Documentation does not rerun training. Repeated/generated images are not new patients.
+**The saved run reports 40 completed conditions.** There are 40 reports in each category: classification, selection, and reconstruction. Documentation does not rerun training. Repeated/generated images are not new patients.
 
 <div id="reading-level-2"></div>
 
 ## LEVEL 2 - Explorer
 
-[LEVEL 2 · Project guide](levels/level2.md)
+[LEVEL 2 · Project guide](levels/level2.md) · [Same level in Korean](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/12%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-2)
 
 | Split | Size | Meaning |
 | :--- | :--- | :--- |
@@ -54,7 +54,7 @@ Compare classification and reconstruction after blurring an image. **Correct cla
 
 ## LEVEL 3 - Practitioner
 
-[LEVEL 3 · Project guide](levels/level3.md)
+[LEVEL 3 · Project guide](levels/level3.md) · [Same level in Korean](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/12%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-3)
 
 | File | Role | Requirements |
 | :--- | :--- | :--- |
@@ -77,7 +77,7 @@ Aggregate reports are not training inputs.
 
 ## LEVEL 4 - Advanced
 
-[LEVEL 4 · Project guide](levels/level4.md)
+[LEVEL 4 · Project guide](levels/level4.md) · [Same level in Korean](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/12%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-4)
 
 | Contract | Recorded setting |
 | :---: | :--- |
@@ -99,7 +99,7 @@ Tensor size is not measured physical-network latency. Intermediate failures/resu
 
 ## LEVEL 5 - Expert
 
-[LEVEL 5 · Project guide](levels/level5.md)
+[LEVEL 5 · Project guide](levels/level5.md) · [Same level in Korean](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/12%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-5)
 
 | Index | Definition | Limit |
 | :---: | :--- | :--- |

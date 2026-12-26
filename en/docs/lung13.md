@@ -13,7 +13,7 @@
 
 ## LEVEL 1 - Beginner
 
-[LEVEL 1 · Project guide](levels/level1.md)
+[LEVEL 1 · Project guide](levels/level1.md) · [Same level in Korean](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/13%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-1)
 
 This is **audit-tool development**, not another training experiment.
 
@@ -29,7 +29,7 @@ It reads saved results for consistency. Received code is excluded until its sepa
 
 ## LEVEL 2 - Explorer
 
-[LEVEL 2 · Project guide](levels/level2.md)
+[LEVEL 2 · Project guide](levels/level2.md) · [Same level in Korean](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/13%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-2)
 
 | Input | Checks |
 | :--- | :--- |
@@ -44,7 +44,7 @@ Individual predictions and checkpoints remain private. Matching logits generate 
 
 ## LEVEL 3 - Practitioner
 
-[LEVEL 3 · Project guide](levels/level3.md)
+[LEVEL 3 · Project guide](levels/level3.md) · [Same level in Korean](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/13%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-3)
 
 | Exit code | Meaning |
 | ---: | :--- |
@@ -59,7 +59,7 @@ The historical 17 complete/23 incomplete/exit 3 observation is time-specific. It
 
 ## LEVEL 4 - Advanced
 
-[LEVEL 4 · Project guide](levels/level4.md)
+[LEVEL 4 · Project guide](levels/level4.md) · [Same level in Korean](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/13%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-4)
 
 | Regression area | Purpose |
 | :--- | :--- |
@@ -78,7 +78,7 @@ The existing six regressions plus two lineage regressions are historical eight-p
 
 ## LEVEL 5 - Expert
 
-[LEVEL 5 · Project guide](levels/level5.md)
+[LEVEL 5 · Project guide](levels/level5.md) · [Same level in Korean](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/13%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-5)
 
 | Inference | Boundary |
 | :--- | :--- |

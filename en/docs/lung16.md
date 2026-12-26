@@ -13,7 +13,7 @@
 
 ## LEVEL 1 - Beginner
 
-[LEVEL 1 · Project guide](levels/level1.md)
+[LEVEL 1 · Project guide](levels/level1.md) · [Same level in Korean](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/16%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-1)
 
 A **viewer of existing results**, with no training-start or stop controls.
 
@@ -29,7 +29,7 @@ Themes, typography and spacing are organized while measured results remain disti
 
 ## LEVEL 2 - Explorer
 
-[LEVEL 2 · Project guide](levels/level2.md)
+[LEVEL 2 · Project guide](levels/level2.md) · [Same level in Korean](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/16%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-2)
 
 | Part | Connection |
 | :--- | :--- |
@@ -44,7 +44,7 @@ This is not a direct React-component application. Official CSS and a vanilla ada
 
 ## LEVEL 3 - Practitioner
 
-[LEVEL 3 · Project guide](levels/level3.md)
+[LEVEL 3 · Project guide](levels/level3.md) · [Same level in Korean](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/16%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-3)
 
 | Setting | Meaning |
 | :--- | :--- |
@@ -61,7 +61,7 @@ Missing private inputs remain missing; no fabricated experiment points or substi
 
 ## LEVEL 4 - Advanced
 
-[LEVEL 4 · Project guide](levels/level4.md)
+[LEVEL 4 · Project guide](levels/level4.md) · [Same level in Korean](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/16%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-4)
 
 | Boundary | Rule |
 | :---: | :--- |
@@ -77,7 +77,7 @@ Existing services and research processes are not modified. UI responsiveness is 
 
 ## LEVEL 5 - Expert
 
-[LEVEL 5 · Project guide](levels/level5.md)
+[LEVEL 5 · Project guide](levels/level5.md) · [Same level in Korean](../../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/16%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md#user-content-reading-level-5)
 
 | Evidence | Interpretation |
 | :--- | :--- |
