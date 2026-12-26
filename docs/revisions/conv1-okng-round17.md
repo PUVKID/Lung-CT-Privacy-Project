@@ -12,7 +12,7 @@
 
 # 실제 17차 · 환자 분할 기반 폐결절 입력 블러 연구 준비
 
-[LEVEL 1](#user-content-reading-level-1) · [LEVEL 2](#user-content-reading-level-2) · [LEVEL 3](#user-content-reading-level-3) · [LEVEL 4](#user-content-reading-level-4) · [LEVEL 5](#user-content-reading-level-5)
+[레벨 1 · 입문](#user-content-reading-level-1) · [레벨 2 · 초급](#user-content-reading-level-2) · [레벨 3 · 중급](#user-content-reading-level-3) · [레벨 4 · 고급](#user-content-reading-level-4) · [레벨 5 · 전문가](#user-content-reading-level-5)
 
 [자료](../../Conv1%20블러%20OK-NG%20실험/17차/) · [전체 비교](../revision-diffs/conv1-okng-round17.md) · [전체 차수](../REVISION_INDEX.md)
 
