@@ -423,31 +423,25 @@ The manuscript describes first holding out 10% of originals per class for 109 te
 
 Study 1's three-page manuscript does not separately describe this detailed sample composition.
 
-1.
+1. Check original-image separation and fold separation independently.
 
-Check original-image separation and fold separation independently.
+   Some recent experiments hold out original test data first, but then split augmented training images into folds, so derivatives of the same original may span training/validation folds.
 
-Some recent experiments hold out original test data first, but then split augmented training images into folds, so derivatives of the same original may span training/validation folds.
+   Earlier block experiments and some additional Train cells also split test data after augmentation.
 
-Earlier block experiments and some additional Train cells also split test data after augmentation.
+   Patient-level separation and duplicate derivatives remain follow-up verification tasks.
+2. Evaluation uses test pseudo-labels.
 
-Patient-level separation and duplicate derivatives remain follow-up verification tasks.
-2.
+   In several notebooks, if at least 10 test images have prediction confidence of 0.88 or higher, they undergo 15 additional training epochs before the same test is evaluated again.
 
-Evaluation uses test pseudo-labels.
+   The additional model joins the ensemble with the 7 fold models.
 
-In several notebooks, if at least 10 test images have prediction confidence of 0.88 or higher, they undergo 15 additional training epochs before the same test is evaluated again.
+   Some implementations use the full augmented training set for this fitting, reincorporating fold-validation data.
 
-The additional model joins the ensemble with the 7 fold models.
+   Distinguish this from pure hold-out accuracy.
+3. Paper descriptions and code are not identical. For example, the paper describes a Beta distribution for Mixup coefficients, whereas reviewed code uses uniform sampling.
 
-Some implementations use the full augmented training set for this fitting, reincorporating fold-validation data.
-
-Distinguish this from pure hold-out accuracy.
-3.
-
-Paper descriptions and code are not identical. For example, the paper describes a Beta distribution for Mixup coefficients, whereas reviewed code uses uniform sampling.
-
-Variants include ImageNet ResNet50 inputs without `preprocess_input`, nested models whose internal fine-tuning scope needs inspection, and flows resaving best checkpoints with end-of-training/SWA weights.
+   Variants include ImageNet ResNet50 inputs without `preprocess_input`, nested models whose internal fine-tuning scope needs inspection, and flows resaving best checkpoints with end-of-training/SWA weights.
 4. A generated figure is not necessarily measured data. Some notebooks generate examples when results, histories, or GPU logs are absent. Heatmap scripts plot hard-coded tables. Check original result JSON, training logs, execution conditions, and corresponding weights.
 5. Repeated experiments per condition and external validation are needed. A 7-fold ensemble does not replace multi-seed repetitions per condition or validation on separate institutions/patients. Paper 2 explicitly states that Precision/F1 were not calculated. Human identifiability and attack resistance require evaluation separate from structural dissimilarity.
 
