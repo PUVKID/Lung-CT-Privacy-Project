@@ -245,7 +245,7 @@ Performance below consists of **values reported in the manuscripts**. Running no
 | <a id="layout18-table-5-row-4"></a> Main evaluation | Accuracy, ROC-AUC, and confusion matrices | Accuracy, macro OvR ROC-AUC, per-class Recall, MS-SSIM Privacy Score, and Pareto analysis | Code calculating feature similarity, class separability, and decoder-reconstruction PSNR/SSIM |
 | <a id="layout18-table-5-row-5"></a> Interpretation scope | Initial comparison of de-identification performance | Condition comparisons within the same evaluation procedure | Feature-transformation/reconstruction experiment code following paper 2 |
 
-<a name="연구-1--efficientnetv2-s"></a>
+<div id="연구-1--efficientnetv2-s"></div>
 
 <a id="-연구-1--efficientnetv2-s"></a>
 
@@ -389,7 +389,7 @@ Main experiment paths and summer research materials are organized as follows.
 | <a id="layout18-table-9-row-5"></a> [Heatmaps](../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/heatmaps.py) · [Metric graphs](../%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98/plot_privacy_metrics_split.py) | Visualizes supplied result tables |
 | <a id="layout18-table-9-row-6"></a> [2×2 image composition](../%ED%8F%90%EC%95%94%202%EC%B0%A8%20%EB%85%BC%EB%AC%B8/%EC%BD%94%EB%93%9C/picture2x2.ipynb) | Arranges previously generated original/transformed example images |
 
-<a name="초기-앱과-ct-연구의-구분"></a>
+<div id="초기-앱과-ct-연구의-구분"></div>
 
 <a id="-초기-앱과-ct-연구의-구분"></a>
 
