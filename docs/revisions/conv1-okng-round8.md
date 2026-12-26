@@ -147,7 +147,7 @@ OK는 양성 + 정상, NG는 악성입니다.
 
 전체 단위 검사 중 실제 ResNet50 경로 검사에는 로컬 ImageNet V1초기 가중치가 필요합니다.
 
-공개 예제를 임시 설정으로 준비한 뒤 initial_weights_path를 자신의 SHA 검증된 파일에 연결해야하며 가중치를 공개하지 않습니다.
+공개 예제를 임시 설정으로 준비한 뒤 initial_weights_path를 자신의 SHA 검증된 파일에 연결해야 하며 가중치를 공개하지 않습니다.
 
 실제 실행 전 데이터셋 경로, 기준 manifest의 파일 SHA와 records SHA, 로컬 ImageNet V1 가중치와 SHA를 채워야 합니다.
 

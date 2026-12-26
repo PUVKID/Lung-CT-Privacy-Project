@@ -115,7 +115,7 @@
 
 7차 폴더에서 `config.example.json`을 `config.json`으로 복사하고 `dataset_root`와 기준 manifest 경로·파일 SHA·recordsSHA를 자신의 자료로 채웁니다.
 
-로컬 ImageNet V1 파일을 `initial_weights_path`에 준비하고 명시된 SHA와 대조해야하며 외부 다운로드 우회는 없습니다. `run_training.py prepare`가 원본과 입력 기준을 고정하고 `안전_학습.py --device cuda --baseline-sha256 <검토한 입력기준SHA>`가 중복·공간·원본 불변을 확인한 뒤 실행합니다.
+로컬 ImageNet V1 파일을 `initial_weights_path`에 준비하고 명시된 SHA와 대조해야 하며 외부 다운로드 우회는 없습니다. `run_training.py prepare`가 원본과 입력 기준을 고정하고 `안전_학습.py --device cuda --baseline-sha256 <검토한 입력기준SHA>`가 중복·공간·원본 불변을 확인한 뒤 실행합니다.
 
 준비·연결 검사는 이미 학습이 진행된 작업에서 거부합니다.
 
