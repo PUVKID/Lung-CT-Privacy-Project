@@ -23,7 +23,7 @@
 
 ## 레벨 1 · 입문
 
-[English · same level](../../en/docs/conv1/actual-7.md#user-content-reading-level-1)
+[같은 수준 영어로 읽기](../../en/docs/conv1/actual-7.md#user-content-reading-level-1)
 
 블러 없이 한 번 배운 모델을 고정한 뒤, 블러만 바꾸면 얼마나 달라지는지 살펴봅니다.
 
@@ -63,7 +63,7 @@
 
 ## 레벨 2 · 초급
 
-[English · same level](../../en/docs/conv1/actual-7.md#user-content-reading-level-2)
+[같은 수준 영어로 읽기](../../en/docs/conv1/actual-7.md#user-content-reading-level-2)
 
 학습 한 번·모델 선정 한 번·열 강도 평가를 구분합니다. 6차 진단에서 관측한 적응 학습과 고정 모델의 차이를 새 실험에서 처음부터 명확히 통제합니다.
 
@@ -100,7 +100,7 @@
 
 ## 레벨 3 · 중급
 
-[English · same level](../../en/docs/conv1/actual-7.md#user-content-reading-level-3)
+[같은 수준 영어로 읽기](../../en/docs/conv1/actual-7.md#user-content-reading-level-3)
 
 공개 설정은 실행 예제이며 원본·분할·초기 가중치를 **포함하지 않습니다**.
 
@@ -138,7 +138,7 @@
 
 ## 레벨 4 · 고급
 
-[English · same level](../../en/docs/conv1/actual-7.md#user-content-reading-level-4)
+[같은 수준 영어로 읽기](../../en/docs/conv1/actual-7.md#user-content-reading-level-4)
 
 src.identity가 현재 소스·설정·분할·선정 파일·예측 CSV를 함께 묶습니다. src.training은 학습 모델 한 개와 동결 평가 모델을 분리합니다.
 
@@ -176,7 +176,7 @@ src.identity가 현재 소스·설정·분할·선정 파일·예측 CSV를 함�
 
 ## 레벨 5 · 전문가
 
-[English · same level](../../en/docs/conv1/actual-7.md#user-content-reading-level-5)
+[같은 수준 영어로 읽기](../../en/docs/conv1/actual-7.md#user-content-reading-level-5)
 
 **7차는 기존 5차 best를 재사용하지 않는 새 실험입니다.**
 

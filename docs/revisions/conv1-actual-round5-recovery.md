@@ -23,7 +23,7 @@
 
 ## 레벨 1 · 입문
 
-[English · same level](../../en/docs/conv1/actual-5.md#user-content-reading-level-1)
+[같은 수준 영어로 읽기](../../en/docs/conv1/actual-5.md#user-content-reading-level-1)
 
 실제 5차는 끊긴 학습을 이어 가는 복구 차수입니다. 기존 공개 폴더 `5차`는 실제 4차의 코드였으므로, 이 복구 자료는 `실제5차_학습복구`에 따로 둡니다.
 
@@ -82,7 +82,7 @@
 
 ## 레벨 2 · 초급
 
-[English · same level](../../en/docs/conv1/actual-5.md#user-content-reading-level-2)
+[같은 수준 영어로 읽기](../../en/docs/conv1/actual-5.md#user-content-reading-level-2)
 
 **복구는 새 실험 설계가 아니라 저장 위치·실행 계보를 함께 옮기는 과정입니다.**
 
@@ -140,7 +140,7 @@
 
 ## 레벨 3 · 중급
 
-[English · same level](../../en/docs/conv1/actual-5.md#user-content-reading-level-3)
+[같은 수준 영어로 읽기](../../en/docs/conv1/actual-5.md#user-content-reading-level-3)
 
 자신의 원본과 고정 기준을 준비한 뒤 configure→import→verify→감독 실행 순서로 사용합니다.
 
@@ -199,7 +199,7 @@
 
 ## 레벨 4 · 고급
 
-[English · same level](../../en/docs/conv1/actual-5.md#user-content-reading-level-4)
+[같은 수준 영어로 읽기](../../en/docs/conv1/actual-5.md#user-content-reading-level-4)
 
 과학 소스와 복구 경계를 분리합니다. `tools/recovery.py`가 원본·이동 내용과 상태를 대조하고 `tools/safe_training.py`가 공간·중복 프로세스·독립 오류 로그를 확인합니다.
 
@@ -257,7 +257,7 @@ Windows venv launcher는 직접 부모 또는 실행 파일·PID가 확인되는
 
 ## 레벨 5 · 전문가
 
-[English · same level](../../en/docs/conv1/actual-5.md#user-content-reading-level-5)
+[같은 수준 영어로 읽기](../../en/docs/conv1/actual-5.md#user-content-reading-level-5)
 
 실제 4 →5 비교와 공개 5 →실제 5 복구의 저장 경로 차이를 함께 검토해야 합니다.
 

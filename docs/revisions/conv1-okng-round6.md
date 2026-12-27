@@ -23,7 +23,7 @@
 
 ## 레벨 1 · 입문
 
-[English · same level](../../en/docs/conv1/actual-6.md#user-content-reading-level-1)
+[같은 수준 영어로 읽기](../../en/docs/conv1/actual-6.md#user-content-reading-level-1)
 
 블러는 작동했지만, 강도마다 다시 배우는 실험과 같은 모델에 블러만 추가하는 실험은 질문이 달랐습니다. 6차는 기존 5차 결과를 읽기만하여 그 차이를 진단했습니다.
 
@@ -78,7 +78,7 @@
 
 ## 레벨 2 · 초급
 
-[English · same level](../../en/docs/conv1/actual-6.md#user-content-reading-level-2)
+[같은 수준 영어로 읽기](../../en/docs/conv1/actual-6.md#user-content-reading-level-2)
 
 첫 합성곱의 특징에 블러가 실제로 적용되는지, 남은 정보와 데이터 분할의 단서가 무엇인지 나눠 확인했습니다.
 
@@ -133,7 +133,7 @@ StandardScaler와 선형 분류기는 학습 769장만으로 맞추고 검증·�
 
 ## 레벨 3 · 중급
 
-[English · same level](../../en/docs/conv1/actual-6.md#user-content-reading-level-3)
+[같은 수준 영어로 읽기](../../en/docs/conv1/actual-6.md#user-content-reading-level-3)
 
 진단 코드는 보존한 모델과 분할을 입력으로 사용하며 새 100회 학습을 하지 않습니다.
 
@@ -188,7 +188,7 @@ StandardScaler와 선형 분류기는 학습 769장만으로 맞추고 검증·�
 
 ## 레벨 4 · 고급
 
-[English · same level](../../en/docs/conv1/actual-6.md#user-content-reading-level-4)
+[같은 수준 영어로 읽기](../../en/docs/conv1/actual-6.md#user-content-reading-level-4)
 
 수식·재추론·**고정 모델** 교체·저차원 대조군을 별도 검사 경계로 구성했습니다.
 
@@ -243,7 +243,7 @@ StandardScaler와 LogisticRegression은 train769만 fit하고 validation/test는
 
 ## 레벨 5 · 전문가
 
-[English · same level](../../en/docs/conv1/actual-6.md#user-content-reading-level-5)
+[같은 수준 영어로 읽기](../../en/docs/conv1/actual-6.md#user-content-reading-level-5)
 
 같은 test 164장을 반복 사용한 탐색 진단이며 독립 환자 성능이 아닙니다. 6차의 고정 σ0 모델은 이미 5차에서 학습한 모델이고 7차는 새 ImageNet 초기값에서 다시 학습하므로 결과를 합치지 않습니다.
 
