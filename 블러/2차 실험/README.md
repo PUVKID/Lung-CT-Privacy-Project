@@ -22,11 +22,11 @@
 </details>
 <!-- reading-levels17:end -->
 
-입력 영상에 PIL GaussianBlur를 적용하는 10 조건 실험입니다. σ0 은 원본 배열을 복사합니다.
+입력 영상에 PIL GaussianBlur를 적용하는 10 조건 실험입니다. σ = 0이면 원본 배열을 복사합니다.
 
 | 주요 구성 | 내용 |
 | :---: | :--- |
-| <a id="layout18-table-1-row-1"></a> 변환 위치 | 입력 영상에 PIL GaussianBlur를 적용하는 10 조건 실험입니다. σ0 은 원본 배열을 복사합니다. |
+| <a id="layout18-table-1-row-1"></a> 변환 위치 | 입력 영상에 PIL GaussianBlur를 적용하는 10 조건 실험입니다. σ = 0이면 원본 배열을 복사합니다. |
 | <a id="layout18-table-1-row-2"></a> 모델 연결 | 일반 ResNet50 분류 모델을 사용합니다. |
 | <a id="layout18-table-1-row-3"></a> 분할·증강 | 원본 train/test를 먼저 나누고 학습 쪽을 증강합니다. |
 | <a id="layout18-table-1-row-4"></a> 입력과 증강 | JPEG 3 채널을 512×512 float32로 읽습니다.<br>학습에서는 좌우·상하 반 전, 밝기·대비·잡음을 적용하며 평가 입력과 구분합니다. |
@@ -46,6 +46,6 @@
 
 | 차수·단계 | 주요 내용 | 자료 | 직전 비교 |
 | :---: | :--- | :---: | :---: |
-| **[블러 · 2차 실험](../../docs/revisions/experiment-6.md)** | <a id="layout18-table-2-row-1-field-1"></a>입력 영상에 PIL GaussianBlur를 적용하는 10 조건 실험입니다. σ0 은 원본 배열을 복사합니다. | [폴더](.) | [전체 비교](../../docs/revision-diffs/experiment-6-%EC%97%B4%EB%9E%8C.md) |
+| **[블러 · 2차 실험](../../docs/revisions/experiment-6.md)** | <a id="layout18-table-2-row-1-field-1"></a>입력 영상에 PIL GaussianBlur를 적용하는 10 조건 실험입니다. σ = 0이면 원본 배열을 복사합니다. | [폴더](.) | [전체 비교](../../docs/revision-diffs/experiment-6-%EC%97%B4%EB%9E%8C.md) |
 
 [프로젝트](../../README.md) · [전체 차수](../../docs/REVISION_INDEX.md)

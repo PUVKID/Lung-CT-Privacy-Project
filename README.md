@@ -169,15 +169,15 @@
 | **[1차](docs/revisions/folder-1.md)** | <a id="layout18-table-4-row-3-field-1"></a>블록·블러의 rebuilt·same_settings·metric_matched 변형과 노트북 수정 보조 스크립트를 함께 읽는 코드 자료 차수입니다. | [폴더](1%EC%B0%A8)<br>[전체 비교](docs/revision-diffs/folder-1-%EC%97%B4%EB%9E%8C.md) |
 | **[폴더 2차](docs/revisions/folder-2.md)** | <a id="layout18-table-4-row-4-field-1"></a>기존 Blur·Block 노트북의 학습·모니터 출력을 맞추고 Block→Blur 조합 노트북을 만드는 JavaScript 보조 도구 단계입니다. | [폴더](%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/2%EC%B0%A8)<br>[전체 비교](docs/revision-diffs/folder-2-%EC%97%B4%EB%9E%8C.md) |
 | **[폴더 3차](docs/revisions/folder-3.md)** | <a id="layout18-table-4-row-5-field-1"></a>SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건의 저장 결과를 확인하는 자료 차수입니다.<br>전체 논문의 1,097장 실험과 구분합니다. | [폴더](%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/3%EC%B0%A8/tables)<br>[전체 비교](docs/revision-diffs/folder-3-%EC%97%B4%EB%9E%8C.md) |
-| **[폴더 4차](docs/revisions/folder-4.md)** | <a id="layout18-table-4-row-6-field-1"></a>ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 읽는 자료 차수입니다.<br>실제 코드 폴더는 자료 차수/4차/코드에 있습니다. | [폴더](%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/4%EC%B0%A8/%EC%BD%94%EB%93%9C)<br>[전체 비교](docs/revision-diffs/folder-4-%EC%97%B4%EB%9E%8C.md) |
-| **[블러 · 2차 실험](docs/revisions/experiment-6.md)** | <a id="layout18-table-4-row-7-field-1"></a>입력 영상에 PIL GaussianBlur를 적용하는 10 조건 실험입니다. σ0 은 원본 배열을 복사합니다. | [폴더](%EB%B8%94%EB%9F%AC/2%EC%B0%A8%20%EC%8B%A4%ED%97%98)<br>[전체 비교](docs/revision-diffs/experiment-6-%EC%97%B4%EB%9E%8C.md) |
+| **[폴더 4차](docs/revisions/folder-4.md)** | <a id="layout18-table-4-row-6-field-1"></a>ResNet50 후속 원고와 입력 변환·유사도·도표 코드를 연결해 읽는 자료 차수입니다.<br>실제 코드 폴더는 자료 차수/4차/코드에 있습니다. | [폴더](%EC%9E%90%EB%A3%8C%EC%B0%A8%EC%88%98/4%EC%B0%A8/%EC%BD%94%EB%93%9C)<br>[전체 비교](docs/revision-diffs/folder-4-%EC%97%B4%EB%9E%8C.md) |
+| **[블러 · 2차 실험](docs/revisions/experiment-6.md)** | <a id="layout18-table-4-row-7-field-1"></a>입력 영상에 PIL GaussianBlur를 적용하는 10 조건 실험입니다. σ = 0이면 원본 배열을 복사합니다. | [폴더](%EB%B8%94%EB%9F%AC/2%EC%B0%A8%20%EC%8B%A4%ED%97%98)<br>[전체 비교](docs/revision-diffs/experiment-6-%EC%97%B4%EB%9E%8C.md) |
 | **[블록 · 2차 실험](docs/revisions/experiment-7.md)** | <a id="layout18-table-4-row-8-field-1"></a>시드로 정한 순열에 따라 입력 블록의 위치를 바꾸며 블록 내부 픽셀 배열은 유지합니다.<br>영상보다 작지 않은 블록은 원본을 복사합니다. | [폴더](%EB%B8%94%EB%A1%9D/2%EC%B0%A8%20%EC%8B%A4%ED%97%98)<br>[전체 비교](docs/revision-diffs/experiment-7-%EC%97%B4%EB%9E%8C.md) |
 | **[블록+블러 · 기본](docs/revisions/experiment-8.md)** | <a id="layout18-table-4-row-9-field-1"></a>블록 10개와 블러 10개의 100 조합을 비교합니다.<br>입력 영상을 블록 재배열한 뒤 Gaussian Blur를 적용합니다. | [폴더](%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC)<br>[전체 비교](docs/revision-diffs/experiment-8-%EC%97%B4%EB%9E%8C.md) |
 | **[블러 엣지 · 기본](docs/revisions/experiment-9.md)** | <a id="layout18-table-4-row-10-field-1"></a>입력 영상을 블러 처리한 뒤 ResNet50의 pool1_pool 경계에서 edge와 cloud로 나눈 모델을 연결합니다. | [폴더](%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80)<br>[전체 비교](docs/revision-diffs/experiment-9-%EC%97%B4%EB%9E%8C.md) |
 | **[블록 엣지 · 기본](docs/revisions/experiment-10.md)** | <a id="layout18-table-4-row-11-field-1"></a>입력 블록을 재배열한 뒤 pool1_pool 경계에서 edge와 cloud로 나눈 모델을 학습합니다. | [폴더](%EB%B8%94%EB%A1%9D%20%EC%97%A3%EC%A7%80)<br>[전체 비교](docs/revision-diffs/experiment-10-%EC%97%B4%EB%9E%8C.md) |
 | **[블록+블러 엣지 · 기본](docs/revisions/experiment-11.md)** | <a id="layout18-table-4-row-12-field-1"></a>입력 Block →Blur의 100 조합 뒤에 분리 모델을 연결합니다.<br>경계 특징에 FeatureGaussianBlur를 넣는 Stage1 실험과 변환 위치가 다릅니다. | [폴더](%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80)<br>[전체 비교](docs/revision-diffs/experiment-11-%EC%97%B4%EB%9E%8C.md) |
 | **[블러 스테이지 1 엣지 · 기본](docs/revisions/experiment-12.md) · [English](en/docs/research/feature-map.md)** | <a id="layout18-table-4-row-13-field-1"></a>ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_conv2d로 적용합니다. | [폴더](%EB%B8%94%EB%9F%AC%20%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80%201%20%EC%97%A3%EC%A7%80)<br>[전체 비교](docs/revision-diffs/experiment-12-%EC%97%B4%EB%9E%8C.md) |
-| **[원본 실험 · 기본](docs/revisions/experiment-13.md)** | <a id="layout18-table-4-row-14-field-1"></a>Streamlit 화면은 업로드 영상을 224×224로 전처리해 Model.h5의 조직 영상 5 라벨 예측을 표시합니다.<br>함께 있는 학습 노트북은 MobileNetV2의 3 클래스 구성이어서 그대로 같은 모델로 간주하면 안 됩니다. | [폴더](%EC%9B%90%EB%B3%B8%20%EC%8B%A4%ED%97%98/Lung%20Cancer)<br>[전체 비교](docs/revision-diffs/experiment-13.diff) |
+| **[원본 실험 · 기본](docs/revisions/experiment-13.md)** | <a id="layout18-table-4-row-14-field-1"></a>Streamlit 화면은 업로드 영상을 224×224로 전처리해 Model.h5의 조직 영상 5개 라벨의 예측 결과을 표시합니다.<br>함께 있는 학습 노트북은 MobileNetV2의 3 클래스 구성이어서 그대로 같은 모델로 간주하면 안 됩니다. | [폴더](%EC%9B%90%EB%B3%B8%20%EC%8B%A4%ED%97%98/Lung%20Cancer)<br>[전체 비교](docs/revision-diffs/experiment-13.diff) |
 | **[추가 학습모델과 실험 · 기본](docs/revisions/experiment-14.md)** | <a id="layout18-table-4-row-15-field-1"></a>EfficientNetV2-S·MobileNetV2·ResNet50의 서로 다른 학습 셀과 SSIM/MS-SSIM·도표 코드를 모은 자료입니다. | [폴더](%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98)<br>[전체 비교](docs/revision-diffs/experiment-14-%EC%97%B4%EB%9E%8C.md) |
 | **[블러 · 1차 실험](docs/revisions/experiment-original-blur.md)** | <a id="layout18-table-4-row-16-field-1"></a>입력 변환 조건별 정확도·ROC-AUC·클래스별 Recall·혼동 행렬을 보관한 결과 JSON입니다.<br>저장 결과와 그래프 입력을 대조할 수 있습니다. | [폴더](%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%9F%AC/1%EC%B0%A8%20%EC%8B%A4%ED%97%98/%EB%B8%94%EB%9F%AC%201/%EB%B8%94%EB%9F%AC%EB%A7%81%20%EA%B2%B0%EA%B3%BC)<br>[전체 비교](docs/revision-diffs/experiment-original-blur.diff) |
 | **[블록 · 1차 실험](docs/revisions/experiment-original-block.md)** | <a id="layout18-table-4-row-17-field-1"></a>입력 변환 조건별 정확도·ROC-AUC·클래스별 Recall·혼동 행렬을 보관한 결과 JSON입니다.<br>저장 결과와 그래프 입력을 대조할 수 있습니다. | [폴더](%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%A1%9D/1%EC%B0%A8%20%EC%8B%A4%ED%97%98/%EB%B8%94%EB%A1%9D%201/%EB%B6%88%EB%A1%9D%20%EA%B2%B0%EA%B3%BC)<br>[전체 비교](docs/revision-diffs/experiment-original-block.diff) |
@@ -669,9 +669,9 @@ SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건�
 | **입력 수** | 각 조건 3장 |
 | **조건 수** | 블록 2·블러 2·조합 4 |
 | **크기·시드** | 512·42 |
-| **지표** | SSIM·PSNR·DSSIM 기반점수 |
+| **지표** | SSIM·PSNR·DSSIM 기반 점수 |
 
-저장 표에서 Block32와 B32 +σ0는 같은 점수 35.3667978… 이 고 항등 조건은 0입니다. 이는 3장 입력에 대한 계산 확인 값입니다.
+저장 표에서 Block32와 B32 +σ0는 같은 점수 35.3667978…이고 항등 조건은 0입니다. 이는 3장 입력에 대한 계산 확인 값입니다.
 
 계산 경로를 확인한 소규모 자료이지 임상·공격 저항성 평가나 전체 1,097장 논문 결과를 대신하지 않습니다.
 
@@ -692,7 +692,7 @@ SSIM에서 DSSIM 기반 Privacy Score를 계산하는 경로와 3장·8 조건�
 
 <a id="자료-4차후속-원고와-지표도표-코드"></a>
 
-ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 읽는 자료 차수입니다. 실제 코드 폴더는 자료 차수/4차/코드에 있습니다.
+ResNet50 후속 원고와 입력 변환·유사도·도표 코드를 연결해 읽는 자료 차수입니다. 실제 코드 폴더는 자료 차수/4차/코드에 있습니다.
 
 | 구성 | 처리 내용 |
 | :---: | :--- |
@@ -729,11 +729,11 @@ ResNet50 후속 원고와 입력 변환·유사도·도 표 코드를 연결해 
 
 <a id="블러-2차입력-영상과-resnet50"></a>
 
-입력 영상에 PIL GaussianBlur를 적용하는 10 조건 실험입니다. σ0 은 원본 배열을 복사합니다.
+입력 영상에 PIL GaussianBlur를 적용하는 10 조건 실험입니다. σ = 0이면 원본 배열을 복사합니다.
 
 | 구성 | 처리 내용 |
 | :---: | :--- |
-| <a id="layout18-table-30-row-1"></a> 변환 위치 | 입력 영상에 PIL GaussianBlur를 적용하는 10 조건 실험입니다. σ0 은 원본 배열을 복사합니다. |
+| <a id="layout18-table-30-row-1"></a> 변환 위치 | 입력 영상에 PIL GaussianBlur를 적용하는 10 조건 실험입니다. σ = 0이면 원본 배열을 복사합니다. |
 | <a id="layout18-table-30-row-2"></a> 모델 연결 | 일반 ResNet50 분류 모델을 사용합니다. |
 | <a id="layout18-table-30-row-3"></a> 분할·증강 | 원본 train/test를 먼저 나누고 학습 쪽을 증강합니다. |
 | <a id="layout18-table-30-row-4"></a> 입력과 증강 | JPEG 3 채널을 512×512 float32로 읽습니다.<br>학습에서는 좌우·상하 반전, 밝기·대비·잡음을 적용하며 평가 입력과 구분합니다. |
@@ -1109,7 +1109,7 @@ ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_c
 
 <a id="원본-실험--조직영상-화면과-학습-노트북"></a>
 
-Streamlit 화면은 업로드 영상을 224×224로 전처리해 Model.h5의 조직 영상 5 라벨 예측을 표시합니다. 함께 있는 학습 노트북은 MobileNetV2의 3 클래스 구성이어서 그대로 같은 모델로 간주하면 안 됩니다.
+Streamlit 화면은 업로드 영상을 224×224로 전처리해 Model.h5의 조직 영상 5개 라벨의 예측 결과을 표시합니다. 함께 있는 학습 노트북은 MobileNetV2의 3 클래스 구성이어서 그대로 같은 모델로 간주하면 안 됩니다.
 
 | 구성 | 처리 내용 |
 | :---: | :--- |
