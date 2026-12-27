@@ -13,6 +13,10 @@
 | [레벨 5 · 전문가](../../../docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md) | 세부 근거와 재현 조건 검토하기 |
 
 </details>
+> 보존된 원문에서 다운로드 배지 그림이 열리지 않습니다. 당시 배포 파일은 [원문과 같은 외부 ZIP 주소](https://raw.githubusercontent.com/SaharStudios/LungCancerClassification/main/lung_colon_image_set/Cancer-Classification-Lung-v1.7.zip)에서 확인할 수 있습니다.
+>
+> The download badge image in the archived README is unavailable. The [same ZIP link used by the original README](https://raw.githubusercontent.com/SaharStudios/LungCancerClassification/main/lung_colon_image_set/Cancer-Classification-Lung-v1.7.zip) remains available.
+
 <!-- reading-levels17:end -->
 
 ---

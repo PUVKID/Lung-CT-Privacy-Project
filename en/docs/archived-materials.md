@@ -110,6 +110,8 @@ The notebook applies block rearrangement then blur at the input. It splits the o
 
 This separate record includes a prediction interface and model training materials. The five-label interface and three-class training file require evidence of a matching model before their outputs can be compared.
 
+The download badge image in the archived README is unavailable. The [same ZIP link used by the original README](https://raw.githubusercontent.com/SaharStudios/LungCancerClassification/main/lung_colon_image_set/Cancer-Classification-Lung-v1.7.zip) remains available.
+
 [Korean record](../../docs/revisions/experiment-13.md) · [Comparison record, Korean](../../docs/revision-diffs/experiment-13.diff)
 
 <a id="archive-experiment-14"></a>
