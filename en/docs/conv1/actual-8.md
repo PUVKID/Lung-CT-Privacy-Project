@@ -1,6 +1,6 @@
 # Conv1 · Actual round 8 · Training separately for each strength
 
-[Project overview](../../README.md) · [한국어](../../../docs/revisions/conv1-okng-round8.md) · [Recorded comparison](../../../docs/revision-diffs/conv1-okng-round8.md)
+[Project overview](../../README.md) · [한국어](../../../docs/revisions/conv1-okng-round8.md) · [Comparison summary](actual-8-comparison.md) · [Full comparison (raw)](../../../docs/revision-diffs/conv1-okng-round8.md?raw=1)
 
 [1 Beginner](#user-content-reading-level-1) · [2 Explorer](#user-content-reading-level-2) · [3 Practitioner](#user-content-reading-level-3) · [4 Advanced](#user-content-reading-level-4) · [5 Expert](#user-content-reading-level-5)
 

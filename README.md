@@ -1264,7 +1264,7 @@ per_class_acc는 혼동 행렬의 해당 행 정답 비율과 대응하므로 �
 
 | 차수 | 동작·현재 결과 | 자료 · 상세 · 직전 비교 |
 | :---: | :--- | :--- |
-| **실제 8차** | 열 강도 각각 100회 → 분류·공격 완료 → 다음 강도. σ0 학습 중·분류 성적과 점수 미측정 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/8%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round8.md) · [English](en/docs/conv1/actual-8.md) · [직전 비교](docs/revision-diffs/conv1-okng-round8.md) |
+| **실제 8차** | 열 강도 각각 100회 → 분류·공격 완료 → 다음 강도. σ0 학습 중·분류 성적과 점수 미측정 | [자료](Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/8%EC%B0%A8) · [상세](docs/revisions/conv1-okng-round8.md) · [English](en/docs/conv1/actual-8.md) · [비교 요약](docs/revision-diffs/conv1-okng-round8-reading.md) · [전체 비교 원문](docs/revision-diffs/conv1-okng-round8.md?raw=1) |
 
 점수는 **gallery-residual-v1**, 알려진 인코더·원본 후보 모음에서의 연구용 잔여 척도입니다.
 

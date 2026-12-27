@@ -1358,7 +1358,7 @@ It differs from round 7's single-fixed-model protocol; existing rounds 1–7, ma
 
 | Round | Behavior/current result | Materials · details · preceding comparison |
 | :---: | :--- | :--- |
-| **Actual round 8** | 100 epochs for each of ten intensities → classification/attack completion → next intensity. σ0 training in progress; classification performance and score unmeasured | [Materials](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/8%EC%B0%A8) · [Details](docs/conv1/actual-8.md) · [한국어](../docs/revisions/conv1-okng-round8.md) · [Preceding comparison](../docs/revision-diffs/conv1-okng-round8.md) |
+| **Actual round 8** | 100 epochs for each of ten intensities → classification/attack completion → next intensity. σ0 training in progress; classification performance and score unmeasured | [Materials](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/8%EC%B0%A8) · [Details](docs/conv1/actual-8.md) · [한국어](../docs/revisions/conv1-okng-round8.md) · [Comparison summary](docs/conv1/actual-8-comparison.md) · [Full comparison (raw)](../docs/revision-diffs/conv1-okng-round8.md?raw=1) |
 
 The score is **gallery-residual-v1**, a research residual measure with a known encoder and a gallery of original candidates.
 

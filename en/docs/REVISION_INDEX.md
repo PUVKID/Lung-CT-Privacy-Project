@@ -53,7 +53,7 @@ Public code folder numbers and experiment round numbers follow different sequenc
 
 | Record | Reading guides | Comparison |
 | --- | --- | --- |
-| **Actual round 8** | [English](conv1/actual-8.md) · [한국어](../../docs/revisions/conv1-okng-round8.md) | [Comparison record](../../docs/revision-diffs/conv1-okng-round8.md) |
+| **Actual round 8** | [English](conv1/actual-8.md) · [한국어](../../docs/revisions/conv1-okng-round8.md) | [Comparison summary](conv1/actual-8-comparison.md) · [Full comparison (raw)](../../docs/revision-diffs/conv1-okng-round8.md?raw=1) |
 
 ## Additional documented rounds
 
