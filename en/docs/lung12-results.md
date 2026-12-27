@@ -1,6 +1,6 @@
 <!-- ky-reader:start -->
 <p><a href="../README.md">Overview</a> &nbsp;·&nbsp; <a href="../../README.md">한국어 홈</a> &nbsp;·&nbsp; <a href="lung12-results.md">English</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=Lung-CT-Privacy-Project&amp;view=doc&amp;file=en%2Fdocs%2Flung12-results.md">Open explorer ↗</a></p>
-<p><a href="levels/level1.md">LEVEL 1</a> &nbsp;·&nbsp; <a href="levels/level2.md">LEVEL 2</a> &nbsp;·&nbsp; <a href="levels/level3.md">LEVEL 3</a> &nbsp;·&nbsp; <a href="levels/level4.md">LEVEL 4</a> &nbsp;·&nbsp; <a href="levels/level5.md">LEVEL 5</a></p>
+<p><a href="levels/level1.md">Level 1 · Beginner</a> &nbsp;·&nbsp; <a href="levels/level2.md">Level 2 · Explorer</a> &nbsp;·&nbsp; <a href="levels/level3.md">Level 3 · Practitioner</a> &nbsp;·&nbsp; <a href="levels/level4.md">Level 4 · Advanced</a> &nbsp;·&nbsp; <a href="levels/level5.md">Level 5 · Expert</a></p>
 <!-- ky-reader:end -->
 
 # Round 12 · Saved aggregate results
