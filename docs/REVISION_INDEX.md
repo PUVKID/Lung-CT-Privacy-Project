@@ -2,7 +2,7 @@
 
 [프로젝트 개요](../README.md) · [포트폴리오에서 보기 ↗](https://puvkid.github.io/PUVKID/?lang=ko#project=Lung-CT-Privacy-Project&view=doc&file=docs%2FREVISION_INDEX.md)
 
-[한국어](REVISION_INDEX.md) · [English overview](../en/README.md) · [레벨 1 · 입문](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md) · [레벨 2 · 초급](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md) · [레벨 3 · 중급](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md) · [레벨 4 · 고급](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md) · [레벨 5 · 전문가](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)
+[한국어](REVISION_INDEX.md) · [English overview](../en/README.md) · [English revision index](../en/docs/REVISION_INDEX.md) · [레벨 1 · 입문](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md) · [레벨 2 · 초급](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md) · [레벨 3 · 중급](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md) · [레벨 4 · 고급](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md) · [레벨 5 · 전문가](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)
 
 <!-- portfolio-doc-nav:end -->
 
@@ -128,7 +128,7 @@
 | :---: | :---: | :---: | :---: | :---: |
 | **17차** | [소스](../Conv1%20블러%20OK-NG%20실험/17차/) | [다섯 수준](revisions/conv1-okng-round17.md#user-content-reading-level-1) · [English](../en/docs/conv1/actual-17.md#user-content-reading-level-1) | [공개 파일 비교](revision-diffs/conv1-okng-round17.md) | 자료·코드 준비, GPU 미실행 |
 
-9~16차의 로컬 이력과 기존12차 실행은 보존합니다. 이번 공개 묶음은17차 SCI 구현이며, 기존 공개8차에 새 번호만 붙인 실험이 아닙니다.
+9~16차의 로컬 이력과 기존 12차 실행은 보존합니다. 이번 공개 묶음은 17차 SCI 구현이며, 기존 공개 8차에 새 번호만 붙인 실험이 아닙니다.
 
 ## 현재 코드 준비 묶음
 
@@ -136,7 +136,7 @@
 | :---: | :---: | :---: | :---: |
 | **최종** | [공개 코드 준비본](../Conv1%20블러%20OK-NG%20실험/17차/) | [범위·미측정 상태](revisions/conv1-okng-round17.md#user-content-reading-level-5) · [English](../en/docs/conv1/actual-17.md#user-content-reading-level-5) | [전체 비교](revision-diffs/conv1-okng-round17.md) |
 
-최종은 현재17차의 코드 준비 묶음입니다. 로컬 코드ZIP에는 비공개 운영 자료가 있어 ZIP 자체는 공개하지 않으며, 검토한 소스·예제·집계 설명만 게시합니다.
+최종은 현재 17차의 코드 준비 묶음입니다. 로컬 코드ZIP에는 비공개 운영 자료가 있어 ZIP 자체는 공개하지 않으며, 검토한 소스·예제·집계 설명만 게시합니다.
 
 GPU 실험 최종 결과를 뜻하지 않습니다.
 
@@ -144,6 +144,6 @@ GPU 실험 최종 결과를 뜻하지 않습니다.
 
 | 차수 | 자료 | 설명 | 직전 비교 |
 | :---: | :---: | :---: | :---: |
-| **12차** | [자료](../Conv1%20블러%20OK-NG%20실험/12차/) | [상세](../Conv1%20블러%20OK-NG%20실험/12차/docs/차수설명.md) | [비교](../Conv1%20블러%20OK-NG%20실험/12차/docs/차수비교.md) |
-| **13차** | [자료](../Conv1%20블러%20OK-NG%20실험/13차/) | [상세](../Conv1%20블러%20OK-NG%20실험/13차/docs/차수설명.md) | [비교](../Conv1%20블러%20OK-NG%20실험/13차/docs/차수비교.md) |
-| **16차** | [자료](../Conv1%20블러%20OK-NG%20실험/16차/) | [상세](../Conv1%20블러%20OK-NG%20실험/16차/docs/차수설명.md) | [비교](../Conv1%20블러%20OK-NG%20실험/16차/docs/차수비교.md) |
+| **12차** | [자료](../Conv1%20블러%20OK-NG%20실험/12차/) | [상세](../Conv1%20블러%20OK-NG%20실험/12차/docs/차수설명.md) · [English](../en/docs/lung12.md) | [비교](../Conv1%20블러%20OK-NG%20실험/12차/docs/차수비교.md) |
+| **13차** | [자료](../Conv1%20블러%20OK-NG%20실험/13차/) | [상세](../Conv1%20블러%20OK-NG%20실험/13차/docs/차수설명.md) · [English](../en/docs/lung13.md) | [비교](../Conv1%20블러%20OK-NG%20실험/13차/docs/차수비교.md) |
+| **16차** | [자료](../Conv1%20블러%20OK-NG%20실험/16차/) | [상세](../Conv1%20블러%20OK-NG%20실험/16차/docs/차수설명.md) · [English](../en/docs/lung16.md) | [비교](../Conv1%20블러%20OK-NG%20실험/16차/docs/차수비교.md) |
