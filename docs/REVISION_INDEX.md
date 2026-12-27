@@ -108,7 +108,7 @@
 
 | 차수 | 동작·현재 결과 | 자료 · 상세 · 직전 비교 |
 | :---: | :--- | :--- |
-| **실제 8차** | 열 강도 각각 100회 → 분류·공격 완료 → 다음 강도. σ0 학습 중·분류 성적과 점수 미측정 | [자료](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/8%EC%B0%A8) · [상세](../docs/revisions/conv1-okng-round8.md) · [English](../en/docs/conv1/actual-8.md) · [직전 비교](../docs/revision-diffs/conv1-okng-round8.md) |
+| **실제 8차** | 열 강도 각각 100회 → 분류·공격 완료 → 다음 강도. 2026년 11월 20일 확인 기준 σ0 학습 중·분류 성적과 점수 미측정 | [자료](../Conv1%20%EB%B8%94%EB%9F%AC%20OK-NG%20%EC%8B%A4%ED%97%98/8%EC%B0%A8) · [상세](../docs/revisions/conv1-okng-round8.md) · [English](../en/docs/conv1/actual-8.md) · [직전 비교](../docs/revision-diffs/conv1-okng-round8.md) |
 
 점수는 **gallery-residual-v1**, 알려진 인코더·원본 후보 모음에서의 연구용 잔여 척도입니다.
 
@@ -122,6 +122,13 @@
 
 <!-- independent-privacy-publication:end -->
 
+## 추가 차수
+
+| 차수 | 자료 | 설명 | 직전 비교 |
+| :---: | :---: | :---: | :---: |
+| **12차** | [자료](../Conv1%20블러%20OK-NG%20실험/12차/) | [상세](../Conv1%20블러%20OK-NG%20실험/12차/docs/차수설명.md) · [English](../en/docs/lung12.md) | [비교](../Conv1%20블러%20OK-NG%20실험/12차/docs/차수비교.md) |
+| **13차** | [자료](../Conv1%20블러%20OK-NG%20실험/13차/) | [상세](../Conv1%20블러%20OK-NG%20실험/13차/docs/차수설명.md) · [English](../en/docs/lung13.md) | [비교](../Conv1%20블러%20OK-NG%20실험/13차/docs/차수비교.md) |
+| **16차** | [자료](../Conv1%20블러%20OK-NG%20실험/16차/) | [상세](../Conv1%20블러%20OK-NG%20실험/16차/docs/차수설명.md) · [English](../en/docs/lung16.md) | [비교](../Conv1%20블러%20OK-NG%20실험/16차/docs/차수비교.md) |
 ## 새 SCI 준비 구현 · 실제17차
 
 | 실제 차수 | 자료 | 상세 | 비교 | 상태 |
@@ -139,11 +146,3 @@
 최종은 현재 17차의 코드 준비 묶음입니다. 로컬 코드ZIP에는 비공개 운영 자료가 있어 ZIP 자체는 공개하지 않으며, 검토한 소스·예제·집계 설명만 게시합니다.
 
 GPU 실험 최종 결과를 뜻하지 않습니다.
-
-## 추가 차수
-
-| 차수 | 자료 | 설명 | 직전 비교 |
-| :---: | :---: | :---: | :---: |
-| **12차** | [자료](../Conv1%20블러%20OK-NG%20실험/12차/) | [상세](../Conv1%20블러%20OK-NG%20실험/12차/docs/차수설명.md) · [English](../en/docs/lung12.md) | [비교](../Conv1%20블러%20OK-NG%20실험/12차/docs/차수비교.md) |
-| **13차** | [자료](../Conv1%20블러%20OK-NG%20실험/13차/) | [상세](../Conv1%20블러%20OK-NG%20실험/13차/docs/차수설명.md) · [English](../en/docs/lung13.md) | [비교](../Conv1%20블러%20OK-NG%20실험/13차/docs/차수비교.md) |
-| **16차** | [자료](../Conv1%20블러%20OK-NG%20실험/16차/) | [상세](../Conv1%20블러%20OK-NG%20실험/16차/docs/차수설명.md) · [English](../en/docs/lung16.md) | [비교](../Conv1%20블러%20OK-NG%20실험/16차/docs/차수비교.md) |
