@@ -14,7 +14,7 @@
 | 7 / 49 | 이전 부분에 이어지는 비교 | [7 / 49 비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/conv1-okng-round1-%EC%97%B4%EB%9E%8C_3e8cb5c8/%EB%B9%84%EA%B5%90_007.md) |
 | 8 / 49 | 이전 부분에 이어지는 비교 | [8 / 49 비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/conv1-okng-round1-%EC%97%B4%EB%9E%8C_3e8cb5c8/%EB%B9%84%EA%B5%90_008.md) |
 | 9 / 49 | 이전 부분에 이어지는 비교 | [9 / 49 비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/conv1-okng-round1-%EC%97%B4%EB%9E%8C_3e8cb5c8/%EB%B9%84%EA%B5%90_009.md) |
-| 10 / 49 | "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/1\354\260\250/web/fonts/OFL.txt" | [10 / 49 비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/conv1-okng-round1-%EC%97%B4%EB%9E%8C_3e8cb5c8/%EB%B9%84%EA%B5%90_010.md) |
+| 10 / 49 | `b/Conv1 블러 OK-NG 실험/1차/web/fonts/OFL.txt` | [10 / 49 비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/conv1-okng-round1-%EC%97%B4%EB%9E%8C_3e8cb5c8/%EB%B9%84%EA%B5%90_010.md) |
 | 11 / 49 | 이전 부분에 이어지는 비교 | [11 / 49 비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/conv1-okng-round1-%EC%97%B4%EB%9E%8C_3e8cb5c8/%EB%B9%84%EA%B5%90_011.md) |
 | 12 / 49 | 이전 부분에 이어지는 비교 | [12 / 49 비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/conv1-okng-round1-%EC%97%B4%EB%9E%8C_3e8cb5c8/%EB%B9%84%EA%B5%90_012.md) |
 | 13 / 49 | 이전 부분에 이어지는 비교 | [13 / 49 비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/conv1-okng-round1-%EC%97%B4%EB%9E%8C_3e8cb5c8/%EB%B9%84%EA%B5%90_013.md) |
@@ -43,7 +43,7 @@
 | 36 / 49 | 이전 부분에 이어지는 비교 | [36 / 49 비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/conv1-okng-round1-%EC%97%B4%EB%9E%8C_3e8cb5c8/%EB%B9%84%EA%B5%90_036.md) |
 | 37 / 49 | 이전 부분에 이어지는 비교 | [37 / 49 비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/conv1-okng-round1-%EC%97%B4%EB%9E%8C_3e8cb5c8/%EB%B9%84%EA%B5%90_037.md) |
 | 38 / 49 | 이전 부분에 이어지는 비교 | [38 / 49 비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/conv1-okng-round1-%EC%97%B4%EB%9E%8C_3e8cb5c8/%EB%B9%84%EA%B5%90_038.md) |
-| 39 / 49 | "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/1\354\260\250/web/vendor/three.module.js" | [39 / 49 비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/conv1-okng-round1-%EC%97%B4%EB%9E%8C_3e8cb5c8/%EB%B9%84%EA%B5%90_039.md) |
+| 39 / 49 | `b/Conv1 블러 OK-NG 실험/1차/web/vendor/three.module.js` | [39 / 49 비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/conv1-okng-round1-%EC%97%B4%EB%9E%8C_3e8cb5c8/%EB%B9%84%EA%B5%90_039.md) |
 | 40 / 49 | 이전 부분에 이어지는 비교 | [40 / 49 비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/conv1-okng-round1-%EC%97%B4%EB%9E%8C_3e8cb5c8/%EB%B9%84%EA%B5%90_040.md) |
 | 41 / 49 | 이전 부분에 이어지는 비교 | [41 / 49 비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/conv1-okng-round1-%EC%97%B4%EB%9E%8C_3e8cb5c8/%EB%B9%84%EA%B5%90_041.md) |
 | 42 / 49 | 이전 부분에 이어지는 비교 | [42 / 49 비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/conv1-okng-round1-%EC%97%B4%EB%9E%8C_3e8cb5c8/%EB%B9%84%EA%B5%90_042.md) |
@@ -53,7 +53,7 @@
 | 46 / 49 | 이전 부분에 이어지는 비교 | [46 / 49 비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/conv1-okng-round1-%EC%97%B4%EB%9E%8C_3e8cb5c8/%EB%B9%84%EA%B5%90_046.md) |
 | 47 / 49 | 이전 부분에 이어지는 비교 | [47 / 49 비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/conv1-okng-round1-%EC%97%B4%EB%9E%8C_3e8cb5c8/%EB%B9%84%EA%B5%90_047.md) |
 | 48 / 49 | 이전 부분에 이어지는 비교 | [48 / 49 비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/conv1-okng-round1-%EC%97%B4%EB%9E%8C_3e8cb5c8/%EB%B9%84%EA%B5%90_048.md) |
-| 49 / 49 | "b/Conv1 \353\270\224\353\237\254 OK-NG \354\213\244\355\227\230/1\354\260\250/\353\263\200\352\262\275\352\270\260\353\241\235.md" | [49 / 49 비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/conv1-okng-round1-%EC%97%B4%EB%9E%8C_3e8cb5c8/%EB%B9%84%EA%B5%90_049.md) |
+| 49 / 49 | `b/Conv1 블러 OK-NG 실험/1차/변경기록.md` | [49 / 49 비교 읽기](../%EB%B9%84%EA%B5%90%EC%9E%90%EB%A3%8C/conv1-okng-round1-%EC%97%B4%EB%9E%8C_3e8cb5c8/%EB%B9%84%EA%B5%90_049.md) |
 
 각 부분을 순서대로 읽으면 전체 비교가 이어집니다. 긴 줄이 부분 경계에서 이어지는 경우도 있습니다.
 
