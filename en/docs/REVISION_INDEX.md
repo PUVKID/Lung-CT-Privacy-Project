@@ -11,21 +11,21 @@ Public code folder numbers and experiment round numbers follow different sequenc
 | --- | --- | --- |
 | **Study 1 · EfficientNetV2-S manuscript** | [English](research/study-1.md) · [한국어](../../docs/revisions/study-1.md) | [Comparison record](../../docs/revision-diffs/study-1-%EC%97%B4%EB%9E%8C.md) |
 | **Study 2 · ResNet50 follow-up manuscript** | [English](research/study-2.md) · [한국어](../../docs/revisions/study-2.md) | [Comparison record](../../docs/revision-diffs/study-2-%EC%97%B4%EB%9E%8C.md) |
-| **Materials folder 1** | [한국어](../../docs/revisions/folder-1.md) | [Comparison record](../../docs/revision-diffs/folder-1-%EC%97%B4%EB%9E%8C.md) |
-| **Materials folder 2** | [한국어](../../docs/revisions/folder-2.md) | [Comparison record](../../docs/revision-diffs/folder-2-%EC%97%B4%EB%9E%8C.md) |
-| **Materials folder 3 · Result tables** | [한국어](../../docs/revisions/folder-3.md) | [Comparison record](../../docs/revision-diffs/folder-3-%EC%97%B4%EB%9E%8C.md) |
-| **Materials folder 4 · Code** | [한국어](../../docs/revisions/folder-4.md) | [Comparison record](../../docs/revision-diffs/folder-4-%EC%97%B4%EB%9E%8C.md) |
-| **Input blur · Second experiment** | [한국어](../../docs/revisions/experiment-6.md) | [Comparison record](../../docs/revision-diffs/experiment-6-%EC%97%B4%EB%9E%8C.md) |
-| **Block rearrangement · Second experiment** | [한국어](../../docs/revisions/experiment-7.md) | [Comparison record](../../docs/revision-diffs/experiment-7-%EC%97%B4%EB%9E%8C.md) |
-| **Combined block rearrangement and blur · Base materials** | [한국어](../../docs/revisions/experiment-8.md) | [Comparison record](../../docs/revision-diffs/experiment-8-%EC%97%B4%EB%9E%8C.md) |
-| **Feature-map blur · Base materials** | [한국어](../../docs/revisions/experiment-9.md) | [Comparison record](../../docs/revision-diffs/experiment-9-%EC%97%B4%EB%9E%8C.md) |
-| **Feature-map block rearrangement · Base materials** | [한국어](../../docs/revisions/experiment-10.md) | [Comparison record](../../docs/revision-diffs/experiment-10-%EC%97%B4%EB%9E%8C.md) |
-| **Combined feature-map block rearrangement and blur · Base materials** | [한국어](../../docs/revisions/experiment-11.md) | [Comparison record](../../docs/revision-diffs/experiment-11-%EC%97%B4%EB%9E%8C.md) |
+| **Materials folder 1 · ResNet50 comparison settings** | [English guide](archived-materials.md#user-content-archive-folder-1) · [한국어](../../docs/revisions/folder-1.md) | [Comparison record](../../docs/revision-diffs/folder-1-%EC%97%B4%EB%9E%8C.md) |
+| **Materials folder 2 · Notebook preparation tools** | [English guide](archived-materials.md#user-content-archive-folder-2) · [한국어](../../docs/revisions/folder-2.md) | [Comparison record](../../docs/revision-diffs/folder-2-%EC%97%B4%EB%9E%8C.md) |
+| **Materials folder 3 · Small privacy-score check** | [English guide](archived-materials.md#user-content-archive-folder-3) · [한국어](../../docs/revisions/folder-3.md) | [Comparison record](../../docs/revision-diffs/folder-3-%EC%97%B4%EB%9E%8C.md) |
+| **Materials folder 4 · Manuscript support files** | [English guide](archived-materials.md#user-content-archive-folder-4) · [한국어](../../docs/revisions/folder-4.md) | [Comparison record](../../docs/revision-diffs/folder-4-%EC%97%B4%EB%9E%8C.md) |
+| **Input blur · Second experiment** | [English guide](archived-materials.md#user-content-archive-experiment-6) · [한국어](../../docs/revisions/experiment-6.md) | [Comparison record](../../docs/revision-diffs/experiment-6-%EC%97%B4%EB%9E%8C.md) |
+| **Input block rearrangement · Second experiment** | [English guide](archived-materials.md#user-content-archive-experiment-7) · [한국어](../../docs/revisions/experiment-7.md) | [Comparison record](../../docs/revision-diffs/experiment-7-%EC%97%B4%EB%9E%8C.md) |
+| **Input block rearrangement followed by blur** | [English guide](archived-materials.md#user-content-archive-experiment-8) · [한국어](../../docs/revisions/experiment-8.md) | [Comparison record](../../docs/revision-diffs/experiment-8-%EC%97%B4%EB%9E%8C.md) |
+| **Input blur · Split model** | [English guide](archived-materials.md#user-content-archive-experiment-9) · [한국어](../../docs/revisions/experiment-9.md) | [Comparison record](../../docs/revision-diffs/experiment-9-%EC%97%B4%EB%9E%8C.md) |
+| **Input block rearrangement · Split model** | [English guide](archived-materials.md#user-content-archive-experiment-10) · [한국어](../../docs/revisions/experiment-10.md) | [Comparison record](../../docs/revision-diffs/experiment-10-%EC%97%B4%EB%9E%8C.md) |
+| **Combined input transformations · Split model** | [English guide](archived-materials.md#user-content-archive-experiment-11) · [한국어](../../docs/revisions/experiment-11.md) | [Comparison record](../../docs/revision-diffs/experiment-11-%EC%97%B4%EB%9E%8C.md) |
 | **Stage 1 feature-map blur · Base materials** | [English](research/feature-map.md) · [한국어](../../docs/revisions/experiment-12.md) | [Comparison record](../../docs/revision-diffs/experiment-12-%EC%97%B4%EB%9E%8C.md) |
-| **Original experiment · Base materials** | [한국어](../../docs/revisions/experiment-13.md) | [Comparison record](../../docs/revision-diffs/experiment-13.diff) |
-| **Additional trained models and experiments · Base materials** | [한국어](../../docs/revisions/experiment-14.md) | [Comparison record](../../docs/revision-diffs/experiment-14-%EC%97%B4%EB%9E%8C.md) |
-| **Input blur · First experiment** | [한국어](../../docs/revisions/experiment-original-blur.md) | [Comparison record](../../docs/revision-diffs/experiment-original-blur.diff) |
-| **Block rearrangement · First experiment** | [한국어](../../docs/revisions/experiment-original-block.md) | [Comparison record](../../docs/revision-diffs/experiment-original-block.diff) |
+| **Histology interface and training notebook** | [English guide](archived-materials.md#user-content-archive-experiment-13) · [한국어](../../docs/revisions/experiment-13.md) | [Comparison record](../../docs/revision-diffs/experiment-13.diff) |
+| **Additional training, similarity and plot code** | [English guide](archived-materials.md#user-content-archive-experiment-14) · [한국어](../../docs/revisions/experiment-14.md) | [Comparison record](../../docs/revision-diffs/experiment-14-%EC%97%B4%EB%9E%8C.md) |
+| **Input blur · First experiment** | [English guide](archived-materials.md#user-content-archive-experiment-original-blur) · [한국어](../../docs/revisions/experiment-original-blur.md) | [Comparison record](../../docs/revision-diffs/experiment-original-blur.diff) |
+| **Input block rearrangement · First experiment** | [English guide](archived-materials.md#user-content-archive-experiment-original-block) · [한국어](../../docs/revisions/experiment-original-block.md) | [Comparison record](../../docs/revision-diffs/experiment-original-block.diff) |
 
 ## Original public Conv1 folders
 
