@@ -278,7 +278,7 @@ Privacy Score는 `50 × (1 − MS-SSIM)`입니다. 원고에서는 전체 1,097�
 | **SSIM·MS-SSIM·PSNR** | 원본과 변환·복원 결과 사이의 영상 유사도 |
 | **Streamlit** | 초기 5 클래스 조직 영상 분류 화면 |
 
-![흐름도 · CT 영상: Benign / Malignant / Normal → 입력 영상 변환 → Block 재배열 또는 Gaussian Blur → Block 재배열 후 Gaussian Blur → 연구 1 EfficientNetV2-S / 연구 2 ResNet50 → 조건별 분류 평가 → 원본과 변환 영상의 MS-SSIM](docs/images/portfolio-flow/a58c75273a390dfb.png)
+![흐름도 구성 요소: CT 영상: Benign / Malignant / Normal, 입력 영상 변환, Block 재배열 또는 Gaussian Blur, Block 재배열 후 Gaussian Blur, 연구 1 EfficientNetV2-S / 연구 2 ResNet50, 조건별 분류 평가, 원본과 변환 영상의 MS-SSIM](docs/images/portfolio-flow/a58c75273a390dfb.png)
 
 <details>
 <summary>Mermaid 원문</summary>

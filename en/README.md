@@ -316,7 +316,7 @@ Privacy Score is `50 × (1 − MS-SSIM)`. The manuscript computes it from five-s
 | **SSIM·MS-SSIM·PSNR** | Image similarity between originals and transformed/reconstructed outputs |
 | **Streamlit** | Early five-class tissue-image classification screen |
 
-![Flow diagram · CT images: Benign / Malignant / Normal → Input image transformation → Block rearrangement or Gaussian Blur → Block rearrangement then Gaussian Blur → Study 1 EfficientNetV2-S / Study 2 ResNet50 → Classification evaluation by condition → Original/transformed image MS-SSIM](../docs/images/portfolio-flow/f0155c8a53bdf930.png)
+![Flow diagram elements: CT images: Benign / Malignant / Normal, Input image transformation, Block rearrangement or Gaussian Blur, Block rearrangement then Gaussian Blur, Study 1 EfficientNetV2-S / Study 2 ResNet50, Classification evaluation by condition, Original/transformed image MS-SSIM](../docs/images/portfolio-flow/f0155c8a53bdf930.png)
 
 <details>
 <summary>Mermaid source</summary>
