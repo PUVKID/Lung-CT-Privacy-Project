@@ -12,7 +12,7 @@
 
 # 원본 실험 · 조직영상 화면과 학습 노트북
 
-보존된 원문에서 다운로드 배지 그림이 열리지 않습니다. 당시 배포 파일은 [원문과 같은 외부 ZIP 주소](https://raw.githubusercontent.com/SaharStudios/LungCancerClassification/main/lung_colon_image_set/Cancer-Classification-Lung-v1.7.zip)에서 확인할 수 있습니다.
+보존된 원문에서 다운로드 배지 그림이 열리지 않습니다. 당시 배포 파일의 주소는 원문과 같습니다. [외부 ZIP 파일](https://raw.githubusercontent.com/SaharStudios/LungCancerClassification/main/lung_colon_image_set/Cancer-Classification-Lung-v1.7.zip)
 
 <!-- reading-levels17:start -->
 읽기 수준 · [레벨 1 · 입문](#user-content-reading-level-1) · [레벨 2 · 초급](#user-content-reading-level-2) · [레벨 3 · 중급](#user-content-reading-level-3) · [레벨 4 · 고급](#user-content-reading-level-4) · [레벨 5 · 전문가](#user-content-reading-level-5)
