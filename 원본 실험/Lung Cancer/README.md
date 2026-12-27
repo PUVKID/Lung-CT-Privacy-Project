@@ -22,7 +22,7 @@
 </details>
 <!-- reading-levels17:end -->
 
-**Streamlit 화면은 업로드 영상을 224×224로 전처리해 Model.h5의 조직 영상 5개 라벨의 예측 결과을 표시합니다.** 함께 있는 학습 노트북은 MobileNetV2의 3 클래스 구성이어서 그대로 같은 모델로 간주하면 안 됩니다.
+**Streamlit 화면은 업로드 영상을 224×224로 전처리해 Model.h5의 조직 영상 5개 라벨의 예측 결과를 표시합니다.** 함께 있는 학습 노트북은 MobileNetV2의 3 클래스 구성이어서 그대로 같은 모델로 간주하면 안 됩니다.
 
 | 주요 구성 | 내용 |
 | :---: | :--- |
@@ -42,6 +42,6 @@
 
 | 차수·단계 | 주요 내용 | 자료 | 직전 비교 |
 | :---: | :--- | :---: | :---: |
-| **[원본 실험 · 기본](../../docs/revisions/experiment-13.md)** | <a id="layout18-table-2-row-1-field-1"></a>Streamlit 화면은 업로드 영상을 224×224로 전처리해 Model.h5의 조직 영상 5개 라벨의 예측 결과을 표시합니다.<br>함께 있는 학습 노트북은 MobileNetV2의 3 클래스 구성이어서 그대로 같은 모델로 간주하면 안 됩니다. | [폴더](.) | [전체 비교](../../docs/revision-diffs/experiment-13.diff) |
+| **[원본 실험 · 기본](../../docs/revisions/experiment-13.md)** | <a id="layout18-table-2-row-1-field-1"></a>Streamlit 화면은 업로드 영상을 224×224로 전처리해 Model.h5의 조직 영상 5개 라벨의 예측 결과를 표시합니다.<br>함께 있는 학습 노트북은 MobileNetV2의 3 클래스 구성이어서 그대로 같은 모델로 간주하면 안 됩니다. | [폴더](.) | [전체 비교](../../docs/revision-diffs/experiment-13.diff) |
 
 [프로젝트](../../README.md) · [전체 차수](../../docs/REVISION_INDEX.md)
