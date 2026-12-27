@@ -177,7 +177,7 @@
 | **[블록 엣지 · 기본](docs/revisions/experiment-10.md)** | <a id="layout18-table-4-row-11-field-1"></a>입력 블록을 재배열한 뒤 pool1_pool 경계에서 edge와 cloud로 나눈 모델을 학습합니다. | [폴더](%EB%B8%94%EB%A1%9D%20%EC%97%A3%EC%A7%80)<br>[전체 비교](docs/revision-diffs/experiment-10-%EC%97%B4%EB%9E%8C.md) |
 | **[블록+블러 엣지 · 기본](docs/revisions/experiment-11.md)** | <a id="layout18-table-4-row-12-field-1"></a>입력 Block →Blur의 100 조합 뒤에 분리 모델을 연결합니다.<br>경계 특징에 FeatureGaussianBlur를 넣는 Stage1 실험과 변환 위치가 다릅니다. | [폴더](%EB%B8%94%EB%A1%9D%2B%EB%B8%94%EB%9F%AC%20%EC%97%A3%EC%A7%80)<br>[전체 비교](docs/revision-diffs/experiment-11-%EC%97%B4%EB%9E%8C.md) |
 | **[블러 스테이지 1 엣지 · 기본](docs/revisions/experiment-12.md) · [English](en/docs/research/feature-map.md)** | <a id="layout18-table-4-row-13-field-1"></a>ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_conv2d로 적용합니다. | [폴더](%EB%B8%94%EB%9F%AC%20%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80%201%20%EC%97%A3%EC%A7%80)<br>[전체 비교](docs/revision-diffs/experiment-12-%EC%97%B4%EB%9E%8C.md) |
-| **[원본 실험 · 기본](docs/revisions/experiment-13.md)** | <a id="layout18-table-4-row-14-field-1"></a>Streamlit 화면은 업로드 영상을 224×224로 전 처리해 Model.h5의 조직 영상 5 라벨 예측을 표시합니다.<br>함께 있는 학습 노트북은 MobileNetV2의 3 클래스 구성이어서 그대로 같은 모델로 간주하면 안 됩니다. | [폴더](%EC%9B%90%EB%B3%B8%20%EC%8B%A4%ED%97%98/Lung%20Cancer)<br>[전체 비교](docs/revision-diffs/experiment-13.diff) |
+| **[원본 실험 · 기본](docs/revisions/experiment-13.md)** | <a id="layout18-table-4-row-14-field-1"></a>Streamlit 화면은 업로드 영상을 224×224로 전처리해 Model.h5의 조직 영상 5 라벨 예측을 표시합니다.<br>함께 있는 학습 노트북은 MobileNetV2의 3 클래스 구성이어서 그대로 같은 모델로 간주하면 안 됩니다. | [폴더](%EC%9B%90%EB%B3%B8%20%EC%8B%A4%ED%97%98/Lung%20Cancer)<br>[전체 비교](docs/revision-diffs/experiment-13.diff) |
 | **[추가 학습모델과 실험 · 기본](docs/revisions/experiment-14.md)** | <a id="layout18-table-4-row-15-field-1"></a>EfficientNetV2-S·MobileNetV2·ResNet50의 서로 다른 학습 셀과 SSIM/MS-SSIM·도표 코드를 모은 자료입니다. | [폴더](%EC%B6%94%EA%B0%80%20%ED%95%99%EC%8A%B5%EB%AA%A8%EB%8D%B8%EA%B3%BC%20%EC%8B%A4%ED%97%98)<br>[전체 비교](docs/revision-diffs/experiment-14-%EC%97%B4%EB%9E%8C.md) |
 | **[블러 · 1차 실험](docs/revisions/experiment-original-blur.md)** | <a id="layout18-table-4-row-16-field-1"></a>입력 변환 조건별 정확도·ROC-AUC·클래스별 Recall·혼동 행렬을 보관한 결과 JSON입니다.<br>저장 결과와 그래프 입력을 대조할 수 있습니다. | [폴더](%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%9F%AC/1%EC%B0%A8%20%EC%8B%A4%ED%97%98/%EB%B8%94%EB%9F%AC%201/%EB%B8%94%EB%9F%AC%EB%A7%81%20%EA%B2%B0%EA%B3%BC)<br>[전체 비교](docs/revision-diffs/experiment-original-blur.diff) |
 | **[블록 · 1차 실험](docs/revisions/experiment-original-block.md)** | <a id="layout18-table-4-row-17-field-1"></a>입력 변환 조건별 정확도·ROC-AUC·클래스별 Recall·혼동 행렬을 보관한 결과 JSON입니다.<br>저장 결과와 그래프 입력을 대조할 수 있습니다. | [폴더](%EC%9B%90%EB%B3%B8%EC%9E%90%EB%A3%8C/%EB%B8%94%EB%A1%9D/1%EC%B0%A8%20%EC%8B%A4%ED%97%98/%EB%B8%94%EB%A1%9D%201/%EB%B6%88%EB%A1%9D%20%EA%B2%B0%EA%B3%BC)<br>[전체 비교](docs/revision-diffs/experiment-original-block.diff) |
@@ -1109,7 +1109,7 @@ ResNet50의 pool1_pool 특징에 채널별 고정 Gaussian 커널을 depthwise_c
 
 <a id="원본-실험--조직영상-화면과-학습-노트북"></a>
 
-Streamlit 화면은 업로드 영상을 224×224로 전 처리해 Model.h5의 조직 영상 5 라벨 예측을 표시합니다. 함께 있는 학습 노트북은 MobileNetV2의 3 클래스 구성이어서 그대로 같은 모델로 간주하면 안 됩니다.
+Streamlit 화면은 업로드 영상을 224×224로 전처리해 Model.h5의 조직 영상 5 라벨 예측을 표시합니다. 함께 있는 학습 노트북은 MobileNetV2의 3 클래스 구성이어서 그대로 같은 모델로 간주하면 안 됩니다.
 
 | 구성 | 처리 내용 |
 | :---: | :--- |
